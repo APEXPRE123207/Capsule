@@ -57,7 +57,7 @@ export function useIslandRuntimeRefs(options: UseIslandRuntimeRefsOptions): Isla
   const setNotificationRef = useRef(setNotification);
   const expandLeaveIdleRef = useRef(true);
   const maxExpandLeaveIdleRef = useRef(false);
-  const idleClickExpandRef = useRef(false);
+  const idleClickExpandRef = useRef(true);
   const pendingAnnouncementAfterGuideRef = useRef(false);
   const pendingAnnouncementAppVersionRef = useRef('');
   const startupAutoCheckHandledRef = useRef(false);

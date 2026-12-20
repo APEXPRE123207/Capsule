@@ -15,7 +15,7 @@ pub fn definition(channel: &str) -> Option<(&'static str, Value)> {
         "island:opacity" => ("island-opacity", json!(100)),
         "island:expand-mouseleave-idle" => ("expand-mouseleave-idle", json!(false)),
         "island:maxexpand-mouseleave-idle" => ("maxexpand-mouseleave-idle", json!(false)),
-        "island:idle-click-expand" => ("idle-click-expand", json!(false)),
+        "island:idle-click-expand" => ("idle-click-expand", json!(true)),
         "island:spring-animation" => ("spring-animation", json!(true)),
         "island:animation-speed" => ("animation-speed", json!("medium")),
         "island:nav-order" => ("nav-order", json!({"visibleOrder":[],"hiddenOrder":[]})),
