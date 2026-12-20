@@ -45,21 +45,14 @@ import {
   WEATHER_SETTINGS_PAGES,
 } from '../utils/settingsConfig';
 import { AboutSettingsSection } from './about/AboutSettingsSection';
-import { AiSettingsSection } from './ai/AiSettingsSection';
 import { AppSettingsSection } from './app/AppSettingsSection';
 import { OverviewPreview } from './app/preview/OverviewPreview';
 import { IndexSettingsSection } from './index/IndexSettingsSection';
-import { MailSettingsSection } from './mail/MailSettingsSection';
 import { MusicSettingsSection } from './music/MusicSettingsSection';
 import { NetworkSettingsSection } from './network/NetworkSettingsSection';
-import { WallpaperContributionSection } from './pluginMarket/WallpaperContributionSection';
-import { WallpaperEditSection } from './pluginMarket/WallpaperEditSection';
-import { WallpaperMarketSection } from './pluginMarket/WallpaperMarketSection';
 import { SettingsField } from './SettingsField';
 import { SettingsPageNavigation, SettingsPageNavigationToggle } from './SettingsPageNavigation';
 import { ShortcutSettingsSection } from './shortcut/ShortcutSettingsSection';
-import { UpdateSettingsSection } from './update/UpdateSettingsSection';
-import { UserSettingsSection } from './user/UserSettingsSection';
 import { WeatherSettingsSection } from './weather/WeatherSettingsSection';
 
 /**
@@ -441,28 +434,12 @@ export const SettingsTab = memo(function SettingsTab(): ReactElement {
             {getSettingsLabel('app')}
           </button>
           <button
-            className={`max-expand-settings-sidebar-item ${activeTab === 'pluginMarket' ? 'active' : ''}`}
-            onClick={() => setActiveTab('pluginMarket')}
-            type="button"
-          >
-            <span className="sidebar-dot" />
-            {getSettingsLabel('pluginMarket')}
-          </button>
-          <button
             className={`max-expand-settings-sidebar-item ${activeTab === 'network' ? 'active' : ''}`}
             onClick={() => setActiveTab('network')}
             type="button"
           >
             <span className="sidebar-dot" />
             {getSettingsLabel('network')}
-          </button>
-          <button
-            className={`max-expand-settings-sidebar-item ${activeTab === 'mail' ? 'active' : ''}`}
-            onClick={() => setActiveTab('mail')}
-            type="button"
-          >
-            <span className="sidebar-dot" />
-            {getSettingsLabel('mail')}
           </button>
           <button
             className={`max-expand-settings-sidebar-item ${activeTab === 'weather' ? 'active' : ''}`}
@@ -481,36 +458,12 @@ export const SettingsTab = memo(function SettingsTab(): ReactElement {
             {getSettingsLabel('music')}
           </button>
           <button
-            className={`max-expand-settings-sidebar-item ${activeTab === 'ai' ? 'active' : ''}`}
-            onClick={() => setActiveTab('ai')}
-            type="button"
-          >
-            <span className="sidebar-dot" />
-            {getSettingsLabel('ai')}
-          </button>
-          <button
             className={`max-expand-settings-sidebar-item ${activeTab === 'shortcut' ? 'active' : ''}`}
             onClick={() => setActiveTab('shortcut')}
             type="button"
           >
             <span className="sidebar-dot" />
             {getSettingsLabel('shortcut')}
-          </button>
-          <button
-            className={`max-expand-settings-sidebar-item ${activeTab === 'user' ? 'active' : ''}`}
-            onClick={() => setActiveTab('user')}
-            type="button"
-          >
-            <span className="sidebar-dot" />
-            {getSettingsLabel('user')}
-          </button>
-          <button
-            className={`max-expand-settings-sidebar-item ${activeTab === 'update' ? 'active' : ''}`}
-            onClick={() => setActiveTab('update')}
-            type="button"
-          >
-            <span className="sidebar-dot" />
-            {getSettingsLabel('update')}
           </button>
           <button
             className={`max-expand-settings-sidebar-item ${activeTab === 'about' ? 'active' : ''}`}
@@ -680,22 +633,6 @@ export const SettingsTab = memo(function SettingsTab(): ReactElement {
               updateSource={updateSource}
               updateSources={UPDATE_SOURCES}
               onUpdateSourceChange={handleUpdateSourceChange}
-            />
-          )}
-
-          {activeTab === 'mail' && (
-            <MailSettingsSection
-              currentMailSettingsPageLabel={currentMailSettingsPageLabel}
-              mailSettingsPage={mailSettingsPage}
-              mailAccounts={mailAccounts}
-              activeMailAccountId={activeMailAccountId}
-              setMailAccounts={setMailAccounts}
-              setActiveMailAccountId={setActiveMailAccountId}
-              mailFetchLimit={mailFetchLimit}
-              setMailFetchLimit={setMailFetchLimit}
-              mailSettingsPages={MAIL_SETTINGS_PAGES}
-              mailSettingsPageLabels={translatedMailSettingsPageLabels}
-              setMailSettingsPage={setMailSettingsPage}
             />
           )}
 
@@ -879,160 +816,6 @@ export const SettingsTab = memo(function SettingsTab(): ReactElement {
               setMusicSettingsPage={setMusicSettingsPage}
             />
           )}
-
-          {activeTab === 'ai' && (
-            <AiSettingsSection
-              currentAiSettingsPageLabel={currentAiSettingsPageLabel}
-              aiSettingsPage={aiSettingsPage}
-              aiConfig={aiConfig}
-              setAiConfig={setAiConfig}
-              onAddWorkspace={onAddWorkspace}
-              onRemoveWorkspace={onRemoveWorkspace}
-              SettingsFieldComponent={SettingsField}
-              aiSettingsPages={AI_SETTINGS_PAGES}
-              aiSettingsPageLabels={translatedSettingsTabLabels}
-              setAiSettingsPage={setAiSettingsPage}
-              isProUser={isProUser}
-            />
-          )}
-
-          {activeTab === 'update' && (
-            <UpdateSettingsSection
-              aboutVersion={aboutVersion}
-              updateAutoPromptEnabled={updateAutoPromptEnabled}
-              announcementShowMode={announcementShowMode}
-              updateStatus={updateStatus}
-              updateVersion={updateVersion}
-              downloadProgress={downloadProgress}
-              currentSourceLabel={currentSourceLabel}
-              updateError={updateError}
-              onUpdateAutoPromptEnabledChange={handleUpdateAutoPromptEnabledChange}
-              onAnnouncementShowModeChange={handleAnnouncementShowModeChange}
-              onCheckUpdate={handleCheckUpdate}
-              onDownloadUpdate={handleDownloadUpdate}
-              onInstallUpdate={handleInstallUpdate}
-              onResetGuide={handleResetGuide}
-              guideResetStatus={guideResetStatus}
-              currentUpdateSettingsPageLabel={currentUpdateSettingsPageLabel}
-              updateSettingsPage={updateSettingsPage}
-              updateSettingsPages={UPDATE_SETTINGS_PAGES}
-              updateSettingsPageLabels={translatedUpdateSettingsPageLabels}
-              setUpdateSettingsPage={setUpdateSettingsPage}
-            />
-          )}
-
-          {activeTab === 'pluginMarket' && (
-            <div className="max-expand-settings-section">
-              <div className="max-expand-settings-title settings-app-title-line">
-                <span>{t('settings.labels.pluginMarket', { defaultValue: '综合市场' })}</span>
-                {hasLoginSession && <span className="settings-app-title-sub">- {currentPluginMarketPageLabel}</span>}
-                {hasLoginSession && (pluginMarketPage === 'wallpaper' || pluginMarketPage === 'edit') && (
-                  <>
-                    <button
-                      className={`settings-app-title-refresh-btn${wallpaperDetailOpen && pluginMarketNavigationExpanded ? ' disabled' : ''}`}
-                      type="button"
-                      disabled={wallpaperDetailOpen && pluginMarketNavigationExpanded}
-                      onClick={() => setWallpaperMarketRefreshKey((prev) => prev + 1)}
-                      title={t('settings.pluginMarket.wallpaper.actions.refresh', { defaultValue: '刷新壁纸列表' })}
-                      aria-label={t('settings.pluginMarket.wallpaper.actions.refresh', { defaultValue: '刷新壁纸列表' })}
-                    >
-                      <img src={SvgIcon.REVERT} alt="" className="settings-app-title-refresh-icon" />
-                    </button>
-                    {pluginMarketPage === 'wallpaper' && (
-                      <button
-                        className={`settings-app-title-refresh-btn${wallpaperSearchExpanded ? ' active' : ''}${wallpaperDetailOpen && pluginMarketNavigationExpanded ? ' disabled' : ''}`}
-                        type="button"
-                        disabled={wallpaperDetailOpen && pluginMarketNavigationExpanded}
-                        onClick={() => setWallpaperSearchExpanded((prev) => !prev)}
-                        title={t('settings.pluginMarket.wallpaper.actions.expandSearch', { defaultValue: '展开搜索' })}
-                        aria-label={t('settings.pluginMarket.wallpaper.actions.expandSearch', { defaultValue: '展开搜索' })}
-                      >
-                        <img src={SvgIcon.SEARCH} alt="" className="settings-app-title-search-icon" />
-                      </button>
-                    )}
-                  </>
-                )}
-                {hasLoginSession && (
-                  <SettingsPageNavigationToggle
-                    expanded={pluginMarketNavigationExpanded}
-                    label={t(pluginMarketNavigationExpanded ? 'settings.navigation.collapse' : 'settings.navigation.expand')}
-                    onToggle={() => setPluginMarketNavigationExpanded((current) => !current)}
-                  />
-                )}
-              </div>
-              {hasLoginSession ? (
-                <div className="settings-app-pages-layout" style={{ marginTop: 0 }}>
-                  <div className="settings-app-page-main">
-                    {pluginMarketPage === 'wallpaper' && (
-                      <WallpaperMarketSection
-                        key={wallpaperMarketRefreshKey}
-                        onApplyBackground={handleApplyMarketplaceWallpaper}
-                        searchExpanded={wallpaperSearchExpanded}
-                        onSearchExpandedChange={setWallpaperSearchExpanded}
-                        onDetailOpenChange={setWallpaperDetailOpen}
-                      />
-                    )}
-                    {pluginMarketPage === 'apps' && (
-                      <div className="settings-cards">
-                        <div className="settings-coming-soon">
-                          <div className="settings-coming-soon-title">
-                            {t('settings.pluginMarket.apps.comingSoon', { defaultValue: '敬请期待' })}
-                          </div>
-                          <div className="settings-coming-soon-hint">
-                            {t('settings.pluginMarket.apps.comingSoonHint', { defaultValue: '应用市场功能即将上线' })}
-                          </div>
-                        </div>
-                      </div>
-                    )}
-                    {pluginMarketPage === 'contribution' && (
-                      <WallpaperContributionSection />
-                    )}
-                    {pluginMarketPage === 'edit' && (
-                      <WallpaperEditSection
-                        key={wallpaperMarketRefreshKey}
-                        onGoWallpaper={() => setPluginMarketPage('wallpaper')}
-                      />
-                    )}
-                  </div>
-                  <SettingsPageNavigation
-                    activePage={pluginMarketPage}
-                    expanded={pluginMarketNavigationExpanded}
-                    pages={PLUGIN_MARKET_PAGES}
-                    pageLabels={pluginMarketPageLabels}
-                    navigationLabel={t('settings.pluginMarket.pagination')}
-                    onSelectPage={setPluginMarketPage}
-                  />
-                </div>
-              ) : (
-                <div className="settings-user-auth">
-                  <div className="settings-user-auth-entry-title">
-                    {t('settings.pluginMarket.auth.entryTitle', { defaultValue: '登录后即可访问综合市场内容' })}
-                  </div>
-                  <div className="settings-user-auth-entry-actions">
-                    <button
-                      type="button"
-                      className="settings-user-primary-btn"
-                      onClick={() => setLogin()}
-                    >
-                      {t('settings.pluginMarket.auth.gotoLogin', { defaultValue: '前往登录' })}
-                    </button>
-                    <button
-                      type="button"
-                      className="settings-user-secondary-btn"
-                      onClick={() => setRegister()}
-                    >
-                      {t('settings.pluginMarket.auth.gotoRegister', { defaultValue: '前往注册' })}
-                    </button>
-                  </div>
-                  <div className="settings-user-auth-hint">
-                    {t('settings.pluginMarket.auth.hint', { defaultValue: '登录后可浏览壁纸与插件内容。' })}
-                  </div>
-                </div>
-              )}
-            </div>
-          )}
-
-          {activeTab === 'user' && <UserSettingsSection initialProfilePage={userInitialProfilePage} />}
 
           {activeTab === 'about' && <AboutSettingsSection aboutVersion={aboutVersion} initialPage={aboutInitialPage} />}
         </div>

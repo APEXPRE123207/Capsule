@@ -25,7 +25,7 @@
  */
 
 /** 引导步骤 */
-export type GuideStep = 'language' | 'whitelist' | 'smtc' | 'theme' | 'shape' | 'lyricMode' | 'update' | 'welcome';
+export type GuideStep = 'language' | 'whitelist' | 'smtc' | 'theme' | 'shape' | 'lyricMode' | 'welcome';
 
 /** 引导步骤索引映射 */
 export const GUIDE_STEP_INDEX: Record<GuideStep, number> = {
@@ -35,8 +35,7 @@ export const GUIDE_STEP_INDEX: Record<GuideStep, number> = {
   theme: 3,
   shape: 4,
   lyricMode: 5,
-  update: 6,
-  welcome: 7,
+  welcome: 6,
 };
 
 /** 引导步骤总数（从索引映射自动推导，避免遗漏） */

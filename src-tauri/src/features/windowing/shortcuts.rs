@@ -38,7 +38,6 @@ const SHORTCUTS: &[(&str, &str)] = &[
     #[cfg(not(target_os = "macos"))]
     ("screenshot-hotkey", "Alt+A"),
     ("toggle-shape-mode-hotkey", "Alt+E"),
-    ("agent-voice-input-hotkey", "Alt+P"),
     ("reset-position-hotkey", ""),
     ("show-settings-window-hotkey", ""),
     ("toggle-passthrough-hotkey", ""),

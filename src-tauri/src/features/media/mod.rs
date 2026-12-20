@@ -286,7 +286,7 @@ fn whitelist(app: &AppHandle) -> Vec<String> {
         .unwrap()
         .value(
             "music-whitelist",
-            json!(["QQMusic.exe", "cloudmusic.exe", "汽水音乐", "kugou"]),
+            json!(["Spotify.exe", "Spotify", "AppleMusic.exe", "Music.UI.exe"]),
         )
         .as_array()
         .map(|v| {

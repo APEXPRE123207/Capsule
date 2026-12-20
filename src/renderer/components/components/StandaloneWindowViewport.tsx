@@ -17,11 +17,6 @@ const LocalFileSearchTab = lazy(() => import('../states/maxExpand/components/loc
 const ClipboardHistoryTab = lazy(() => import('../states/maxExpand/components/clipBoardHistory').then((module) => ({ default: module.ClipboardHistoryTab })));
 const SettingsTab = lazy(() => import('../states/maxExpand/components/setting').then((module) => ({ default: module.SettingsTab })));
 const ToolboxTab = lazy(() => import('../states/maxExpand/components/toolbox').then((module) => ({ default: module.ToolboxTab })));
-const LoginContent = lazy(() => import('../states/login').then((module) => ({ default: module.LoginContent })));
-const RegisterContent = lazy(() => import('../states/register/RegisterContent').then((module) => ({ default: module.RegisterContent })));
-const ResetPasswordContent = lazy(() => import('../states/resetPassword').then((module) => ({ default: module.ResetPasswordContent })));
-const PaymentContent = lazy(() => import('../states/payment/PaymentContent').then((module) => ({ default: module.PaymentContent })));
-const MusicProvidersLoginContent = lazy(() => import('../states/musicProvidersLogin').then((module) => ({ default: module.MusicProvidersLoginContent })));
 const FileTransferContent = lazy(() => import('../states/fileTransfer').then((module) => ({ default: module.FileTransferContent })));
 
 type LazyPage = LazyExoticComponent<ComponentType>;
@@ -37,11 +32,6 @@ const TAB_PAGES: Record<Exclude<WindowTab, 'settings'>, LazyPage> = {
 
 /** settings 标签页下需替换 SettingsTab 的岛屿状态页面 */
 const SETTINGS_STATE_PAGES: Partial<Record<string, LazyPage>> = {
-  login: LoginContent,
-  register: RegisterContent,
-  resetPassword: ResetPasswordContent,
-  payment: PaymentContent,
-  musicProvidersLogin: MusicProvidersLoginContent,
   fileTransfer: FileTransferContent,
 };
 

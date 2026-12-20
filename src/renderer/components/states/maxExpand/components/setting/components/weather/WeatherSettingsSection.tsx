@@ -255,19 +255,6 @@ export function WeatherSettingsSection(props: WeatherSettingsSectionProps): Reac
                         saveWeatherProviderConfig({ primaryProvider: opt.value });
                       }}
                     >
-                      {isQweatherPro && (
-                        <span
-                          className="settings-weather-provider-pro-badge"
-                          title={t('settings.weather.proOnlyHint', { defaultValue: '当前账户不可用' })}
-                        >
-                          <img
-                            src={SvgIcon.PRO}
-                            alt="PRO"
-                            width={14}
-                            height={14}
-                          />
-                        </span>
-                      )}
                       {t(providerPriorityKeyMap[opt.value], { defaultValue: opt.label })}
                     </button>
                       );
@@ -295,17 +282,6 @@ export function WeatherSettingsSection(props: WeatherSettingsSectionProps): Reac
                         setWeatherAlertEnabled(e.target.checked);
                       }}
                     />
-                    <span
-                      className="settings-weather-provider-pro-badge"
-                      title={t('settings.weather.proOnlyHint', { defaultValue: '当前账户不可用' })}
-                    >
-                      <img
-                        src={SvgIcon.PRO}
-                        alt="PRO"
-                        width={14}
-                        height={14}
-                      />
-                    </span>
                     {t('settings.weather.alert.enabled', { defaultValue: '开启预警提醒' })}
                   </label>
                 </div>

@@ -20,7 +20,7 @@
 
 //! Application lifecycle composition; feature state remains owned by its feature.
 
-use crate::features::{agent, downloads, images, media, music, runtime, system, updater};
+use crate::features::{downloads, images, media, music, runtime, system, updater};
 use tauri::AppHandle;
 
 /// Initialize each feature after shared paths and desktop preferences are managed.
@@ -32,11 +32,9 @@ pub(crate) fn start(app: &AppHandle) {
     images::start(app);
     updater::start(app);
     runtime::start(app);
-    agent::start(app);
 }
 /// Stop owned workers before native application teardown.
 pub(crate) fn stop(app: &AppHandle) {
-    agent::stop();
     system::stop(app);
     media::stop(app);
     runtime::stop(app);

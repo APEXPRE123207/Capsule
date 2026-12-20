@@ -26,7 +26,7 @@
 
 import { useEffect, useRef, useState, type ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
-import { SvgIcon, ServiceIcon } from '../../../../../../../../utils/SvgIcon';
+import { SvgIcon } from '../../../../../../../../utils/SvgIcon';
 import { resolveCountryIcon } from '../../../../../../../../utils/SvgIcon/country-icon';
 import { TRANSLATE_LANGUAGES, TRANSLATE_TARGET_LANGUAGES } from '../../../../tools/config/translateToolConfig';
 import {
@@ -73,7 +73,7 @@ function TranslateLangDropdown({
 
   const selected = options.find((o) => o.code === value);
   const selectedFlag = resolveCountryIcon(value);
-  const selectedIcon = selectedFlag ?? (value === 'auto' ? SvgIcon.AI : undefined);
+  const selectedIcon = selectedFlag ?? (value === 'auto' ? SvgIcon.TRANSLATION : undefined);
 
   return (
     <div className="translate-lang-dropdown" ref={wrapperRef}>
@@ -101,7 +101,7 @@ function TranslateLangDropdown({
         <div className="translate-lang-dropdown-menu">
           {options.map((lang) => {
             const flag = resolveCountryIcon(lang.code);
-            const icon = flag ?? (lang.code === 'auto' ? SvgIcon.AI : undefined);
+            const icon = flag ?? (lang.code === 'auto' ? SvgIcon.TRANSLATION : undefined);
             return (
               <button
                 key={lang.code}
@@ -142,7 +142,7 @@ export function ScreenshotSettingsPage(): ReactElement {
   const [sourceLang, setSourceLang] = useState('auto');
   const [targetLang, setTargetLang] = useState('en');
   const [screenshotEngine, setScreenshotEngine] = useState<'plugin' | 'js'>('plugin');
-  const [ocrEngine, setOcrEngine] = useState<'local' | 'server'>('server');
+  const [ocrEngine, setOcrEngine] = useState<'local' | 'server'>('local');
 
   useEffect(() => {
     let cancelled = false;
@@ -248,8 +248,6 @@ export function ScreenshotSettingsPage(): ReactElement {
                 checked={ocrEngine === 'server'}
                 onChange={() => { handleOcrEngineChange('server'); }}
               />
-              <img className="settings-inline-icon" src={ServiceIcon.ALIBABACLOUD} alt="" />
-              <img className="settings-inline-icon" src={SvgIcon.PRO} alt="" />
               {t('settings.app.screenshotSettings.ocrEngineServer')}
             </label>
           </div>

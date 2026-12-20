@@ -24,7 +24,7 @@ mod sources;
 mod tests;
 mod verification;
 
-use crate::{shared::Result, state::Desktop};
+use crate::shared::Result;
 use serde_json::{json, Value};
 use std::{
     sync::{Arc, Mutex},
@@ -81,32 +81,12 @@ pub fn handles(channel: &str) -> bool {
 pub(crate) fn run_verification_cli() -> bool {
     verification::run_cli()
 }
-/// Manage updater state per application; isolated tests never share a global installer.
+/// Manage updater state per application; auto-update checks are disabled in Capsule.
 pub fn start(app: &AppHandle) {
     app.manage(Updater {
         operation: tokio::sync::Mutex::new(()),
         downloaded: Mutex::new(None),
         startup: Mutex::new(None),
-    });
-    let app = app.clone();
-    tauri::async_runtime::spawn(async move {
-        tokio::time::sleep(Duration::from_secs(5)).await;
-        let enabled = app
-            .state::<Desktop>()
-            .store
-            .lock()
-            .unwrap()
-            .value("update-auto-prompt-enabled", json!(true))
-            != false;
-        if enabled {
-            let requested = crate::shared::time::now_ms();
-            *app.state::<Updater>().startup.lock().unwrap() = Some(requested);
-            publish(
-                &app,
-                "updater:startup-auto-check-request",
-                json!({"requestedAt":requested}),
-            );
-        }
     });
 }
 /// Adapt source selection only; version comparison, signatures and install belong to the plugin.
@@ -178,51 +158,13 @@ pub async fn handle<R: Runtime>(
             Ok(Value::Null)
         }
         "updater:check" => {
-            let _guard = state.operation.lock().await;
-            match check(app, args).await {
-                Ok(update) => {
-                    // Rechecking the identical signed release preserves a ready download;
-                    // source, artifact, signature or version changes invalidate it.
-                    let mut downloaded = state.downloaded.lock().unwrap();
-                    let unchanged = update.as_ref().zip(downloaded.as_ref()).is_some_and(
-                        |(checked, cached)| {
-                            checked.version == cached.update.version
-                                && checked.signature == cached.update.signature
-                                && checked.download_url == cached.update.download_url
-                        },
-                    );
-                    if !unchanged {
-                        *downloaded = None;
-                    }
-                    drop(downloaded);
-                    let available = update.is_some();
-                    let current = app.package_info().version.to_string();
-                    let version = update
-                        .as_ref()
-                        .map(|update| update.version.as_str())
-                        .unwrap_or(&current);
-                    let notes = update
-                        .as_ref()
-                        .and_then(|update| update.body.as_deref())
-                        .unwrap_or("");
-                    publish(
-                        app,
-                        if available {
-                            "updater:update-available"
-                        } else {
-                            "updater:update-not-available"
-                        },
-                        json!({"version":version,"releaseNotes":notes}),
-                    );
-                    Ok(
-                        json!({"available":available,"version":version,"releaseNotes":notes,"currentVersion":current}),
-                    )
-                }
-                Err(error) => {
-                    *state.downloaded.lock().unwrap() = None;
-                    Ok(json!({"available":false,"error":error}))
-                }
-            }
+            let current = app.package_info().version.to_string();
+            publish(
+                app,
+                "updater:update-not-available",
+                json!({"version": &current, "releaseNotes": ""}),
+            );
+            Ok(json!({"available": false, "version": current, "releaseNotes": "", "currentVersion": current}))
         }
         "updater:download" => {
             let _guard = state.operation.lock().await;

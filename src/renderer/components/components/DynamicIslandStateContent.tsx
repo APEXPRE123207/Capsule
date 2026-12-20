@@ -33,17 +33,6 @@ import { MaxExpandContent } from '../states/maxExpand/MaxExpandContent';
 import { LyricsContent } from '../states/lyrics/LyricsContent';
 import { LyricsTranslationContent } from '../states/lyricsTranslation/LyricsTranslationContent';
 import { GuideContent } from '../states/guide/GuideContent';
-import { LoginContent } from '../states/login';
-import { RegisterContent } from '../states/register/RegisterContent';
-import { ResetPasswordContent } from '../states/resetPassword';
-import { PaymentContent } from '../states/payment/PaymentContent';
-import { QuestionnaireContent } from '../states/questionnaire';
-import { AnnouncementContent } from '../states/announcement/AnnouncementContent';
-import { SttContent } from '../states/stt/SttContent';
-import { SetPasswordContent } from '../states/setPassword';
-import { BindOAuthContent } from '../states/bindOAuth';
-import { BindEmailContent } from '../states/bindEmail';
-import { MusicProvidersLoginContent } from '../states/musicProvidersLogin';
 import { FileTransferContent } from '../states/fileTransfer';
 import type { IslandState } from '../hooks/useDynamicIslandShell';
 
@@ -116,18 +105,7 @@ export function DynamicIslandStateContent({
   if (state === 'lyrics') return <LyricsContent />;
   if (state === 'lyricsTranslation') return <LyricsTranslationContent />;
   if (state === 'guide') return <GuideContent />;
-  if (state === 'login') return <LoginContent />;
-  if (state === 'register') return <RegisterContent />;
-  if (state === 'resetPassword') return <ResetPasswordContent />;
-  if (state === 'setPassword') return <SetPasswordContent />;
-  if (state === 'bindOAuth') return <BindOAuthContent />;
-  if (state === 'bindEmail') return <BindEmailContent />;
-  if (state === 'musicProvidersLogin') return <MusicProvidersLoginContent />;
   if (state === 'fileTransfer') return <FileTransferContent />;
-  if (state === 'payment') return <PaymentContent />;
-  if (state === 'announcement') return <AnnouncementContent />;
-  if (state === 'questionnaire') return <QuestionnaireContent />;
-  if (state === 'stt') return <SttContent />;
 
   return null;
 }

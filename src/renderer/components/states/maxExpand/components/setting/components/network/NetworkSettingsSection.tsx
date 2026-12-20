@@ -30,7 +30,6 @@ import { useTranslation } from 'react-i18next';
 import type { NetworkSettingsPageKey } from '../../utils/settingsConfig';
 import type { StaticAssetNode } from '../../../../../../../store/utils/storage';
 import { SvgIcon } from '../../../../../../../utils/SvgIcon';
-import { ServiceIcon } from '../../../../../../../utils/SvgIcon/service-icon';
 import { SettingsPageNavigation, SettingsPageNavigationToggle } from '../SettingsPageNavigation';
 
 interface UpdateSourceOption {
@@ -101,17 +100,17 @@ export function NetworkSettingsSection(props: NetworkSettingsSectionProps): Reac
 
   /** 静态资源节点对应的图标映射 */
   const staticAssetNodeIconMap: Record<string, string> = {
-    'r2': ServiceIcon.CLOUDFLARE,
-    'cos': ServiceIcon.TENCENTCLOUD,
-    'oss': ServiceIcon.ALIBABACLOUD,
+    'r2': SvgIcon.NETWORK,
+    'cos': SvgIcon.NETWORK,
+    'oss': SvgIcon.NETWORK,
   };
 
   /** 更新源对应的图标映射 */
   const updateSourceIconMap: Record<string, string> = {
-    'cloudflare-r2': ServiceIcon.CLOUDFLARE,
-    'esa-cdn': ServiceIcon.ALIBABACLOUD,
-    'tencent-cos': ServiceIcon.TENCENTCLOUD,
-    'aliyun-oss': ServiceIcon.ALIBABACLOUD,
+    'cloudflare-r2': SvgIcon.NETWORK,
+    'esa-cdn': SvgIcon.NETWORK,
+    'tencent-cos': SvgIcon.NETWORK,
+    'aliyun-oss': SvgIcon.NETWORK,
     'github': SvgIcon.GITHUB,
   };
 
@@ -129,175 +128,63 @@ export function NetworkSettingsSection(props: NetworkSettingsSectionProps): Reac
 
       <div className="settings-app-pages-layout settings-network-pages-layout">
         <div className="settings-app-page-main">
-          {networkSettingsPage === 'timeout' && (
-            <div className="settings-cards">
+          <div className="settings-cards">
+            <div className="settings-card">
+              <div className="settings-card-header">
+                <div className="settings-card-title">{t('settings.network.timeout.title', { defaultValue: 'Request Timeout' })}</div>
+                <div className="settings-card-subtitle">{t('settings.network.timeout.hint', { defaultValue: 'Maximum wait time for network requests.' })}</div>
+              </div>
 
-              {/* 卡片：请求超时 */}
-              <div className="settings-card">
-                <div className="settings-card-header">
-                  <div className="settings-card-title">{t('settings.network.timeout.title', { defaultValue: '请求超时时间' })}</div>
-                  <div className="settings-card-subtitle">{t('settings.network.timeout.hint', { defaultValue: '设置网络请求的最长等待时间，网络较差时可适当增大' })}</div>
-                </div>
-
-                <div className="settings-card-subgroup">
-                  <div className="settings-card-subgroup-title">{t('settings.network.timeout.presetTitle', { defaultValue: '常用预设' })}</div>
-                  <div className="settings-lyrics-source-options">
-                    {networkTimeoutOptions.map((opt) => (
-                      <button
-                        key={opt.value}
-                        className={`settings-lyrics-source-btn ${networkTimeoutMs === opt.value ? 'active' : ''}`}
-                        type="button"
-                        onClick={() => {
-                          setNetworkTimeoutMs(opt.value);
-                          setCustomTimeoutInput(String(opt.value / 1000));
-                          saveNetworkConfig({ timeoutMs: opt.value, staticAssetNode });
-                        }}
-                      >
-                        {t(timeoutOptionKeyMap[opt.value] || '', { defaultValue: opt.label })}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="settings-card-subgroup">
-                  <div className="settings-card-subgroup-title">{t('settings.network.timeout.customTitle', { defaultValue: '自定义秒数' })}</div>
-                  <div className="settings-music-hint">{t('settings.network.timeout.customHint', { defaultValue: '输入 1 - 120 之间的秒数，回车或失去焦点后应用。' })}</div>
-                  <div className={`settings-network-custom${isCustomTimeout ? ' active' : ''}`}>
-                    <input
-                      className="settings-network-custom-input"
-                      type="number"
-                      min="1"
-                      max="120"
-                      value={customTimeoutInput}
-                      onChange={(e) => setCustomTimeoutInput(e.target.value)}
-                      onBlur={() => {
-                        const sec = parseFloat(customTimeoutInput);
-                        if (Number.isFinite(sec) && sec >= 1 && sec <= 120) {
-                          const ms = Math.round(sec * 1000);
-                          setNetworkTimeoutMs(ms);
-                          saveNetworkConfig({ timeoutMs: ms, staticAssetNode });
-                        } else {
-                          setCustomTimeoutInput(String(networkTimeoutMs / 1000));
-                        }
+              <div className="settings-card-subgroup">
+                <div className="settings-card-subgroup-title">{t('settings.network.timeout.presetTitle', { defaultValue: 'Presets' })}</div>
+                <div className="settings-lyrics-source-options">
+                  {networkTimeoutOptions.map((opt) => (
+                    <button
+                      key={opt.value}
+                      className={`settings-lyrics-source-btn ${networkTimeoutMs === opt.value ? 'active' : ''}`}
+                      type="button"
+                      onClick={() => {
+                        setNetworkTimeoutMs(opt.value);
+                        setCustomTimeoutInput(String(opt.value / 1000));
+                        saveNetworkConfig({ timeoutMs: opt.value, staticAssetNode });
                       }}
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter') (e.target as HTMLInputElement).blur();
-                      }}
-                    />
-                    <span className="settings-network-custom-unit">{t('settings.network.timeout.unitSecond', { defaultValue: '秒' })}</span>
-                  </div>
+                    >
+                      {t(timeoutOptionKeyMap[opt.value] || '', { defaultValue: opt.label })}
+                    </button>
+                  ))}
                 </div>
               </div>
 
-            </div>
-          )}
-
-          {networkSettingsPage === 'data-center' && (
-            <div className="settings-cards">
-              <div className="settings-card">
-                <div className="settings-card-header">
-                  <div className="settings-card-title">{t('settings.network.staticAssetNode.title', { defaultValue: '静态资源节点' })}</div>
-                  <div className="settings-card-subtitle">{t('settings.network.staticAssetNode.hint', { defaultValue: '所有用户默认使用 R2，PRO 用户可选择 R2/COS/OSS。' })}</div>
-                </div>
-                <div className="settings-card-subgroup">
-                  <div className="settings-lyrics-source-options">
-                    {staticAssetNodeOptions.map((opt) => {
-                      const disabled = Boolean(opt.proOnly && !isProUser);
-                      return (
-                        <button
-                          key={opt.value}
-                          className={`settings-lyrics-source-btn ${staticAssetNode === opt.value ? 'active' : ''}`}
-                          type="button"
-                          disabled={disabled}
-                          onClick={() => {
-                            if (disabled) return;
-                            setStaticAssetNode(opt.value);
-                            saveNetworkConfig({ timeoutMs: networkTimeoutMs, staticAssetNode: opt.value });
-                          }}
-                        >
-                          {staticAssetNodeIconMap[opt.value] && (
-                            <img
-                              src={staticAssetNodeIconMap[opt.value]}
-                              alt=""
-                              width={16}
-                              height={16}
-                              style={{ flexShrink: 0 }}
-                            />
-                          )}
-                          {opt.proOnly && (
-                            <span
-                              className="settings-weather-provider-pro-badge"
-                              title={t('settings.network.staticAssetNode.proOnlyHint', { defaultValue: '当前账户不可用' })}
-                            >
-                              <img
-                                src={SvgIcon.PRO}
-                                alt="PRO"
-                                width={14}
-                                height={14}
-                              />
-                            </span>
-                          )}
-                          {opt.label}
-                        </button>
-                      );
-                    })}
-                  </div>
-                  {!isProUser && (
-                    <div className="settings-music-hint">{t('settings.network.staticAssetNode.proHint', { defaultValue: '升级 PRO 可切换 COS/OSS 节点（也可继续使用 R2）。' })}</div>
-                  )}
-                </div>
-              </div>
-
-              {/* 卡片：更新源 */}
-              <div className="settings-card">
-                <div className="settings-card-header">
-                  <div className="settings-card-title">{t('settings.network.updateSource.title', { defaultValue: '更新源' })}</div>
-                  <div className="settings-card-subtitle">{t('settings.network.updateSource.hint', { defaultValue: '选择应用补丁包的下载来源，不同源在各地区速度有差异' })}</div>
-                </div>
-                <div className="settings-card-subgroup">
-                  <div className="settings-music-hint" style={{ marginBottom: 6, whiteSpace: 'pre-line' }}>
-                    {t('settings.network.updateSource.sourceHint', {
-                      defaultValue: 'Cloudflare R2：全球访问稳定，综合速度均衡\nESA CDN：ESA全球CDN，所有用户可用\nTencent COS：国内网络通常更快\nAliyun OSS：国内节点覆盖广，峰值速度高\nGitHub Releases：海外链路较稳，国内可能偏慢',
-                    })}
-                  </div>
-                  <div className="settings-card-inline-row">
-                    {updateSources.map((s) => (
-                      <label key={s.key} className="settings-card-check">
-                        <input
-                          type="radio"
-                          name="update-source"
-                          value={s.key}
-                          checked={updateSource === s.key}
-                          disabled={Boolean(s.proOnly && !isProUser)}
-                          onChange={() => onUpdateSourceChange(s.key)}
-                        />
-                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, whiteSpace: 'nowrap' }}>
-                          {updateSourceIconMap[s.key] ? (
-                            <img
-                              src={updateSourceIconMap[s.key]}
-                              alt=""
-                              width={16}
-                              height={16}
-                              style={{ flexShrink: 0 }}
-                            />
-                          ) : null}
-                          {s.proOnly ? (
-                            <img
-                              src={SvgIcon.VIP}
-                              alt="VIP"
-                              width={16}
-                              height={16}
-                            />
-                          ) : null}
-                          {s.label}
-                        </span>
-                      </label>
-                    ))}
-                  </div>
+              <div className="settings-card-subgroup">
+                <div className="settings-card-subgroup-title">{t('settings.network.timeout.customTitle', { defaultValue: 'Custom Seconds' })}</div>
+                <div className="settings-music-hint">{t('settings.network.timeout.customHint', { defaultValue: 'Enter seconds between 1 and 120.' })}</div>
+                <div className={`settings-network-custom${isCustomTimeout ? ' active' : ''}`}>
+                  <input
+                    className="settings-network-custom-input"
+                    type="number"
+                    min="1"
+                    max="120"
+                    value={customTimeoutInput}
+                    onChange={(e) => setCustomTimeoutInput(e.target.value)}
+                    onBlur={() => {
+                      const sec = parseFloat(customTimeoutInput);
+                      if (Number.isFinite(sec) && sec >= 1 && sec <= 120) {
+                        const ms = Math.round(sec * 1000);
+                        setNetworkTimeoutMs(ms);
+                        saveNetworkConfig({ timeoutMs: ms, staticAssetNode });
+                      } else {
+                        setCustomTimeoutInput(String(networkTimeoutMs / 1000));
+                      }
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') (e.target as HTMLInputElement).blur();
+                    }}
+                  />
+                  <span className="settings-network-custom-unit">{t('settings.network.timeout.unitSecond', { defaultValue: 's' })}</span>
                 </div>
               </div>
             </div>
-          )}
+          </div>
         </div>
 
         <SettingsPageNavigation

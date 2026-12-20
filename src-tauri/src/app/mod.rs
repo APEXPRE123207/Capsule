@@ -31,10 +31,6 @@ pub(crate) fn run() {
     if features::updater::run_verification_cli() {
         return;
     }
-    // Hooks use stdin/stdout and must finish before single-instance or GUI setup.
-    if features::agent::run_hook_cli() {
-        return;
-    }
     #[cfg(windows)]
     if features::media::run_smtc_cli() {
         return;
@@ -49,7 +45,6 @@ pub(crate) fn run() {
             });
         }))
         .plugin(tauri_plugin_opener::init())
-        .plugin(tauri_plugin_updater::Builder::new().build())
         .plugin(
             tauri_plugin_global_shortcut::Builder::new()
                 .with_handler(|app, shortcut, event| {
@@ -75,6 +70,6 @@ pub(crate) fn run() {
         ])
         .setup(setup::initialize)
         .build(tauri::generate_context!())
-        .expect("Failed to initialize eIsland")
+        .expect("Failed to initialize Capsule")
         .run(lifecycle::on_event);
 }

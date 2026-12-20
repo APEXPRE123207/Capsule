@@ -37,7 +37,6 @@ import { SmtcStep } from './components/DynamicIslandGuidePages/smtc-test';
 import { ThemeStep } from './components/DynamicIslandGuidePages/theme';
 import { ShapeStep } from './components/DynamicIslandGuidePages/shape';
 import { LyricModeStep } from './components/DynamicIslandGuidePages/lyric-mode';
-import { UpdateStep } from './components/DynamicIslandGuidePages/update';
 import { WelcomeStep } from './components/DynamicIslandGuidePages/welcome';
 import { ProcessIndicator } from './components/DynamicIslandProcessIndicator';
 import { useSmtcAccentColor } from './components/DynamicIslandGuidePages/smtc-test/hooks/useSmtcAccentColor';
@@ -99,9 +98,9 @@ function GuideApp(): ReactElement {
     setStep('theme');
   }, []);
 
-  /** 歌词模式配置完成，进入更新源配置 */
+  /** 歌词模式配置完成，进入欢迎页 */
   const handleLyricModeNext = useCallback((): void => {
-    setStep('update');
+    setStep('welcome');
   }, []);
 
   /** 歌词模式配置返回形态设置 */
@@ -109,19 +108,9 @@ function GuideApp(): ReactElement {
     setStep('shape');
   }, []);
 
-  /** 更新源配置完成，进入欢迎页 */
-  const handleUpdateNext = useCallback((): void => {
-    setStep('welcome');
-  }, []);
-
-  /** 更新源配置返回歌词模式配置 */
-  const handleUpdatePrev = useCallback((): void => {
-    setStep('lyricMode');
-  }, []);
-
-  /** 欢迎页返回更新源配置 */
+  /** 欢迎页返回歌词模式配置 */
   const handleWelcomePrev = useCallback((): void => {
-    setStep('update');
+    setStep('lyricMode');
   }, []);
 
   return (
@@ -165,12 +154,6 @@ function GuideApp(): ReactElement {
           <LyricModeStep
             onNext={handleLyricModeNext}
             onPrev={handleLyricModePrev}
-          />
-        )}
-        {step === 'update' && (
-          <UpdateStep
-            onNext={handleUpdateNext}
-            onPrev={handleUpdatePrev}
           />
         )}
         {step === 'welcome' && (

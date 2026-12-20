@@ -37,7 +37,7 @@ import type { TranslationLanguageIcon } from '../types/translationTypes';
  */
 export function resolveLanguageIcon(code: string): TranslationLanguageIcon {
   const flag = resolveCountryIcon(code);
-  return { flag, icon: flag ?? (code === 'auto' ? SvgIcon.AI : undefined) };
+  return { flag, icon: flag ?? (code === 'auto' ? SvgIcon.TRANSLATION : undefined) };
 }
 
 /**

@@ -61,7 +61,7 @@ function TranslateLangDropdown({
 
   const selected = options.find((o) => o.code === value);
   const selectedFlag = resolveCountryIcon(value);
-  const selectedIcon = selectedFlag ?? (value === 'auto' ? SvgIcon.AI : undefined);
+  const selectedIcon = selectedFlag ?? (value === 'auto' ? SvgIcon.TRANSLATION : undefined);
 
   return (
     <div className="translate-lang-dropdown" ref={wrapperRef}>
@@ -89,7 +89,7 @@ function TranslateLangDropdown({
         <div className="translate-lang-dropdown-menu">
           {options.map((lang) => {
             const flag = resolveCountryIcon(lang.code);
-            const icon = flag ?? (lang.code === 'auto' ? SvgIcon.AI : undefined);
+            const icon = flag ?? (lang.code === 'auto' ? SvgIcon.TRANSLATION : undefined);
             return (
               <button
                 key={lang.code}

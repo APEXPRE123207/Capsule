@@ -323,7 +323,7 @@ export function OverviewPreview({ layoutConfig }: { layoutConfig: OverviewLayout
             </div>
             <div className="ov-dash-mokugyo-body" style={{ justifyContent: 'center' }}>
               <span className="ov-dash-mokugyo-hit-btn" style={{ cursor: 'default' }}>
-                <img src={SvgIcon.MOKUGYO} alt="" className="ov-dash-mokugyo-icon" aria-hidden="true" />
+                <img src={SvgIcon.APP} alt="" className="ov-dash-mokugyo-icon" aria-hidden="true" />
               </span>
             </div>
           </div>

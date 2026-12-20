@@ -136,7 +136,7 @@ export function MokugyoWidget(): React.ReactElement {
           aria-label={t('overview.mokugyo.strike', { defaultValue: '敲一下' })}
         >
           <img
-            src={SvgIcon.MOKUGYO}
+            src={SvgIcon.APP}
             alt=""
             aria-hidden="true"
             className={`ov-dash-mokugyo-icon${hitting ? ' ov-dash-mokugyo-icon--hit' : ''}`}

@@ -61,7 +61,6 @@ export function TrayUserCard({ user }: TrayUserCardProps): ReactElement {
       </div>
       <div className="tray-user-card-identity">
         <div className="tray-user-card-name">
-          {user.isPro && <img className="tray-user-card-pro-icon" src={SvgIcon.PRO} alt="PRO" />}
           <span className="tray-user-card-name-text">{name}</span>
         </div>
         {detail && <div className="tray-user-card-detail">{detail}</div>}

@@ -140,9 +140,9 @@ export function getToolCards(t: TFunction): ToolCard[] {
       demo: 'todo',
     },
     {
-      iconSrc: SvgIcon.AI,
-      title: t('guide.toolCards.ai.title', { defaultValue: 'AI 对话助手' }),
-      desc: t('guide.toolCards.ai.desc', { defaultValue: '内置 AI 对话，随时获取智能回答与建议。' }),
+      iconSrc: SvgIcon.TRANSLATION,
+      title: t('guide.toolCards.ai.title', { defaultValue: 'OCR & Translation' }),
+      desc: t('guide.toolCards.ai.desc', { defaultValue: 'Extract text from screenshots and translate instantly.' }),
       demo: 'ai',
     },
     {
@@ -231,8 +231,8 @@ export function getInteractionCards(t: TFunction): InteractionCard[] {
 export function getGuidePages(t: TFunction, showAuthPrompt: boolean): GuidePage[] {
   const pages: GuidePage[] = [
     {
-      imageSrc: '../svg/app/eisland.svg',
-      title: t('guide.welcome.title', { defaultValue: '欢迎使用 eIsland' }),
+      imageSrc: '../capsule_logo.png',
+      title: t('guide.welcome.title', { defaultValue: 'Welcome to Capsule' }),
       desc: t('guide.welcome.desc', {
         defaultValue: '一款灵感来自 Apple 灵动岛的 Windows 桌面浮窗小组件，\n让你的桌面更加灵动、高效。',
       }),
