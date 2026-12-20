@@ -596,7 +596,7 @@ fn server_request(token: &str, path: &str) -> reqwest::RequestBuilder {
         .post(format!("{base}{path}"))
         .timeout(Duration::from_secs(20))
         .bearer_auth(token.trim())
-        .header("X-App-Name", "eisland")
+        .header("X-App-Name", "capsule")
         .header("X-Client-Version", env!("CARGO_PKG_VERSION"))
         .header("X-Timestamp", now().to_string())
         .header("X-Nonce", uuid::Uuid::new_v4().to_string())

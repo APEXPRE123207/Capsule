@@ -1,22 +1,4 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 use std::path::{Path, PathBuf};
 
@@ -25,8 +7,8 @@ pub fn select(app_data: &Path, config: &Path, debug_override: Option<&Path>) -> 
     if let Some(directory) = debug_override {
         return directory.to_path_buf();
     }
-    let current = app_data.join("eIsland_store");
-    let legacy = config.join("eIsland").join("eIsland_store");
+    let current = app_data.join("Capsule_store");
+    let legacy = config.join("Capsule").join("Capsule_store");
     if current.is_dir() || !legacy.is_dir() {
         current
     } else {
@@ -44,7 +26,7 @@ mod tests {
     impl Fixture {
         fn new() -> Self {
             let root = std::env::temp_dir().join(format!(
-                "eisland-data-directory-{}-{}-{}",
+                "capsule-data-directory-{}-{}-{}",
                 std::process::id(),
                 std::time::SystemTime::now()
                     .duration_since(std::time::UNIX_EPOCH)
@@ -56,13 +38,13 @@ mod tests {
             Self(root)
         }
         fn app_data(&self) -> PathBuf {
-            self.0.join("config/com.pyisland.eisland")
+            self.0.join("config/com.apexpre.capsule")
         }
         fn config(&self) -> PathBuf {
             self.0.join("config")
         }
         fn legacy(&self) -> PathBuf {
-            self.config().join("eIsland/eIsland_store")
+            self.config().join("Capsule/Capsule_store")
         }
     }
     impl Drop for Fixture {
@@ -73,7 +55,7 @@ mod tests {
     #[test]
     fn existing_tauri_store_wins_without_touching_either_business_directory() {
         let fixture = Fixture::new();
-        let current = fixture.app_data().join("eIsland_store");
+        let current = fixture.app_data().join("Capsule_store");
         let legacy = fixture.legacy();
         for directory in [&current, &legacy] {
             std::fs::create_dir_all(directory).unwrap();
@@ -107,7 +89,7 @@ mod tests {
         let fixture = Fixture::new();
         assert_eq!(
             select(&fixture.app_data(), &fixture.config(), None),
-            fixture.app_data().join("eIsland_store")
+            fixture.app_data().join("Capsule_store")
         );
         assert!(!fixture.app_data().exists());
         assert!(!fixture.legacy().exists());
@@ -115,7 +97,7 @@ mod tests {
     #[test]
     fn debug_override_has_priority_even_when_both_stores_exist() {
         let fixture = Fixture::new();
-        std::fs::create_dir_all(fixture.app_data().join("eIsland_store")).unwrap();
+        std::fs::create_dir_all(fixture.app_data().join("Capsule_store")).unwrap();
         std::fs::create_dir_all(fixture.legacy()).unwrap();
         let override_path = fixture.0.join("isolated-test-store");
         assert_eq!(

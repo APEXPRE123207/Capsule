@@ -81,7 +81,7 @@ mod tests {
     use super::*;
     #[test]
     fn published_vectors_all_algorithms_and_missing_file() {
-        let path = std::env::temp_dir().join(format!("eisland-hash-{}", uuid::Uuid::new_v4()));
+        let path = std::env::temp_dir().join(format!("capsule-hash-{}", uuid::Uuid::new_v4()));
         std::fs::write(&path, b"abc").unwrap();
         for (name,expected) in [
             ("MD5","900150983cd24fb0d6963f7d28e17f72"),
@@ -96,7 +96,7 @@ mod tests {
     }
     #[test]
     fn digest_streams_more_than_a_buffer_and_empty_input() {
-        let path = std::env::temp_dir().join(format!("eisland-hash-{}", uuid::Uuid::new_v4()));
+        let path = std::env::temp_dir().join(format!("capsule-hash-{}", uuid::Uuid::new_v4()));
         let content = vec![42; 140000];
         std::fs::write(&path, &content).unwrap();
         assert_eq!(

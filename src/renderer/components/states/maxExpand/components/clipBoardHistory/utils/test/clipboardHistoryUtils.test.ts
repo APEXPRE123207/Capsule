@@ -133,10 +133,10 @@ describe('clipboard local dates and cleanup boundaries', () => {
 
 describe('clipboard JSON export and download', () => {
   it('pads a local export filename and includes UTC item/export timestamps', () => {
-    expect(getClipboardHistoryExportFileName(new Date(2026, 0, 2, 3, 4, 5))).toBe('eIsland-clipboard-history-20260102-030405.json');
+    expect(getClipboardHistoryExportFileName(new Date(2026, 0, 2, 3, 4, 5))).toBe('Capsule-clipboard-history-20260102-030405.json');
     const item = { id: 1, text: 'hello\nworld', createdAt: 0 };
     expect(JSON.parse(buildClipboardHistoryExport([item], new Date('2026-01-02T03:04:05Z')))).toEqual({
-      app: 'eIsland', type: 'clipboard-history', exportedAt: '2026-01-02T03:04:05.000Z', count: 1,
+      app: 'Capsule', type: 'clipboard-history', exportedAt: '2026-01-02T03:04:05.000Z', count: 1,
       items: [{ ...item, createdAtText: '1970-01-01T00:00:00.000Z' }],
     });
     expect(JSON.parse(buildClipboardHistoryExport([], new Date(0)))).toMatchObject({ count: 0 });

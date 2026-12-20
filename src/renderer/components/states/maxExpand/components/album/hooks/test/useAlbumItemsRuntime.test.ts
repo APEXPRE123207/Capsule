@@ -40,7 +40,7 @@ vi.mock('../../../../../../../utils/media/videoProbe', () => ({
 const {
   useAlbumItems
 } = await import('../useAlbumItems');
-const ORIGINAL_IMAGE_URL = 'eisland-media://asset/00000000-0000-4000-8000-000000000001';
+const ORIGINAL_IMAGE_URL = 'capsule-media://asset/00000000-0000-4000-8000-000000000001';
 const io = {
   read: vi.fn<(key: string) => Promise<unknown>>(),
   write: vi.fn<(key: string, value: unknown) => Promise<boolean>>(),

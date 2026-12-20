@@ -126,10 +126,10 @@ describe('font Blob and existing style handling', () => {
     injectFontFace('Fixture', btoa('font-data'), 'ttf');
     expect(revoke).not.toHaveBeenCalled();
     const blank = styleNode();
-    blank.id = 'custom-font-eIsland-UI-Blank';
+    blank.id = 'custom-font-Capsule-UI-Blank';
     blank.dataset.fontUrl = '';
     styles.set(blank.id, blank);
-    releaseCustomFonts('eIsland-UI');
+    releaseCustomFonts('Capsule-UI');
     expect(styles.has(blank.id)).toBe(false);
     expect(styles.has(existing.id)).toBe(true);
     expect(revoke).not.toHaveBeenCalled();

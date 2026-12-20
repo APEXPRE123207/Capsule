@@ -42,7 +42,7 @@ export const GITHUB_API_BASE = 'https://server.pyisland.com/api';
 
 const DEFAULT_TIMEOUT_MS = 10000;
 const APP_NAME_HEADER = 'X-App-Name';
-const APP_NAME_VALUE = 'eisland';
+const APP_NAME_VALUE = 'capsule';
 const STATIC_ASSET_NODE_HEADER = 'X-Static-Asset-Node';
 const NETWORK_CONFIG_KEY = 'island_network_config';
 const CLIENT_VERSION_HEADER = 'X-Client-Version';

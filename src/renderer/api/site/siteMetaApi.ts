@@ -28,7 +28,7 @@ import type { SiteAuthorizationPolicy } from './types/SiteAuthorizationPolicy';
 
 export type { SiteAuthorizationPolicy };
 
-const SITE_AUTH_POLICY_KEY = 'eIsland_siteAuthorizationPolicies';
+const SITE_AUTH_POLICY_KEY = 'Capsule_siteAuthorizationPolicies';
 
 interface SiteAuthorizationPolicyMap {
   [hostname: string]: SiteAuthorizationPolicy;

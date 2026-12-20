@@ -234,7 +234,7 @@ describe('字体真实异步交互', () => {
     api.storeWrite.mockRejectedValue(new Error('write'));
     elements(fontCard(kind)).filter((entry) => entry.type === 'button' && entry.key).forEach((node) => {
       invoke(node, 'onClick');
-      expect(mocks.release).toHaveBeenLastCalledWith(kind === 'ui' ? 'eIsland-UI' : 'eIsland-Lyrics');
+      expect(mocks.release).toHaveBeenLastCalledWith(kind === 'ui' ? 'Capsule-UI' : 'Capsule-Lyrics');
       expect(api.storeWrite).toHaveBeenLastCalledWith(`${kind}-font-family`, node.key);
     });
     expect(css).toHaveBeenCalled();

@@ -164,7 +164,7 @@ describe('mihtnelisAgentStream', () => {
       expect(opts.headers.Accept).toBe('text/event-stream');
       expect(opts.headers['Content-Type']).toBe('application/json');
       expect(opts.headers.Authorization).toBe('Bearer my-token');
-      expect(opts.headers['X-App-Name']).toBe('eisland');
+      expect(opts.headers['X-App-Name']).toBe('capsule');
       expect(opts.headers['X-Timestamp']).toBe('1234567890');
       expect(opts.headers['X-Nonce']).toBe('abcdef1234567890abcdef1234567890');
       expect(opts.headers['X-Client-Version']).toBe('1.0.0');
@@ -598,7 +598,7 @@ describe('mihtnelisAgentStream', () => {
       expect(opts.method).toBe('POST');
       expect(opts.headers.Accept).toBe('application/json');
       expect(opts.headers.Authorization).toBe('Bearer tok');
-      expect(opts.headers['X-App-Name']).toBe('eisland');
+      expect(opts.headers['X-App-Name']).toBe('capsule');
       expect(opts.headers['X-Client-Version']).toBe('1.0.0');
     });
 
@@ -786,7 +786,7 @@ describe('mihtnelisAgentStream', () => {
       expect(opts.method).toBe('POST');
       expect(opts.headers.Accept).toBe('application/json');
       expect(opts.headers.Authorization).toBe('Bearer tok');
-      expect(opts.headers['X-App-Name']).toBe('eisland');
+      expect(opts.headers['X-App-Name']).toBe('capsule');
       expect(opts.headers['X-Client-Version']).toBe('1.0.0');
     });
 

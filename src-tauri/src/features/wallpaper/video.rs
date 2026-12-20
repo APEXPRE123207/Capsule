@@ -51,7 +51,7 @@ pub(super) async fn run_binary(
     let output = child_process::run_with_stderr_lines(command, options, move |line| {
         if let Some((app, channel)) = progress.as_ref() {
             let _ = app.emit(
-                "eisland-ipc",
+                "capsule-ipc",
                 json!({"channel":channel,"args":[{"stage":"processing","message":line}]}),
             );
         }
@@ -317,7 +317,7 @@ pub async fn handle(app: &AppHandle, channel: &str, a: &Value) -> Result<Value> 
     };
     if let Some(channel) = progress {
         let _ = app.emit(
-            "eisland-ipc",
+            "capsule-ipc",
             json!({"channel":channel,"args":[{"stage":"done","percent":100}]}),
         );
     }
@@ -395,7 +395,7 @@ mod tests {
             "Prepare bundled ffprobe resources before native tests"
         );
         let directory =
-            std::env::temp_dir().join(format!("eisland-ffprobe-test-{}", uuid::Uuid::new_v4()));
+            std::env::temp_dir().join(format!("capsule-ffprobe-test-{}", uuid::Uuid::new_v4()));
         std::fs::create_dir(&directory).unwrap();
         tauri::async_runtime::block_on(async {
             for audio in [false, true] {

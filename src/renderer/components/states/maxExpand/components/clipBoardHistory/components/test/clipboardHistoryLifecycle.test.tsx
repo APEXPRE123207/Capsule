@@ -173,7 +173,7 @@ it('公开筛选和选择回调以真实导出 helper 只导出选择范围', as
   const payload = JSON.parse(await exportedBlob!.text()) as { count: number; items: ClipboardHistoryItem[] };
   expect(payload.count).toBe(1);
   expect(payload.items).toMatchObject([row(1, 'first text')]);
-  expect(anchor.download).toBe('eIsland-clipboard-history-20261005-120000.json');
+  expect(anchor.download).toBe('Capsule-clipboard-history-20261005-120000.json');
   expect(click).toHaveBeenCalledOnce();
   expect(remove).toHaveBeenCalledOnce();
   expect(revoke).toHaveBeenCalledWith('blob:clipboard-export');

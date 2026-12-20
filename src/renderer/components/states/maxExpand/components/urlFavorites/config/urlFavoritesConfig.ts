@@ -24,7 +24,7 @@
  * @author 鸡哥
  */
 
-/** 持久化键（对应 userData/eIsland_store/url-favorites.json） */
+/** 持久化键（对应 userData/Capsule_store/url-favorites.json） */
 export const STORE_KEY = 'url-favorites';
 
 /** localStorage 焦点跳转键 */

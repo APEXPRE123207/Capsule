@@ -242,7 +242,7 @@ describe('image/video picker, marketplace and clear actions', () => {
     expect(storeWrite).not.toHaveBeenCalled();
     openVideoDialog.mockResolvedValue('C:\\背景.mp4');
     await current.handleSelectBgVideo();
-    expect(render().bgMediaPreviewUrl).toBe('eisland-media://local/C%3A%2F%E8%83%8C%E6%99%AF.mp4');
+    expect(render().bgMediaPreviewUrl).toBe('capsule-media://local/C%3A%2F%E8%83%8C%E6%99%AF.mp4');
     expect(storeWrite).toHaveBeenCalledWith('island-bg-image', null);
   });
   it('applies a builtin image and its default opacity through real state and persistence', () => {
@@ -339,7 +339,7 @@ describe('desktop wallpaper synchronization through actual public actions', () =
     if (reject) wallpaperVideoCover.mockRejectedValue(new Error('cover'));
     await enableSync().handleSelectBgVideo();
     await settle();
-    expect(setSystemDesktopWallpaper).toHaveBeenCalledWith({ sourcePath: 'C:\\background.mp4', previewUrl: 'eisland-media://local/C%3A%2Fbackground.mp4' });
+    expect(setSystemDesktopWallpaper).toHaveBeenCalledWith({ sourcePath: 'C:\\background.mp4', previewUrl: 'capsule-media://local/C%3A%2Fbackground.mp4' });
   });
   it('synchronizes remote marketplace video without reading a local cover', async () => {
     enableSync().handleApplyMarketplaceWallpaper('https://example/video.mp4', { type: 'video' });

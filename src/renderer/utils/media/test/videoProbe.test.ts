@@ -59,7 +59,7 @@ afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
 
 describe('video probe resources', () => {
   it('releases the decoder and handlers once metadata is available', async () => {
-    const result = probeVideo('eisland-media://album/video', new AbortController().signal);
+    const result = probeVideo('capsule-media://album/video', new AbortController().signal);
     video.onloadedmetadata?.();
     expect(await result).toEqual({ width: 3840, height: 2160, durationSec: 12 });
     expect(video.pause).toHaveBeenCalledOnce();
@@ -72,7 +72,7 @@ describe('video probe resources', () => {
 
   it.each(['abort', 'error', 'timeout'])('releases failed probes on %s', async (reason) => {
     const controller = new AbortController();
-    const result = probeVideo('eisland-media://album/video', controller.signal);
+    const result = probeVideo('capsule-media://album/video', controller.signal);
     if (reason === 'abort') controller.abort();
     if (reason === 'error') video.onerror?.();
     if (reason === 'timeout') await vi.advanceTimersByTimeAsync(15000);

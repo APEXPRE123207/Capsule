@@ -66,7 +66,7 @@ beforeEach(() => {
   vi.useFakeTimers();
   api.storeRead.mockImplementation((key) => Promise.resolve(key === 'photo-album-items' ? [{ id: 1, path: 'C:/video.mp4', name: 'Video', mediaType: 'video', ext: 'mp4', addedAt: 1 }] : { autoRotate: false }));
   api.onSettingsChanged.mockReturnValue(() => undefined);
-  api.getAlbumMediaInfo.mockResolvedValue({ url: 'eisland-media://album/video', sizeBytes: 10 });
+  api.getAlbumMediaInfo.mockResolvedValue({ url: 'capsule-media://album/video', sizeBytes: 10 });
   toDataURL.mockReturnValue('data:image/jpeg;base64,poster');
   video = { pause, load, removeAttribute, src: '', videoWidth: 1280, videoHeight: 720, duration: 3, onloadeddata: null };
   canvas = { toDataURL, width: 0, height: 0, getContext: () => ({ drawImage }) };
@@ -83,7 +83,7 @@ describe('AlbumCarouselWidget real probeVideo integration', () => {
     await commit();
     vi.advanceTimersByTime(680);
     await commit();
-    expect(video.src).toBe('eisland-media://album/video');
+    expect(video.src).toBe('capsule-media://album/video');
     video.onloadeddata?.();
     const root = await commit();
     expect(byClass(root, 'ov-dash-album-video').props.poster).toBe('data:image/jpeg;base64,poster');
@@ -102,7 +102,7 @@ describe('AlbumCarouselWidget real probeVideo integration', () => {
     await commit();
     video.onloadeddata?.();
     const root = await commit();
-    expect(byClass(root, 'ov-dash-album-video').props.src).toBe('eisland-media://album/video');
+    expect(byClass(root, 'ov-dash-album-video').props.src).toBe('capsule-media://album/video');
     expect(byClass(root, 'ov-dash-album-video').props.poster).toBeUndefined();
     expect(pause).toHaveBeenCalledOnce();
   });

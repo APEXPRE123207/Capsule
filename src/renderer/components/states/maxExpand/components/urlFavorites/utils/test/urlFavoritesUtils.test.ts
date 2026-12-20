@@ -120,7 +120,7 @@ describe('收藏真实工具边界', () => {
   it('JSON 导出提供来源和时间，HTML 导出转义属性、目录及备注并回退标题', () => {
     expect(escapeHtmlText('&"<>')).toBe('&amp;&quot;&lt;&gt;');
     const items = [row({ url: 'https://example.com?a=1&b=2', title: '', note: '<note>', createdAt: 2000 }), row({ id: 2, folder: ' Work ', title: 'Named' }), row({ id: 3, folder: 'Work', title: 'https://example.com' })];
-    expect(JSON.parse(serializeFavoritesToJson(items))).toEqual({ items, source: 'eIsland', exportedAt: '1970-01-01T00:00:01.000Z' });
+    expect(JSON.parse(serializeFavoritesToJson(items))).toEqual({ items, source: 'Capsule', exportedAt: '1970-01-01T00:00:01.000Z' });
     const html = serializeFavoritesToHtml(items, 'Default');
     expect(html).toContain('HREF="https://example.com?a=1&amp;b=2" ADD_DATE="2"');
     expect(html).toContain('&lt;note&gt;');

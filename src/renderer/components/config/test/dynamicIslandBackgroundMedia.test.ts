@@ -72,7 +72,7 @@ describe('background media preview resolution', () => {
     await expect(resolveBgMediaPreviewUrl({ type: 'image', source: 'local.png' })).rejects.toThrow('cannot read image');
   });
   it('encodes a local video path after normalizing Windows separators', async () => {
-    expect(await resolveBgMediaPreviewUrl({ type: 'video', source: 'C:\\视频 a#1.mp4' })).toBe('eisland-media://local/C%3A%2F%E8%A7%86%E9%A2%91%20a%231.mp4');
+    expect(await resolveBgMediaPreviewUrl({ type: 'video', source: 'C:\\视频 a#1.mp4' })).toBe('capsule-media://local/C%3A%2F%E8%A7%86%E9%A2%91%20a%231.mp4');
     expect(loadWallpaperFile).not.toHaveBeenCalled();
   });
 });

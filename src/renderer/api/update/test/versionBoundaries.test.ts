@@ -39,7 +39,7 @@ describe('version API boundaries', () => {
     net.mockResolvedValueOnce(response);
     const { fetchVersion } = await import('../versionApi');
     expect(await fetchVersion()).toBeNull();
-    expect(net).toHaveBeenCalledExactlyOnceWith('https://server.pyisland.com/api/v1/version?appName=eisland', { method: 'GET', timeoutMs: 5000 });
+    expect(net).toHaveBeenCalledExactlyOnceWith('https://server.pyisland.com/api/v1/version?appName=capsule', { method: 'GET', timeoutMs: 5000 });
   });
   it.each([{ response: { ok: false } }, { response: { ok: true, body: 'invalid json' } }, { response: { ok: true, body: 'null' } }, { response: { ok: true, body: '{"code":500}' } }])('returns failed download report for $response', async ({ response }) => {
     net.mockResolvedValueOnce(response);
@@ -57,6 +57,6 @@ describe('version API boundaries', () => {
     net.mockResolvedValueOnce({ ok: true, body: '{"code":200,"data":{"version":"1.2.3"}}' });
     const { fetchVersion } = await import('../versionApi');
     expect(await fetchVersion()).toEqual({ version: '1.2.3' });
-    expect(net).toHaveBeenCalledExactlyOnceWith('https://test.server.pyisland.com/api/v1/version?appName=eisland', { method: 'GET', timeoutMs: 5000 });
+    expect(net).toHaveBeenCalledExactlyOnceWith('https://test.server.pyisland.com/api/v1/version?appName=capsule', { method: 'GET', timeoutMs: 5000 });
   });
 });

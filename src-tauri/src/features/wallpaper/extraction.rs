@@ -136,7 +136,7 @@ where
     // Stage beside the selected destination. Failed or cancelled processing cannot truncate a
     // pre-existing destination; replacing it occurs only after the native processor succeeds.
     let temporary = parent.join(format!(
-        ".eisland-extract-{}.{}",
+        ".capsule-extract-{}.{}",
         uuid::Uuid::new_v4(),
         extension
     ));
@@ -166,7 +166,7 @@ mod tests {
     impl Fixture {
         fn new() -> Self {
             let path =
-                std::env::temp_dir().join(format!("eisland-extract-test-{}", uuid::Uuid::new_v4()));
+                std::env::temp_dir().join(format!("capsule-extract-test-{}", uuid::Uuid::new_v4()));
             std::fs::create_dir(&path).unwrap();
             Self(path)
         }

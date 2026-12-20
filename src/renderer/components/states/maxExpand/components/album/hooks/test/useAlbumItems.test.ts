@@ -72,9 +72,9 @@ beforeEach(() => {
   });
   effectMock.mockImplementation((effect: () => void | (() => void)) => { effects.push(effect); });
   storeWrite.mockResolvedValue(true);
-  mediaInfo.mockImplementation((path: string) => Promise.resolve({ url: `eisland-media://album/${path}`, sizeBytes: 4 * 1024 ** 3 }));
+  mediaInfo.mockImplementation((path: string) => Promise.resolve({ url: `capsule-media://album/${path}`, sizeBytes: 4 * 1024 ** 3 }));
   probeMock.mockImplementation((url: string, signal: AbortSignal) => new Promise((resolve) => {
-    expect(url).toMatch(/^eisland-media:/);
+    expect(url).toMatch(/^capsule-media:/);
     completeProbe.push(() => resolve(metadata));
     signal.addEventListener('abort', () => resolve(null), { once: true });
   }));
@@ -120,7 +120,7 @@ describe('album metadata queue', () => {
     expect(probeMock).toHaveBeenCalledTimes(5);
     const cache = state[3] as Record<number, AlbumMeta>;
     expect(cache[0]).toMatchObject({ ...metadata, sizeBytes: 4 * 1024 ** 3, loading: false });
-    expect(cache[0].videoUrl).toMatch(/^eisland-media:/);
+    expect(cache[0].videoUrl).toMatch(/^capsule-media:/);
   });
 
   it('cancels active probes and never starts queued work after unmount', async () => {

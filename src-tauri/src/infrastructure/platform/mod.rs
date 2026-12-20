@@ -20,6 +20,7 @@
 
 //! 原生平台接口，编译平台边界在此声明。
 
+pub(crate) mod audio_level;
 pub(crate) mod brightness;
 pub(crate) mod fullscreen;
 #[cfg(windows)]

@@ -91,7 +91,7 @@ describe('real STT request headers and socket lifecycle', () => {
     vi.stubGlobal('window', { location: { hostname: 'eisland.local' }, api: { updaterVersion: vi.fn().mockResolvedValue(null) } });
     await start({ onEvent, token: ' token ' });
     const query = new URL(sockets[0].url).searchParams;
-    expect(query.get('token')).toBe('token');expect(query.get('appName')).toBe('eisland');
+    expect(query.get('token')).toBe('token');expect(query.get('appName')).toBe('capsule');
     expect(query.has('clientVersion')).toBe(false);expect(query.get('nonce')).toMatch(/^[a-f0-9]+$/);
     expect(query.get('timestamp')).toBe(String(Date.now()));
   });

@@ -100,7 +100,7 @@ impl Downloads {
             .unwrap()
             .write("download-tasks", &json!(history));
         let _ = app.emit(
-            "eisland-ipc",
+            "capsule-ipc",
             json!({"channel":"download:task-updated","args":[snapshot]}),
         );
     }

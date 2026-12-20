@@ -144,7 +144,7 @@ describe('album viewer external actions', () => {
       type: item.mediaType,
       source: item.path
     };
-    const previews = { cached: meta?.dataUrl, video: 'eisland-media://local/C%3A%2Falbum%2Fvideo.mp4', load: 'data:image/jpeg;base64,YWJj' };
+    const previews = { cached: meta?.dataUrl, video: 'capsule-media://local/C%3A%2Falbum%2Fvideo.mp4', load: 'data:image/jpeg;base64,YWJj' };
     const previewUrl = previews[mode];
     const [[event]] = io.dispatch.mock.calls;
     expect(event.type).toBe('island-bg-local-sync');

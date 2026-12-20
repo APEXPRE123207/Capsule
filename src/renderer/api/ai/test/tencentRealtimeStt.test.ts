@@ -178,7 +178,7 @@ describe('tencentRealtimeStt', () => {
       expect(payload.sampleRate).toBe(16000);
       expect(payload.channels).toBe(1);
       expect(payload.format).toBe('pcm_s16le');
-      expect(payload['X-App-Name']).toBe('eisland');
+      expect(payload['X-App-Name']).toBe('capsule');
     });
 
     it('maps stt_partial event to onEvent', async () => {

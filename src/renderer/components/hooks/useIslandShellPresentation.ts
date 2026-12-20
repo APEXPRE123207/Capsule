@@ -27,6 +27,7 @@
 import { useMemo } from 'react';
 import { getStateClassName } from '../config/dynamicIslandConfig';
 import { useIslandCornerStyle } from './useIslandCornerStyle';
+import { useMusicLightSettings } from './useMusicLights';
 import type { IslandShapeMode } from '../../store/types';
 
 interface UseIslandShellPresentationOptions {
@@ -52,6 +53,7 @@ interface IslandShellPresentationState {
  */
 export function useIslandShellPresentation(options: UseIslandShellPresentationOptions): IslandShellPresentationState {
   const [cornerStyle] = useIslandCornerStyle();
+  const lights = useMusicLightSettings();
   const {
     state,
     morphing,
@@ -63,19 +65,29 @@ export function useIslandShellPresentation(options: UseIslandShellPresentationOp
     dominantColor,
   } = options;
 
+  const activeGlow = Boolean(showGlow) && lights.effectMode !== 'off';
+  const showOrbitClass = activeGlow && lights.showOrbit ? ' light-orbit' : '';
+  const showBassClass = activeGlow && lights.showBassGlow ? ' light-bass-glow' : '';
+  const showWaveClass = activeGlow && lights.showAmbientWave ? ' light-ambient-wave' : '';
+  const colorClass = activeGlow ? ` light-color-${lights.colorMode}` : '';
+
   const shellClassName = useMemo(() => {
-    return `island-shell shape-${shapeMode} corners-${cornerStyle} ${getStateClassName(state as Parameters<typeof getStateClassName>[0]) || 'idle'}${morphing ? ' morphing' : ''}${fromState ? ` from-${fromState}` : ''}${showGlow ? ' music-glow' : ''}${showGlow === 'paused' ? ' music-paused' : ''}${springAnimation ? ' spring-animation' : ''} speed-${animationSpeed}`;
-  }, [state, morphing, fromState, showGlow, springAnimation, animationSpeed, shapeMode, cornerStyle]);
+    return `island-shell shape-${shapeMode} corners-${cornerStyle} ${getStateClassName(state as Parameters<typeof getStateClassName>[0]) || 'idle'}${morphing ? ' morphing' : ''}${fromState ? ` from-${fromState}` : ''}${activeGlow ? ' music-glow' : ''}${activeGlow && showGlow === 'paused' ? ' music-paused' : ''}${showOrbitClass}${showBassClass}${showWaveClass}${colorClass}${springAnimation ? ' spring-animation' : ''} speed-${animationSpeed}`;
+  }, [state, morphing, fromState, activeGlow, showGlow, showOrbitClass, showBassClass, showWaveClass, colorClass, springAnimation, animationSpeed, shapeMode, cornerStyle]);
 
   const shellStyle = useMemo<React.CSSProperties | undefined>(() => {
-    if (!showGlow) return undefined;
-    const [r, g, b] = dominantColor;
+    if (!activeGlow) return undefined;
+    const [r, g, b] = lights.colorMode === 'white'
+      ? [255, 255, 255]
+      : lights.colorMode === 'capsule'
+        ? [139, 92, 246]
+        : dominantColor;
     return {
       '--glow-r': r,
       '--glow-g': g,
       '--glow-b': b,
     } as React.CSSProperties;
-  }, [showGlow, dominantColor]);
+  }, [activeGlow, lights.colorMode, dominantColor]);
 
   return {
     shellClassName,

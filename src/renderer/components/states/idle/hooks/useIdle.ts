@@ -33,7 +33,7 @@ import { checkP0Count } from '../utils/checkP0Count';
 import { padZero } from '../utils/padZero';
 
 const TODOS_UPDATED_EVENT = 'todos-updated';
-const STORE_KEY = 'eisland-todos';
+const STORE_KEY = 'capsule-todos';
 
 /** Idle 状态交互逻辑 Hook */
 export function useIdle(props: IdleContentProps) {

@@ -45,7 +45,7 @@ function isDirectBgMediaUrl(source: string): boolean {
 
 function toMediaUrl(path: string): string {
   const normalized = path.replace(/\\/g, '/');
-  return `eisland-media://local/${encodeURIComponent(normalized)}`;
+  return `capsule-media://local/${encodeURIComponent(normalized)}`;
 }
 
 /**

@@ -1,35 +1,12 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
 
-/**
- * @file LyricsContent.tsx
- * @description 歌词状态内容组件 — 左侧专辑封面 + 光晕，右侧实时歌词
- * @author 鸡哥
- */
 
-import { useEffect, type MouseEvent as ReactMouseEvent, type ReactElement } from 'react';
+import { useEffect, type CSSProperties, type MouseEvent as ReactMouseEvent, type ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLyricsDisplayStore } from '../../../store/lyricsDisplayStore';
 import useIslandStore from '../../../store/slices';
 import { SvgIcon } from '../../../utils/SvgIcon';
 import { useLyricsSettings } from './hooks/useLyricsSettings';
+import { useMusicLightSettings } from '../../hooks/useMusicLights';
 import { useBeijingClock } from './hooks/useBeijingClock';
 import { useAutoIdle } from './hooks/useAutoIdle';
 import { useCurrentLyric } from './hooks/useCurrentLyric';
@@ -109,6 +86,7 @@ export function LyricsContent(): ReactElement {
   const songTitleMode = useLyricsDisplayStore((s) => s.lyricsEnabled === false);
 
   const { karaokeEnabled, clockEnabled, musicOuterGlowEffectEnabled } = useLyricsSettings();
+  const lights = useMusicLightSettings();
   const clockText = useBeijingClock(clockEnabled);
   useAutoIdle(isMusicPlaying, setIdle);
   const { currentIdx, hasLyrics, isIntro, currentLine, currentText, hasSyllables } = useCurrentLyric(syncedLyrics, lyricsLoading, currentPositionMs);
@@ -120,15 +98,21 @@ export function LyricsContent(): ReactElement {
 
   return (
     <div className="lyrics-content" data-playing={isPlaying}>
-      {/* 背景光晕 — 与 IdleContent 一致 */}
+      {/* Ambient breathing wave inside island body */}
       <div
-        className={`idle-glow${isMusicPlaying && coverImage && musicOuterGlowEffectEnabled ? ' active' : ''}${isMusicPlaying && coverImage && !isPlaying && musicOuterGlowEffectEnabled ? ' paused' : ''}`}
-        style={isMusicPlaying && coverImage && musicOuterGlowEffectEnabled
-          ? { background: `radial-gradient(ellipse at 10% 50%, rgba(${r}, ${g}, ${b}, 0.35) 0%, transparent 60%)` }
+        className={`idle-glow${isMusicPlaying && coverImage && musicOuterGlowEffectEnabled && lights.showAmbientWave ? ' active ambient-reactive' : ''}${isMusicPlaying && coverImage && !isPlaying && musicOuterGlowEffectEnabled ? ' paused' : ''}`}
+        style={isMusicPlaying && coverImage && musicOuterGlowEffectEnabled && lights.showAmbientWave
+          ? {
+            background: lights.colorMode === 'capsule'
+              ? 'radial-gradient(ellipse at 18% 50%, rgba(192, 132, 252, 0.34) 0%, rgba(34, 211, 238, 0.22) 38%, transparent 70%)'
+              : lights.colorMode === 'white'
+                ? 'radial-gradient(ellipse at 15% 50%, rgba(255, 255, 255, 0.26) 0%, transparent 65%)'
+                : `radial-gradient(ellipse at 14% 50%, rgba(${r}, ${g}, ${b}, 0.38) 0%, transparent 65%)`,
+          }
           : undefined}
       />
 
-      {/* 左侧：专辑封面 */}
+      {/* Left: Album cover + mini live equalizer bars */}
       <div className="lyrics-left">
         <div
           className={`idle-album-cover${!isPlaying ? ' paused' : ''}${isMusicPlaying && coverImage && musicOuterGlowEffectEnabled ? ' glowing' : ''}`}
@@ -137,6 +121,15 @@ export function LyricsContent(): ReactElement {
             ...(isMusicPlaying && coverImage && musicOuterGlowEffectEnabled ? { boxShadow: `0 0 12px 4px rgba(${r}, ${g}, ${b}, 0.5)` } : {}),
           }}
         />
+        {isMusicPlaying && lights.showEqualizer && (
+          <div className={`lyrics-eq${!isPlaying ? ' paused' : ''} eq-color-${lights.colorMode}`} aria-hidden="true">
+            <span className="lyrics-eq-bar" style={{ '--eq-level': 'var(--audio-bar-1, 0.25)' } as CSSProperties} />
+            <span className="lyrics-eq-bar" style={{ '--eq-level': 'var(--audio-bar-2, 0.45)' } as CSSProperties} />
+            <span className="lyrics-eq-bar" style={{ '--eq-level': 'var(--audio-bar-3, 0.7)' } as CSSProperties} />
+            <span className="lyrics-eq-bar" style={{ '--eq-level': 'var(--audio-bar-4, 0.4)' } as CSSProperties} />
+            <span className="lyrics-eq-bar" style={{ '--eq-level': 'var(--audio-bar-5, 0.28)' } as CSSProperties} />
+          </div>
+        )}
       </div>
 
       {/* 中间：当前北京时间 */}

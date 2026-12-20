@@ -104,7 +104,7 @@ describe('useIslandNotificationSubscriptions 实际订阅与通知', () => {
   it('更新可用读取真实版本接口与更新源，重复事件只通知一次', async () => {
     await mount(); responses.push({ code: 200, data: { version: '2.0', description: ' Release notes ' } });
     await emit('onUpdaterAvailable', { version: '2.0' }); await emit('onUpdaterAvailable', { version: '2.1' });
-    expect(network.netFetch.mock.calls[0][0]).toContain('/v1/version?appName=eisland');
+    expect(network.netFetch.mock.calls[0][0]).toContain('/v1/version?appName=capsule');
     expect(notification).toHaveBeenCalledOnce(); expect(notification).toHaveBeenCalledWith(expect.objectContaining({ body: 'Release notes', type: 'update-available', updateVersion: '2.0' }));
   });
   it('版本信息失败或无说明使用默认文案，源读取异常也不阻断通知', async () => {
@@ -117,7 +117,7 @@ describe('useIslandNotificationSubscriptions 实际订阅与通知', () => {
     await mount(); network.netFetch.mockRejectedValueOnce(new Error('offline'));
     await emit('onUpdaterDownloaded', { version: '2.0' });
     expect(notification).toHaveBeenCalledWith(expect.objectContaining({ title: 'notification.update.readyTitle', type: 'update-ready', updateVersion: '2.0' }));
-    expect(JSON.parse(network.netFetch.mock.calls[0][1]?.body ?? '{}')).toEqual({ appName: 'eisland', version: '2.0' });
+    expect(JSON.parse(network.netFetch.mock.calls[0][1]?.body ?? '{}')).toEqual({ appName: 'capsule', version: '2.0' });
   });
   it.each(['toolbox', 'settings', 'urlFavorites', 'clipboardHistory', 'aiChat'] as const)('可见应用 %s 页抑制剪贴板 URL', async (maxExpandTab) => {
     await mount(); useIslandStore.setState({ maxExpandTab, state: 'maxExpand' }); await emit('onClipboardUrlsDetected', { urls: ['https://example.com'], title: '' });

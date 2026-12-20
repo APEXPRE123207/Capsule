@@ -36,7 +36,7 @@ beforeEach(async () => {
   vi.stubGlobal('Element', class extends EventTarget { matches = () => false; });
   vi.stubGlobal('localStorage', { getItem: (key: string) => cache.get(key) ?? null, setItem: (key: string, value: string) => cache.set(key, value), removeItem: (key: string) => cache.delete(key) });
   vi.stubGlobal('window', Object.assign(new EventTarget(), { localStorage, matchMedia: () => Object.assign(new EventTarget(), { matches: false }), location: { hostname: 'localhost' }, api: {
-    storeRead: (key: string) => Promise.resolve(key === 'maxexpand-performance-mode-enabled' && cache.get('eIsland:maxexpand-performance-mode-enabled') === 'false' ? false : null), onSettingsChanged: () => () => undefined,
+    storeRead: (key: string) => Promise.resolve(key === 'maxexpand-performance-mode-enabled' && cache.get('Capsule:maxexpand-performance-mode-enabled') === 'false' ? false : null), onSettingsChanged: () => () => undefined,
   }, desktop: { send: vi.fn(), on: vi.fn(), removeListener: vi.fn() } }));
   loader = await import('../../maxExpandContentEagerLoader'); hook = (await import('../useEagerContentLoader')).useEagerContentLoader;
 });
@@ -66,7 +66,7 @@ it('contains a failed external package load while preserving the actual eager lo
 });
 
 it('preloads real eager content from the disabled-performance cache and transitions from Suspense to its component', async () => {
-  cache.set('eIsland:maxexpand-performance-mode-enabled','false');
+  cache.set('Capsule:maxexpand-performance-mode-enabled','false');
   const { MaxExpandContent } = await import('../../MaxExpandContent');
   const pending = renderHook(MaxExpandContent); expect(pending.type).toBe((await import('react')).Suspense);
   expect(loader.getLoadedMaxExpandContentEager()).toBe(null);
@@ -76,7 +76,7 @@ it('preloads real eager content from the disabled-performance cache and transiti
 }, 20_000);
 
 it('changes from cached lazy performance content to loaded eager content through the real setting event', async () => {
-  cache.set('eIsland:maxexpand-performance-mode-enabled','true');
+  cache.set('Capsule:maxexpand-performance-mode-enabled','true');
   const { MaxExpandContent } = await import('../../MaxExpandContent');
   const { MaxExpandContentLazy } = await import('../../MaxExpandContentLazy');
   expect(renderHook(MaxExpandContent).type).toBe(MaxExpandContentLazy); flushHookEffects(); await settleHook();

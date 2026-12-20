@@ -24,8 +24,8 @@
  * @author 鸡哥
  */
 /* 隐藏窗口保留业务状态，停止纯展示动画。 */
-html:root.eisland-page-hidden *,
-html:root.eisland-page-hidden *::before,
-html:root.eisland-page-hidden *::after {
+html:root.capsule-page-hidden *,
+html:root.capsule-page-hidden *::before,
+html:root.capsule-page-hidden *::after {
   animation-play-state: paused;
 }

@@ -237,13 +237,13 @@ describe('userAccountApi.feedback', () => {
     });
 
     it('sets headers returned by buildUploadHeaders', async () => {
-      mockBuildUploadHeaders.mockResolvedValueOnce({ Authorization: 'Bearer tok', 'X-App-Name': 'eisland' });
+      mockBuildUploadHeaders.mockResolvedValueOnce({ Authorization: 'Bearer tok', 'X-App-Name': 'capsule' });
       mockParsePayload.mockReturnValueOnce({ code: 200, message: 'success', data: 'https://cdn.test/log.log' });
 
       await uploadUserFeedbackLog(makeLog(), 'tok');
 
       expect(MockXHR.setRequestHeader).toHaveBeenCalledWith('Authorization', 'Bearer tok');
-      expect(MockXHR.setRequestHeader).toHaveBeenCalledWith('X-App-Name', 'eisland');
+      expect(MockXHR.setRequestHeader).toHaveBeenCalledWith('X-App-Name', 'capsule');
     });
 
     it('throws when XHR returns non-2xx status', async () => {
@@ -334,13 +334,13 @@ describe('userAccountApi.feedback', () => {
     });
 
     it('sets headers returned by buildUploadHeaders', async () => {
-      mockBuildUploadHeaders.mockResolvedValueOnce({ Authorization: 'Bearer tok', 'X-App-Name': 'eisland' });
+      mockBuildUploadHeaders.mockResolvedValueOnce({ Authorization: 'Bearer tok', 'X-App-Name': 'capsule' });
       mockParsePayload.mockReturnValueOnce({ code: 200, message: 'success', data: 'https://cdn.test/img.png' });
 
       await uploadUserFeedbackScreenshot(makeImage(), 'tok');
 
       expect(MockXHR.setRequestHeader).toHaveBeenCalledWith('Authorization', 'Bearer tok');
-      expect(MockXHR.setRequestHeader).toHaveBeenCalledWith('X-App-Name', 'eisland');
+      expect(MockXHR.setRequestHeader).toHaveBeenCalledWith('X-App-Name', 'capsule');
     });
 
     it('throws when XHR returns non-2xx status', async () => {

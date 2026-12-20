@@ -142,7 +142,7 @@ mod tests {
     use super::*;
     use serde_json::json;
     fn store() -> Store {
-        Store::new(std::env::temp_dir().join(format!("eisland-store-{}", uuid::Uuid::new_v4())))
+        Store::new(std::env::temp_dir().join(format!("capsule-store-{}", uuid::Uuid::new_v4())))
     }
     #[test]
     fn json_layout_cache_invalidation_and_null_fallback_are_compatible() {

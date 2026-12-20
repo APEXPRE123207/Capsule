@@ -162,7 +162,7 @@ describe('userAccountApi.client', () => {
 
       const [, opts] = netFetchMock.mock.calls[0];
       expect(opts.headers['Content-Type']).toBe('application/json');
-      expect(opts.headers['X-App-Name']).toBe('eisland');
+      expect(opts.headers['X-App-Name']).toBe('capsule');
     });
 
     it('attaches Authorization header when auth is provided', async () => {

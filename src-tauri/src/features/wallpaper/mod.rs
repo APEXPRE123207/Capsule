@@ -497,7 +497,7 @@ mod tests {
     #[test]
     fn image_preparation_produces_bmp_and_rejects_nonimages_without_os_changes() {
         let directory = std::env::temp_dir().join(format!(
-            "eisland-wallpaper-test-{:032x}",
+            "capsule-wallpaper-test-{:032x}",
             rand::random::<u128>()
         ));
         let path = publish_bmp(&sample(), &directory).unwrap();

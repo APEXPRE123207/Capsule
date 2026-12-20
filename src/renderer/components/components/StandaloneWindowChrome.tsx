@@ -53,7 +53,7 @@ export function StandaloneWindowChrome(props: StandaloneWindowChromeProps): JSX.
 
   return (
     <div className="cw-chrome">
-      <img className="cw-window-icon" src={windowIcon} alt="eIsland" />
+      <img className="cw-window-icon" src={windowIcon} alt="Capsule" />
       <div className="cw-tabs">
         {tabList.map((tab) => (
           <button

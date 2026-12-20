@@ -151,7 +151,7 @@ fn official_plugin_accepts_transition_json_and_verifies_download_without_install
         corrupt[2] ^= 1;
         assert!(update.verify(&corrupt).is_err());
         let path = std::env::temp_dir().join(format!(
-            "eisland-updater-verify-{}.bin",
+            "capsule-updater-verify-{}.bin",
             uuid::Uuid::new_v4()
         ));
         std::fs::write(&path, &feed.bytes).unwrap();

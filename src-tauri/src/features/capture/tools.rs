@@ -98,7 +98,7 @@ fn headers(app: &AppHandle, token: &str) -> Result<HeaderMap> {
     let mut headers = HeaderMap::new();
     for (name, value) in [
         ("authorization", format!("Bearer {token}")),
-        ("x-app-name", "eisland".into()),
+        ("x-app-name", "capsule".into()),
         ("x-client-version", version),
         ("x-timestamp", now),
         ("x-nonce", nonce),

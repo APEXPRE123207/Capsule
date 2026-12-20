@@ -109,7 +109,7 @@ pub fn save(app: &AppHandle, key: &str, value: &Value) -> Result<()> {
         .unwrap()
         .write(key, value)?;
     app.emit(
-        "eisland-ipc",
+        "capsule-ipc",
         json!({"channel":"settings:changed","args":[format!("store:{key}"),value]}),
     )
     .map_err(|e| e.to_string())
@@ -119,7 +119,7 @@ pub fn emit(app: &AppHandle, owner: &str, channel: &str, event: Value) -> Result
         .get_webview_window(owner)
         .ok_or("Chat window was closed")?;
     window
-        .emit("eisland-ipc", json!({"channel":channel,"args":[event]}))
+        .emit("capsule-ipc", json!({"channel":channel,"args":[event]}))
         .map_err(|e| e.to_string())
 }
 pub async fn handle(app: &AppHandle, owner: &str, channel: &str, args: &[Value]) -> Result<Value> {

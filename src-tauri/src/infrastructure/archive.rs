@@ -53,7 +53,7 @@ impl Drop for Temporary {
 }
 fn temporary(parent: &Path, suffix: &str) -> PathBuf {
     parent.join(format!(
-        ".eisland-archive-{}.{}",
+        ".capsule-archive-{}.{}",
         uuid::Uuid::new_v4(),
         suffix
     ))
@@ -304,7 +304,7 @@ mod tests {
     impl Fixture {
         fn new() -> Self {
             let p =
-                std::env::temp_dir().join(format!("eisland-archive-test-{}", uuid::Uuid::new_v4()));
+                std::env::temp_dir().join(format!("capsule-archive-test-{}", uuid::Uuid::new_v4()));
             fs::create_dir(&p).unwrap();
             Self(p)
         }

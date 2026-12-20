@@ -784,7 +784,7 @@ fn items(app: &AppHandle, tool: &str, args: &Value) -> Result<Value> {
     storage.write(key, &json!(items))?;
     drop(storage);
     app.emit(
-        "eisland-ipc",
+        "capsule-ipc",
         json!({"channel":"settings:changed","args":[format!("store:{key}"),items]}),
     )
     .map_err(|e| e.to_string())?;

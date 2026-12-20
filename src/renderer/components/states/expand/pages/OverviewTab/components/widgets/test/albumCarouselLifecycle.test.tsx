@@ -119,7 +119,7 @@ beforeEach(() => {
   load.mockImplementation((path) => Promise.resolve(`data:image/jpeg;base64,${  path}`));
   info.mockReset();
   info.mockImplementation((path) => Promise.resolve({
-    url: `eisland-media:${  path}`,
+    url: `capsule-media:${  path}`,
     sizeBytes: 100
   }));
   probe.mockReset();
@@ -310,9 +310,9 @@ describe('album carousel media lifetime', () => {
       muted: true,
       autoPlay: true,
       poster: 'data:image/jpeg;base64,poster',
-      src: 'eisland-media:C:/2.mp4'
+      src: 'capsule-media:C:/2.mp4'
     });
-    expect(probe).toHaveBeenCalledWith('eisland-media:C:/2.mp4', expect.any(AbortSignal), true);
+    expect(probe).toHaveBeenCalledWith('capsule-media:C:/2.mp4', expect.any(AbortSignal), true);
   });
   it.each(['no-info', 'info-reject', 'no-poster', 'probe-reject'])('handles video preview %s', async (mode) => {
     cache.set(PHOTO_ALBUM_STORE_KEY, [item(1, 'video')]);

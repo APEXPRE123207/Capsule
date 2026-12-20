@@ -136,7 +136,7 @@ fn poll_external_agents(
     ] {
         if !names.is_empty() {
             let _ = window.emit(
-                "eisland-ipc",
+                "capsule-ipc",
                 json!({"channel":channel,"args":[{"agentNames":names}]}),
             );
         }
@@ -226,7 +226,7 @@ fn publish(app: &AppHandle, provider: &str, mut value: Value) -> Result<Value> {
             .is_some_and(|items| items.contains(event)))
         .collect::<Vec<_>>());
     app.emit(
-        "eisland-ipc",
+        "capsule-ipc",
         json!({"channel":format!("{provider}:status-updated"),"args":[delta]}),
     )
     .map_err(|e| e.to_string())?;

@@ -32,7 +32,7 @@ import type { StartRealtimeSttRequest } from './types/StartRealtimeSttRequest';
 export type { RealtimeSttEvent, RealtimeSttEventType, RealtimeSttSession, StartRealtimeSttRequest };
 
 const APP_NAME_HEADER = 'X-App-Name';
-const APP_NAME_VALUE = 'eisland';
+const APP_NAME_VALUE = 'capsule';
 
 function toWebSocketBase(httpBase: string): string {
   return httpBase.replace(/^https:/i, 'wss:').replace(/^http:/i, 'ws:');

@@ -161,7 +161,7 @@ impl Music {
                     | "lyrics-calibrate-delay"
                     | "music-smtc-unsubscribe-ms"
             ) {
-                app.emit("eisland-ipc",json!({"channel":"settings:changed","args":[channel.trim_end_matches(":set"),value]})).map_err(|e|e.to_string())?;
+                app.emit("capsule-ipc",json!({"channel":"settings:changed","args":[channel.trim_end_matches(":set"),value]})).map_err(|e|e.to_string())?;
             }
             return Ok(json!(true));
         }

@@ -75,7 +75,7 @@ fn publish(app: &AppHandle, task: &Value) {
         .unwrap()
         .write("image-compression-tasks", &json!(rows));
     let _ = app.emit(
-        "eisland-ipc",
+        "capsule-ipc",
         json!({"channel":"image-compression:task-updated","args":[task]}),
     );
 }

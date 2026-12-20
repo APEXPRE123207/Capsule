@@ -82,7 +82,7 @@ async function begin(extra: Partial<UploadWallpaperPayload> = {}, options?: Uplo
 beforeEach(() => {
   XhrFixture.instances = [];
   leaf.request.mockReset().mockResolvedValue({ ok: true, code: 200 });
-  leaf.headers.mockReset().mockResolvedValue({ Authorization: 'Bearer token', 'X-App-Name': 'eisland' });
+  leaf.headers.mockReset().mockResolvedValue({ Authorization: 'Bearer token', 'X-App-Name': 'capsule' });
   vi.stubGlobal('XMLHttpRequest', XhrFixture);
 });
 

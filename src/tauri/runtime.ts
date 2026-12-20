@@ -51,7 +51,7 @@ function filesForPaths(paths: string[]): File[] {
     return file;
   });
 }
-const ready = tauri.event.listen<{ channel: string; args: unknown[] }>('eisland-ipc', ({ payload }) => {
+const ready = tauri.event.listen<{ channel: string; args: unknown[] }>('capsule-ipc', ({ payload }) => {
   [...(listeners.get(payload.channel) ?? [])].forEach((listener) => {
     try { listener(...payload.args); } catch (error) { console.error('[Desktop] event listener:', error); }
   });

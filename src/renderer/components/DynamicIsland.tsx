@@ -35,6 +35,7 @@ import MaxExpandTransitionLoading from './states/maxExpand/maxExpandTransitionLo
 import { ExpandedTransitionLoading } from './states/expand';
 import { usePerformanceMode } from './states/maxExpand/hooks/usePerformanceMode';
 import { useDynamicIslandCoordinator } from './hooks/useDynamicIslandCoordinator';
+import { useAudioReactiveCss, useMusicLightSettings } from './hooks/useMusicLights';
 import selectDynamicIslandState from './utils/selectDynamicIslandState';
 
 export type { IslandState } from './hooks/useDynamicIslandShell';
@@ -48,6 +49,14 @@ function DynamicIsland(): JSX.Element {
   const { t, i18n } = useTranslation();
   const store = useIslandStore(useShallow(selectDynamicIslandState));
   const performanceModeEnabled = usePerformanceMode();
+  const musicLights = useMusicLightSettings();
+  const reactiveActive = Boolean(
+    store.isMusicPlaying
+    && store.isPlaying
+    && musicLights.effectMode !== 'off'
+    && musicLights.effectMode !== 'orbit',
+  );
+  useAudioReactiveCss(reactiveActive);
   const {
     state,
     weather,

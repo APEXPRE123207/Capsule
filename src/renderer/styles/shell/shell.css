@@ -588,8 +588,13 @@
   --glow-b: 0;
 }
 
+/** 只有启用 orbit 或 all 时显示经典旋转光带 */
+.island-shell.music-glow:not(.light-orbit)::after {
+  display: none;
+}
+
 /** 旋转光带 — 利用 conic-gradient + mask 实现边框跑马灯 */
-.island-shell.music-glow::after {
+.island-shell.music-glow.light-orbit::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -599,7 +604,7 @@
     from var(--glow-angle, 0deg),
     transparent 0%,
     rgba(var(--glow-r), var(--glow-g), var(--glow-b), 0.05) 5%,
-    rgba(var(--glow-r), var(--glow-g), var(--glow-b), 0.7) 12%,
+    rgba(var(--glow-r), var(--glow-g), var(--glow-b), 0.8) 12%,
     rgba(var(--glow-r), var(--glow-g), var(--glow-b), 0.05) 19%,
     transparent 30%
   );
@@ -617,6 +622,84 @@
   animation: music-glow-rotate 2.5s linear infinite;
   pointer-events: none;
   z-index: 2;
+}
+
+/* Color Mode: Capsule Neon (purple -> blue -> cyan) */
+.island-shell.music-glow.light-orbit.light-color-capsule::after {
+  background: conic-gradient(
+    from var(--glow-angle, 0deg),
+    transparent 0%,
+    rgba(192, 132, 252, 0.85) 10%,
+    rgba(79, 110, 255, 0.9) 18%,
+    rgba(34, 211, 238, 0.85) 26%,
+    transparent 36%
+  );
+}
+
+/* Color Mode: Spectrum Rainbow */
+.island-shell.music-glow.light-orbit.light-color-rainbow::after {
+  background: conic-gradient(
+    from var(--glow-angle, 0deg),
+    #ff4d6d, #f59e0b, #10b981, #22d3ee, #6366f1, #d946ef, #ff4d6d
+  );
+}
+
+/* Color Mode: Pure White */
+.island-shell.music-glow.light-orbit.light-color-white::after {
+  background: conic-gradient(
+    from var(--glow-angle, 0deg),
+    transparent 0%,
+    rgba(255, 255, 255, 0.15) 6%,
+    rgba(255, 255, 255, 0.9) 14%,
+    rgba(255, 255, 255, 0.15) 22%,
+    transparent 34%
+  );
+}
+
+/* Bass-reactive outer glow / pulse around bubble border */
+.island-shell.music-glow.light-bass-glow:not(.music-paused) {
+  box-shadow:
+    0 0 calc(6px + var(--audio-bass, 0) * 18px) calc(var(--audio-bass, 0) * 2px)
+      rgba(var(--glow-r), var(--glow-g), var(--glow-b), calc(0.18 + var(--audio-bass, 0) * 0.55)),
+    inset 0 0 calc(4px + var(--audio-bass, 0) * 10px)
+      rgba(var(--glow-r), var(--glow-g), var(--glow-b), calc(0.08 + var(--audio-bass, 0) * 0.25));
+}
+
+.island-shell.music-glow.light-bass-glow.light-color-capsule:not(.music-paused) {
+  box-shadow:
+    0 0 calc(8px + var(--audio-bass, 0) * 20px) calc(var(--audio-bass, 0) * 2px)
+      rgba(139, 92, 246, calc(0.24 + var(--audio-bass, 0) * 0.52)),
+    0 0 calc(10px + var(--audio-bass, 0) * 24px)
+      rgba(34, 211, 238, calc(0.16 + var(--audio-bass, 0) * 0.42)),
+    inset 0 0 calc(4px + var(--audio-bass, 0) * 10px)
+      rgba(192, 132, 252, calc(0.08 + var(--audio-bass, 0) * 0.22));
+}
+
+.island-shell.music-glow.light-bass-glow.light-color-rainbow:not(.music-paused) {
+  box-shadow:
+    0 0 calc(8px + var(--audio-bass, 0) * 20px) calc(var(--audio-bass, 0) * 2px)
+      rgba(236, 72, 153, calc(0.24 + var(--audio-bass, 0) * 0.52)),
+    0 0 calc(10px + var(--audio-bass, 0) * 24px)
+      rgba(56, 189, 248, calc(0.18 + var(--audio-bass, 0) * 0.44)),
+    inset 0 0 calc(4px + var(--audio-bass, 0) * 10px)
+      rgba(168, 85, 247, calc(0.08 + var(--audio-bass, 0) * 0.22));
+}
+
+@keyframes rainbow-border-shift {
+  0% { filter: hue-rotate(0deg); }
+  100% { filter: hue-rotate(360deg); }
+}
+
+.island-shell.music-glow.light-ambient-wave .idle-glow.ambient-reactive {
+  opacity: calc(0.45 + var(--audio-bass, 0) * 0.55);
+  transform: scale(calc(0.9 + var(--audio-bass, 0) * 0.65));
+  transition: transform 0.09s ease-out, opacity 0.12s ease-out, background 0.5s ease;
+  animation: none;
+}
+
+.island-shell.music-glow.light-color-rainbow .idle-glow.ambient-reactive {
+  background: radial-gradient(ellipse at 18% 50%, rgba(236, 72, 153, 0.35) 0%, rgba(56, 189, 248, 0.25) 40%, transparent 72%) !important;
+  animation: rainbow-border-shift 6s linear infinite;
 }
 
 /** 跑马灯旋转动画 */

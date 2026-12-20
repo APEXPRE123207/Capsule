@@ -46,7 +46,7 @@ const FONT_MIME_MAP: Record<string, string> = {
 };
 
 /** 原生返回的授权字体 URL：本机签名资源服务或旧版 eisland-media 资源；按规范带 g 标志，使用前需重置 lastIndex */
-const AUTHORIZED_FONT_URL = /^(?:http:\/\/127\.0\.0\.1:\d+\/[\w-]+\.[\w-]+|eisland-media:\/\/asset\/[a-zA-Z0-9-]+)$/g;
+const AUTHORIZED_FONT_URL = /^(?:http:\/\/127\.0\.0\.1:\d+\/[\w-]+\.[\w-]+|capsule-media:\/\/asset\/[a-zA-Z0-9-]+)$/g;
 
 /** 自定义字体条目 */
 interface CustomFont {
@@ -58,7 +58,7 @@ interface CustomFont {
  * 释放指定用途的自定义字体资源，预设字体切换时无需继续保留字体 Blob。
  * @param prefix - 界面或歌词字体族前缀
  */
-export function releaseCustomFonts(prefix: 'eIsland-UI' | 'eIsland-Lyrics'): void {
+export function releaseCustomFonts(prefix: 'Capsule-UI' | 'Capsule-Lyrics'): void {
   document.querySelectorAll<HTMLStyleElement>('style[data-font-url]').forEach((style) => {
     if (!style.id.startsWith(`custom-font-${prefix}-`)) return;
     if (style.dataset.fontUrl?.startsWith('blob:')) URL.revokeObjectURL(style.dataset.fontUrl);
@@ -86,8 +86,8 @@ export function injectFontFace(familyName: string, base64Data: string, ext: stri
     const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
     url = URL.createObjectURL(new Blob([bytes], { type: mime }));
   }
-  if (familyName.startsWith('eIsland-UI-')) releaseCustomFonts('eIsland-UI');
-  if (familyName.startsWith('eIsland-Lyrics-')) releaseCustomFonts('eIsland-Lyrics');
+  if (familyName.startsWith('Capsule-UI-')) releaseCustomFonts('Capsule-UI');
+  if (familyName.startsWith('Capsule-Lyrics-')) releaseCustomFonts('Capsule-Lyrics');
 
   const styleId = `custom-font-${familyName}`;
   let style = document.getElementById(styleId) as HTMLStyleElement | null;
@@ -143,8 +143,8 @@ export async function initFonts(): Promise<void> {
     }
 
     const [uiCss, lyricsCss] = await Promise.all([
-      loadSelected(uiCustomArr, uiVal, 'eIsland-UI'),
-      loadSelected(lyricsCustomArr, lyricsVal, 'eIsland-Lyrics'),
+      loadSelected(uiCustomArr, uiVal, 'Capsule-UI'),
+      loadSelected(lyricsCustomArr, lyricsVal, 'Capsule-Lyrics'),
     ]);
 
     /** 应用 UI 字体 */

@@ -1,28 +1,3 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
-
-/**
- * @file ThemeSettingsPage.tsx
- * @description 设置页面 - 软件设置主题与背景子界面
- * @author 鸡哥
- */
 
 import { useEffect, useRef, useState } from 'react';
 import type { ReactElement } from 'react';
@@ -31,7 +6,14 @@ import { BUILTIN_WALLPAPERS } from '../../../../../../../../assets/wallpaper/bui
 import useIslandStore from '../../../../../../../../store/slices';
 import { SvgIcon } from '../../../../../../../../utils/SvgIcon';
 import { injectFontFace, releaseCustomFonts } from '../../../../../../../../utils/font';
+import {
+  MUSIC_LIGHT_COLOR_OPTIONS,
+  MUSIC_LIGHT_EFFECT_OPTIONS,
+  persistMusicLightColorMode,
+  persistMusicLightEffect,
+} from '../../../../../../../../utils/musicLights';
 import { useIslandCornerStyle } from '../../../../../../../hooks/useIslandCornerStyle';
+import { useMusicLightSettings } from '../../../../../../../hooks/useMusicLights';
 import type { AppSettingsSectionProps } from './types';
 
 type ThemeSettingsPageProps = Pick<
@@ -185,8 +167,8 @@ export function ThemeSettingsPage({
 }: ThemeSettingsPageProps): ReactElement {
   const { t } = useTranslation();
   const [cornerStyle, setCornerStyle, cornerStyleSaveFailed] = useIslandCornerStyle();
+  const musicLights = useMusicLightSettings();
   const setNotification = useIslandStore((s) => s.setNotification);
-  const [musicOuterGlowEffectEnabled, setMusicOuterGlowEffectEnabled] = useState<boolean>(true);
   const [uiFont, setUIFont] = useState<string>('default');
   const [lyricsFont, setLyricsFont] = useState<string>('default');
   const [uiCustomFonts, setUiCustomFonts] = useState<CustomFont[]>([]);
@@ -198,17 +180,6 @@ export function ThemeSettingsPage({
   useEffect(() => {
     bgPreviewVideoLoopRef.current = bgVideoLoop;
   }, [bgVideoLoop]);
-
-  useEffect(() => {
-    let cancelled = false;
-    window.api.storeRead(MUSIC_OUTER_GLOW_EFFECT_STORE_KEY).then((value) => {
-      if (cancelled) return;
-      if (typeof value === 'boolean') {
-        setMusicOuterGlowEffectEnabled(value);
-      }
-    }).catch(() => {});
-    return () => { cancelled = true; };
-  }, []);
 
   /** 同步字体设置到 UI 状态（CSS 变量已在启动时由 initFonts 应用） */
   useEffect(() => {
@@ -339,23 +310,56 @@ export function ThemeSettingsPage({
           </div>
 
           <div className="settings-card-subgroup" style={{ marginTop: 10 }}>
-            <div className="settings-card-subgroup-title">{t('settings.app.theme.musicOuterGlowTitle', { defaultValue: '音乐外光圈特效' })}</div>
-            <div className="settings-music-hint">{t('settings.app.theme.musicOuterGlowHint', { defaultValue: '控制歌曲播放时专辑封面外圈的跑马灯/光晕动态效果。' })}</div>
-            <div className="settings-card-inline-row">
-              <label className="settings-card-check">
-                <input
-                  type="checkbox"
-                  checked={musicOuterGlowEffectEnabled}
-                  onChange={(event) => {
-                    const next = event.target.checked;
-                    setMusicOuterGlowEffectEnabled(next);
-                    window.api.storeWrite(MUSIC_OUTER_GLOW_EFFECT_STORE_KEY, next).catch(() => {});
-                    window.api.settingsPreview(`store:${MUSIC_OUTER_GLOW_EFFECT_STORE_KEY}`, next).catch(() => {});
-                    window.dispatchEvent(new CustomEvent('music-outer-glow-effect-changed', { detail: next }));
+            <div className="settings-card-subgroup-title">{t('settings.app.theme.musicOuterGlowTitle', { defaultValue: 'Music Light Effects' })}</div>
+            <div className="settings-music-hint">{t('settings.app.theme.musicOuterGlowHint', { defaultValue: 'Choose which light effects react to your music while playing.' })}</div>
+            <div className="settings-lyrics-source-options" style={{ marginTop: 6 }}>
+              {MUSIC_LIGHT_EFFECT_OPTIONS.map((opt) => (
+                <button
+                  key={opt.value}
+                  type="button"
+                  className={`settings-lyrics-source-btn ${musicLights.effectMode === opt.value ? 'active' : ''}`}
+                  onClick={() => {
+                    persistMusicLightEffect(opt.value);
+                    const enabled = opt.value !== 'off';
+                    window.api.storeWrite(MUSIC_OUTER_GLOW_EFFECT_STORE_KEY, enabled).catch(() => {});
+                    window.api.settingsPreview(`store:${MUSIC_OUTER_GLOW_EFFECT_STORE_KEY}`, enabled).catch(() => {});
+                    window.dispatchEvent(new CustomEvent('music-outer-glow-effect-changed', { detail: enabled }));
                   }}
-                />
-                {t('settings.app.theme.musicOuterGlowToggle', { defaultValue: '启用歌曲播放外光圈跑马灯特效' })}
-              </label>
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="settings-card-subgroup" style={{ marginTop: 10 }}>
+            <div className="settings-card-subgroup-title">{t('settings.app.theme.musicLightColorTitle', { defaultValue: 'Light Color Mode' })}</div>
+            <div className="settings-music-hint">{t('settings.app.theme.musicLightColorHint', { defaultValue: 'Pick the color palette for the orbit ring, bass glow, ambient wave, and equalizer.' })}</div>
+            <div className="settings-lyrics-source-options" style={{ marginTop: 6 }}>
+              {MUSIC_LIGHT_COLOR_OPTIONS.map((opt) => (
+                <button
+                  key={opt.value}
+                  type="button"
+                  className={`settings-lyrics-source-btn ${musicLights.colorMode === opt.value ? 'active' : ''}`}
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
+                  onClick={() => {
+                    persistMusicLightColorMode(opt.value);
+                  }}
+                >
+                  <span
+                    aria-hidden="true"
+                    style={{
+                      width: 10,
+                      height: 10,
+                      borderRadius: '50%',
+                      background: opt.swatch,
+                      border: '1px solid rgba(255, 255, 255, 0.35)',
+                      flexShrink: 0,
+                    }}
+                  />
+                  {opt.label}
+                </button>
+              ))}
             </div>
           </div>
         </div>
@@ -373,7 +377,7 @@ export function ThemeSettingsPage({
                 type="button"
                 onClick={() => {
                   setUIFont(font.value);
-                  releaseCustomFonts('eIsland-UI');
+                  releaseCustomFonts('Capsule-UI');
                   document.documentElement.style.setProperty('--island-ui-font', font.css);
                   window.api.storeWrite(UI_FONT_STORE_KEY, font.value).catch(() => {});
                 }}
@@ -391,7 +395,7 @@ export function ThemeSettingsPage({
                   setUIFont(key);
                   window.api.readFontFile(font.path).then((result) => {
                     if (!result) return;
-                    const css = injectFontFace(`eIsland-UI-${font.name}`, result.url ?? result.data, result.ext);
+                    const css = injectFontFace(`Capsule-UI-${font.name}`, result.url ?? result.data, result.ext);
                     document.documentElement.style.setProperty('--island-ui-font', css);
                   }).catch(() => {});
                   window.api.storeWrite(UI_FONT_STORE_KEY, key).catch(() => {});
@@ -409,7 +413,7 @@ export function ThemeSettingsPage({
                     if (uiFont === `custom:${font.path}`) {
                       const fallback = FONT_PRESETS[0];
                       setUIFont(fallback.value);
-                      releaseCustomFonts('eIsland-UI');
+                      releaseCustomFonts('Capsule-UI');
                       document.documentElement.style.setProperty('--island-ui-font', fallback.css);
                       window.api.storeWrite(UI_FONT_STORE_KEY, fallback.value).catch(() => {});
                     }
@@ -431,10 +435,10 @@ export function ThemeSettingsPage({
                   const next = [...uiCustomFonts, entry];
                   setUiCustomFonts(next);
                   window.api.storeWrite(UI_CUSTOM_FONTS_STORE_KEY, next).catch(() => {});
-                  injectFontFace(`eIsland-UI-${result.name}`, result.url ?? result.data, result.ext);
+                  injectFontFace(`Capsule-UI-${result.name}`, result.url ?? result.data, result.ext);
                   const key = `custom:${result.path}`;
                   setUIFont(key);
-                  document.documentElement.style.setProperty('--island-ui-font', `'eIsland-UI-${result.name}', sans-serif`);
+                  document.documentElement.style.setProperty('--island-ui-font', `'Capsule-UI-${result.name}', sans-serif`);
                   window.api.storeWrite(UI_FONT_STORE_KEY, key).catch(() => {});
                 }).catch(() => {});
               }}
@@ -457,7 +461,7 @@ export function ThemeSettingsPage({
                 type="button"
                 onClick={() => {
                   setLyricsFont(font.value);
-                  releaseCustomFonts('eIsland-Lyrics');
+                  releaseCustomFonts('Capsule-Lyrics');
                   document.documentElement.style.setProperty('--island-lyrics-font', font.css);
                   window.api.storeWrite(LYRICS_FONT_STORE_KEY, font.value).catch(() => {});
                 }}
@@ -475,7 +479,7 @@ export function ThemeSettingsPage({
                   setLyricsFont(key);
                   window.api.readFontFile(font.path).then((result) => {
                     if (!result) return;
-                    const css = injectFontFace(`eIsland-Lyrics-${font.name}`, result.url ?? result.data, result.ext);
+                    const css = injectFontFace(`Capsule-Lyrics-${font.name}`, result.url ?? result.data, result.ext);
                     document.documentElement.style.setProperty('--island-lyrics-font', css);
                   }).catch(() => {});
                   window.api.storeWrite(LYRICS_FONT_STORE_KEY, key).catch(() => {});
@@ -493,7 +497,7 @@ export function ThemeSettingsPage({
                     if (lyricsFont === `custom:${font.path}`) {
                       const fallback = FONT_PRESETS[0];
                       setLyricsFont(fallback.value);
-                      releaseCustomFonts('eIsland-Lyrics');
+                      releaseCustomFonts('Capsule-Lyrics');
                       document.documentElement.style.setProperty('--island-lyrics-font', fallback.css);
                       window.api.storeWrite(LYRICS_FONT_STORE_KEY, fallback.value).catch(() => {});
                     }
@@ -515,10 +519,10 @@ export function ThemeSettingsPage({
                   const next = [...lyricsCustomFonts, entry];
                   setLyricsCustomFonts(next);
                   window.api.storeWrite(LYRICS_CUSTOM_FONTS_STORE_KEY, next).catch(() => {});
-                  injectFontFace(`eIsland-Lyrics-${result.name}`, result.url ?? result.data, result.ext);
+                  injectFontFace(`Capsule-Lyrics-${result.name}`, result.url ?? result.data, result.ext);
                   const key = `custom:${result.path}`;
                   setLyricsFont(key);
-                  document.documentElement.style.setProperty('--island-lyrics-font', `'eIsland-Lyrics-${result.name}', sans-serif`);
+                  document.documentElement.style.setProperty('--island-lyrics-font', `'Capsule-Lyrics-${result.name}', sans-serif`);
                   window.api.storeWrite(LYRICS_FONT_STORE_KEY, key).catch(() => {});
                 }).catch(() => {});
               }}

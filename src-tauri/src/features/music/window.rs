@@ -73,11 +73,11 @@ impl AuthWindow {
                     }
                     let script = initialization_script(redirect)?;
                     let window = WebviewWindowBuilder::new(app, LABEL, WebviewUrl::External(url))
-                        .title("eIsland")
+                        .title("Capsule")
                         .inner_size(980., 760.)
                         .min_inner_size(760., 600.)
                         .visible(false)
-                        .user_agent(args["userAgent"].as_str().unwrap_or("eIsland"))
+                        .user_agent(args["userAgent"].as_str().unwrap_or("Capsule"))
                         .data_directory(
                             app.path()
                                 .app_cache_dir()
@@ -156,11 +156,11 @@ impl AuthWindow {
                         if parsed.scheme() != "http" || parsed.host_str() != Some("127.0.0.1") { return Err("Invalid verification callback".into()); }
                         let script = serde_json::to_string(script).map_err(|e|e.to_string())?;
                         let callback = serde_json::to_string(callback).map_err(|e|e.to_string())?;
-                        window.eval(format!(r#"(async()=>{{let value;try{{value={{result:await (0,eval)({script})??null,request:window.__eislandPassportRequest??null}}}}catch(error){{value={{error:String(error.message||error)}}}}await window.__eislandReply({callback},{{method:'POST',body:JSON.stringify(value)}})}})()"#)).map_err(|e|e.to_string())?;
+                        window.eval(format!(r#"(async()=>{{let value;try{{value={{result:await (0,eval)({script})??null,request:window.__capsulePassportRequest??null}}}}catch(error){{value={{error:String(error.message||error)}}}}await window.__capsuleReply({callback},{{method:'POST',body:JSON.stringify(value)}})}})()"#)).map_err(|e|e.to_string())?;
                         return Ok(json!({"scheduled":true}));
                     },
                     "cookies" => return Ok(json!(window.cookies().map_err(|e|e.to_string())?.iter().map(|c|json!({"name":c.name(),"value":c.value(),"domain":c.domain().unwrap_or(""),"path":c.path().unwrap_or("/")})).collect::<Vec<_>>())),
-                    "title" => window.set_title(args["title"].as_str().unwrap_or("eIsland")),
+                    "title" => window.set_title(args["title"].as_str().unwrap_or("Capsule")),
                     "size" => window.set_size(tauri::LogicalSize::new(args["width"].as_f64().unwrap_or(980.),args["height"].as_f64().unwrap_or(760.))),
                     "center" => window.center(), "show" => window.show(), "focus" => window.set_focus(), "hide" => window.hide(), "destroy" => window.destroy(),
                     _ => return Err("Unsupported verification operation".into()),
@@ -174,7 +174,7 @@ fn initialization_script(redirect: &str) -> Result<String> {
     let redirect = serde_json::to_string(redirect).map_err(|e| e.to_string())?;
     Ok(format!(
         r#"(()=>{{
-      window.__eislandReply=window.fetch.bind(window);
+      window.__capsuleReply=window.fetch.bind(window);
       const replacement={redirect};
       const map=value=>String(value).includes('/rc-client-security/web/stable/1.0.0.41/bdms.js')?replacement:value;
       const src=Object.getOwnPropertyDescriptor(HTMLScriptElement.prototype,'src');
@@ -183,7 +183,7 @@ fn initialization_script(redirect: &str) -> Result<String> {
       Element.prototype.setAttribute=function(name,value){{return attribute.call(this,name,this instanceof HTMLScriptElement&&String(name).toLowerCase()==='src'?map(value):value);}};
       const open=XMLHttpRequest.prototype.open;
       XMLHttpRequest.prototype.open=function(method,url){{
-        if(/^https:\/\/api\.qishui\.com\/passport\//.test(String(url)))window.__eislandPassportRequest={{method:String(method),url:String(url),requestHeaders:{{}}}};
+        if(/^https:\/\/api\.qishui\.com\/passport\//.test(String(url)))window.__capsulePassportRequest={{method:String(method),url:String(url),requestHeaders:{{}}}};
         return open.apply(this,arguments);
       }};
     }})()"#

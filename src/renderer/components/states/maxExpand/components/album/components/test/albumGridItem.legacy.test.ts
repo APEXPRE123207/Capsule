@@ -44,7 +44,7 @@ const observe = vi.fn();
 const disconnect = vi.fn();
 const props: AlbumGridItemProps = {
   item: { id: 1, path: 'C:/video.mp4', name: 'video.mp4', ext: 'mp4', mediaType: 'video', addedAt: 1 },
-  meta: { videoUrl: 'eisland-media://album/video', durationSec: 60 },
+  meta: { videoUrl: 'capsule-media://album/video', durationSec: 60 },
   selected: false, selectMode: false, gridVideoRefs: { current: {} },
   onToggleSelection: vi.fn(), onOpen: vi.fn(), onRemove: vi.fn(), onMouseEnter: vi.fn(), onMouseLeave: vi.fn(),
 };

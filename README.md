@@ -50,4 +50,4 @@ Capsule is continuously compiled and packaged using GitHub Actions:
 
 ## 📜 License
 
-GPL-3.0 License.
+MIT

@@ -172,7 +172,7 @@ describe('useIdle true state and native lifecycle', () => {
     }]);
     await vi.advanceTimersByTimeAsync(1999);
     expect(run().p0Count).toBe(1);
-    window.dispatchEvent(new CustomEvent('eisland:todos-updated', { detail: JSON.parse(todoJSON!) }));
+    window.dispatchEvent(new CustomEvent('capsule:todos-updated', { detail: JSON.parse(todoJSON!) }));
     expect(run().p0Count).toBe(2);
     todoJSON = '{bad';
     window.dispatchEvent(Object.assign(new Event('storage'), { key: 'eIsland_todos' }));

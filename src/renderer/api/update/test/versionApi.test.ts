@@ -53,7 +53,7 @@ describe('versionApi', () => {
       body: JSON.stringify({
         code: 200,
         data: {
-          appName: 'eisland',
+          appName: 'capsule',
           version: '1.2.3',
           description: 'desc',
           downloadUrl: 'https://example.com',
@@ -73,7 +73,7 @@ describe('versionApi', () => {
 
     expect(result?.version).toBe('1.2.3');
     expect(netFetch).toHaveBeenCalledWith(
-      'https://test.server.pyisland.com/api/v1/version?appName=eisland',
+      'https://test.server.pyisland.com/api/v1/version?appName=capsule',
       expect.objectContaining({ method: 'GET' }),
     );
   });
@@ -98,7 +98,7 @@ describe('versionApi', () => {
       'https://test.server.pyisland.com/api/v1/version/update-count',
       expect.objectContaining({
         method: 'POST',
-        body: JSON.stringify({ appName: 'eisland', version: '1.2.3' }),
+        body: JSON.stringify({ appName: 'capsule', version: '1.2.3' }),
       }),
     );
   });

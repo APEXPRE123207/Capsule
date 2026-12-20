@@ -62,7 +62,7 @@ describe('website persisted authorization', () => {
     expect(getWebsiteAuthorizationPolicy('https://blocked.com')).toBe('deny');
     expect(getWebsiteAuthorizationPolicy('https://unknown.com')).toBe('ask');
     setWebsiteAuthorizationPolicy('https://next.com/path', 'deny');
-    expect(leaf.set).toHaveBeenLastCalledWith('eIsland_siteAuthorizationPolicies', '{"example.com":"allow","blocked.com":"deny","unknown.com":"ask","next.com":"deny"}');
+    expect(leaf.set).toHaveBeenLastCalledWith('Capsule_siteAuthorizationPolicies', '{"example.com":"allow","blocked.com":"deny","unknown.com":"ask","next.com":"deny"}');
     setWebsiteAuthorizationPolicy('https://example.com/path', 'ask');
     const stored = leaf.set.mock.calls.at(-1)?.[1] as string;
     expect(JSON.parse(stored)).not.toHaveProperty('example.com');

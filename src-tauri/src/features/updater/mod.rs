@@ -64,7 +64,7 @@ struct Updater {
     startup: Mutex<Option<u64>>,
 }
 fn publish<R: Runtime>(app: &AppHandle<R>, channel: &str, payload: Value) {
-    let _ = app.emit("eisland-ipc", json!({"channel":channel,"args":[payload]}));
+    let _ = app.emit("capsule-ipc", json!({"channel":channel,"args":[payload]}));
 }
 pub fn handles(channel: &str) -> bool {
     matches!(

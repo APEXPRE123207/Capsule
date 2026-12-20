@@ -34,7 +34,7 @@ const VERSION_API_BASE = IS_DEV_RENDERER
   : 'https://server.pyisland.com/api';
 
 const UPDATE_COUNT_ENDPOINT = `${VERSION_API_BASE}/v1/version/update-count`;
-const UPDATE_COUNT_APP_NAME = 'eisland';
+const UPDATE_COUNT_APP_NAME = 'capsule';
 
 /**
  * 获取远程最新版本信息
@@ -42,7 +42,7 @@ const UPDATE_COUNT_APP_NAME = 'eisland';
  */
 export async function fetchVersion(): Promise<VersionInfo | null> {
   try {
-    const res = await window.api.netFetch(`${VERSION_API_BASE}/v1/version?appName=eisland`, {
+    const res = await window.api.netFetch(`${VERSION_API_BASE}/v1/version?appName=capsule`, {
       method: 'GET',
       timeoutMs: 5000,
     });

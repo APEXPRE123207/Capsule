@@ -60,13 +60,13 @@ pub const LABELS: &[&str] = &[
 ];
 
 pub fn emit(app: &AppHandle, label: &str, channel: &str, args: Value) -> Result<()> {
-    app.emit_to(label, "eisland-ipc", json!({"channel":channel,"args":args}))
+    app.emit_to(label, "capsule-ipc", json!({"channel":channel,"args":args}))
         .map_err(|e| e.to_string())
 }
 
 pub fn broadcast(app: &AppHandle, channel: &str, value: Value) -> Result<()> {
     app.emit(
-        "eisland-ipc",
+        "capsule-ipc",
         json!({"channel":"settings:changed","args":[channel,value]}),
     )
     .map_err(|e| e.to_string())

@@ -59,11 +59,11 @@ describe('font memory lifetime', () => {
   it('uses authorized font URLs without decoding bytes and releases only legacy blobs', () => {
     const decode = vi.fn(() => { throw new Error('Unexpected base64 decode'); });
     vi.stubGlobal('atob', decode);
-    injectFontFace('eIsland-UI-Streamed', 'eisland-media://asset/first-font', 'woff2');
-    expect(styles.get('custom-font-eIsland-UI-Streamed')?.textContent).toContain("url('eisland-media://asset/first-font')");
-    injectFontFace('eIsland-UI-Next', 'eisland-media://asset/second-font', 'ttf');
+    injectFontFace('Capsule-UI-Streamed', 'capsule-media://asset/first-font', 'woff2');
+    expect(styles.get('custom-font-Capsule-UI-Streamed')?.textContent).toContain("url('capsule-media://asset/first-font')");
+    injectFontFace('Capsule-UI-Next', 'capsule-media://asset/second-font', 'ttf');
     expect(styles.size).toBe(1);
-    releaseCustomFonts('eIsland-UI');
+    releaseCustomFonts('Capsule-UI');
     expect(styles.size).toBe(0);
     expect(decode).not.toHaveBeenCalled();
     expect(createObjectURL).not.toHaveBeenCalled();
@@ -79,15 +79,15 @@ describe('font memory lifetime', () => {
     };
     storeRead.mockImplementation((key: string) => Promise.resolve(values[key]));
     await initFonts();
-    expect(styles.get('custom-font-eIsland-UI-a')?.textContent).toContain(`url('${url}') format('truetype')`);
-    expect(setProperty).toHaveBeenCalledWith('--island-ui-font', "'eIsland-UI-a', sans-serif");
+    expect(styles.get('custom-font-Capsule-UI-a')?.textContent).toContain(`url('${url}') format('truetype')`);
+    expect(setProperty).toHaveBeenCalledWith('--island-ui-font', "'Capsule-UI-a', sans-serif");
     expect(decode).not.toHaveBeenCalled();
     expect(createObjectURL).not.toHaveBeenCalled();
   });
   it('accepts the same authorized URL on repeated calls', () => {
     const url = 'http://127.0.0.1:51234/RTpcRm9udHNcYS50dGY.c2lnbmF0dXJl';
     vi.stubGlobal('atob', vi.fn(() => { throw new Error('Unexpected base64 decode'); }));
-    ['eIsland-UI-A', 'eIsland-UI-B', 'eIsland-UI-C'].forEach((family) => {
+    ['Capsule-UI-A', 'Capsule-UI-B', 'Capsule-UI-C'].forEach((family) => {
       injectFontFace(family, url, 'ttf');
       expect(styles.get(`custom-font-${family}`)?.textContent).toContain(`url('${url}')`);
     });
@@ -105,8 +105,8 @@ describe('font memory lifetime', () => {
     await initFonts();
     expect(readFontFile.mock.calls.map(([path]) => String(path)).sort()).toEqual(['/fonts/3.ttf', '/fonts/9.ttf']);
     expect(styles.size).toBe(2);
-    expect(setProperty).toHaveBeenCalledWith('--island-ui-font', "'eIsland-UI-Font3', sans-serif");
-    expect(setProperty).toHaveBeenCalledWith('--island-lyrics-font', "'eIsland-Lyrics-Font9', sans-serif");
+    expect(setProperty).toHaveBeenCalledWith('--island-ui-font', "'Capsule-UI-Font3', sans-serif");
+    expect(setProperty).toHaveBeenCalledWith('--island-lyrics-font', "'Capsule-Lyrics-Font9', sans-serif");
   });
 
   it('does not read any custom font bytes when presets are selected', async () => {
@@ -117,13 +117,13 @@ describe('font memory lifetime', () => {
   });
 
   it('releases the previous font in the same group while preserving the other group', () => {
-    injectFontFace('eIsland-UI-First', btoa('one'), 'ttf');
-    injectFontFace('eIsland-Lyrics-Lyrics', btoa('two'), 'woff2');
-    injectFontFace('eIsland-UI-Second', btoa('three'), 'ttf');
+    injectFontFace('Capsule-UI-First', btoa('one'), 'ttf');
+    injectFontFace('Capsule-Lyrics-Lyrics', btoa('two'), 'woff2');
+    injectFontFace('Capsule-UI-Second', btoa('three'), 'ttf');
     expect(styles.size).toBe(2);
     expect(revokeObjectURL).toHaveBeenCalledWith('blob:1');
     expect(revokeObjectURL).not.toHaveBeenCalledWith('blob:2');
-    releaseCustomFonts('eIsland-UI');
+    releaseCustomFonts('Capsule-UI');
     expect(styles.size).toBe(1);
     expect(revokeObjectURL).toHaveBeenCalledWith('blob:3');
   });

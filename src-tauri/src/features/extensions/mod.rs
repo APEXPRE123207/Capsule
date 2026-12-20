@@ -229,7 +229,7 @@ async fn install(app: &AppHandle, id: &str, base: &str) -> Result<()> {
    let chunk=chunk.map_err(|e|e.to_string())?;transferred+=chunk.len()as u64;if transferred>ARCHIVE_LIMIT{return Err("Extension download exceeds limit".into());}
    file.write_all(&chunk).map_err(|e|e.to_string())?;
    let progress=(transferred*100).checked_div(total).unwrap_or(0).min(100);
-   if last_progress!=Some(progress){let _=app.emit("eisland-ipc",json!({"channel":"extension:install-progress","args":[{"id":id,"progress":progress,"transferred":transferred,"total":total}]}));last_progress=Some(progress);}
+   if last_progress!=Some(progress){let _=app.emit("capsule-ipc",json!({"channel":"extension:install-progress","args":[{"id":id,"progress":progress,"transferred":transferred,"total":total}]}));last_progress=Some(progress);}
   }
   file.sync_all().map_err(|e|e.to_string())?;drop(file);
   let archive_path=archive.clone();let staging_path=staging.clone();
@@ -242,7 +242,7 @@ async fn install(app: &AppHandle, id: &str, base: &str) -> Result<()> {
   }
   if let Err(error)=fs::rename(&staging,&destination){if backup.exists(){let _=fs::rename(&backup,&destination);}return Err(error.to_string());}
   safe_remove(&root,&backup)?;
-  let _=app.emit("eisland-ipc",json!({"channel":"extension:install-progress","args":[{"id":id,"progress":100,"transferred":transferred,"total":total}]}));
+  let _=app.emit("capsule-ipc",json!({"channel":"extension:install-progress","args":[{"id":id,"progress":100,"transferred":transferred,"total":total}]}));
   Ok(())
  }.await;
     let _ = safe_remove(&root, &archive);

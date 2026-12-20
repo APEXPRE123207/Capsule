@@ -40,7 +40,7 @@ export type {
 };
 
 const APP_NAME_HEADER = 'X-App-Name';
-const APP_NAME_VALUE = 'eisland';
+const APP_NAME_VALUE = 'capsule';
 
 /**
  * 发起 mihtnelis agent 流式请求。

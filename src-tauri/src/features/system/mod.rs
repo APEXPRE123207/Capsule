@@ -40,6 +40,7 @@ pub fn handles(channel: &str) -> bool {
         || matches!(
             channel,
             "system:open-task-manager"
+                | "system:audio-peak:get"
                 | "system:running-processes:get"
                 | "system:running-processes:with-icons:get"
                 | "system:open-windows:with-icons:get"
@@ -80,6 +81,9 @@ pub fn stop(app: &AppHandle) {
     performance::stop();
 }
 fn work(_app: &AppHandle, channel: &str, args: &[Value]) -> Result<Value> {
+    if channel == "system:audio-peak:get" {
+        return Ok(json!(crate::infrastructure::platform::audio_level::peak_level()));
+    }
     if channel == "system:open-task-manager" {
         #[cfg(windows)]
         {

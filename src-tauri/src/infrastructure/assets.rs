@@ -182,7 +182,7 @@ mod tests {
     #[test]
     fn asset_path_is_authenticated_and_stable() {
         let root =
-            std::env::temp_dir().join(format!("eisland-asset-test-{}", uuid::Uuid::new_v4()));
+            std::env::temp_dir().join(format!("capsule-asset-test-{}", uuid::Uuid::new_v4()));
         std::fs::write(&root, "fixture").unwrap();
         let first = url(&root).unwrap();
         assert_eq!(first, url(&root).unwrap());

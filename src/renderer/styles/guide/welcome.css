@@ -31,7 +31,9 @@
 }
 
 .guide-welcome-video video {
-  width: 250px;
-  height: 250px;
+  width: 320px;
+  height: 220px;
   object-fit: contain;
+  mix-blend-mode: screen;
+  pointer-events: none;
 }

@@ -74,13 +74,13 @@ describe('client domain and version resolution', () => {
     const client = await import('../userAccountApi.client');
     expect(await client.resolveClientVersion()).toBeNull();
     const headers = await client.buildUploadHeaders();
-    expect(headers).toEqual({ 'X-App-Name': 'eisland' });
+    expect(headers).toEqual({ 'X-App-Name': 'capsule' });
     expect(version).toHaveBeenCalledTimes(2);
   });
   it('contains bridge rejection while constructing version-free upload headers', async () => {
     version.mockRejectedValue(new Error('unavailable'));
     const client = await import('../userAccountApi.client');
-    expect(await client.buildUploadHeaders(' ')).toEqual({ 'X-App-Name': 'eisland' });
+    expect(await client.buildUploadHeaders(' ')).toEqual({ 'X-App-Name': 'capsule' });
   });
 });
 

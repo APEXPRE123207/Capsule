@@ -25,7 +25,7 @@
  */
 
 export const CLIPBOARD_URL_SUPPRESS_IN_FAVORITES_KEY = 'clipboard-url-suppress-in-url-favorites';
-export const AI_CHAT_CLIPBOARD_URL_EVENT = 'eisland:ai-chat-clipboard-urls-detected';
+export const AI_CHAT_CLIPBOARD_URL_EVENT = 'capsule:ai-chat-clipboard-urls-detected';
 export const ISLAND_BG_MEDIA_STORE_KEY = 'island-bg-media';
 export const ISLAND_BG_IMAGE_STORE_KEY = 'island-bg-image';
 export const ISLAND_BG_VIDEO_FIT_STORE_KEY = 'island-bg-video-fit';

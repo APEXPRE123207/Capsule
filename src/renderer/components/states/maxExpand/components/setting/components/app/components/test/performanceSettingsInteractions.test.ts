@@ -108,7 +108,7 @@ describe('真实初始化缓存与取消', () => {
     runEffects();
     await settle();
     expect(inputs().map((node) => elementProps(node).checked)).toEqual([true, true]);
-    expect(localStorage.setItem).toHaveBeenCalledWith('eIsland:maxexpand-performance-mode-enabled', 'true');
+    expect(localStorage.setItem).toHaveBeenCalledWith('Capsule:maxexpand-performance-mode-enabled', 'true');
   });
   it.each([true, false, 'damaged'])('保存值%o规范化性能和帧率两个开关', async (value) => {
     api.storeRead.mockResolvedValue(value);
@@ -147,7 +147,7 @@ describe('真实初始化缓存与取消', () => {
     const [[listener]] = api.onSettingsChanged.mock.calls;
     listener('store:maxexpand-performance-mode-enabled', value);
     expect(elementProps(inputs()[0]).checked).toBe(value !== false);
-    expect(localStorage.setItem).toHaveBeenLastCalledWith('eIsland:maxexpand-performance-mode-enabled', String(value !== false));
+    expect(localStorage.setItem).toHaveBeenLastCalledWith('Capsule:maxexpand-performance-mode-enabled', String(value !== false));
     listener('unrelated', false);
     expect(elementProps(inputs()[0]).checked).toBe(value !== false);
   });

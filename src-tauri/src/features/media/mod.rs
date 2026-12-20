@@ -299,7 +299,7 @@ fn whitelist(app: &AppHandle) -> Vec<String> {
 }
 fn publish(app: &AppHandle, payload: Value) -> Result<()> {
     app.emit(
-        "eisland-ipc",
+        "capsule-ipc",
         json!({"channel":"nowplaying:info","args":[payload]}),
     )
     .map_err(|e| e.to_string())

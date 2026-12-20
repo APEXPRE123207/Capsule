@@ -64,7 +64,7 @@ pub(crate) fn ffmpeg(app: &AppHandle) -> PathBuf {
     media_binary(app, "ffmpeg").unwrap_or_else(|_| {
         app.path()
             .resource_dir()
-            .unwrap_or_else(|_| std::env::temp_dir().join("eisland-unavailable-resources"))
+            .unwrap_or_else(|_| std::env::temp_dir().join("capsule-unavailable-resources"))
             .join("native/ffmpeg")
             .join(if cfg!(windows) {
                 "ffmpeg.exe"

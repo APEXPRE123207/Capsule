@@ -2,7 +2,7 @@
 name = "capsule"
 version = "1.0.0"
 description = "Capsule desktop runtime"
-license = "GPL-3.0"
+license = "MIT"
 edition = "2021"
 
 [lib]

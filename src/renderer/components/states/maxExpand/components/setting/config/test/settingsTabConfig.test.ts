@@ -94,7 +94,7 @@ describe('isDirectBgMediaUrl', () => {
   const indirectCases: string[] = [
     'C:\\Users\\test\\bg.jpg',
     'relative/path/bg.jpg',
-    'eisland-media://local/something',
+    'capsule-media://local/something',
     'ftp://server/file.jpg',
     '',
     'Windows\\path\\bg.jpg',
