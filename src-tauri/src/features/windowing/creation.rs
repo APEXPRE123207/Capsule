@@ -88,6 +88,13 @@ pub fn create(app: &AppHandle, label: &str) -> Result<WebviewWindow> {
         .map_err(|e| e.to_string())?;
     #[cfg(debug_assertions)]
     eprintln!("[WebView] created {label}");
+    if matches!(label, "main" | "tray-menu" | "agent-voice-input" | "cli-glow") {
+        if let Err(error) =
+            crate::infrastructure::platform::window::exclude_from_capture(&window, true)
+        {
+            eprintln!("[Window:{label}] exclude_from_capture: {error}");
+        }
+    }
     if label == "standalone" {
         window
             .set_min_size(Some(tauri::LogicalSize::new(1155., 640.)))

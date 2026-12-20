@@ -112,6 +112,36 @@ unsafe extern "system" fn effect_order(
     unsafe { DefSubclassProc(window, message, w, l) }
 }
 
+/// Exclude a window from OS screenshots and screen capture (Windows 10 2004+).
+/// Unlike WDA_MONITOR (which draws a black rectangle), WDA_EXCLUDEFROMCAPTURE
+/// hides the window completely from captured frames while keeping it visible on screen.
+#[cfg(windows)]
+pub fn exclude_from_capture(window: &WebviewWindow, exclude: bool) -> Result<(), String> {
+    use windows_sys::Win32::{
+        Foundation::HWND,
+        UI::WindowsAndMessaging::{SetWindowDisplayAffinity, WDA_EXCLUDEFROMCAPTURE, WDA_NONE},
+    };
+    let hwnd = window.hwnd().map_err(|e| e.to_string())?.0 as HWND;
+    let affinity = if exclude {
+        WDA_EXCLUDEFROMCAPTURE
+    } else {
+        WDA_NONE
+    };
+    let ok = unsafe { SetWindowDisplayAffinity(hwnd, affinity) };
+    if ok == 0 {
+        return Err(format!(
+            "SetWindowDisplayAffinity failed: {}",
+            std::io::Error::last_os_error()
+        ));
+    }
+    Ok(())
+}
+
+#[cfg(not(windows))]
+pub fn exclude_from_capture(_window: &WebviewWindow, _exclude: bool) -> Result<(), String> {
+    Ok(())
+}
+
 /// Raise the island within its selected stacking layer without stealing keyboard focus.
 #[cfg(windows)]
 pub fn raise(window: &WebviewWindow, topmost: bool) -> Result<(), String> {

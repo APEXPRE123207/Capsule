@@ -89,15 +89,56 @@ fn capture_frame(_app: &AppHandle, all: bool) -> Result<Frame> {
     capture_displays(all)
 }
 
+const OVERLAY_WINDOWS: &[&str] = &["main", "tray-menu", "agent-voice-input", "cli-glow"];
+
+fn hide_overlays(app: &AppHandle) -> bool {
+    let mut hid_any = false;
+    for label in OVERLAY_WINDOWS {
+        if let Some(window) = app.get_webview_window(label) {
+            let visible = window.is_visible().unwrap_or(false);
+            if visible {
+                if let Err(error) = window.hide() {
+                    eprintln!("[Capture] hide {label}: {error}");
+                } else {
+                    hid_any = true;
+                }
+            }
+        }
+    }
+    hid_any
+}
+
+fn restore_main_after_primary(app: &AppHandle) {
+    let state = app.state::<Desktop>();
+    let should_show = {
+        let s = state.inner.lock().unwrap();
+        !s.capture_active && !(s.manually_hidden || s.auto_hidden)
+    };
+    if should_show {
+        if let Some(window) = app.get_webview_window("main") {
+            let _ = window.show();
+            let _ = windows::raise_main(app);
+        }
+    }
+}
+
 pub async fn primary(app: &AppHandle) -> Result<Value> {
     check_supported()?;
     static BUSY: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
     if BUSY.swap(true, std::sync::atomic::Ordering::AcqRel) {
         return Ok(Value::Null);
     }
-    let app = app.clone();
+    let main_was_visible = app
+        .get_webview_window("main")
+        .and_then(|window| window.is_visible().ok())
+        .unwrap_or(false);
+    let hid_any = hide_overlays(app);
+    let capture_app = app.clone();
     let result = tauri::async_runtime::spawn_blocking(move || {
-        let frame = capture_frame(&app, false)?;
+        if hid_any {
+            std::thread::sleep(std::time::Duration::from_millis(80));
+        }
+        let frame = capture_frame(&capture_app, false)?;
         Ok(json!(format!(
             "data:image/png;base64,{}",
             STANDARD.encode(frame.png()?)
@@ -106,6 +147,9 @@ pub async fn primary(app: &AppHandle) -> Result<Value> {
     .await
     .map_err(|e| e.to_string())
     .and_then(|value| value);
+    if main_was_visible {
+        restore_main_after_primary(app);
+    }
     BUSY.store(false, std::sync::atomic::Ordering::Release);
     result
 }
@@ -131,8 +175,7 @@ pub async fn start(app: &AppHandle) -> Result<()> {
 }
 
 async fn capture_hidden_desktop(app: &AppHandle) -> Result<()> {
-    let main = windows::main_window(app)?;
-    main.hide().map_err(|e| e.to_string())?;
+    let _ = hide_overlays(app);
 
     let capture_app = app.clone();
     let frame = tauri::async_runtime::spawn_blocking(move || {
