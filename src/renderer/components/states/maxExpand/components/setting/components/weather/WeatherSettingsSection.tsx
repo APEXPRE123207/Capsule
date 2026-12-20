@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file WeatherSettingsSection.tsx
- * @description 设置页面 - 天气设置区块
- * @author 鸡哥
+       
  */
 
 import { useState } from 'react';
@@ -65,11 +46,6 @@ interface WeatherSettingsSectionProps {
   setWeatherSettingsPage: (page: WeatherSettingsPageKey) => void;
 }
 
-/**
- * 渲染天气设置区块
- * @param props - 天气设置区域所需参数
- * @returns 天气设置区域
- */
 export function WeatherSettingsSection(props: WeatherSettingsSectionProps): ReactElement {
   const { t } = useTranslation();
   const [pageNavigationExpanded, setPageNavigationExpanded] = useState(false);
@@ -113,7 +89,7 @@ export function WeatherSettingsSection(props: WeatherSettingsSectionProps): Reac
   return (
     <div className="max-expand-settings-section">
       <div className="max-expand-settings-title settings-app-title-line">
-        <span>{t('settings.labels.weather', { defaultValue: '天气配置' })}</span>
+        <span>{t('settings.labels.weather', { defaultValue: 'Weather' })}</span>
         <span className="settings-app-title-sub">- {currentWeatherSettingsPageLabel}</span>
         <SettingsPageNavigationToggle
           expanded={pageNavigationExpanded}
@@ -129,8 +105,8 @@ export function WeatherSettingsSection(props: WeatherSettingsSectionProps): Reac
 
               <div className="settings-card">
                 <div className="settings-card-header">
-                  <div className="settings-card-title">{t('settings.weather.locationPriority.title', { defaultValue: '定位来源优先级' })}</div>
-                  <div className="settings-card-subtitle">{t('settings.weather.locationPriority.hint', { defaultValue: '选择天气定位优先使用 IP 自动定位或自定义位置' })}</div>
+                  <div className="settings-card-title">{t('settings.weather.locationPriority.title', { defaultValue: 'Location Priority' })}</div>
+                  <div className="settings-card-subtitle">{t('settings.weather.locationPriority.hint', { defaultValue: 'Prefer IP-based auto location or custom location' })}</div>
                 </div>
                 <div className="settings-lyrics-source-options">
                   {weatherLocationPriorityOptions.map((opt) => (
@@ -143,8 +119,8 @@ export function WeatherSettingsSection(props: WeatherSettingsSectionProps): Reac
                           setWeatherLocationConfigMessage({
                             type: 'error',
                             text: t('settings.weather.messages.switchPriorityFailed', {
-                              defaultValue: '切换优先级失败：{{error}}',
-                              error: error instanceof Error ? error.message : t('settings.common.unknownError', { defaultValue: '未知错误' }),
+                              defaultValue: 'Failed to switch priority: {{error}}',
+                              error: error instanceof Error ? error.message : t('settings.common.unknownError', { defaultValue: 'Unknown error' }),
                             }),
                           });
                         });
@@ -158,16 +134,16 @@ export function WeatherSettingsSection(props: WeatherSettingsSectionProps): Reac
 
               <div className="settings-card">
                 <div className="settings-card-header">
-                  <div className="settings-card-title">{t('settings.weather.customCityTitle', { defaultValue: '自定义城市' })}</div>
-                  <div className="settings-card-subtitle">{t('settings.weather.customCityHint', { defaultValue: '仅在“自定义位置优先”生效，可先测试再保存；支持中文 / 拼音 / 英文。' })}</div>
+                  <div className="settings-card-title">{t('settings.weather.customCityTitle', { defaultValue: 'Custom City' })}</div>
+                  <div className="settings-card-subtitle">{t('settings.weather.customCityHint', { defaultValue: 'Only used when \'Custom Location First\' is active. Test before saving; Chinese / Pinyin / English are supported.' })}</div>
                 </div>
                 <div className="settings-hotkey-row">
                   <label className="settings-field" style={{ flex: 1 }}>
-                    <span className="settings-field-label">{t('settings.weather.cityName', { defaultValue: '城市名称' })}</span>
+                    <span className="settings-field-label">{t('settings.weather.cityName', { defaultValue: 'City Name' })}</span>
                     <input
                       className="settings-field-input"
                       type="text"
-                      placeholder={t('settings.weather.cityPlaceholder', { defaultValue: '例如：杭州 / Tokyo / New York' })}
+                      placeholder={t('settings.weather.cityPlaceholder', { defaultValue: 'e.g. Hangzhou / Tokyo / New York' })}
                       value={weatherCustomCityInput}
                       onChange={(e) => {
                         setWeatherCustomCityInput(e.target.value);
@@ -185,8 +161,8 @@ export function WeatherSettingsSection(props: WeatherSettingsSectionProps): Reac
                         setWeatherCustomLocationTestMessage({
                           type: 'error',
                           text: t('settings.weather.messages.testFailed', {
-                            defaultValue: '测试失败：{{error}}',
-                            error: error instanceof Error ? error.message : t('settings.common.unknownError', { defaultValue: '未知错误' }),
+                            defaultValue: 'Test failed: {{error}}',
+                            error: error instanceof Error ? error.message : t('settings.common.unknownError', { defaultValue: 'Unknown error' }),
                           }),
                         });
                       });
@@ -194,8 +170,8 @@ export function WeatherSettingsSection(props: WeatherSettingsSectionProps): Reac
                     disabled={weatherCustomLocationTesting}
                   >
                     {weatherCustomLocationTesting
-                      ? t('settings.weather.testing', { defaultValue: '测试中...' })
-                      : t('settings.weather.testCustomLocation', { defaultValue: '测试自定义位置（双接口）' })}
+                      ? t('settings.weather.testing', { defaultValue: 'Testing...' })
+                      : t('settings.weather.testCustomLocation', { defaultValue: 'Test Custom Location (Multiple APIs)' })}
                   </button>
                   <button
                     className="settings-hotkey-btn"
@@ -205,14 +181,14 @@ export function WeatherSettingsSection(props: WeatherSettingsSectionProps): Reac
                         setWeatherLocationConfigMessage({
                           type: 'error',
                           text: t('settings.common.saveFailed', {
-                            defaultValue: '保存失败：{{error}}',
-                            error: error instanceof Error ? error.message : t('settings.common.unknownError', { defaultValue: '未知错误' }),
+                            defaultValue: 'Save failed: {{error}}',
+                            error: error instanceof Error ? error.message : t('settings.common.unknownError', { defaultValue: 'Unknown error' }),
                           }),
                         });
                       });
                     }}
                   >
-                    {t('settings.weather.saveLocation', { defaultValue: '保存定位配置' })}
+                    {t('settings.weather.saveLocation', { defaultValue: 'Save Location Settings' })}
                   </button>
                 </div>
                 {weatherLocationConfigMessage && (
@@ -234,8 +210,8 @@ export function WeatherSettingsSection(props: WeatherSettingsSectionProps): Reac
             <div className="settings-cards">
               <div className="settings-card">
                 <div className="settings-card-header">
-                  <div className="settings-card-title">{t('settings.weather.providerPriority.title', { defaultValue: '天气接口优先级' })}</div>
-                  <div className="settings-card-subtitle">{t('settings.weather.providerPriority.hint', { defaultValue: '可选择优先使用 Open-Meteo 或 UAPI，失败时自动切换到另一源' })}</div>
+                  <div className="settings-card-title">{t('settings.weather.providerPriority.title', { defaultValue: 'Weather Provider Priority' })}</div>
+                  <div className="settings-card-subtitle">{t('settings.weather.providerPriority.hint', { defaultValue: 'Prefer Open-Meteo, UAPI, or QWeather, then auto-fallback' })}</div>
                 </div>
                 <div className="settings-lyrics-source-options">
                   {weatherProviderOptions.map((opt) => (
@@ -243,20 +219,20 @@ export function WeatherSettingsSection(props: WeatherSettingsSectionProps): Reac
                       const isQweatherPro = opt.value === 'qweather-pro';
                       const disabled = isQweatherPro && !isProUser;
                       return (
-                    <button
-                      key={opt.value}
-                      className={`settings-lyrics-source-btn ${weatherPrimaryProvider === opt.value ? 'active' : ''}`}
-                      type="button"
-                      disabled={disabled}
-                      title={disabled ? t('settings.weather.proOnlyHint', { defaultValue: '当前账户不可用' }) : undefined}
-                      onClick={() => {
-                        if (disabled) return;
-                        setWeatherPrimaryProvider(opt.value);
-                        saveWeatherProviderConfig({ primaryProvider: opt.value });
-                      }}
-                    >
-                      {t(providerPriorityKeyMap[opt.value], { defaultValue: opt.label })}
-                    </button>
+                        <button
+                          key={opt.value}
+                          className={`settings-lyrics-source-btn ${weatherPrimaryProvider === opt.value ? 'active' : ''}`}
+                          type="button"
+                          disabled={disabled}
+                          title={disabled ? t('settings.weather.proOnlyHint', { defaultValue: 'Unavailable for current account' }) : undefined}
+                          onClick={() => {
+                            if (disabled) return;
+                            setWeatherPrimaryProvider(opt.value);
+                            saveWeatherProviderConfig({ primaryProvider: opt.value });
+                          }}
+                        >
+                          {t(providerPriorityKeyMap[opt.value], { defaultValue: opt.label })}
+                        </button>
                       );
                     })()
                   ))}
@@ -265,13 +241,13 @@ export function WeatherSettingsSection(props: WeatherSettingsSectionProps): Reac
 
               <div className="settings-card">
                 <div className="settings-card-header">
-                  <div className="settings-card-title">{t('settings.weather.alert.title', { defaultValue: '启动天气预警提醒' })}</div>
-                  <div className="settings-card-subtitle">{t('settings.weather.alert.hint', { defaultValue: '应用启动自动检查更新前，先请求和风天气预警并提示；确认关闭后再继续检查更新。' })}</div>
+                  <div className="settings-card-title">{t('settings.weather.alert.title', { defaultValue: 'Startup Weather Alert Prompt' })}</div>
+                  <div className="settings-card-subtitle">{t('settings.weather.alert.hint', { defaultValue: 'Before startup auto update check, request QWeather alerts first. Update check continues after you confirm close.' })}</div>
                 </div>
                 <div className="settings-card-inline-row">
                   <label
                     className="settings-card-check"
-                    title={!isProUser ? t('settings.weather.proOnlyHint', { defaultValue: '当前账户不可用' }) : undefined}
+                    title={!isProUser ? t('settings.weather.proOnlyHint', { defaultValue: 'Unavailable for current account' }) : undefined}
                   >
                     <input
                       type="checkbox"
@@ -282,7 +258,7 @@ export function WeatherSettingsSection(props: WeatherSettingsSectionProps): Reac
                         setWeatherAlertEnabled(e.target.checked);
                       }}
                     />
-                    {t('settings.weather.alert.enabled', { defaultValue: '开启预警提醒' })}
+                    {t('settings.weather.alert.enabled', { defaultValue: 'Enable alert prompt' })}
                   </label>
                 </div>
               </div>

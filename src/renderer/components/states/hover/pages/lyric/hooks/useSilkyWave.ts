@@ -1,11 +1,11 @@
 /*
  * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
+  
  *
- * Copyright (C) 2026 JNTMTMTM
+      
  * Copyright (C) 2026 pyisland.com
  *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+   [](https://github.com/  APEX)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,20 +20,12 @@
 
 /**
  * @file useSilkyWave.ts
- * @description SilkyWave 动画逻辑 Hook
- * @author 鸡哥
+       
  */
 
 import { useRef, useEffect, useCallback, type RefObject } from 'react';
 import { WAVE_LAYERS } from '../config/silkyWaveConfig';
 
-/**
- * SilkyWave 动画 Hook
- * @description 管理 Canvas 多层正弦波动画的 requestAnimationFrame 循环
- * @param color - 主题色 RGB
- * @param playing - 是否正在播放
- * @returns canvasRef - 绑定到 canvas 元素的 ref
- */
 export function useSilkyWave(
   color: [number, number, number],
   playing: boolean,
@@ -55,7 +47,6 @@ export function useSilkyWave(
     const w = rect.width;
     const h = rect.height;
 
-    // canvas 尺寸只能存整数；直接比较小数会导致每帧重建绘图缓冲区。
     const pixelWidth = Math.max(1, Math.round(w * dpr));
     const pixelHeight = Math.max(1, Math.round(h * dpr));
     if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
@@ -85,12 +76,12 @@ export function useSilkyWave(
         const y =
           h -
           amp *
-            (Math.sin(x * layer.frequency + t * layer.speed + layer.phase) *
-              0.6 +
-              Math.sin(
-                x * layer.frequency * 1.8 + t * layer.speed * 0.7 + layer.phase * 0.5,
-              ) *
-                0.4) -
+          (Math.sin(x * layer.frequency + t * layer.speed + layer.phase) *
+            0.6 +
+            Math.sin(
+              x * layer.frequency * 1.8 + t * layer.speed * 0.7 + layer.phase * 0.5,
+            ) *
+            0.4) -
           amp * 0.5;
         if (x === 0) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
@@ -104,7 +95,6 @@ export function useSilkyWave(
       ctx.fill();
     }
 
-    // 振幅已衰减到接近 0 且非播放状态时停止循环，节省 CPU
     if (!playing && ampRef.current < 0.001) {
       ampRef.current = 0;
       ctx.clearRect(0, 0, w, h);

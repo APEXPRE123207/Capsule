@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file trayMenuComponents.test.tsx
  * @description 托盘菜单根组件、骨架屏、用户卡片、音乐卡片（含进度条接入）与菜单项的渲染分支、打开流程、高度上报与交互测试。
- * @author 鸡哥
+       
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -124,12 +106,12 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-/** 等待打开事件中的异步语言切换完成。 */
+
 async function settle(): Promise<void> {
   await new Promise((resolve) => { setTimeout(resolve, 0); });
 }
 
-/** 依次执行当前排队的动画帧（含回调中新排的帧）。 */
+
 function flushFrames(): void {
   while (frames.size > 0) {
     const [id, callback] = [...frames.entries()][0];

@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file useToolsTab.ts
- * @description Expanded 系统工具 Tab 的快捷启动加载、持久化、拖拽添加与名称编辑状态。
- * @author 鸡哥
+       
  */
 
 import React, { useEffect, useState, useCallback, useRef } from 'react';
@@ -30,10 +11,6 @@ import { APPS_STORE_KEY, DROP_FEEDBACK_MS, MAX_APPS } from '../config/toolsConfi
 import { getAppNameFromPath, isLaunchablePath } from '../utils/toolsUtils';
 import type { AppShortcut, UseToolsTabReturn } from '../types/toolsTypes';
 
-/**
- * 管理快捷启动列表与拖拽交互。
- * @returns 列表状态与交互回调
- */
 export function useToolsTab(): UseToolsTabReturn {
   const { t } = useTranslation();
   const [apps, setApps] = useState<AppShortcut[]>([]);
@@ -46,7 +23,6 @@ export function useToolsTab(): UseToolsTabReturn {
   const editRef = useRef<HTMLInputElement>(null);
   const dragCountRef = useRef(0);
 
-  /** 加载应用快捷方式 */
   useEffect(() => {
     let cancelled = false;
     window.api.storeRead(APPS_STORE_KEY).then((data) => {
@@ -57,13 +33,11 @@ export function useToolsTab(): UseToolsTabReturn {
     return () => { cancelled = true; };
   }, []);
 
-  /** 持久化 */
   useEffect(() => {
     if (!appsLoaded) return;
-    window.api.storeWrite(APPS_STORE_KEY, apps).catch(() => {});
+    window.api.storeWrite(APPS_STORE_KEY, apps).catch(() => { });
   }, [apps, appsLoaded]);
 
-  /** 全局阻止默认拖拽行为（Electron 透明窗口必需） */
   useEffect(() => {
     const preventDragDefault = (e: DragEvent): void => {
       e.preventDefault();
@@ -76,7 +50,6 @@ export function useToolsTab(): UseToolsTabReturn {
     };
   }, []);
 
-  /** 聚焦编辑输入框 */
   useEffect(() => {
     if (editingId !== null && editRef.current) {
       editRef.current.focus();
@@ -84,7 +57,6 @@ export function useToolsTab(): UseToolsTabReturn {
     }
   }, [editingId]);
 
-  /** 拖拽添加应用 */
   const handleDrop = useCallback(async (e: React.DragEvent) => {
     e.preventDefault();
     e.stopPropagation();
@@ -140,19 +112,16 @@ export function useToolsTab(): UseToolsTabReturn {
     }
   }, []);
 
-  /** 删除 */
   const removeApp = useCallback((id: number) => {
     setApps(prev => prev.filter(a => a.id !== id));
     if (editingId === id) setEditingId(null);
   }, [editingId]);
 
-  /** 开始编辑名称 */
   const startEdit = useCallback((app: AppShortcut) => {
     setEditingId(app.id);
     setEditName(app.name);
   }, []);
 
-  /** 确认编辑 */
   const confirmEdit = useCallback(() => {
     if (editingId === null) return;
     const trimmed = editName.trim();
@@ -162,9 +131,8 @@ export function useToolsTab(): UseToolsTabReturn {
     setEditingId(null);
   }, [editingId, editName]);
 
-  /** 打开应用 */
   const openApp = useCallback((path: string) => {
-    window.api.openFile(path).catch(() => {});
+    window.api.openFile(path).catch(() => { });
   }, []);
 
   return {

@@ -1,35 +1,7 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
 
-/**
- * @file waveGlFixture.ts
- * @description WebGL 音浪测试的原生资源句柄及上下文叶接口模拟。
- * @author 鸡哥
- */
 
 import { vi } from 'vitest';
 
-/**
- * 模拟 WebGL 原生分配、编译和上传接口，真实音浪工具仍自行执行。
- * @returns 可配置叶接口、句柄与实际 canvas 参数。
- */
 export default function createWaveGlFixture() {
   const vertex = {} as WebGLShader;
   const fragment = {} as WebGLShader;

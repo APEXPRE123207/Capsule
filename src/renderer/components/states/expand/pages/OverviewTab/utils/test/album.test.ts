@@ -1,27 +1,5 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
-/**
- * @file album.test.ts
- * @description 总览相册真实数据过滤、名称回退、数值边界、配置和视频类型解析测试。
- * @author 鸡哥
- */
+
+
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { getOverviewVideoMimeByExt, normalizeOverviewAlbumCardConfig, normalizeOverviewAlbumItems } from '../album';
 afterEach(() => vi.useRealTimers());

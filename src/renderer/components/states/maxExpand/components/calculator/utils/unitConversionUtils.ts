@@ -1,28 +1,4 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
 
-/**
- * @file unitConversionUtils.ts
- * @description 长度、面积、体积、质量、温度、时间和速度换算。
- * @author 鸡哥
- */
 
 export type UnitCategory = 'length' | 'area' | 'volume' | 'mass' | 'temperature' | 'time' | 'speed';
 export interface UnitDefinition { id: string; symbol: string; category: UnitCategory; factor: number; offset?: number }
@@ -38,12 +14,6 @@ export const CONVERSION_UNITS: UnitDefinition[] = [
   ...[['ms', 'm/s', 1], ['kmh', 'km/h', 1 / 3.6], ['mph', 'mph', .44704], ['kn', 'kn', 1852 / 3600]].map(([id, symbol, factor]) => ({ id, symbol, factor, category: 'speed' })),
 ] as UnitDefinition[];
 
-/** 在同类单位之间换算，温度以开尔文为基准。
- * @param value - 原单位中的有限数值
- * @param fromId - 源单位标识
- * @param toId - 目标单位标识
- * @returns 换算结果
- */
 export function convertUnit(value: number, fromId: string, toId: string): number {
   const from = CONVERSION_UNITS.find((unit) => unit.id === fromId);
   const to = CONVERSION_UNITS.find((unit) => unit.id === toId);

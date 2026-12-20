@@ -1,11 +1,11 @@
 /*
  * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
+  
  *
- * Copyright (C) 2026 JNTMTMTM
+      
  * Copyright (C) 2026 pyisland.com
  *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+   [](https://github.com/  APEX)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,27 +20,19 @@
 
 /**
  * @file MusicBgWavePreview.tsx
- * @description 音乐背景波浪效果预览组件（Canvas 2D 实现）
- * @author 鸡哥
+       
  */
 
 import type { ReactElement } from 'react';
 import { useEffect, useRef, useCallback } from 'react';
 
-/** 组件属性 */
 interface MusicBgWavePreviewProps {
-  /** 强调色 RGB，范围 0-255 */
+
   color: [number, number, number];
-  /** 是否播放动画 */
+
   playing: boolean;
 }
 
-/**
- * 音乐背景波浪效果预览
- * @description 使用 Canvas 2D 绘制音频波浪效果，用于设置页面预览
- * @param props - 组件属性
- * @returns Canvas 元素
- */
 export function MusicBgWavePreview({ color, playing }: MusicBgWavePreviewProps): ReactElement {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const rafRef = useRef<number>(0);
@@ -71,7 +63,6 @@ export function MusicBgWavePreview({ color, playing }: MusicBgWavePreviewProps):
 
     const [r, g, b] = color;
 
-    // 绘制多层线条波浪
     const lines = [
       { amp: 5, freq: 0.012, speed: 0.6, width: 2.0, opacity: 0.7 },
       { amp: 4, freq: 0.018, speed: -0.8, width: 1.5, opacity: 0.5 },

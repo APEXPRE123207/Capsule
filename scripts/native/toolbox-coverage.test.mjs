@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file toolbox-coverage.test.mjs
  * @description 验证覆盖率门槛不会被四舍五入、未加载模块或未支持的原生指标误判通过。
- * @author 鸡哥
+       
  */
 import assert from 'node:assert/strict';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, unlinkSync, writeFileSync } from 'node:fs';
@@ -37,8 +19,8 @@ test('99 percent gate uses counts rather than a rounded display percentage', () 
 });
 
 test('an unreported executable module fails even when reported modules are all covered', (t) => {
-  t.mock.method(console, 'log', () => {});
-  t.mock.method(console, 'error', () => {});
+  t.mock.method(console, 'log', () => { });
+  t.mock.method(console, 'error', () => { });
   const directory = mkdtempSync(join(tmpdir(), 'eisland-toolbox-gate-test-'));
   t.after(() => rmSync(directory, { recursive: true, force: true }));
   const inventory = productionInventory();
@@ -56,8 +38,8 @@ test('an unreported executable module fails even when reported modules are all c
 });
 
 test('an empty coverage report cannot satisfy a global threshold', (t) => {
-  t.mock.method(console, 'log', () => {});
-  t.mock.method(console, 'error', () => {});
+  t.mock.method(console, 'log', () => { });
+  t.mock.method(console, 'error', () => { });
   const directory = mkdtempSync(join(tmpdir(), 'eisland-toolbox-empty-report-test-'));
   t.after(() => rmSync(directory, { recursive: true, force: true }));
   ['coverage-summary.json', 'coverage-final.json'].forEach((file) => writeFileSync(join(directory, file), '{}'));
@@ -105,7 +87,7 @@ test('native refactor scope includes business modules and shared dependencies ra
 });
 
 test('an empty expanded-scope report still fails all gates and missing executable modules', (t) => {
-  t.mock.method(console, 'log', () => {}); t.mock.method(console, 'error', () => {});
+  t.mock.method(console, 'log', () => { }); t.mock.method(console, 'error', () => { });
   const directory = mkdtempSync(join(tmpdir(), 'eisland-refactor-empty-report-test-'));
   t.after(() => rmSync(directory, { recursive: true, force: true }));
   ['coverage-summary.json', 'coverage-final.json'].forEach((file) => writeFileSync(join(directory, file), '{}'));

@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file PerformanceSettingsPage.tsx
- * @description 设置页面 - 性能设置页。
- * @author 鸡哥
+       
  */
 
 import { useEffect, useState } from 'react';
@@ -39,9 +20,6 @@ import { preloadMaxExpandContentEager } from '../../../../../maxExpandContentEag
 
 const DISABLE_FRAME_RATE_LIMIT_STORE_KEY = 'disable-frame-rate-limit';
 
-/**
- * 渲染性能设置页面。
- */
 export function PerformanceSettingsPage(): ReactElement {
   const { t } = useTranslation();
   const setNotification = useIslandStore((s) => s.setNotification);
@@ -55,7 +33,7 @@ export function PerformanceSettingsPage(): ReactElement {
       const enabled = normalizeMaxExpandPerformanceModeEnabled(value);
       cacheMaxExpandPerformanceModeEnabled(enabled);
       setPerformanceModeEnabled(enabled);
-    }).catch(() => {});
+    }).catch(() => { });
     const unsubscribe = window.api.onSettingsChanged((channel: string, value: unknown) => {
       if (cancelled) return;
       if (channel === `store:${MAXEXPAND_PERFORMANCE_MODE_STORE_KEY}`) {
@@ -75,7 +53,7 @@ export function PerformanceSettingsPage(): ReactElement {
     window.api.storeRead(DISABLE_FRAME_RATE_LIMIT_STORE_KEY).then((value) => {
       if (cancelled) return;
       setDisableFrameRateLimit(value === true);
-    }).catch(() => {});
+    }).catch(() => { });
     return () => { cancelled = true; };
   }, []);
 
@@ -83,24 +61,24 @@ export function PerformanceSettingsPage(): ReactElement {
     setPerformanceModeEnabled(enabled);
     cacheMaxExpandPerformanceModeEnabled(enabled);
     if (!enabled) preloadMaxExpandContentEager();
-    window.api.storeWrite(MAXEXPAND_PERFORMANCE_MODE_STORE_KEY, enabled).catch(() => {});
-    window.api.settingsPreview(`store:${MAXEXPAND_PERFORMANCE_MODE_STORE_KEY}`, enabled).catch(() => {});
+    window.api.storeWrite(MAXEXPAND_PERFORMANCE_MODE_STORE_KEY, enabled).catch(() => { });
+    window.api.settingsPreview(`store:${MAXEXPAND_PERFORMANCE_MODE_STORE_KEY}`, enabled).catch(() => { });
     window.dispatchEvent(new CustomEvent('maxexpand-performance-mode-changed', { detail: enabled }));
   };
 
   const handleDisableFrameRateLimitChange = (enabled: boolean): void => {
     setDisableFrameRateLimit(enabled);
-    window.api.storeWrite(DISABLE_FRAME_RATE_LIMIT_STORE_KEY, enabled).catch(() => {});
+    window.api.storeWrite(DISABLE_FRAME_RATE_LIMIT_STORE_KEY, enabled).catch(() => { });
 
     const restartRequiredNotification = {
-      title: t('settings.app.notifications.configChanged.title', { defaultValue: '配置变更' }),
-      body: t('settings.app.performance.frameRateLimitRestartHint', { defaultValue: '帧率限制设置已变更，重启后生效。' }),
+      title: t('settings.app.notifications.configChanged.title', { defaultValue: 'Configuration Changed' }),
+      body: t('settings.app.performance.frameRateLimitRestartHint', { defaultValue: 'Frame rate limit setting has changed. Restart to apply.' }),
       icon: SvgIcon.SETTING,
       type: 'restart-required',
     } as const;
 
     setNotification(restartRequiredNotification);
-    window.api.settingsPreview('notification:show', restartRequiredNotification).catch(() => {});
+    window.api.settingsPreview('notification:show', restartRequiredNotification).catch(() => { });
   };
 
   return (
@@ -108,8 +86,8 @@ export function PerformanceSettingsPage(): ReactElement {
       <div className="settings-cards">
         <div className="settings-card">
           <div className="settings-card-header">
-            <div className="settings-card-title">{t('settings.app.performance.modeTitle', { defaultValue: '启用性能模式' })}</div>
-            <div className="settings-card-subtitle">{t('settings.app.performance.modeHint', { defaultValue: '启用后 MaxExpand 首次进入将延迟加载各页面，降低首次切换卡顿；关闭后使用旧版一次性加载方式。' })}</div>
+            <div className="settings-card-title">{t('settings.app.performance.modeTitle', { defaultValue: 'Enable Performance Mode' })}</div>
+            <div className="settings-card-subtitle">{t('settings.app.performance.modeHint', { defaultValue: 'When enabled, MaxExpand lazily loads pages on first entry to reduce initial switching lag. When disabled, it uses the previous eager loading behavior.' })}</div>
           </div>
           <div className="settings-card-inline-row">
             <label className="settings-card-check">
@@ -118,15 +96,15 @@ export function PerformanceSettingsPage(): ReactElement {
                 checked={performanceModeEnabled}
                 onChange={(event) => handlePerformanceModeChange(event.target.checked)}
               />
-              <span>{t('settings.app.performance.modeToggle', { defaultValue: '启用性能模式' })}</span>
+              <span>{t('settings.app.performance.modeToggle', { defaultValue: 'Enable performance mode' })}</span>
             </label>
           </div>
         </div>
 
         <div className="settings-card">
           <div className="settings-card-header">
-            <div className="settings-card-title">{t('settings.app.performance.frameRateLimitTitle', { defaultValue: '解除帧率限制' })}</div>
-            <div className="settings-card-subtitle">{t('settings.app.performance.frameRateLimitHint', { defaultValue: '启用后将解除 Chromium 帧率上限，适用于高刷新率显示器。更改后需重启应用生效。' })}</div>
+            <div className="settings-card-title">{t('settings.app.performance.frameRateLimitTitle', { defaultValue: 'Disable Frame Rate Limit' })}</div>
+            <div className="settings-card-subtitle">{t('settings.app.performance.frameRateLimitHint', { defaultValue: 'When enabled, removes the Chromium frame rate cap. Suitable for high refresh rate displays. Requires app restart to take effect.' })}</div>
           </div>
           <div className="settings-card-inline-row">
             <label className="settings-card-check">
@@ -135,7 +113,7 @@ export function PerformanceSettingsPage(): ReactElement {
                 checked={disableFrameRateLimit}
                 onChange={(event) => handleDisableFrameRateLimitChange(event.target.checked)}
               />
-              <span>{t('settings.app.performance.frameRateLimitToggle', { defaultValue: '解除帧率限制' })}</span>
+              <span>{t('settings.app.performance.frameRateLimitToggle', { defaultValue: 'Disable frame rate limit' })}</span>
             </label>
           </div>
         </div>

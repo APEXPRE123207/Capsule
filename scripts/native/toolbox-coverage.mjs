@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file toolbox-coverage.mjs
  * @description 执行完整工具箱 JS 覆盖率并审计生产文件分母，独立保存总体、逐文件和未覆盖位置。
- * @author 鸡哥
+       
  */
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -96,9 +78,11 @@ export function auditCoverage(input, output, testExitCode = null, scope = 'toolb
   const perFile = inventory.map((file) => {
     const row = summaries.get(file.path);
     if (!row && file.executable) missing.push(file.path);
-    if (row) {metrics.forEach((metric) => {
-      ['total', 'covered', 'skipped'].forEach((key) => { totals[metric][key] += row[metric][key] || 0; });
-    });}
+    if (row) {
+      metrics.forEach((metric) => {
+        ['total', 'covered', 'skipped'].forEach((key) => { totals[metric][key] += row[metric][key] || 0; });
+      });
+    }
     return { ...file, reported: Boolean(row), metrics: row || null, belowThreshold: row ? metrics.filter((metric) => !reachesThreshold(row[metric])) : [] };
   });
   metrics.forEach((metric) => { totals[metric].pct = totals[metric].total ? totals[metric].covered * 100 / totals[metric].total : null; });
@@ -113,9 +97,9 @@ export function auditCoverage(input, output, testExitCode = null, scope = 'toolb
   });
   const audit = { scope, input, testExitCode, threshold, belowThreshold, perFile, sourcePatterns: javascriptScopePatterns(scope), generatedAt: new Date().toISOString(), language: 'javascript', productionFileCount: inventory.length, runtimeFileCount: inventory.filter((file) => file.executable).length, missingRuntimeFiles: missing, global: totals, coveragePassed: missing.length === 0 && belowThreshold.length === 0 };
   mkdirSync(output, { recursive: true });
-  writeFileSync(resolve(output, 'scope-audit.json'), `${JSON.stringify(audit, null, 2)  }\n`);
-  writeFileSync(resolve(output, 'uncovered.json'), `${JSON.stringify(uncovered, null, 2)  }\n`);
-  metrics.forEach((metric) => console.log(`${scope} JS ${  metric  }: ${  totals[metric].covered  }/${  totals[metric].total  } = ${  totals[metric].pct?.toFixed(4) || 'no executable items'  }%`));
+  writeFileSync(resolve(output, 'scope-audit.json'), `${JSON.stringify(audit, null, 2)}\n`);
+  writeFileSync(resolve(output, 'uncovered.json'), `${JSON.stringify(uncovered, null, 2)}\n`);
+  metrics.forEach((metric) => console.log(`${scope} JS ${metric}: ${totals[metric].covered}/${totals[metric].total} = ${totals[metric].pct?.toFixed(4) || 'no executable items'}%`));
   if (missing.length) console.error('Missing executable modules in coverage report:', missing);
   if (belowThreshold.length) console.error(`${scope} JS below 99%:`, belowThreshold.join(', '));
   return audit;
@@ -134,7 +118,7 @@ export function main(argv) {
     if (argv[index] === '--scope') { const value = argv[++index]; if (!value || value.startsWith('--')) throw new Error('--scope requires toolbox or refactor'); scope = value; javascriptScopePatterns(scope); }
     else if (argv[index] === '--report-only' || argv[index] === '--output') {
       const option = argv[index]; const value = argv[++index];
-      if (!value || value.startsWith('--')) throw new Error(`${option  } requires a directory`);
+      if (!value || value.startsWith('--')) throw new Error(`${option} requires a directory`);
       if (option === '--report-only') input = value;
       else output = value;
     } else additional.push(argv[index]);

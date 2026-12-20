@@ -1,11 +1,11 @@
 /*
  * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
+  
  *
- * Copyright (C) 2026 JNTMTMTM
+      
  * Copyright (C) 2026 pyisland.com
  *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+   [](https://github.com/  APEX)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,8 +20,7 @@
 
 /**
  * @file TrayMusicSeekBar.tsx
- * @description 托盘音乐卡片进度条：显示当前进度与总时长，拖动时只预览，松手或键盘调整完成后才跳转
- * @author 鸡哥
+       
  */
 
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -30,27 +29,17 @@ import { estimatePlaybackPosition, formatPlaybackTime } from '../utils/trayPlayb
 import type { ChangeEvent, CSSProperties, ReactElement } from 'react';
 import type { TrayNowPlaying } from '../types';
 
-/** 播放中刷新进度的间隔，进度条连续移动，四分之一秒已足够平滑 */
 const TICK_INTERVAL_MS = 250;
 
 interface TrayMusicSeekBarProps {
-  /** 当前播放信息，仅在播放源提供有效时间线（总时长大于 0）时渲染进度条 */
+
   nowPlaying: TrayNowPlaying;
-  /** 菜单是否正在显示；菜单窗口关闭了后台节流，收起后须停止计时 */
+
   active: boolean;
-  /** 跳转到目标进度（毫秒） */
+
   onSeek: (positionMs: number) => void;
 }
 
-/**
- * 托盘音乐进度条
- * @description 组件随每次打开菜单及换歌重建，菜单显示期间推进进度，收起后停止计时
- * @param props - 组件属性
- * @param props.nowPlaying - 当前播放信息
- * @param props.active - 菜单是否正在显示
- * @param props.onSeek - 跳转到目标进度（毫秒）
- * @returns 进度条元素
- */
 export function TrayMusicSeekBar({ nowPlaying, active, onSeek }: TrayMusicSeekBarProps): ReactElement {
   const { t } = useTranslation();
   const [now, setNow] = useState(() => Date.now());
@@ -66,7 +55,6 @@ export function TrayMusicSeekBar({ nowPlaying, active, onSeek }: TrayMusicSeekBa
     return () => window.clearInterval(timer);
   }, [ticking]);
 
-  // React 的 onChange 对应拖动过程中的 input 事件；原生 change 只在松手或键盘调整完成时触发，此时才真正跳转。
   useEffect(() => {
     const slider = sliderRef.current;
     if (!slider) return undefined;
@@ -87,7 +75,6 @@ export function TrayMusicSeekBar({ nowPlaying, active, onSeek }: TrayMusicSeekBa
   const positionText = formatPlaybackTime(positionMs);
   const durationText = formatPlaybackTime(durationMs);
 
-  // step="any" 让滑块随时间连续移动；键盘方向键按浏览器默认每次调整总时长的 1%。
   return (
     <div className="tray-music-seek">
       <span className="tray-music-seek-time">{positionText}</span>

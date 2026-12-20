@@ -1,11 +1,11 @@
 /*
  * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
+  
  *
- * Copyright (C) 2026 JNTMTMTM
+      
  * Copyright (C) 2026 pyisland.com
  *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+   [](https://github.com/  APEX)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,8 +20,7 @@
 
 /**
  * @file AlbumCover.tsx
- * @description 专辑封面组件
- * @author 鸡哥
+       
  */
 
 import type { ReactElement } from 'react';
@@ -34,11 +33,6 @@ interface AlbumCoverProps {
   dominantColor: [number, number, number];
 }
 
-/**
- * @description 渲染左侧专辑封面及光晕效果。
- * @param props - 封面参数。
- * @returns 专辑封面节点。
- */
 export function AlbumCover(props: AlbumCoverProps): ReactElement {
   const { isMusicPlaying, isPlaying, coverImage, glowEnabled, dominantColor } = props;
   const [r, g, b] = dominantColor;

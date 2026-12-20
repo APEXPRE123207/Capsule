@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file useLyricsSettingsRuntime.test.ts
  * @description 歌词配置 Hook 真实初始化、原生事件校验、读取失败和卸载清理测试。
- * @author 鸡哥
+       
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { deferred, flushHookEffects, renderHook, resetHook, settleHook, unmountHook } from '../../../maxExpand/components/calendar/hooks/test/calendarHookHarness';
@@ -127,21 +109,21 @@ describe('useLyricsSettings runtime', () => {
     channel: 'other',
     value: true
   }, {
-    channel: 'music:lyrics-enabled',
-    value: 'true'
-  }, {
-    channel: 'music:lyrics-karaoke',
-    value: 1
-  }])('setting detail %j cannot change unrelated or invalid fields', async (detail) => {
-    renderHook(useLyricsSettings);
-    flushHookEffects();
-    await settleHook();
-    emit('island:setting-changed', detail);
-    expect(renderHook(useLyricsSettings)).toMatchObject({
-      lyricsEnabled: false,
-      karaokeEnabled: true
+      channel: 'music:lyrics-enabled',
+      value: 'true'
+    }, {
+      channel: 'music:lyrics-karaoke',
+      value: 1
+    }])('setting detail %j cannot change unrelated or invalid fields', async (detail) => {
+      renderHook(useLyricsSettings);
+      flushHookEffects();
+      await settleHook();
+      emit('island:setting-changed', detail);
+      expect(renderHook(useLyricsSettings)).toMatchObject({
+        lyricsEnabled: false,
+        karaokeEnabled: true
+      });
     });
-  });
   it('only boolean targeted setting and glow events update values, cleanup removes exact handlers', async () => {
     renderHook(useLyricsSettings);
     flushHookEffects();

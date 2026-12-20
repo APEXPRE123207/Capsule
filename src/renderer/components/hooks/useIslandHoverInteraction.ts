@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file useIslandHoverInteraction.ts
- * @description 灵动岛悬停与鼠标穿透交互控制 Hook。
- * @author 鸡哥
+       
  */
 
 import { useCallback, useEffect } from 'react';
@@ -30,7 +11,6 @@ import type { IslandState } from './useDynamicIslandShell';
 import { STATE_CONFIGS, isMouseInWindow } from '../config/dynamicIslandConfig';
 import { resolveHoverLeaveTarget } from './hoverLeaveTarget';
 
-/** 不自动离开悬停状态的面板状态集合 */
 const AUTH_STATES = new Set(['login', 'register', 'resetPassword', 'setPassword', 'bindOAuth', 'bindEmail', 'payment', 'questionnaire', 'musicProvidersLogin', 'fileTransfer']);
 
 interface UseIslandHoverInteractionOptions {
@@ -46,14 +26,10 @@ interface UseIslandHoverInteractionOptions {
   maxExpandLeaveIdleRef: React.MutableRefObject<boolean>;
   enterTimerRef: React.MutableRefObject<ReturnType<typeof setTimeout> | null>;
   leaveTimerRef: React.MutableRefObject<ReturnType<typeof setTimeout> | null>;
-  /** pill 模式下强制 click-to-hover */
+
   forceClickToHover?: boolean;
 }
 
-/**
- * @description 处理灵动岛进入/离开窗口时的状态切换逻辑。
- * @param options - 悬停交互控制参数。
- */
 export function useIslandHoverInteraction(options: UseIslandHoverInteractionOptions): void {
   const {
     state,
@@ -70,8 +46,6 @@ export function useIslandHoverInteraction(options: UseIslandHoverInteractionOpti
     leaveTimerRef,
     forceClickToHover = false,
   } = options;
-
-  /** pill 模式下始终 click-to-hover，读取 ref 保持运行时最新 */
 
   const clearAllTimers = useCallback(() => {
     if (enterTimerRef.current !== null) {
@@ -154,7 +128,7 @@ export function useIslandHoverInteraction(options: UseIslandHoverInteractionOpti
         }
 
         if (!isHoveringRef.current && enterTimerRef.current === null) {
-          /** pill 模式下 idle/lyrics/lyricsTranslation/agentVoiceInput 均需点击才展开 */
+
           const clickToHoverStates = state === 'idle' || state === 'lyrics' || state === 'lyricsTranslation' || (state as string) === 'agentVoiceInput';
           if (clickToHoverStates && (forceClickToHover || idleClickExpandRef.current)) {
             if (config.mousePassthrough) {

@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file userAccountApi.profile.ts
- * @description 用户资料相关接口（资料、密码、登录态、头像上传）。
- * @author 鸡哥
+       
  */
 
 import {
@@ -49,11 +30,6 @@ interface UserPasswordTotpSeedData {
   periodSeconds?: number;
 }
 
-/**
- * 获取当前登录用户资料。
- * @param token - 用户 token。
- * @returns 资料结果。
- */
 export function fetchUserProfile(token: string): Promise<UserAccountResult<UserAccountProfile>> {
   return request<UserAccountProfile>('/v1/user/profile', {
     method: 'GET',
@@ -61,12 +37,6 @@ export function fetchUserProfile(token: string): Promise<UserAccountResult<UserA
   });
 }
 
-/**
- * 修改当前登录用户资料。
- * @param token - 用户 token。
- * @param payload - 待更新字段。
- * @returns 修改结果。
- */
 export function updateUserProfile(token: string, payload: UpdateUserProfilePayload): Promise<UserAccountResult<unknown>> {
   const body: Record<string, unknown> = {};
   if (payload.avatar !== undefined) body.avatar = payload.avatar;
@@ -80,12 +50,6 @@ export function updateUserProfile(token: string, payload: UpdateUserProfilePaylo
   });
 }
 
-/**
- * 修改当前登录用户密码。
- * @param token - 用户 token。
- * @param payload - 密码更新参数。
- * @returns 修改结果。
- */
 export async function updateUserPassword(token: string, payload: UpdateUserPasswordPayload): Promise<UserAccountResult<unknown>> {
   try {
     const seedResult = await request<UserPasswordTotpSeedData>('/v1/user/profile/password/totp-seed', {
@@ -123,11 +87,6 @@ export async function updateUserPassword(token: string, payload: UpdateUserPassw
   }
 }
 
-/**
- * 用户登出。
- * @param token - 用户 token。
- * @returns 登出结果。
- */
 export function logoutUser(token: string): Promise<UserAccountResult<unknown>> {
   return request('/v1/user/logout', {
     method: 'POST',
@@ -136,13 +95,6 @@ export function logoutUser(token: string): Promise<UserAccountResult<unknown>> {
   });
 }
 
-/**
- * 注销账号。
- * @param token - 用户 token。
- * @param password - 当前密码。
- * @param emailCode - 邮箱验证码。
- * @returns 注销结果。
- */
 export function unregisterUser(token: string, password: string, emailCode: string): Promise<UserAccountResult<unknown>> {
   return request('/v1/user/account', {
     method: 'DELETE',
@@ -151,12 +103,6 @@ export function unregisterUser(token: string, password: string, emailCode: strin
   });
 }
 
-/**
- * 获取 PRO 专属更新源下载地址（COS / OSS）。
- * @param token - 用户 token。
- * @param source - 更新源标识（tencent-cos / aliyun-oss）。
- * @returns 包含 url 字段的结果。
- */
 export function fetchUpdateSourceUrl(token: string, source: string): Promise<UserAccountResult<{ url: string }>> {
   return request<{ url: string }>(`/v1/user/update-source?source=${encodeURIComponent(source)}`, {
     method: 'GET',
@@ -164,13 +110,6 @@ export function fetchUpdateSourceUrl(token: string, source: string): Promise<Use
   });
 }
 
-/**
- * 上传用户头像。
- * @param file - 头像文件。
- * @param token - 用户 token。
- * @param captcha - 滑块验证票据。
- * @returns 上传后的头像 URL。
- */
 export async function uploadUserAvatar(file: File, token: string, captcha: UserCaptchaPayload): Promise<string> {
   if (!token || token.trim().length === 0) {
     throw new Error('未登录');

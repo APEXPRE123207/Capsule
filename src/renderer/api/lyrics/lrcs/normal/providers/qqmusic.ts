@@ -1,28 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file qqmusic.ts
- * @description QQ 音乐歌词拉取 — 多策略搜索 + 评分匹配 + JSONP 歌词接口 + Base64 UTF-8 解码
- *              移植自 Lyrix fetchers/qqmusic.rs + searchers/qqmusic.rs
- * @author 鸡哥
+       
  * @docs https://github.com/cXp1r/lyricify-lyrics-provider-rs
  */
 
@@ -40,8 +20,6 @@ const QQ_HEADERS = {
   'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36',
 };
 
-/* ── JSONP / Base64 工具 ───────────────────────────────────────────── */
-
 function resolveJsonpResponse(callback: string, raw: string): string {
   const prefix = `${callback}(`;
   if (!raw.startsWith(prefix)) return '';
@@ -58,8 +36,6 @@ function base64DecodeUtf8(encoded: string): string {
     return '';
   }
 }
-
-/* ── 主搜索接口（page 1 → page 2 回退）────────────────────────────── */
 
 interface QQSong {
   id?: number;
@@ -112,8 +88,6 @@ async function searchPrimary(query: string, page: string = '1'): Promise<SearchC
   }));
 }
 
-/* ── 备用搜索接口（Lyrix search2）──────────────────────────────────── */
-
 interface QQSong2 {
   songname?: string;
   albumname?: string;
@@ -144,22 +118,16 @@ async function searchFallback(query: string): Promise<SearchCandidate[]> {
   }));
 }
 
-/* ── 统一搜索函数（主搜索 page 1→2 → 备用搜索）────────────────────── */
-
 async function searchQQMusicAll(query: string): Promise<SearchCandidate[]> {
-  // 主搜索 page 1
+
   let results = await searchPrimary(query, '1');
   if (results.length > 0) return results;
 
-  // 主搜索 page 2
   results = await searchPrimary(query, '2');
   if (results.length > 0) return results;
 
-  // 备用搜索接口
   return searchFallback(query);
 }
-
-/* ── LRC 歌词获取（POST form，与 Lyrix 对齐）───────────────────────── */
 
 async function fetchLrc(songMid: string): Promise<LyricsFetchResult | null> {
   const callback = 'MusicJsonCallback_lrc';
@@ -237,8 +205,6 @@ async function fetchLrc(songMid: string): Promise<LyricsFetchResult | null> {
   return { lyrics: lines, translation };
 }
 
-/* ── 对外入口 ──────────────────────────────────────────────────────── */
-
 export async function fetchLyricsWithTranslationFromQQMusic(
   title: string,
   artist: string,
@@ -250,7 +216,7 @@ export async function fetchLyricsWithTranslationFromQQMusic(
     searchQQMusicAll,
     5,   // minScore
     7,   // wowScore
-    '/', // splitChar (QQ Music 用 '/' 分隔艺术家)
+    '/',
   );
 
   if (!matched) {
@@ -260,7 +226,6 @@ export async function fetchLyricsWithTranslationFromQQMusic(
 
   logger.info(`${LOG_TAG} 匹配到: "${matched.title}" - "${matched.artists.join(', ')}" (id=${matched.id}, mid=${matched.mid})`);
 
-  // 优先用 mid 获取 LRC
   if (matched.mid) {
     const result = await fetchLrc(matched.mid);
     if (result) return result;

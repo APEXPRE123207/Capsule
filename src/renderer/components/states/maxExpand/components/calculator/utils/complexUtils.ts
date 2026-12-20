@@ -1,29 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file complexUtils.ts
- * @description 复数算术、幂、模、辐角、共轭和常见复函数。
- * @author 鸡哥
+       
  */
-
 
 import { parseCalculatorFormula, formatDisplay } from './calculatorUtils';
 export interface ComplexNumber { re: number; im: number }
@@ -57,10 +37,6 @@ function power(base: ComplexNumber, exponent: ComplexNumber): ComplexNumber {
   return exponential(multiply(exponent, logarithm(base)));
 }
 
-/** 使用共享 AST 计算复数算术和常见复函数，三角函数采用弧度。
- * @param formula - 使用 i 表示虚数单位的公式
- * @returns 有限的复数结果
- */
 export function evaluateComplexFormula(formula: string): ComplexNumber {
   type Node = ReturnType<typeof parseCalculatorFormula>;
   const read = (node: Node): ComplexNumber => {
@@ -111,10 +87,6 @@ export function evaluateComplexFormula(formula: string): ComplexNumber {
   return finite(read(parseCalculatorFormula(formula)));
 }
 
-/** 将复数格式化为代数形式。
- * @param value - 复数
- * @returns a ± bi 形式的文本
- */
 export function formatComplex(value: ComplexNumber): string {
   const real = value.re === 0 ? '' : formatDisplay(value.re);
   if (value.im === 0) return real || '0';

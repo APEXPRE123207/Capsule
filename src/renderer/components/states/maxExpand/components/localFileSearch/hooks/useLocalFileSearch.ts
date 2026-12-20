@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file useLocalFileSearch.ts
- * @description 本地文件搜索模块状态管理 hook。
- * @author 鸡哥
+       
  */
 
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -30,10 +11,6 @@ import { SEARCH_ROOT_STORE_KEY } from '../config/localFileSearchConfig';
 import type { LocalFileSearchItem, MatchMode, MatchScope, UseLocalFileSearchReturn } from '../types/localFileSearchTypes';
 import { parseCsvValues } from '../utils/localFileSearchUtils';
 
-/**
- * 本地文件搜索状态管理 hook
- * @description 封装 LocalFileSearchTab 的全部状态与操作逻辑
- */
 export function useLocalFileSearch(): UseLocalFileSearchReturn {
   const { t } = useTranslation();
   const [rootDir, setRootDir] = useState('');
@@ -55,16 +32,14 @@ export function useLocalFileSearch(): UseLocalFileSearchReturn {
   const iconLoadingPathsRef = useRef<Set<string>>(new Set());
   const searchRequestIdRef = useRef(0);
 
-  /** 启动时从持久化加载搜索根目录 */
   useEffect(() => {
     window.api.storeRead(SEARCH_ROOT_STORE_KEY).then((value) => {
       if (typeof value === 'string' && value.trim()) {
         setRootDir(value.trim());
       }
-    }).catch(() => {});
+    }).catch(() => { });
   }, []);
 
-  /** 清理不在结果中的图标缓存 */
   useEffect(() => {
     const nextPaths = new Set(results.map((item) => item.path));
     const staleKeys = Object.keys(iconMap).filter((path) => !nextPaths.has(path));
@@ -76,7 +51,6 @@ export function useLocalFileSearch(): UseLocalFileSearchReturn {
     });
   }, [results]);
 
-  /** 懒加载文件图标 */
   useEffect(() => {
     const unresolved = results.filter((item) => (
       !item.isDirectory
@@ -92,22 +66,20 @@ export function useLocalFileSearch(): UseLocalFileSearchReturn {
           if (prev[item.path]) return prev;
           return { ...prev, [item.path]: iconBase64 };
         });
-      }).catch(() => {}).finally(() => {
+      }).catch(() => { }).finally(() => {
         iconLoadingPathsRef.current.delete(item.path);
       });
     });
   }, [results, iconMap]);
 
-  /** 选择搜索根目录 */
   const handlePickRootDir = (): void => {
     window.api.pickLocalSearchDirectory().then((pickedPath) => {
       if (!pickedPath) return;
       setRootDir(pickedPath);
-      window.api.storeWrite(SEARCH_ROOT_STORE_KEY, pickedPath).catch(() => {});
-    }).catch(() => {});
+      window.api.storeWrite(SEARCH_ROOT_STORE_KEY, pickedPath).catch(() => { });
+    }).catch(() => { });
   };
 
-  /** 执行搜索 */
   const handleSearch = (): void => {
     const requestId = ++searchRequestIdRef.current;
     const trimmedRootDir = rootDir.trim();
@@ -143,10 +115,9 @@ export function useLocalFileSearch(): UseLocalFileSearchReturn {
     });
   };
 
-  /** 结果数量文本 */
   const countText = useMemo(() => {
     return t('maxExpand.localFileSearch.count', {
-      defaultValue: '{{count}} 项',
+      defaultValue: '{{count}} items',
       count: results.length,
     });
   }, [results.length, t]);

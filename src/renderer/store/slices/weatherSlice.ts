@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file weatherSlice.ts
- * @description 天气相关逻辑
- * @author 鸡哥
+       
  */
 
 import type { StateCreator } from 'zustand';
@@ -40,17 +21,10 @@ import {
 } from '../utils/storage';
 import { logger } from '../../utils/logger';
 
-/** 标识用户选择的位置，解析出的元数据不会改变此标识。 */
 function locationSelectionKey(config: WeatherLocationConfig): string {
   return JSON.stringify([config.priority, config.customLocation?.latitude, config.customLocation?.longitude, config.customLocation?.city || '']);
 }
 
-/**
- * 构建共享位置与天气状态，多个页面同时定位时复用同一次请求。
- * @param set - 状态更新方法
- * @param get - 当前状态读取方法
- * @returns 天气及定位操作
- */
 export const createWeatherSlice: StateCreator<WeatherSlice, [], [], WeatherSlice> = (set, get) => {
   let locationRequest: Promise<LocationInfo | null> | undefined;
   let locationRequestKey = '';
@@ -107,7 +81,7 @@ export const createWeatherSlice: StateCreator<WeatherSlice, [], [], WeatherSlice
       const pending = locationRequest;
       try {
         const fresh = await pending;
-        // 配置在请求中变化时使用新选择，旧结果不写入当前定位缓存。
+
         if (locationSelectionKey(loadWeatherLocationConfig()) !== selectionKey) return get().refreshLocation(forceRefresh);
         const location = fresh ?? (forceRefresh ? null : loadLocationFromStorage());
         if (location) {

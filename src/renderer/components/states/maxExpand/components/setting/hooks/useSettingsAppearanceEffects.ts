@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file useSettingsAppearanceEffects.ts
- * @description 天气初始配置、外观加载与位置监听
- * @author 鸡哥
+       
  */
 
 import { useEffect } from 'react';
@@ -84,11 +65,6 @@ interface SettingsAppearanceEffectsOptions {
   bgBlurSaveTimerRef: ReturnType<typeof useSettingsAppearance>['bgBlurSaveTimerRef'];
 }
 
-/**
- * 天气初始配置、外观加载与位置监听，保留原有依赖数组与卸载清理。
- * @param options - 初始化与同步所需的状态和操作
- * @returns 无返回值
- */
 export function useSettingsAppearanceEffects(options: SettingsAppearanceEffectsOptions): void {
   const {
     setWeatherPrimaryProvider,
@@ -172,17 +148,17 @@ export function useSettingsAppearanceEffects(options: SettingsAppearanceEffectsO
       if (cancelled) return;
       const primaryOption = {
         id: 'primary',
-        label: t('settings.app.position.displayPrimaryOption', { defaultValue: '主显示器（推荐）' }),
+        label: t('settings.app.position.displayPrimaryOption', { defaultValue: 'Primary Display (Recommended)' }),
       };
       const dynamicOptions = displays.map((display, index) => {
         const base = t('settings.app.position.displayOption', {
-          defaultValue: '显示器 {{index}}（{{width}}×{{height}}）',
+          defaultValue: 'Display {{index}} ({{width}}×{{height}})',
           index: index + 1,
           width: display.width,
           height: display.height,
         });
         const suffix = display.isPrimary
-          ? t('settings.app.position.displayPrimarySuffix', { defaultValue: ' · 主显示器' })
+          ? t('settings.app.position.displayPrimarySuffix', { defaultValue: ' · Primary' })
           : '';
         return {
           id: display.id,

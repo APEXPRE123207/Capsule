@@ -1,28 +1,4 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
- */
 
-/**
- * @file useGraphTangent.ts
- * @description 跟随当前鼠标追踪曲线绘制切线，并管理隐藏和缩放重绘。
- * @author 鸡哥
- */
 
 import { useCallback, useEffect, useRef, type RefObject } from 'react';
 import { EvalBuiltIn, type Chart } from 'function-plot';
@@ -30,12 +6,6 @@ import { clipTangent, estimateTangent } from '../utils/tangentUtils';
 
 interface TrackedPoint { x: number; y: number; index: number }
 
-/** 管理绘图区内的数值切线，监听函数保持稳定以避免重复订阅。
- * @param enabled - 是否启动切线分析
- * @param plotRef - SVG 绘图区宿主
- * @param chartRef - 当前绘图实例
- * @returns 坐标追踪、重绘和鼠标离开时的清理回调
- */
 export function useGraphTangent(enabled: boolean, plotRef: RefObject<HTMLDivElement | null>, chartRef: RefObject<Chart | null>) {
   const enabledRef = useRef(enabled);
   const pointRef = useRef<TrackedPoint | null>(null);

@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file useSettingsShortcuts.ts
- * @description 快捷键录入状态、冲突检测与注册操作
- * @author 鸡哥
+       
  */
 
 import type { KeyboardEvent } from 'react';
@@ -36,87 +17,69 @@ interface SettingsShortcutsOptions {
   t: ReturnType<typeof useTranslation>['t'];
 }
 
-/**
- * 快捷键录入状态、冲突检测与注册操作。
- * @param options - 当前设置上下文
- * @returns 供设置视图组合使用的状态与操作
- */
 export function useSettingsShortcuts(options: SettingsShortcutsOptions) {
   const { t } = options;
 
-  /** 快捷键相关状态 */
   const [hideHotkey, setHideHotkey] = useState<string>('Alt+X');
   const [hotkeyRecording, setHotkeyRecording] = useState(false);
   const [hotkeyError, setHotkeyError] = useState<string>('');
   const hotkeyInputRef = useRef<HTMLInputElement>(null);
 
-  /** 关闭快捷键相关状态 */
   const [quitHotkey, setQuitHotkey] = useState<string>('Alt+C');
   const [quitHotkeyRecording, setQuitHotkeyRecording] = useState(false);
   const [quitHotkeyError, setQuitHotkeyError] = useState<string>('');
   const quitHotkeyInputRef = useRef<HTMLInputElement>(null);
 
-  /** 截图快捷键相关状态 */
   const [screenshotHotkey, setScreenshotHotkey] = useState<string>('Alt+A');
   const [screenshotHotkeyRecording, setScreenshotHotkeyRecording] = useState(false);
   const [screenshotHotkeyError, setScreenshotHotkeyError] = useState<string>('');
   const screenshotHotkeyInputRef = useRef<HTMLInputElement>(null);
 
-  /** 切歌快捷键相关状态 */
   const [nextSongHotkey, setNextSongHotkey] = useState<string>('');
   const [nextSongHotkeyRecording, setNextSongHotkeyRecording] = useState(false);
   const [nextSongHotkeyError, setNextSongHotkeyError] = useState<string>('');
   const nextSongHotkeyInputRef = useRef<HTMLInputElement>(null);
 
-  /** 暂停/播放快捷键相关状态 */
   const [playPauseSongHotkey, setPlayPauseSongHotkey] = useState<string>('');
   const [playPauseSongHotkeyRecording, setPlayPauseSongHotkeyRecording] = useState(false);
   const [playPauseSongHotkeyError, setPlayPauseSongHotkeyError] = useState<string>('');
   const playPauseSongHotkeyInputRef = useRef<HTMLInputElement>(null);
 
-  /** 还原默认位置快捷键相关状态 */
   const [resetPositionHotkey, setResetPositionHotkey] = useState<string>('');
   const [resetPositionHotkeyRecording, setResetPositionHotkeyRecording] = useState(false);
   const [resetPositionHotkeyError, setResetPositionHotkeyError] = useState<string>('');
   const resetPositionHotkeyInputRef = useRef<HTMLInputElement>(null);
 
-  /** 切换托盘图标快捷键相关状态 */
   const [toggleTrayHotkey, setToggleTrayHotkey] = useState<string>('');
   const [toggleTrayHotkeyRecording, setToggleTrayHotkeyRecording] = useState(false);
   const [toggleTrayHotkeyError, setToggleTrayHotkeyError] = useState<string>('');
   const toggleTrayHotkeyInputRef = useRef<HTMLInputElement>(null);
 
-  /** 显示配置窗口快捷键相关状态 */
   const [showSettingsWindowHotkey, setShowSettingsWindowHotkey] = useState<string>('');
   const [showSettingsWindowHotkeyRecording, setShowSettingsWindowHotkeyRecording] = useState(false);
   const [showSettingsWindowHotkeyError, setShowSettingsWindowHotkeyError] = useState<string>('');
   const showSettingsWindowHotkeyInputRef = useRef<HTMLInputElement>(null);
 
-  /** 打开剪贴板历史快捷键相关状态 */
   const [openClipboardHistoryHotkey, setOpenClipboardHistoryHotkey] = useState<string>('');
   const [openClipboardHistoryHotkeyRecording, setOpenClipboardHistoryHotkeyRecording] = useState(false);
   const [openClipboardHistoryHotkeyError, setOpenClipboardHistoryHotkeyError] = useState<string>('');
   const openClipboardHistoryHotkeyInputRef = useRef<HTMLInputElement>(null);
 
-  /** 切换鼠标穿透快捷键相关状态 */
   const [togglePassthroughHotkey, setTogglePassthroughHotkey] = useState<string>('');
   const [togglePassthroughHotkeyRecording, setTogglePassthroughHotkeyRecording] = useState(false);
   const [togglePassthroughHotkeyError, setTogglePassthroughHotkeyError] = useState<string>('');
   const togglePassthroughHotkeyInputRef = useRef<HTMLInputElement>(null);
 
-  /** 切换 UI 状态锁定快捷键相关状态 */
   const [toggleUiLockHotkey, setToggleUiLockHotkey] = useState<string>('');
   const [toggleUiLockHotkeyRecording, setToggleUiLockHotkeyRecording] = useState(false);
   const [toggleUiLockHotkeyError, setToggleUiLockHotkeyError] = useState<string>('');
   const toggleUiLockHotkeyInputRef = useRef<HTMLInputElement>(null);
 
-  /** Agent 语音输入快捷键相关状态 */
   const [agentVoiceInputHotkey, setAgentVoiceInputHotkey] = useState<string>('');
   const [agentVoiceInputHotkeyRecording, setAgentVoiceInputHotkeyRecording] = useState(false);
   const [agentVoiceInputHotkeyError, setAgentVoiceInputHotkeyError] = useState<string>('');
   const agentVoiceInputHotkeyInputRef = useRef<HTMLInputElement>(null);
 
-  /** 切换形态模式快捷键相关状态 */
   const [toggleShapeModeHotkey, setToggleShapeModeHotkey] = useState<string>('');
   const [toggleShapeModeHotkeyRecording, setToggleShapeModeHotkeyRecording] = useState(false);
   const [toggleShapeModeHotkeyError, setToggleShapeModeHotkeyError] = useState<string>('');
@@ -137,10 +100,6 @@ export function useSettingsShortcuts(options: SettingsShortcutsOptions) {
     { key: 'toggle-shape-mode', value: toggleShapeModeHotkey },
   ];
 
-  /**
-   * 隐藏快捷键录入键盘事件处理
-   * @param e - React 键盘事件
-   */
   const handleHotkeyKeyDown = (e: KeyboardEvent): void => {
     e.preventDefault();
     e.stopPropagation();
@@ -148,7 +107,7 @@ export function useSettingsShortcuts(options: SettingsShortcutsOptions) {
     const acc = keyEventToAccelerator(e);
     if (!acc) return;
     if (isDuplicateHotkey(acc, 'hide', hotkeyBindings)) {
-      setHotkeyError(t('settings.hotkey.duplicateHotkey', { defaultValue: '重复快捷键' }));
+      setHotkeyError(t('settings.hotkey.duplicateHotkey', { defaultValue: 'Duplicate hotkey' }));
       setHotkeyRecording(false);
       hotkeyInputRef.current?.blur();
       return;
@@ -160,17 +119,13 @@ export function useSettingsShortcuts(options: SettingsShortcutsOptions) {
         setHotkeyRecording(false);
         hotkeyInputRef.current?.blur();
       } else {
-        setHotkeyError(t('settings.hotkey.registerFailedRetry', { defaultValue: '快捷键注册失败，请尝试其他组合' }));
+        setHotkeyError(t('settings.hotkey.registerFailedRetry', { defaultValue: 'Hotkey registration failed, please try another combination' }));
       }
     }).catch(() => {
-      setHotkeyError(t('settings.hotkey.registerFailed', { defaultValue: '快捷键注册失败' }));
+      setHotkeyError(t('settings.hotkey.registerFailed', { defaultValue: 'Hotkey registration failed' }));
     });
   };
 
-  /**
-   * 关闭快捷键录入键盘事件处理
-   * @param e - React 键盘事件
-   */
   const handleQuitHotkeyKeyDown = (e: KeyboardEvent): void => {
     e.preventDefault();
     e.stopPropagation();
@@ -178,7 +133,7 @@ export function useSettingsShortcuts(options: SettingsShortcutsOptions) {
     const acc = keyEventToAccelerator(e);
     if (!acc) return;
     if (isDuplicateHotkey(acc, 'quit', hotkeyBindings)) {
-      setQuitHotkeyError(t('settings.hotkey.duplicateHotkey', { defaultValue: '重复快捷键' }));
+      setQuitHotkeyError(t('settings.hotkey.duplicateHotkey', { defaultValue: 'Duplicate hotkey' }));
       setQuitHotkeyRecording(false);
       quitHotkeyInputRef.current?.blur();
       return;
@@ -190,17 +145,13 @@ export function useSettingsShortcuts(options: SettingsShortcutsOptions) {
         setQuitHotkeyRecording(false);
         quitHotkeyInputRef.current?.blur();
       } else {
-        setQuitHotkeyError(t('settings.hotkey.registerFailedRetry', { defaultValue: '快捷键注册失败，请尝试其他组合' }));
+        setQuitHotkeyError(t('settings.hotkey.registerFailedRetry', { defaultValue: 'Hotkey registration failed, please try another combination' }));
       }
     }).catch(() => {
-      setQuitHotkeyError(t('settings.hotkey.registerFailed', { defaultValue: '快捷键注册失败' }));
+      setQuitHotkeyError(t('settings.hotkey.registerFailed', { defaultValue: 'Hotkey registration failed' }));
     });
   };
 
-  /**
-   * 截图快捷键录入键盘事件处理
-   * @param e - React 键盘事件
-   */
   const handleScreenshotHotkeyKeyDown = (e: KeyboardEvent): void => {
     e.preventDefault();
     e.stopPropagation();
@@ -208,7 +159,7 @@ export function useSettingsShortcuts(options: SettingsShortcutsOptions) {
     const acc = keyEventToAccelerator(e);
     if (!acc) return;
     if (isDuplicateHotkey(acc, 'screenshot', hotkeyBindings)) {
-      setScreenshotHotkeyError(t('settings.hotkey.duplicateHotkey', { defaultValue: '重复快捷键' }));
+      setScreenshotHotkeyError(t('settings.hotkey.duplicateHotkey', { defaultValue: 'Duplicate hotkey' }));
       setScreenshotHotkeyRecording(false);
       screenshotHotkeyInputRef.current?.blur();
       return;
@@ -220,17 +171,13 @@ export function useSettingsShortcuts(options: SettingsShortcutsOptions) {
         setScreenshotHotkeyRecording(false);
         screenshotHotkeyInputRef.current?.blur();
       } else {
-        setScreenshotHotkeyError(t('settings.hotkey.registerFailedRetry', { defaultValue: '快捷键注册失败，请尝试其他组合' }));
+        setScreenshotHotkeyError(t('settings.hotkey.registerFailedRetry', { defaultValue: 'Hotkey registration failed, please try another combination' }));
       }
     }).catch(() => {
-      setScreenshotHotkeyError(t('settings.hotkey.registerFailed', { defaultValue: '快捷键注册失败' }));
+      setScreenshotHotkeyError(t('settings.hotkey.registerFailed', { defaultValue: 'Hotkey registration failed' }));
     });
   };
 
-  /**
-   * 还原位置快捷键录入键盘事件处理
-   * @param e - React 键盘事件
-   */
   const handleResetPositionHotkeyKeyDown = (e: KeyboardEvent): void => {
     e.preventDefault();
     e.stopPropagation();
@@ -238,7 +185,7 @@ export function useSettingsShortcuts(options: SettingsShortcutsOptions) {
     const acc = keyEventToAccelerator(e);
     if (!acc) return;
     if (isDuplicateHotkey(acc, 'reset-position', hotkeyBindings)) {
-      setResetPositionHotkeyError(t('settings.hotkey.duplicateHotkey', { defaultValue: '重复快捷键' }));
+      setResetPositionHotkeyError(t('settings.hotkey.duplicateHotkey', { defaultValue: 'Duplicate hotkey' }));
       setResetPositionHotkeyRecording(false);
       resetPositionHotkeyInputRef.current?.blur();
       return;
@@ -250,17 +197,13 @@ export function useSettingsShortcuts(options: SettingsShortcutsOptions) {
         setResetPositionHotkeyRecording(false);
         resetPositionHotkeyInputRef.current?.blur();
       } else {
-        setResetPositionHotkeyError(t('settings.hotkey.registerFailedRetry', { defaultValue: '快捷键注册失败，请尝试其他组合' }));
+        setResetPositionHotkeyError(t('settings.hotkey.registerFailedRetry', { defaultValue: 'Hotkey registration failed, please try another combination' }));
       }
     }).catch(() => {
-      setResetPositionHotkeyError(t('settings.hotkey.registerFailed', { defaultValue: '快捷键注册失败' }));
+      setResetPositionHotkeyError(t('settings.hotkey.registerFailed', { defaultValue: 'Hotkey registration failed' }));
     });
   };
 
-  /**
-   * 切换托盘图标快捷键录入键盘事件处理
-   * @param e - React 键盘事件
-   */
   const handleToggleTrayHotkeyKeyDown = (e: KeyboardEvent): void => {
     e.preventDefault();
     e.stopPropagation();
@@ -268,7 +211,7 @@ export function useSettingsShortcuts(options: SettingsShortcutsOptions) {
     const acc = keyEventToAccelerator(e);
     if (!acc) return;
     if (isDuplicateHotkey(acc, 'toggle-tray', hotkeyBindings)) {
-      setToggleTrayHotkeyError(t('settings.hotkey.duplicateHotkey', { defaultValue: '重复快捷键' }));
+      setToggleTrayHotkeyError(t('settings.hotkey.duplicateHotkey', { defaultValue: 'Duplicate hotkey' }));
       setToggleTrayHotkeyRecording(false);
       toggleTrayHotkeyInputRef.current?.blur();
       return;
@@ -280,17 +223,13 @@ export function useSettingsShortcuts(options: SettingsShortcutsOptions) {
         setToggleTrayHotkeyRecording(false);
         toggleTrayHotkeyInputRef.current?.blur();
       } else {
-        setToggleTrayHotkeyError(t('settings.hotkey.registerFailedRetry', { defaultValue: '快捷键注册失败，请尝试其他组合' }));
+        setToggleTrayHotkeyError(t('settings.hotkey.registerFailedRetry', { defaultValue: 'Hotkey registration failed, please try another combination' }));
       }
     }).catch(() => {
-      setToggleTrayHotkeyError(t('settings.hotkey.registerFailed', { defaultValue: '快捷键注册失败' }));
+      setToggleTrayHotkeyError(t('settings.hotkey.registerFailed', { defaultValue: 'Hotkey registration failed' }));
     });
   };
 
-  /**
-   * 显示配置窗口快捷键录入键盘事件处理
-   * @param e - React 键盘事件
-   */
   const handleShowSettingsWindowHotkeyKeyDown = (e: KeyboardEvent): void => {
     e.preventDefault();
     e.stopPropagation();
@@ -298,7 +237,7 @@ export function useSettingsShortcuts(options: SettingsShortcutsOptions) {
     const acc = keyEventToAccelerator(e);
     if (!acc) return;
     if (isDuplicateHotkey(acc, 'show-settings-window', hotkeyBindings)) {
-      setShowSettingsWindowHotkeyError(t('settings.hotkey.duplicateHotkey', { defaultValue: '重复快捷键' }));
+      setShowSettingsWindowHotkeyError(t('settings.hotkey.duplicateHotkey', { defaultValue: 'Duplicate hotkey' }));
       setShowSettingsWindowHotkeyRecording(false);
       showSettingsWindowHotkeyInputRef.current?.blur();
       return;
@@ -310,10 +249,10 @@ export function useSettingsShortcuts(options: SettingsShortcutsOptions) {
         setShowSettingsWindowHotkeyRecording(false);
         showSettingsWindowHotkeyInputRef.current?.blur();
       } else {
-        setShowSettingsWindowHotkeyError(t('settings.hotkey.registerFailedRetry', { defaultValue: '快捷键注册失败，请尝试其他组合' }));
+        setShowSettingsWindowHotkeyError(t('settings.hotkey.registerFailedRetry', { defaultValue: 'Hotkey registration failed, please try another combination' }));
       }
     }).catch(() => {
-      setShowSettingsWindowHotkeyError(t('settings.hotkey.registerFailed', { defaultValue: '快捷键注册失败' }));
+      setShowSettingsWindowHotkeyError(t('settings.hotkey.registerFailed', { defaultValue: 'Hotkey registration failed' }));
     });
   };
 
@@ -324,7 +263,7 @@ export function useSettingsShortcuts(options: SettingsShortcutsOptions) {
     const acc = keyEventToAccelerator(e);
     if (!acc) return;
     if (isDuplicateHotkey(acc, 'open-clipboard-history', hotkeyBindings)) {
-      setOpenClipboardHistoryHotkeyError(t('settings.hotkey.duplicateHotkey', { defaultValue: '重复快捷键' }));
+      setOpenClipboardHistoryHotkeyError(t('settings.hotkey.duplicateHotkey', { defaultValue: 'Duplicate hotkey' }));
       setOpenClipboardHistoryHotkeyRecording(false);
       openClipboardHistoryHotkeyInputRef.current?.blur();
       return;
@@ -336,10 +275,10 @@ export function useSettingsShortcuts(options: SettingsShortcutsOptions) {
         setOpenClipboardHistoryHotkeyRecording(false);
         openClipboardHistoryHotkeyInputRef.current?.blur();
       } else {
-        setOpenClipboardHistoryHotkeyError(t('settings.hotkey.registerFailedRetry', { defaultValue: '快捷键注册失败，请尝试其他组合' }));
+        setOpenClipboardHistoryHotkeyError(t('settings.hotkey.registerFailedRetry', { defaultValue: 'Hotkey registration failed, please try another combination' }));
       }
     }).catch(() => {
-      setOpenClipboardHistoryHotkeyError(t('settings.hotkey.registerFailed', { defaultValue: '快捷键注册失败' }));
+      setOpenClipboardHistoryHotkeyError(t('settings.hotkey.registerFailed', { defaultValue: 'Hotkey registration failed' }));
     });
   };
 
@@ -350,7 +289,7 @@ export function useSettingsShortcuts(options: SettingsShortcutsOptions) {
     const acc = keyEventToAccelerator(e);
     if (!acc) return;
     if (isDuplicateHotkey(acc, 'toggle-passthrough', hotkeyBindings)) {
-      setTogglePassthroughHotkeyError(t('settings.hotkey.duplicateHotkey', { defaultValue: '重复快捷键' }));
+      setTogglePassthroughHotkeyError(t('settings.hotkey.duplicateHotkey', { defaultValue: 'Duplicate hotkey' }));
       setTogglePassthroughHotkeyRecording(false);
       togglePassthroughHotkeyInputRef.current?.blur();
       return;
@@ -362,10 +301,10 @@ export function useSettingsShortcuts(options: SettingsShortcutsOptions) {
         setTogglePassthroughHotkeyRecording(false);
         togglePassthroughHotkeyInputRef.current?.blur();
       } else {
-        setTogglePassthroughHotkeyError(t('settings.hotkey.registerFailedRetry', { defaultValue: '快捷键注册失败，请尝试其他组合' }));
+        setTogglePassthroughHotkeyError(t('settings.hotkey.registerFailedRetry', { defaultValue: 'Hotkey registration failed, please try another combination' }));
       }
     }).catch(() => {
-      setTogglePassthroughHotkeyError(t('settings.hotkey.registerFailed', { defaultValue: '快捷键注册失败' }));
+      setTogglePassthroughHotkeyError(t('settings.hotkey.registerFailed', { defaultValue: 'Hotkey registration failed' }));
     });
   };
 
@@ -376,7 +315,7 @@ export function useSettingsShortcuts(options: SettingsShortcutsOptions) {
     const acc = keyEventToAccelerator(e);
     if (!acc) return;
     if (isDuplicateHotkey(acc, 'toggle-ui-lock', hotkeyBindings)) {
-      setToggleUiLockHotkeyError(t('settings.hotkey.duplicateHotkey', { defaultValue: '重复快捷键' }));
+      setToggleUiLockHotkeyError(t('settings.hotkey.duplicateHotkey', { defaultValue: 'Duplicate hotkey' }));
       setToggleUiLockHotkeyRecording(false);
       toggleUiLockHotkeyInputRef.current?.blur();
       return;
@@ -388,10 +327,10 @@ export function useSettingsShortcuts(options: SettingsShortcutsOptions) {
         setToggleUiLockHotkeyRecording(false);
         toggleUiLockHotkeyInputRef.current?.blur();
       } else {
-        setToggleUiLockHotkeyError(t('settings.hotkey.registerFailedRetry', { defaultValue: '快捷键注册失败，请尝试其他组合' }));
+        setToggleUiLockHotkeyError(t('settings.hotkey.registerFailedRetry', { defaultValue: 'Hotkey registration failed, please try another combination' }));
       }
     }).catch(() => {
-      setToggleUiLockHotkeyError(t('settings.hotkey.registerFailed', { defaultValue: '快捷键注册失败' }));
+      setToggleUiLockHotkeyError(t('settings.hotkey.registerFailed', { defaultValue: 'Hotkey registration failed' }));
     });
   };
 
@@ -402,7 +341,7 @@ export function useSettingsShortcuts(options: SettingsShortcutsOptions) {
     const acc = keyEventToAccelerator(e);
     if (!acc) return;
     if (isDuplicateHotkey(acc, 'agent-voice-input', hotkeyBindings)) {
-      setAgentVoiceInputHotkeyError(t('settings.hotkey.duplicateHotkey', { defaultValue: '重复快捷键' }));
+      setAgentVoiceInputHotkeyError(t('settings.hotkey.duplicateHotkey', { defaultValue: 'Duplicate hotkey' }));
       setAgentVoiceInputHotkeyRecording(false);
       agentVoiceInputHotkeyInputRef.current?.blur();
       return;
@@ -414,17 +353,13 @@ export function useSettingsShortcuts(options: SettingsShortcutsOptions) {
         setAgentVoiceInputHotkeyRecording(false);
         agentVoiceInputHotkeyInputRef.current?.blur();
       } else {
-        setAgentVoiceInputHotkeyError(t('settings.hotkey.registerFailedRetry', { defaultValue: '快捷键注册失败，请尝试其他组合' }));
+        setAgentVoiceInputHotkeyError(t('settings.hotkey.registerFailedRetry', { defaultValue: 'Hotkey registration failed, please try another combination' }));
       }
     }).catch(() => {
-      setAgentVoiceInputHotkeyError(t('settings.hotkey.registerFailed', { defaultValue: '快捷键注册失败' }));
+      setAgentVoiceInputHotkeyError(t('settings.hotkey.registerFailed', { defaultValue: 'Hotkey registration failed' }));
     });
   };
 
-  /**
-   * 切换形态模式快捷键录入键盘事件处理
-   * @param e - React 键盘事件
-   */
   const handleToggleShapeModeHotkeyKeyDown = (e: KeyboardEvent): void => {
     e.preventDefault();
     e.stopPropagation();
@@ -432,7 +367,7 @@ export function useSettingsShortcuts(options: SettingsShortcutsOptions) {
     const acc = keyEventToAccelerator(e);
     if (!acc) return;
     if (isDuplicateHotkey(acc, 'toggle-shape-mode', hotkeyBindings)) {
-      setToggleShapeModeHotkeyError(t('settings.hotkey.duplicateHotkey', { defaultValue: '重复快捷键' }));
+      setToggleShapeModeHotkeyError(t('settings.hotkey.duplicateHotkey', { defaultValue: 'Duplicate hotkey' }));
       setToggleShapeModeHotkeyRecording(false);
       toggleShapeModeHotkeyInputRef.current?.blur();
       return;
@@ -444,10 +379,10 @@ export function useSettingsShortcuts(options: SettingsShortcutsOptions) {
         setToggleShapeModeHotkeyRecording(false);
         toggleShapeModeHotkeyInputRef.current?.blur();
       } else {
-        setToggleShapeModeHotkeyError(t('settings.hotkey.registerFailedRetry', { defaultValue: '快捷键注册失败，请尝试其他组合' }));
+        setToggleShapeModeHotkeyError(t('settings.hotkey.registerFailedRetry', { defaultValue: 'Hotkey registration failed, please try another combination' }));
       }
     }).catch(() => {
-      setToggleShapeModeHotkeyError(t('settings.hotkey.registerFailed', { defaultValue: '快捷键注册失败' }));
+      setToggleShapeModeHotkeyError(t('settings.hotkey.registerFailed', { defaultValue: 'Hotkey registration failed' }));
     });
   };
 
@@ -458,7 +393,7 @@ export function useSettingsShortcuts(options: SettingsShortcutsOptions) {
     const acc = keyEventToAccelerator(e);
     if (!acc) return;
     if (isDuplicateHotkey(acc, 'next-song', hotkeyBindings)) {
-      setNextSongHotkeyError(t('settings.hotkey.duplicateHotkey', { defaultValue: '重复快捷键' }));
+      setNextSongHotkeyError(t('settings.hotkey.duplicateHotkey', { defaultValue: 'Duplicate hotkey' }));
       setNextSongHotkeyRecording(false);
       nextSongHotkeyInputRef.current?.blur();
       return;
@@ -470,10 +405,10 @@ export function useSettingsShortcuts(options: SettingsShortcutsOptions) {
         setNextSongHotkeyRecording(false);
         nextSongHotkeyInputRef.current?.blur();
       } else {
-        setNextSongHotkeyError(t('settings.hotkey.registerFailedRetry', { defaultValue: '快捷键注册失败，请尝试其他组合' }));
+        setNextSongHotkeyError(t('settings.hotkey.registerFailedRetry', { defaultValue: 'Hotkey registration failed, please try another combination' }));
       }
     }).catch(() => {
-      setNextSongHotkeyError(t('settings.hotkey.registerFailed', { defaultValue: '快捷键注册失败' }));
+      setNextSongHotkeyError(t('settings.hotkey.registerFailed', { defaultValue: 'Hotkey registration failed' }));
     });
   };
 
@@ -484,7 +419,7 @@ export function useSettingsShortcuts(options: SettingsShortcutsOptions) {
     const acc = keyEventToAccelerator(e);
     if (!acc) return;
     if (isDuplicateHotkey(acc, 'play-pause-song', hotkeyBindings)) {
-      setPlayPauseSongHotkeyError(t('settings.hotkey.duplicateHotkey', { defaultValue: '重复快捷键' }));
+      setPlayPauseSongHotkeyError(t('settings.hotkey.duplicateHotkey', { defaultValue: 'Duplicate hotkey' }));
       setPlayPauseSongHotkeyRecording(false);
       playPauseSongHotkeyInputRef.current?.blur();
       return;
@@ -496,10 +431,10 @@ export function useSettingsShortcuts(options: SettingsShortcutsOptions) {
         setPlayPauseSongHotkeyRecording(false);
         playPauseSongHotkeyInputRef.current?.blur();
       } else {
-        setPlayPauseSongHotkeyError(t('settings.hotkey.registerFailedRetry', { defaultValue: '快捷键注册失败，请尝试其他组合' }));
+        setPlayPauseSongHotkeyError(t('settings.hotkey.registerFailedRetry', { defaultValue: 'Hotkey registration failed, please try another combination' }));
       }
     }).catch(() => {
-      setPlayPauseSongHotkeyError(t('settings.hotkey.registerFailed', { defaultValue: '快捷键注册失败' }));
+      setPlayPauseSongHotkeyError(t('settings.hotkey.registerFailed', { defaultValue: 'Hotkey registration failed' }));
     });
   };
 

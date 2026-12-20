@@ -1,28 +1,4 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
 
-/**
- * @file versionApi.ts
- * @description 版本信息接口模块
- * @author 鸡哥
- */
 
 import type { VersionInfo } from './types/VersionInfo';
 
@@ -36,10 +12,6 @@ const VERSION_API_BASE = IS_DEV_RENDERER
 const UPDATE_COUNT_ENDPOINT = `${VERSION_API_BASE}/v1/version/update-count`;
 const UPDATE_COUNT_APP_NAME = 'capsule';
 
-/**
- * 获取远程最新版本信息
- * @returns VersionInfo，请求失败时返回 null
- */
 export async function fetchVersion(): Promise<VersionInfo | null> {
   try {
     const res = await window.api.netFetch(`${VERSION_API_BASE}/v1/version?appName=capsule`, {
@@ -57,11 +29,6 @@ export async function fetchVersion(): Promise<VersionInfo | null> {
   }
 }
 
-/**
- * 上报版本下载成功次数
- * @param version - 下载成功的版本号
- * @returns 是否上报成功
- */
 export async function reportUpdateDownloadCount(version: string): Promise<boolean> {
   const versionText = version.trim();
   if (!versionText) return false;

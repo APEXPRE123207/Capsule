@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file useToolboxNavigation.ts
- * @description 工具箱页面选择、导航编辑、配置恢复与搜索状态。
- * @author 鸡哥
+       
  */
 
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -35,12 +16,6 @@ import type { FileCompressionPageKey } from '../../tools/config/fileCompressionT
 import type { FormatFactoryPageKey } from '../../tools/config/formatFactoryToolConfig';
 import type { ToolboxIndexCardId, ToolboxSidebarKey, ToolboxNavigationState } from '../types';
 
-/**
- * 管理工具箱导航，保留配置读取顺序与卸载时的取消保护。
- * @param t - 当前语言翻译函数。
- * @param language - 当前语言，切换时刷新搜索结果。
- * @returns 页面状态、导航卡片及编辑操作。
- */
 export function useToolboxNavigation(t: TFunction, language: string): ToolboxNavigationState {
   const [activeSidebar, setActiveSidebar] = useState<ToolboxSidebarKey>('index');
   const [downloadPage, setDownloadPage] = useState<DownloadPageKey>('create');
@@ -70,7 +45,7 @@ export function useToolboxNavigation(t: TFunction, language: string): ToolboxNav
     setNavSaving(true);
     setNavSaveError(false);
     try {
-      // 两个窗口同时保存时，仅一个比较快照能成功；失败方重新合并其操作。
+
       const commit = async (attempt: number): Promise<void> => {
         const { raw, config } = await readToolboxNavConfig();
         const next = applyToolboxNavEdits(config, editsRef.current);
@@ -122,7 +97,7 @@ export function useToolboxNavigation(t: TFunction, language: string): ToolboxNav
       if (cancelled || editedRef.current) return;
       setNavOrder(config.visibleOrder);
       setHiddenNavOrder(config.hiddenOrder);
-    }).catch(() => { /* 读取失败时保留默认配置，保存时使用严格读取防止覆盖。 */ });
+    }).catch(() => { });
     return () => { cancelled = true; };
   }, []);
 

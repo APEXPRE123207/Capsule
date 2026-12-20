@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file useAlbumGridConfigRuntime.test.ts
  * @description 真实相册网格配置的初始化、持久化、筛选、六种排序及文件夹/日期分组测试。
- * @author 鸡哥
+       
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -103,14 +85,14 @@ afterEach(() => {
 describe('album grid config', () => {
   it('does not resort on thumbnail or loading changes, including while sorting known video durations', () => {
     const original = view().sortedItems;
-    meta = {1: {thumbnailUrl: 'thumbnail'}};
+    meta = { 1: { thumbnailUrl: 'thumbnail' } };
     expect(view().sortedItems).toBe(original);
     view().setSortMode('durationAsc');
-    meta = {2: {durationSec: 20}};
+    meta = { 2: { durationSec: 20 } };
     const durations = view().sortedItems;
-    meta = {2: {durationSec: 20}, 1: {thumbnailUrl: 'other', loading: true}};
+    meta = { 2: { durationSec: 20 }, 1: { thumbnailUrl: 'other', loading: true } };
     expect(view().sortedItems).toBe(durations);
-    meta = {2: {durationSec: 21}};
+    meta = { 2: { durationSec: 21 } };
     expect(view().sortedItems).not.toBe(durations);
   });
   it('waits for loaded config, applies it once, persists updates and catches rejected writes', async () => {

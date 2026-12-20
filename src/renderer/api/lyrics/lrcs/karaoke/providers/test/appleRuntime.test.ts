@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file appleRuntime.test.ts
  * @description Apple Music 逐字歌词的真实匹配策略、网络异常与内容边界测试。
- * @author 鸡哥
+       
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -47,7 +29,7 @@ describe('real Apple Music karaoke provider', () => {
     const result = await fetchKaraokeFromAppleMusic(title, artist);
     expect(result?.[0]).toMatchObject({ time_ms: 1000, text: 'Hello' });
     const request = fixture.netFetch.mock.calls.find(([url]) => url.includes('syllable-lyrics'));
-    expect(request?.[0]).toContain(`/songs/${  (candidate as { trackName: string }).trackName === 'Other' ? 99 : 1  }/`);
+    expect(request?.[0]).toContain(`/songs/${(candidate as { trackName: string }).trackName === 'Other' ? 99 : 1}/`);
   });
 
   it.each([null, {}, { results: null }, { results: [] }])('returns null for an empty search response %j', async (payload) => {
@@ -102,16 +84,26 @@ describe('real Apple Music karaoke provider', () => {
 
 describe('real Apple Music TTML syllable selection', () => {
   it('preserves parsed fallback lines alongside timed syllables', async () => {
-    fixture.state.lyrics = { data: [{ attributes: { ttmlLocalizations:
-      '<tt><p in="00:00.00" nd="00:01.00"><span></span></p><p in="00:01.00" nd="00:02.00"><span in="00:01.00" nd="00:02.00">Hello</span></p></tt>',
-    } }] };
+    fixture.state.lyrics = {
+      data: [{
+        attributes: {
+          ttmlLocalizations:
+            '<tt><p in="00:00.00" nd="00:01.00"><span></span></p><p in="00:01.00" nd="00:02.00"><span in="00:01.00" nd="00:02.00">Hello</span></p></tt>',
+        }
+      }]
+    };
     expect((await fetchKaraokeFromAppleMusic('Song', 'Artist'))?.map((line) => line.text)).toEqual(['', 'Hello']);
   });
 
   it('preserves symbol-only text in a mixed TTML response', async () => {
-    fixture.state.lyrics = { data: [{ attributes: { ttmlLocalizations:
-      '<tt><p in="00:00.00" nd="00:01.00">♪—…!</p><p in="00:01.00" nd="00:02.00"><span in="00:01.00" nd="00:02.00">Hello</span></p></tt>',
-    } }] };
+    fixture.state.lyrics = {
+      data: [{
+        attributes: {
+          ttmlLocalizations:
+            '<tt><p in="00:00.00" nd="00:01.00">♪—…!</p><p in="00:01.00" nd="00:02.00"><span in="00:01.00" nd="00:02.00">Hello</span></p></tt>',
+        }
+      }]
+    };
     expect((await fetchKaraokeFromAppleMusic('Song', 'Artist'))?.map((line) => line.text)).toEqual(['♪—…!', 'Hello']);
   });
 

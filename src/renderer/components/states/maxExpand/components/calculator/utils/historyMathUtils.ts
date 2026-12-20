@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file historyMathUtils.ts
- * @description 将各计算模式的历史转换为只读数学排版，并兼容旧记录。
- * @author 鸡哥
+       
  */
 
 import { parseCalculatorFormula } from './calculatorUtils';
@@ -124,10 +105,6 @@ function analysisPart(text: string): HistoryMathPart {
   return { text, tex: label + ':\\quad ' + value + (notes.length ? '\\quad\\text{' + escapeText(notes.join(' · ')) + '}' : '') };
 }
 
-/** 为历史记录生成安全的数学表达式，无法解释的旧文本仍可显示及恢复。
- * @param entry - 已保存的原始记录
- * @returns 输入与结果的只读排版片段
- */
 export function formatHistoryMath(entry: CalculatorHistoryEntry): HistoryMathRecord {
   if (entry.mode === 'matrix') {
     try {

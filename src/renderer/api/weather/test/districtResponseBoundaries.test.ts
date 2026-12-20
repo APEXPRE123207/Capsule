@@ -1,34 +1,12 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
 
-/**
- * @file districtResponseBoundaries.test.ts
- * @description 行政区接口响应坐标别名、非法坐标及缺失元数据边界测试
- * @author 鸡哥
- */
+
+
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 const { mockNetFetch, mockLoadNetworkConfig, mockI18nT, mockLogger } = vi.hoisted(() => ({
   mockNetFetch: vi.fn(),
   mockLoadNetworkConfig: vi.fn(() => ({ timeoutMs: 10000 })),
-  mockI18nT: vi.fn((translationKey: string, opts?: { defaultValue?: string; [k: string]: unknown }) => {
+  mockI18nT: vi.fn((translationKey: string, opts?: { defaultValue?: string;[k: string]: unknown }) => {
     if (!opts?.defaultValue) return translationKey;
     let result = opts.defaultValue;
     Object.entries(opts).forEach(([k, v]) => {

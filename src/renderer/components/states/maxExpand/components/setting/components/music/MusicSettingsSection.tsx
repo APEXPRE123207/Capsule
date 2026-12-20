@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file MusicSettingsSection.tsx
- * @description 设置页面 - 音乐设置区块
- * @author 鸡哥
+       
  */
 
 import { useShallow } from 'zustand/react/shallow';
@@ -31,6 +12,7 @@ import useIslandStore from '../../../../../../../store/slices';
 import { SettingsPageNavigation, SettingsPageNavigationToggle } from '../SettingsPageNavigation';
 import { PlayerIcon } from '../../../../../../../utils/SvgIcon/player-icon';
 import { canonicalizeMusicWhitelistEntry, normalizeMusicWhitelist } from '../../../../../../../utils/musicWhitelist';
+import { MusicLightsSettingsCard } from '../shared/MusicLightsSettingsCard';
 import type { ReactElement } from 'react';
 import type { MusicSettingsPageKey } from '../../utils/settingsConfig';
 
@@ -39,7 +21,6 @@ interface MusicSourceOption {
   label: string;
 }
 
-/** 播放器进程名关键词图标映射表 */
 const PLAYER_ICON_MAP: Array<{ keywords: string[]; icon: string }> = [
   { keywords: ['qqmusic', 'qq音乐'], icon: PlayerIcon.QQMUSIC }, // i18n-exclude
   { keywords: ['netease', 'cloudmusic', '网易云'], icon: PlayerIcon.NETEASE }, // i18n-exclude
@@ -50,7 +31,6 @@ const PLAYER_ICON_MAP: Array<{ keywords: string[]; icon: string }> = [
   { keywords: ['youtube-music', '_crx_cinhimbnkkghhklpknlkffjgod'], icon: PlayerIcon.YOUTUBE_MUSIC },
 ];
 
-/** 根据进程名匹配播放器图标 */
 function getPlayerIcon(name: string): string | null {
   const lower = name.toLowerCase();
   const match = PLAYER_ICON_MAP.find((entry) =>
@@ -104,11 +84,6 @@ interface MusicSettingsSectionProps {
   setMusicSettingsPage: (page: MusicSettingsPageKey) => void;
 }
 
-/**
- * 渲染音乐设置区块
- * @param props - 音乐设置区域所需参数
- * @returns 音乐设置区域
- */
 export function MusicSettingsSection(props: MusicSettingsSectionProps): ReactElement {
   const { t } = useTranslation();
   const [pageNavigationExpanded, setPageNavigationExpanded] = useState(false);
@@ -188,7 +163,7 @@ export function MusicSettingsSection(props: MusicSettingsSectionProps): ReactEle
 
   const handleQishuiModeChange = (mode: 'guest' | 'logged-in'): void => {
     setQishuiMode(mode);
-    window.api.musicProviderModeSet(mode).catch(() => {});
+    window.api.musicProviderModeSet(mode).catch(() => { });
   };
 
   const handleQishuiAuthAction = (): void => {
@@ -206,7 +181,7 @@ export function MusicSettingsSection(props: MusicSettingsSectionProps): ReactEle
   return (
     <div className="max-expand-settings-section">
       <div className="max-expand-settings-title settings-app-title-line">
-        <span>{t('settings.labels.music', { defaultValue: '歌曲设置' })}</span>
+        <span>{t('settings.labels.music', { defaultValue: 'Music' })}</span>
         <span className="settings-app-title-sub">- {currentMusicSettingsPageLabel}</span>
         <SettingsPageNavigationToggle
           expanded={pageNavigationExpanded}
@@ -219,51 +194,52 @@ export function MusicSettingsSection(props: MusicSettingsSectionProps): ReactEle
         <div className="settings-app-page-main">
           {musicSettingsPage === 'whitelist' && (
             <div className="settings-cards">
+              <MusicLightsSettingsCard />
 
               <div className="settings-card">
                 <div className="settings-card-header">
-                  <div className="settings-card-title">{t('settings.music.whitelist.title', { defaultValue: '播放器白名单' })}</div>
-                  <div className="settings-card-subtitle">{t('settings.music.whitelist.hint', { defaultValue: '只有白名单内的播放器才会触发歌曲信息获取' })}</div>
+                  <div className="settings-card-title">{t('settings.music.whitelist.title', { defaultValue: 'Player Whitelist' })}</div>
+                  <div className="settings-card-subtitle">{t('settings.music.whitelist.hint', { defaultValue: 'Only whitelisted players can trigger music metadata' })}</div>
                 </div>
                 <div className="settings-whitelist-list">
                   {whitelist.length === 0 ? (
-                    <span className="settings-hide-selected-empty">{t('settings.music.whitelist.empty', { defaultValue: '暂无已加入的播放器' })}</span>
+                    <span className="settings-hide-selected-empty">{t('settings.music.whitelist.empty', { defaultValue: 'No players added yet' })}</span>
                   ) : whitelist.map((item: string) => {
                     const playerIcon = getPlayerIcon(item);
                     return (
-                    <div className="settings-whitelist-item" key={item}>
-                      {playerIcon && <img className="settings-whitelist-icon" src={playerIcon} alt="" />}
-                      <span className="settings-whitelist-name">{item}</span>
-                      <button
-                        className="settings-whitelist-remove"
-                        type="button"
-                        title={t('settings.common.remove', { defaultValue: '移除' })}
-                        onClick={() => {
+                      <div className="settings-whitelist-item" key={item}>
+                        {playerIcon && <img className="settings-whitelist-icon" src={playerIcon} alt="" />}
+                        <span className="settings-whitelist-name">{item}</span>
+                        <button
+                          className="settings-whitelist-remove"
+                          type="button"
+                          title={t('settings.common.remove', { defaultValue: 'Remove' })}
+                          onClick={() => {
                             const next = normalizeMusicWhitelist(
                               whitelist.filter((entry) => canonicalizeMusicWhitelistEntry(entry) !== canonicalizeMusicWhitelistEntry(item)),
                             );
                             setWhitelist(next);
-                            window.api.musicWhitelistSet(next).catch(() => {});
-                        }}
-                      >
-                        ×
-                      </button>
-                    </div>
-                  );
+                            window.api.musicWhitelistSet(next).catch(() => { });
+                          }}
+                        >
+                          ×
+                        </button>
+                      </div>
+                    );
                   })}
                 </div>
               </div>
 
               <div className="settings-card">
                 <div className="settings-card-header">
-                  <div className="settings-card-title">{t('settings.music.whitelist.addTitle', { defaultValue: '添加播放器' })}</div>
-                  <div className="settings-card-subtitle">{t('settings.music.whitelist.addHint', { defaultValue: '手动输入播放器进程名，或自动从当前 SMTC 会话中检测' })}</div>
+                  <div className="settings-card-title">{t('settings.music.whitelist.addTitle', { defaultValue: 'Add Player' })}</div>
+                  <div className="settings-card-subtitle">{t('settings.music.whitelist.addHint', { defaultValue: 'Enter a player process name manually, or detect it from the current SMTC session' })}</div>
                 </div>
                 <div className="settings-whitelist-add-row">
                   <input
                     className={`settings-whitelist-input${whitelistInputError ? ' error' : ''}`}
                     type="text"
-                    placeholder={whitelistInputError || t('settings.music.whitelist.placeholder', { defaultValue: '输入播放器进程名（如 Spotify.exe）' })}
+                    placeholder={whitelistInputError || t('settings.music.whitelist.placeholder', { defaultValue: 'Enter player process name (e.g. Spotify.exe)' })}
                     value={whitelistDraft}
                     onFocus={() => { if (whitelistInputError) setWhitelistInputError(''); }}
                     onChange={(e) => {
@@ -274,7 +250,7 @@ export function MusicSettingsSection(props: MusicSettingsSectionProps): ReactEle
                       if (e.key === 'Enter') handleAddWhitelist();
                     }}
                   />
-                  <button className="settings-whitelist-add-btn" type="button" onClick={() => { handleAddWhitelist(); }}>{t('settings.common.add', { defaultValue: '添加' })}</button>
+                  <button className="settings-whitelist-add-btn" type="button" onClick={() => { handleAddWhitelist(); }}>{t('settings.common.add', { defaultValue: 'Add' })}</button>
                 </div>
                 <div className="settings-whitelist-add-row" style={{ display: 'flex', alignItems: 'center' }}>
                   <button
@@ -282,18 +258,18 @@ export function MusicSettingsSection(props: MusicSettingsSectionProps): ReactEle
                     type="button"
                     onClick={() => {
                       if (whitelistInputError) setWhitelistInputError('');
-                      handleDetectSourceAppId().catch(() => {});
+                      handleDetectSourceAppId().catch(() => { });
                     }}
                     disabled={detectingSourceAppId}
                   >
                     {detectingSourceAppId
-                      ? t('settings.music.whitelist.fetching', { defaultValue: '获取中…' })
-                      : t('settings.music.whitelist.fetchSourceProcess', { defaultValue: '获取播放进程' })}
+                      ? t('settings.music.whitelist.fetching', { defaultValue: 'Fetching...' })
+                      : t('settings.music.whitelist.fetchSourceProcess', { defaultValue: 'Fetch Playing Process' })}
                   </button>
                 </div>
                 {detectedSources.length > 0 && (
                   <div className="settings-card-subgroup">
-                    <div className="settings-card-subgroup-title">{t('settings.music.whitelist.detectedTitle', { defaultValue: '当前检测到' })}</div>
+                    <div className="settings-card-subgroup-title">{t('settings.music.whitelist.detectedTitle', { defaultValue: 'Currently Detected' })}</div>
                     <div className="settings-whitelist-detected-list">
                       {detectedSources.map((source) => {
                         const sourceId = canonicalizeMusicWhitelistEntry(source.sourceAppId);
@@ -309,7 +285,7 @@ export function MusicSettingsSection(props: MusicSettingsSectionProps): ReactEle
                             )}
                             <span className="settings-whitelist-detected-name">{source.sourceAppId}</span>
                             {alreadyAdded ? (
-                              <span className="settings-whitelist-detected-badge">{t('settings.music.whitelist.added', { defaultValue: '已添加' })}</span>
+                              <span className="settings-whitelist-detected-badge">{t('settings.music.whitelist.added', { defaultValue: 'Added' })}</span>
                             ) : (
                               <button
                                 className="settings-whitelist-add-btn"
@@ -317,10 +293,10 @@ export function MusicSettingsSection(props: MusicSettingsSectionProps): ReactEle
                                 onClick={() => {
                                   const next = normalizeMusicWhitelist([...whitelist, sourceId]);
                                   setWhitelist(next);
-                                  window.api.musicWhitelistSet(next).catch(() => {});
+                                  window.api.musicWhitelistSet(next).catch(() => { });
                                 }}
                               >
-                                {t('settings.common.add', { defaultValue: '添加' })}
+                                {t('settings.common.add', { defaultValue: 'Add' })}
                               </button>
                             )}
                           </div>
@@ -336,11 +312,12 @@ export function MusicSettingsSection(props: MusicSettingsSectionProps): ReactEle
 
           {musicSettingsPage === 'lyrics' && (
             <div className="settings-cards">
+              <MusicLightsSettingsCard />
 
               <div className="settings-card">
                 <div className="settings-card-header">
-                  <div className="settings-card-title">{t('settings.music.lyrics.enabledTitle', { defaultValue: '歌词功能' })}</div>
-                  <div className="settings-card-subtitle">{t('settings.music.lyrics.enabledHint', { defaultValue: '关闭后不再发送歌词相关网络请求，不显示歌词；播放音乐时灵动岛只显示歌名' })}</div>
+                  <div className="settings-card-title">{t('settings.music.lyrics.enabledTitle', { defaultValue: 'Lyrics Feature' })}</div>
+                  <div className="settings-card-subtitle">{t('settings.music.lyrics.enabledHint', { defaultValue: 'When disabled, no lyrics network requests are sent and lyrics are not displayed; while music plays the island shows only the song title' })}</div>
                 </div>
                 <div className="settings-card-inline-row">
                   <label className="settings-card-check">
@@ -349,19 +326,19 @@ export function MusicSettingsSection(props: MusicSettingsSectionProps): ReactEle
                       checked={lyricsEnabled}
                       onChange={(e) => {
                         setLyricsEnabled(e.target.checked);
-                        window.api.musicLyricsEnabledSet(e.target.checked).catch(() => {});
+                        window.api.musicLyricsEnabledSet(e.target.checked).catch(() => { });
                         window.dispatchEvent(new CustomEvent('island:setting-changed', { detail: { channel: 'music:lyrics-enabled', value: e.target.checked } }));
                       }}
                     />
-                    {t('settings.music.lyrics.enabledToggle', { defaultValue: '启用歌词功能' })}
+                    {t('settings.music.lyrics.enabledToggle', { defaultValue: 'Enable lyrics feature' })}
                   </label>
                 </div>
               </div>
 
               <div className="settings-card">
                 <div className="settings-card-header">
-                  <div className="settings-card-title">{t('settings.music.lyrics.translationTitle', { defaultValue: '翻译歌词' })}</div>
-                  <div className="settings-card-subtitle">{t('settings.music.lyrics.translationHint', { defaultValue: '关闭后不显示翻译歌词，不切换到翻译歌词状态' })}</div>
+                  <div className="settings-card-title">{t('settings.music.lyrics.translationTitle', { defaultValue: 'Translation Lyrics' })}</div>
+                  <div className="settings-card-subtitle">{t('settings.music.lyrics.translationHint', { defaultValue: 'When disabled, translation lyrics are not displayed and the island does not switch to translation lyrics state' })}</div>
                 </div>
                 <div className="settings-card-inline-row">
                   <label className="settings-card-check">
@@ -370,19 +347,19 @@ export function MusicSettingsSection(props: MusicSettingsSectionProps): ReactEle
                       checked={lyricsTranslationEnabled}
                       onChange={(e) => {
                         setLyricsTranslationEnabled(e.target.checked);
-                        window.api.musicLyricsTranslationEnabledSet(e.target.checked).catch(() => {});
+                        window.api.musicLyricsTranslationEnabledSet(e.target.checked).catch(() => { });
                         window.dispatchEvent(new CustomEvent('island:setting-changed', { detail: { channel: 'music:lyrics-translation-enabled', value: e.target.checked } }));
                       }}
                     />
-                    {t('settings.music.lyrics.translationToggle', { defaultValue: '显示翻译歌词' })}
+                    {t('settings.music.lyrics.translationToggle', { defaultValue: 'Show translation lyrics' })}
                   </label>
                 </div>
               </div>
 
               <div className="settings-card">
                 <div className="settings-card-header">
-                  <div className="settings-card-title">{t('settings.music.lyrics.title', { defaultValue: '歌词源' })}</div>
-                  <div className="settings-card-subtitle">{t('settings.music.lyrics.hint', { defaultValue: '自动模式根据 SMTC 检测到的播放器进程选择对应源，失败后依次尝试其他源，最后使用 LRCLIB 兜底' })}</div>
+                  <div className="settings-card-title">{t('settings.music.lyrics.title', { defaultValue: 'Lyrics Source' })}</div>
+                  <div className="settings-card-subtitle">{t('settings.music.lyrics.hint', { defaultValue: 'Auto mode selects source by detected SMTC player and falls back to LRCLIB' })}</div>
                 </div>
                 <div className="settings-lyrics-source-options">
                   {lyricsSourceOptions.map((opt) => (
@@ -392,7 +369,7 @@ export function MusicSettingsSection(props: MusicSettingsSectionProps): ReactEle
                       type="button"
                       onClick={() => {
                         setLyricsSource(opt.value);
-                        window.api.musicLyricsSourceSet(opt.value).catch(() => {});
+                        window.api.musicLyricsSourceSet(opt.value).catch(() => { });
                       }}
                     >
                       {t(lyricsSourceOptionKeyMap[opt.value] || '', { defaultValue: opt.label })}
@@ -403,13 +380,13 @@ export function MusicSettingsSection(props: MusicSettingsSectionProps): ReactEle
 
               <div className="settings-card">
                 <div className="settings-card-header">
-                  <div className="settings-card-title">{t('settings.music.lyrics.displayTitle', { defaultValue: '歌词显示' })}</div>
-                  <div className="settings-card-subtitle">{t('settings.music.lyrics.displayHint', { defaultValue: '控制歌词界面的展示效果' })}</div>
+                  <div className="settings-card-title">{t('settings.music.lyrics.displayTitle', { defaultValue: 'Lyrics Display' })}</div>
+                  <div className="settings-card-subtitle">{t('settings.music.lyrics.displayHint', { defaultValue: 'Control how lyrics are rendered on screen' })}</div>
                 </div>
 
                 <div className="settings-card-subgroup">
-                  <div className="settings-card-subgroup-title">{t('settings.music.lyrics.karaokeTitle', { defaultValue: '逐字扫光' })}</div>
-                  <div className="settings-music-hint">{t('settings.music.lyrics.karaokeHint', { defaultValue: '启用后歌词将以逐字高亮方式显示' })}</div>
+                  <div className="settings-card-subgroup-title">{t('settings.music.lyrics.karaokeTitle', { defaultValue: 'Karaoke Highlight' })}</div>
+                  <div className="settings-music-hint">{t('settings.music.lyrics.karaokeHint', { defaultValue: 'Enable word-by-word highlight effects' })}</div>
                   <div className="settings-card-inline-row">
                     <label className="settings-card-check">
                       <input
@@ -417,18 +394,18 @@ export function MusicSettingsSection(props: MusicSettingsSectionProps): ReactEle
                         checked={lyricsKaraoke}
                         onChange={(e) => {
                           setLyricsKaraoke(e.target.checked);
-                          window.api.musicLyricsKaraokeSet(e.target.checked).catch(() => {});
+                          window.api.musicLyricsKaraokeSet(e.target.checked).catch(() => { });
                           window.dispatchEvent(new CustomEvent('island:setting-changed', { detail: { channel: 'music:lyrics-karaoke', value: e.target.checked } }));
                         }}
                       />
-                      {t('settings.music.lyrics.karaokeToggle', { defaultValue: '启用逐字扫光效果' })}
+                      {t('settings.music.lyrics.karaokeToggle', { defaultValue: 'Enable karaoke highlight' })}
                     </label>
                   </div>
                 </div>
 
                 <div className="settings-card-subgroup">
-                  <div className="settings-card-subgroup-title">{t('settings.music.lyrics.clockTitle', { defaultValue: '歌词时钟' })}</div>
-                  <div className="settings-music-hint">{t('settings.music.lyrics.clockHint', { defaultValue: '在歌词界面封面与歌词之间显示当前北京时间' })}</div>
+                  <div className="settings-card-subgroup-title">{t('settings.music.lyrics.clockTitle', { defaultValue: 'Lyrics Clock' })}</div>
+                  <div className="settings-music-hint">{t('settings.music.lyrics.clockHint', { defaultValue: 'Show current Beijing time between cover and lyrics' })}</div>
                   <div className="settings-card-inline-row">
                     <label className="settings-card-check">
                       <input
@@ -436,17 +413,17 @@ export function MusicSettingsSection(props: MusicSettingsSectionProps): ReactEle
                         checked={lyricsClock}
                         onChange={(e) => {
                           setLyricsClock(e.target.checked);
-                          window.api.musicLyricsClockSet(e.target.checked).catch(() => {});
+                          window.api.musicLyricsClockSet(e.target.checked).catch(() => { });
                         }}
                       />
-                      {t('settings.music.lyrics.clockToggle', { defaultValue: '显示当前时间' })}
+                      {t('settings.music.lyrics.clockToggle', { defaultValue: 'Show current time' })}
                     </label>
                   </div>
                 </div>
 
                 <div className="settings-card-subgroup">
-                  <div className="settings-card-subgroup-title">{t('settings.music.lyrics.calibrateTitle', { defaultValue: '歌词校准' })}</div>
-                  <div className="settings-music-hint">{t('settings.music.lyrics.calibrateHint', { defaultValue: '歌词加载后按播放时长延迟校准进度，暂停时停止计时；修改设置对当前歌曲立即生效' })}</div>
+                  <div className="settings-card-subgroup-title">{t('settings.music.lyrics.calibrateTitle', { defaultValue: 'Lyrics Calibration' })}</div>
+                  <div className="settings-music-hint">{t('settings.music.lyrics.calibrateHint', { defaultValue: 'Resync playback position after the selected delay while playing. Pausing stops the countdown; changes apply to the current song immediately.' })}</div>
                   <div className="settings-card-inline-row">
                     <label className="settings-card-check">
                       <input
@@ -454,10 +431,10 @@ export function MusicSettingsSection(props: MusicSettingsSectionProps): ReactEle
                         checked={lyricsCalibrateEnabled}
                         onChange={(e) => {
                           setLyricsCalibrateEnabled(e.target.checked);
-                          window.api.musicLyricsCalibrateEnabledSet(e.target.checked).catch(() => {});
+                          window.api.musicLyricsCalibrateEnabledSet(e.target.checked).catch(() => { });
                         }}
                       />
-                      {t('settings.music.lyrics.calibrateToggle', { defaultValue: '启用歌词校准' })}
+                      {t('settings.music.lyrics.calibrateToggle', { defaultValue: 'Enable lyrics calibration' })}
                     </label>
                   </div>
                 </div>
@@ -465,7 +442,7 @@ export function MusicSettingsSection(props: MusicSettingsSectionProps): ReactEle
                   <div className="settings-card-subgroup">
                     <div className="settings-hotkey-row" style={{ alignItems: 'center' }}>
                       <label className="settings-field" style={{ flex: 1 }}>
-                        <span className="settings-field-label">{t('settings.music.lyrics.calibrateDelayLabel', { defaultValue: '触发延迟（秒）' })}</span>
+                        <span className="settings-field-label">{t('settings.music.lyrics.calibrateDelayLabel', { defaultValue: 'Trigger delay (seconds)' })}</span>
                         <input
                           className="settings-field-input"
                           type="number"
@@ -475,7 +452,7 @@ export function MusicSettingsSection(props: MusicSettingsSectionProps): ReactEle
                           onChange={(e) => {
                             const val = Math.max(0, Math.min(120, Math.floor(Number(e.target.value) || 0)));
                             setLyricsCalibrateDelay(val);
-                            window.api.musicLyricsCalibrateDelaySet(val).catch(() => {});
+                            window.api.musicLyricsCalibrateDelaySet(val).catch(() => { });
                           }}
                         />
                       </label>
@@ -492,12 +469,12 @@ export function MusicSettingsSection(props: MusicSettingsSectionProps): ReactEle
 
               <div className="settings-card">
                 <div className="settings-card-header">
-                  <div className="settings-card-title">{t('settings.music.smtc.title', { defaultValue: 'SMTC 自动取消订阅' })}</div>
-                  <div className="settings-card-subtitle">{t('settings.music.smtc.hint', { defaultValue: '用于清理长时间无更新的播放会话，默认永不取消订阅' })}</div>
+                  <div className="settings-card-title">{t('settings.music.smtc.title', { defaultValue: 'SMTC Auto Unsubscribe' })}</div>
+                  <div className="settings-card-subtitle">{t('settings.music.smtc.hint', { defaultValue: 'Clean stale sessions with no updates for long periods' })}</div>
                 </div>
                 <div className="settings-hotkey-row" style={{ alignItems: 'center' }}>
                   <label className="settings-field" style={{ flex: 1 }}>
-                    <span className="settings-field-label">{t('settings.music.smtc.unsubscribeMs', { defaultValue: '取消订阅时间（毫秒）' })}</span>
+                    <span className="settings-field-label">{t('settings.music.smtc.unsubscribeMs', { defaultValue: 'Unsubscribe timeout (ms)' })}</span>
                     <input
                       className="settings-field-input"
                       type="number"
@@ -522,7 +499,7 @@ export function MusicSettingsSection(props: MusicSettingsSectionProps): ReactEle
                         if (musicSmtcConfigMessage) setMusicSmtcConfigMessage(null);
                       }}
                     />
-                    {t('settings.music.smtc.neverUnsubscribe', { defaultValue: '永不取消订阅' })}
+                    {t('settings.music.smtc.neverUnsubscribe', { defaultValue: 'Never unsubscribe' })}
                   </label>
                   <button
                     className="settings-hotkey-btn"
@@ -532,14 +509,14 @@ export function MusicSettingsSection(props: MusicSettingsSectionProps): ReactEle
                         setMusicSmtcConfigMessage({
                           type: 'error',
                           text: t('settings.common.saveFailed', {
-                            defaultValue: '保存失败：{{error}}',
-                            error: error instanceof Error ? error.message : t('settings.common.unknownError', { defaultValue: '未知错误' }),
+                            defaultValue: 'Save failed: {{error}}',
+                            error: error instanceof Error ? error.message : t('settings.common.unknownError', { defaultValue: 'Unknown error' }),
                           }),
                         });
                       });
                     }}
                   >
-                    {t('settings.common.save', { defaultValue: '保存' })}
+                    {t('settings.common.save', { defaultValue: 'Save' })}
                   </button>
                 </div>
                 {musicSmtcConfigMessage && (
@@ -557,8 +534,8 @@ export function MusicSettingsSection(props: MusicSettingsSectionProps): ReactEle
 
               <div className="settings-card">
                 <div className="settings-card-header">
-                  <div className="settings-card-title">{t('settings.music.providers.mode.title', { defaultValue: '汽水音乐请求模式' })}</div>
-                  <div className="settings-card-subtitle">{t('settings.music.providers.mode.hint', { defaultValue: '默认使用非登录态；登录态需要先完成汽水音乐登录' })}</div>
+                  <div className="settings-card-title">{t('settings.music.providers.mode.title', { defaultValue: 'Soda Music request mode' })}</div>
+                  <div className="settings-card-subtitle">{t('settings.music.providers.mode.hint', { defaultValue: 'Guest mode is used by default; logged-in mode requires a connected Soda Music account' })}</div>
                 </div>
                 <div className="settings-lyrics-source-options">
                   {(['guest', 'logged-in'] as const).map((mode) => (
@@ -582,7 +559,7 @@ export function MusicSettingsSection(props: MusicSettingsSectionProps): ReactEle
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                     <div className="settings-card-title" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                       <img className="settings-provider-icon-img no-filter" src={PlayerIcon.SODAMUSIC} alt="" width={16} height={16} style={{ flexShrink: 0 }} />
-                      {t('settings.music.providers.sodaMusic.title', { defaultValue: '汽水音乐提供方' })}
+                      {t('settings.music.providers.sodaMusic.title', { defaultValue: 'Soda Music Provider' })}
                     </div>
                     <button
                       className={`settings-hotkey-btn${qishuiLoggedIn ? ' settings-hotkey-btn-danger' : ''}`}

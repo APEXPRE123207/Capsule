@@ -1,24 +1,4 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
-
-//! Windows 时钟频率、ACPI 温区、WDDM 显卡温度与存储传感器。
+ 
 
 use super::{temperature, thermal_zone_category, valid_temperature, Temperature};
 use crate::infrastructure::platform::wmi::{instances, property, with_service};
@@ -162,7 +142,7 @@ fn gpu_temperature(luid: LUID) -> Option<f64> {
     if unsafe { D3DKMTQueryAdapterInfo(&mut query) } != 0 {
         return None;
     }
-    // WDDM 的 Temperature 字段单位为 0.1 摄氏度（d3dkmthk.h：deci-Celsius）。
+    
     valid_temperature(f64::from(result.Temperature) / 10.)
 }
 
@@ -179,7 +159,7 @@ pub(crate) fn gpu_temperatures() -> BTreeMap<String, f64> {
 }
 
 fn disk_interfaces() -> Vec<u16> {
-    // 查询大小与读取数据之间若发生热插拔，缓冲区长度可能失效。
+    
     for _ in 0..3 {
         let mut size = 0;
         let status = unsafe {
@@ -213,7 +193,7 @@ fn disk_interfaces() -> Vec<u16> {
 }
 
 fn disk_temperatures(path: &[u16], disk: usize) -> Vec<Temperature> {
-    // 两次查询均为只读，无需申请写权限。
+    
     let handle = unsafe {
         CreateFileW(
             path.as_ptr(),

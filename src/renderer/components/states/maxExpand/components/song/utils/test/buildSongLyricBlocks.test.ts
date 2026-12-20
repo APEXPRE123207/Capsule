@@ -1,15 +1,11 @@
 /*
- * eIsland - https://github.com/JNTMTMTM/eIsland
- * Copyright (C) 2026 JNTMTMTM
+ * eIsland -     /eIsland
+      
  * Copyright (C) 2026 pyisland.com
  * Licensed under the GNU General Public License, version 3 or later.
  */
 
-/**
- * @file buildSongLyricBlocks.test.ts
- * @description 验证缺行、重复时间戳和双语歌词按时间配对，保持输入不变。
- * @author 鸡哥
- */
+
 import { describe, expect, it } from 'vitest';
 import buildSongLyricBlocks from '../buildSongLyricBlocks';
 

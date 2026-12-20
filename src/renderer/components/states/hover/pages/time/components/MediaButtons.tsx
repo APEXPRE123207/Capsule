@@ -1,11 +1,11 @@
 /*
  * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
+  
  *
- * Copyright (C) 2026 JNTMTMTM
+      
  * Copyright (C) 2026 pyisland.com
  *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+   [](https://github.com/  APEX)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,8 +20,7 @@
 
 /**
  * @file MediaButtons.tsx
- * @description 亮度和音量调节按钮组件
- * @author 鸡哥
+       
  */
 
 import { type ReactElement } from 'react';
@@ -34,12 +33,6 @@ interface MediaButtonsProps {
   onPanelToggle: (panel: Exclude<TimePanelMode, 'countdown'>) => void;
 }
 
-/**
- * 媒体调节按钮组件
- * @description 提供亮度和音量调节入口
- * @param props - 当前面板模式与切换回调
- * @returns 媒体调节按钮元素
- */
 export function MediaButtons({
   activePanel,
   onPanelToggle,
@@ -51,20 +44,20 @@ export function MediaButtons({
       <button
         className="action-btn"
         onClick={() => onPanelToggle('brightness')}
-        title={t('hover.media.brightness', { defaultValue: '亮度' })}
-        aria-label={t('hover.media.brightness', { defaultValue: '亮度' })}
+        title={t('hover.media.brightness', { defaultValue: 'Brightness' })}
+        aria-label={t('hover.media.brightness', { defaultValue: 'Brightness' })}
         aria-pressed={activePanel === 'brightness'}
       >
-        <img src={SvgIcon.BRIGHTNESS} alt={t('hover.media.brightness', { defaultValue: '亮度' })} className="action-btn-icon" />
+        <img src={SvgIcon.BRIGHTNESS} alt={t('hover.media.brightness', { defaultValue: 'Brightness' })} className="action-btn-icon" />
       </button>
       <button
         className="action-btn"
         onClick={() => onPanelToggle('volume')}
-        title={t('hover.media.volume', { defaultValue: '音量' })}
-        aria-label={t('hover.media.volume', { defaultValue: '音量' })}
+        title={t('hover.media.volume', { defaultValue: 'Volume' })}
+        aria-label={t('hover.media.volume', { defaultValue: 'Volume' })}
         aria-pressed={activePanel === 'volume'}
       >
-        <img src={SvgIcon.VOLUME} alt={t('hover.media.volume', { defaultValue: '音量' })} className="action-btn-icon" />
+        <img src={SvgIcon.VOLUME} alt={t('hover.media.volume', { defaultValue: 'Volume' })} className="action-btn-icon" />
       </button>
     </div>
   );

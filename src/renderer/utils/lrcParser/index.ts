@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file index.ts
- * @description 歌词解析工具集 — LRC/YRC/KRC 格式解析、标题/艺术家清洗、同步歌词提取
- * @author 鸡哥
+       
  */
 
 import type { LyricLine } from '../../api/lyrics/lrcs/normal/types';
@@ -31,11 +12,6 @@ const META_PREFIXES = [
   'Lyrics by', 'Composed by', 'Produced by', 'Arranged by',
 ];
 
-/**
- * 解析 LRC 时间标签为毫秒数
- * @param tag - 时间标签字符串，如 "01:23.45"
- * @returns 毫秒数，解析失败返回 null
- */
 export function parseLrcTime(tag: string): number | null {
   const parts = tag.split(':');
   if (parts.length !== 2) return null;
@@ -60,11 +36,6 @@ export function parseLrcTime(tag: string): number | null {
   return min * 60000 + sec * 1000 + ms;
 }
 
-/**
- * 解析同步 LRC 歌词文本为歌词行数组
- * @param lrc - LRC 格式歌词文本
- * @returns 按时间排序的歌词行数组
- */
 export function parseSyncedLrc(lrc: string): LyricLine[] {
   return lrc
     .split('\n')
@@ -84,11 +55,6 @@ export function parseSyncedLrc(lrc: string): LyricLine[] {
     .sort((a, b) => a.time_ms - b.time_ms);
 }
 
-/**
- * 解析网易云 YRC 逐字歌词格式
- * 格式: [start_ms,duration_ms] 后跟 (word_start,word_dur,0)字 ...
- * 退化为逐行：取每行的起始时间 + 拼接所有字级文本
- */
 export function parseYrc(yrc: string): LyricLine[] {
   const wordTagRe = /\(\d+,\d+,\d+\)/g;
 
@@ -117,11 +83,6 @@ export function parseYrc(yrc: string): LyricLine[] {
     .sort((a, b) => a.time_ms - b.time_ms);
 }
 
-/**
- * 解析汽水音乐 KRC 格式歌词
- * 格式: [start_ms,duration_ms]<word_offset,word_dur,0>字...
- * 同时兼容标准 LRC 格式，自动检测
- */
 export function parseKrc(content: string): LyricLine[] {
   const isKrc = content.split('\n').some((l) => {
     const t = l.trim();
@@ -193,11 +154,6 @@ function stripBrackets(s: string): string {
     .trim();
 }
 
-/**
- * 清洗歌曲标题：去除括号内容、feat 后缀、版本标记等
- * @param title - 原始标题
- * @returns 清洗后的标题
- */
 export function cleanTitle(title: string): string {
   let result = normalize(title);
   result = stripBrackets(result);
@@ -208,11 +164,6 @@ export function cleanTitle(title: string): string {
   return result || normalize(title);
 }
 
-/**
- * 清洗艺术家名称：去除括号内容、feat 后缀，仅保留第一位艺术家
- * @param artist - 原始艺术家名称
- * @returns 清洗后的艺术家名称
- */
 export function cleanArtist(artist: string): string {
   let result = normalize(artist);
   result = stripBrackets(result);

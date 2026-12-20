@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file dynamicIslandStandaloneMain.test.tsx
  * @description 独立窗口初始化、媒体同步及卸载清理测试。
- * @author 鸡哥
+       
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -53,8 +35,12 @@ describe('DynamicIslandStandaloneMain', () => {
     mocks.weatherConfig.mockResolvedValue(); mocks.opacity.mockResolvedValue(75);
     mocks.current.mockResolvedValue(null); mocks.subscribe.mockReturnValue(mocks.unsubscribe);
     vi.stubGlobal('document', { getElementById: mocks.get, documentElement: { style: { setProperty: mocks.css } } });
-    vi.stubGlobal('window', Object.assign(new EventTarget(), { api: { islandOpacityGet: mocks.opacity,
-      mediaCurrentInfoGet: mocks.current, onNowPlayingInfo: mocks.subscribe } }));
+    vi.stubGlobal('window', Object.assign(new EventTarget(), {
+      api: {
+        islandOpacityGet: mocks.opacity,
+        mediaCurrentInfoGet: mocks.current, onNowPlayingInfo: mocks.subscribe
+      }
+    }));
   });
   it('资料刷新在挂载提交后启动，慢网不阻塞独立窗口挂载', async () => {
     const pending = Promise.withResolvers<void>();

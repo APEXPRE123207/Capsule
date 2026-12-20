@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file useIslandTimerAndAlarm.test.ts
  * @description 全局计时器与闹钟真实调度、原生存储失败、重复去重和事件清理测试
- * @author 鸡哥
+       
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -69,7 +51,7 @@ class AudioLeaf {
    */
   play = (): Promise<void> => { this.paused = false; return Promise.resolve(); };
 
-  /** 模拟原生暂停。 */
+
   pause = (): void => { this.paused = true; };
 }
 /** 生成匹配当前测试时钟的原生存档数据。
@@ -79,9 +61,9 @@ class AudioLeaf {
 function alarm(extra: Record<string, unknown> = {}): Record<string, unknown> {
   return { id: 1, hour: 8, minute: 0, second: 1, enabled: true, label: 'Wake', repeat: [], ringtone: 'alarm-1', loop: true, ...extra };
 }
-/** 提交真实 Hook 的订阅与调度。 */
+
 function mount(): void { renderHook(useIslandTimerAndAlarm, options); flushHookEffects(); }
-/** 前进一个真实调度周期并完成叶请求。 */
+
 async function tick(): Promise<void> { await settleHook(); await vi.advanceTimersByTimeAsync(1000); await settleHook(); }
 
 beforeEach(() => {

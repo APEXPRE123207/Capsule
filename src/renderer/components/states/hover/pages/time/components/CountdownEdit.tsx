@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file CountdownEdit.tsx
- * @description 可编辑计时器组件，支持设置时间、开始、暂停、重置
- * @author 鸡哥
+       
  */
 
 import { type ReactElement } from 'react';
@@ -38,13 +19,6 @@ interface CountdownEditProps {
   activePanel: TimePanelMode;
 }
 
-/**
- * 可编辑计时器组件
- * @description 位于时间和农历左侧，直接显示输入框，支持开始、暂停、重置
- * 倒计时逻辑由 DynamicIsland 全局管理，此组件仅负责 UI 展示和用户交互
- * @param props - 当前面板模式（倒计时/亮度/音量）
- * @returns 倒计时或亮度/音量控件区域
- */
 export function CountdownEdit({ activePanel }: CountdownEditProps): ReactElement {
   const { t } = useTranslation();
   const {
@@ -74,9 +48,9 @@ export function CountdownEdit({ activePanel }: CountdownEditProps): ReactElement
         <div className={`timer-main${activePanel !== 'countdown' ? ' timer-main-hidden' : ''}`}>
           <div className="timer-title-row">
             <div className="timer-title">
-              <span className="text-[10px] text-[var(--color-island-text)] leading-tight">{t('hover.timer.title', { defaultValue: '倒计时' })}</span>
+              <span className="text-[10px] text-[var(--color-island-text)] leading-tight">{t('hover.timer.title', { defaultValue: 'Countdown' })}</span>
             </div>
-            <span className="text-[10px] text-[var(--color-island-text)] opacity-60 leading-tight ml-2">{t('hover.timer.editHint', { defaultValue: '滚动滚轮编辑时间' })}</span>
+            <span className="text-[10px] text-[var(--color-island-text)] opacity-60 leading-tight ml-2">{t('hover.timer.editHint', { defaultValue: 'Scroll wheel to edit time' })}</span>
           </div>
           <div className="timer-main-row">
             {isEditing ? (
@@ -123,20 +97,20 @@ export function CountdownEdit({ activePanel }: CountdownEditProps): ReactElement
 
             <div className="timer-controls">
               {timerState === 'running' ? (
-                <button className="timer-btn timer-btn-pause" onClick={handlePause} title={t('hover.timer.actions.pause', { defaultValue: '暂停' })}>
-                  <img src={SvgIcon.PAUSE} alt={t('hover.timer.actions.pause', { defaultValue: '暂停' })} className="timer-btn-icon" />
+                <button className="timer-btn timer-btn-pause" onClick={handlePause} title={t('hover.timer.actions.pause', { defaultValue: 'Pause' })}>
+                  <img src={SvgIcon.PAUSE} alt={t('hover.timer.actions.pause', { defaultValue: 'Pause' })} className="timer-btn-icon" />
                 </button>
               ) : timerState === 'paused' ? (
-                <button className="timer-btn timer-btn-start" onClick={handleResume} title={t('hover.timer.actions.resume', { defaultValue: '继续' })}>
-                  <img src={SvgIcon.CONTINUE} alt={t('hover.timer.actions.resume', { defaultValue: '继续' })} className="timer-btn-icon" />
+                <button className="timer-btn timer-btn-start" onClick={handleResume} title={t('hover.timer.actions.resume', { defaultValue: 'Resume' })}>
+                  <img src={SvgIcon.CONTINUE} alt={t('hover.timer.actions.resume', { defaultValue: 'Resume' })} className="timer-btn-icon" />
                 </button>
               ) : (
-                <button className="timer-btn timer-btn-start" onClick={handleStart} title={t('hover.timer.actions.start', { defaultValue: '开始' })}>
-                  <img src={SvgIcon.CONTINUE} alt={t('hover.timer.actions.start', { defaultValue: '开始' })} className="timer-btn-icon" />
+                <button className="timer-btn timer-btn-start" onClick={handleStart} title={t('hover.timer.actions.start', { defaultValue: 'Start' })}>
+                  <img src={SvgIcon.CONTINUE} alt={t('hover.timer.actions.start', { defaultValue: 'Start' })} className="timer-btn-icon" />
                 </button>
               )}
-              <button className="timer-btn timer-btn-reset" onClick={handleReset} title={t('hover.timer.actions.reset', { defaultValue: '重置' })}>
-                <img src={SvgIcon.REVERT} alt={t('hover.timer.actions.reset', { defaultValue: '重置' })} className="timer-btn-icon" />
+              <button className="timer-btn timer-btn-reset" onClick={handleReset} title={t('hover.timer.actions.reset', { defaultValue: 'Reset' })}>
+                <img src={SvgIcon.REVERT} alt={t('hover.timer.actions.reset', { defaultValue: 'Reset' })} className="timer-btn-icon" />
               </button>
             </div>
           </div>

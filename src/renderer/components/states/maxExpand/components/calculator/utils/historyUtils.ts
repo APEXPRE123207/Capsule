@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file historyUtils.ts
- * @description 计算历史的存储校验与去重。
- * @author 鸡哥
+       
  */
 
 import type { CalcAngleUnit, FormulaDocument } from '../types/calculatorTypes';
@@ -29,7 +10,6 @@ import { serializeFormulaDocument } from './formulaDocumentUtils';
 import { CONVERSION_UNITS, type UnitCategory } from './unitConversionUtils';
 import type { MatrixOperation } from './matrixUtils';
 
-/** 各计算界面恢复历史时所需的完整输入。 */
 export type CalculatorHistoryInput = { formula: string; result: string } & (
   | { mode: 'arithmetic' | 'scientific' | 'coordinate'; angleUnit: CalcAngleUnit; document: FormulaDocument; extra?: string }
   | { mode: 'unitConversion'; input: { category: UnitCategory; from: string; to: string; value: string } }
@@ -38,10 +18,8 @@ export type CalculatorHistoryInput = { formula: string; result: string } & (
   | { mode: 'matrix'; input: { a: string; b: string; scalar: string; operation: MatrixOperation } }
 );
 
-/** 包含持久化标识的统一计算历史。 */
 export type CalculatorHistoryEntry = CalculatorHistoryInput & { id: string };
 
-/** 指定功能界面中可恢复的输入字段。 */
 export type CalculatorHistoryFields<Mode extends 'unitConversion' | 'equation' | 'complex' | 'matrix'> = Extract<CalculatorHistoryInput, { mode: Mode }>['input'];
 
 function boundedText(value: unknown, maximum = 5000): value is string {
@@ -60,10 +38,6 @@ function validDocument(value: unknown, depth = 0): value is FormulaDocument {
   });
 }
 
-/** 过滤损坏的历史数据，并限制记录数量。
- * @param value - 存储中读出的历史记录
- * @returns 可安全恢复的最近一百条记录
- */
 export function readCalculatorHistory(value: unknown): CalculatorHistoryEntry[] {
   if (!Array.isArray(value)) return [];
   const entries: CalculatorHistoryEntry[] = [];
@@ -94,11 +68,6 @@ export function readCalculatorHistory(value: unknown): CalculatorHistoryEntry[] 
   return entries;
 }
 
-/** 合并新旧记录，保留最新顺序并去重。
- * @param recent - 当前会话中新增的记录
- * @param stored - 持久保存的记录
- * @returns 合并后的历史
- */
 export function mergeCalculatorHistory(recent: CalculatorHistoryEntry[], stored: CalculatorHistoryEntry[]): CalculatorHistoryEntry[] {
   const seen = new Set<string>();
   return [...recent, ...stored].filter((entry) => {

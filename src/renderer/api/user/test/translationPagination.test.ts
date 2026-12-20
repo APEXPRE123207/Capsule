@@ -1,28 +1,6 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
 
-/**
- * @file translationPagination.test.ts
- * @description 图片翻译与 OCR 真实接口分页归一化、编码和删除契约测试。
- * @author 鸡哥
- */
+
+
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { deleteImageTranslationHistory, deleteOcrHistory, fetchImageTranslationHistory, fetchOcrHistory } from '../userAccountApi.translation';
@@ -37,7 +15,7 @@ describe('translation history pagination', () => {
     { fetch: fetchOcrHistory, endpoint: 'ocr' },
   ])('handles defaults, flooring, invalid values and limits for $endpoint', async ({ fetch, endpoint }) => {
     await fetch('token');
-    expect(request).toHaveBeenLastCalledWith(`/v1/toolbox/${  endpoint  }/history?page=1&pageSize=5`, { method: 'GET', auth: 'token' });
+    expect(request).toHaveBeenLastCalledWith(`/v1/toolbox/${endpoint}/history?page=1&pageSize=5`, { method: 'GET', auth: 'token' });
     const cases = [
       { page: 3.9, size: 7.9, expected: 'page=3&pageSize=7' },
       { page: NaN, size: NaN, expected: 'page=1&pageSize=5' },
@@ -48,7 +26,7 @@ describe('translation history pagination', () => {
     await cases.reduce(async (previous, { page, size, expected }) => {
       await previous;
       await fetch('token', page, size);
-      expect(request).toHaveBeenLastCalledWith(`/v1/toolbox/${  endpoint  }/history?${  expected}`, { method: 'GET', auth: 'token' });
+      expect(request).toHaveBeenLastCalledWith(`/v1/toolbox/${endpoint}/history?${expected}`, { method: 'GET', auth: 'token' });
     }, Promise.resolve());
   });
   it('URL encodes translation task identity and OCR record numbers', async () => {

@@ -1,8 +1,8 @@
 /*
  * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
+ *     /eIsland
  *
- * Copyright (C) 2026 JNTMTMTM
+      
  * Copyright (C) 2026 pyisland.com
  *
  * This program is free software: you can redistribute it and/or modify
@@ -14,7 +14,7 @@
 /**
  * @file island-content-transition.tsx
  * @description 使用合成页面验证内容挂载、离场清理、尺寸布局及形变期间的帧间隔。
- * @author 鸡哥
+       
  */
 
 import { useLayoutEffect, type ReactElement } from 'react';
@@ -446,8 +446,10 @@ async function testShellTransitions(): Promise<{ cases: number; frames: number }
         });
         element.className = `${classes} ${path[0]}`;
         element.getBoundingClientRect();
-        return { element, path, shape, speed, spring, width, height, finalWidth, finalHeight,
-          step: 1, start: 0, guard: getIslandMorphDuration(speed, spring) };
+        return {
+          element, path, shape, speed, spring, width, height, finalWidth, finalHeight,
+          step: 1, start: 0, guard: getIslandMorphDuration(speed, spring)
+        };
       });
       cases.forEach((item) => {
         const { element } = item;
@@ -510,7 +512,7 @@ async function testBusyShellAcknowledgements(): Promise<Record<string, unknown>[
   let acknowledge: ((id: number) => void) | undefined;
   Object.defineProperty(window, 'api', {
     configurable: true,
-    value: { beginWindowTransition: () => {}, completeWindowTransition: (id: number) => acknowledge?.(id) },
+    value: { beginWindowTransition: () => { }, completeWindowTransition: (id: number) => acknowledge?.(id) },
   });
   const scenarios = [true, false].flatMap((spring) => [
     { spring, busyMs: 180, reverse: false },

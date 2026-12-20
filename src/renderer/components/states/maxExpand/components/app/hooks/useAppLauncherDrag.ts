@@ -1,11 +1,11 @@
 /*
  * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
+ *     /eIsland
  *
- * Copyright (C) 2026 JNTMTMTM
+      
  * Copyright (C) 2026 pyisland.com
  *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+   [](    )
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -15,8 +15,7 @@
 
 /**
  * @file useAppLauncherDrag.ts
- * @description 长按图标拖动排序，处理取消、指针捕获与松手后的点击抑制。
- * @author 鸡哥
+       
  */
 
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -52,15 +51,6 @@ interface LauncherPress {
   bounds: Pick<DOMRect, 'left' | 'right' | 'top' | 'bottom'> | null;
 }
 
-/**
- * 拖动时按插入位置实时让出槽位，松手后提交排序或隐藏操作。
- * @param gridRef - 图标网格引用。
- * @param enabled - 导航可交互且布局已加载、没有正在保存时允许长按。
- * @param moveApp - 持久化源应用到目标位置。
- * @param hideZoneRef - 拖动时显示的右侧隐藏区域。
- * @param hideApp - 持久化应用隐藏状态。
- * @returns 长按目标、拖动视觉状态、指针处理函数与点击抑制入口。
- */
 export default function useAppLauncherDrag(
   gridRef: RefObject<HTMLDivElement | null>,
   enabled: boolean,
@@ -163,7 +153,7 @@ export default function useAppLauncherDrag(
       const buttonBounds = press.button.getBoundingClientRect();
       const visualBounds = visual.getBoundingClientRect();
       const circleBounds = circle.getBoundingClientRect();
-      // 视觉层只平移；以固定按钮还原原点，避免把悬停位移带入拖动边界。
+
       const left = buttonBounds.left + (buttonBounds.width - visualBounds.width) / 2;
       const top = buttonBounds.top + (buttonBounds.height - visualBounds.height) / 2;
       const circleX = left + circleBounds.left + circleBounds.width / 2 - visualBounds.left;
@@ -203,7 +193,7 @@ export default function useAppLauncherDrag(
       cancelDrag();
       return;
     }
-    // 固定槽位只在开始时测量一次，让位动画不会反过来改变插入判定。
+
     const source = press.positions[press.sourceIndex];
     const settingsIndex = press.tabs.indexOf('settings');
     const movablePositions = press.positions.slice(0, settingsIndex < 0 ? press.positions.length : settingsIndex);
@@ -212,7 +202,7 @@ export default function useAppLauncherDrag(
     const pointerY = press.y + press.deltaY;
     const centerX = (bounds.left + bounds.right) / 2 + offset.x;
     const centerY = (bounds.top + bounds.bottom) / 2 + offset.y;
-    // 指针和受边界限制后的图标都需进入隐藏区，容器外松手不会误隐藏。
+
     const hideTarget = zone !== undefined && Math.hypot(press.deltaX, press.deltaY) > APP_LAUNCHER_MOVE_TOLERANCE
       && pointerX >= zone.left && pointerX <= zone.right
       && pointerY >= zone.top && pointerY <= zone.bottom
@@ -257,10 +247,10 @@ export default function useAppLauncherDrag(
     if (press.dragging) onPointerMove(event);
     const target = dragRef.current?.target;
     if (press.dragging && dragRef.current?.hideTarget) {
-      // eslint-disable-next-line @typescript-eslint/no-floating-promises -- 保存函数内部处理失败并回滚，指针回调同步结束拖动。
+      // eslint-disable-next-line @typescript-eslint/no-floating-promises
       void hideApp(press.tab);
     } else if (press.dragging && target) {
-      // eslint-disable-next-line @typescript-eslint/no-floating-promises -- 保存函数内部处理错误，指针回调需同步结束拖动。
+      // eslint-disable-next-line @typescript-eslint/no-floating-promises
       void moveApp(press.tab, target);
     }
     cancelDrag();

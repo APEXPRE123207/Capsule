@@ -1,28 +1,4 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
 
-/**
- * @file useDownloadTasks.ts
- * @description 工具箱下载任务状态与实时更新
- * @author 鸡哥
- */
 
 import { useEffect, useMemo, useState, type Dispatch, type SetStateAction } from 'react';
 import type { DownloadTaskSnapshot } from '../config/downloadToolConfig';
@@ -35,9 +11,6 @@ interface UseDownloadTasksResult {
   activeTask: DownloadTaskSnapshot | null;
 }
 
-/**
- * 管理下载任务列表、默认目录与实时状态。
- */
 export function useDownloadTasks(): UseDownloadTasksResult {
   const [tasks, setTasks] = useState<DownloadTaskSnapshot[]>([]);
   const [defaultDir, setDefaultDir] = useState('');
@@ -48,11 +21,11 @@ export function useDownloadTasks(): UseDownloadTasksResult {
     window.api.downloadGetDefaultDir().then((dir) => {
       if (disposed) return;
       setDefaultDir(dir || '');
-    }).catch(() => {});
+    }).catch(() => { });
     window.api.downloadList().then((list) => {
       if (disposed) return;
       setTasks((list || []).slice().sort((a, b) => b.createdAt - a.createdAt));
-    }).catch(() => {});
+    }).catch(() => { });
     const off = window.api.onDownloadTaskUpdated((task) => {
       setTasks((prev) => {
         const exists = prev.some((item) => item.id === task.id);

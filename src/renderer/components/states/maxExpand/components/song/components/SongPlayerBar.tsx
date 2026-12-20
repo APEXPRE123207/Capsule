@@ -1,28 +1,4 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
 
-/**
- * @file songPlayerBar.tsx
- * @description 底部播放器，展示细进度条、播放时间和居中的播放控制。
- * @author 鸡哥
- */
 
 import { useTranslation } from 'react-i18next';
 import { SvgIcon } from '../../../../../../utils/SvgIcon';
@@ -32,13 +8,6 @@ import SongVolumeControl from './songVolumeControl';
 import type { CSSProperties, ReactElement } from 'react';
 import type { SongPlayerBarProps } from '../types/songTypes';
 
-/**
- * 展示底部播放控制，时间线不可用时禁用滑块，按钮随播放源状态更新。
- * @param props - 当前歌曲的播放状态与控制句柄。
- * @param props.song - 播放进度、时长、歌曲标识与跳转能力。
- * @param props.controls - 上一曲、播放暂停和下一曲句柄。
- * @returns 底部播放器区域。
- */
 export default function SongPlayerBar({ song, controls }: SongPlayerBarProps): ReactElement {
   const { t } = useTranslation();
   const { trackKey, canSeek, isMusicPlaying, isPlaying } = song;
@@ -46,7 +15,7 @@ export default function SongPlayerBar({ song, controls }: SongPlayerBarProps): R
   const { sliderRef, handlePreview, durationMs, displayPositionMs, progressPercent } = useSongProgress(song);
   const positionText = formatProgressTime(displayPositionMs);
   const durationText = formatProgressTime(durationMs);
-  /* eslint-disable better-tailwindcss/no-unknown-classes -- 底部播放器样式由歌曲模块的 song.css 定义。 */
+  /* eslint-disable better-tailwindcss/no-unknown-classes */
   return (
     <footer className="song-player-bar">
       <input key={trackKey} ref={sliderRef} className="song-progress-slider" type="range" min={0} max={durationMs || 1} step="any"
@@ -72,5 +41,5 @@ export default function SongPlayerBar({ song, controls }: SongPlayerBarProps): R
       <SongVolumeControl />
     </footer>
   );
-  /* eslint-enable better-tailwindcss/no-unknown-classes -- 底部播放器样式例外结束。 */
+  /* eslint-enable better-tailwindcss/no-unknown-classes */
 }

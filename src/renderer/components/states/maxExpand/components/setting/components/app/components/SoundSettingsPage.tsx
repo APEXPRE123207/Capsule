@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file SoundSettingsPage.tsx
- * @description 设置页面 - 软件设置声音子界面
- * @author 鸡哥
+       
  */
 
 import { useEffect, useState, type ChangeEvent, type ReactElement } from 'react';
@@ -41,10 +22,6 @@ function fromPercent(percent: number): number {
   return clampVolume(percent / 100);
 }
 
-/**
- * 渲染声音设置页面
- * @returns 声音设置页面
- */
 export function SoundSettingsPage(): ReactElement {
   const { t } = useTranslation();
   const [globalVolumePercent, setGlobalVolumePercent] = useState(100);
@@ -56,15 +33,15 @@ export function SoundSettingsPage(): ReactElement {
     window.api.storeRead(GLOBAL_SOUND_VOLUME_STORE_KEY).then((value) => {
       if (cancelled || typeof value !== 'number') return;
       setGlobalVolumePercent(toPercent(value));
-    }).catch(() => {});
+    }).catch(() => { });
     window.api.storeRead(ALARM_SOUND_VOLUME_STORE_KEY).then((value) => {
       if (cancelled || typeof value !== 'number') return;
       setAlarmVolumePercent(toPercent(value));
-    }).catch(() => {});
+    }).catch(() => { });
     window.api.storeRead(EFFECT_SOUND_VOLUME_STORE_KEY).then((value) => {
       if (cancelled || typeof value !== 'number') return;
       setEffectVolumePercent(toPercent(value));
-    }).catch(() => {});
+    }).catch(() => { });
     return () => {
       cancelled = true;
     };
@@ -84,8 +61,8 @@ export function SoundSettingsPage(): ReactElement {
       <div className="settings-cards">
         <div className="settings-card">
           <div className="settings-card-header">
-            <div className="settings-card-title">{t('settings.sound.global.title', { defaultValue: '全局音量' })}</div>
-            <div className="settings-card-subtitle">{t('settings.sound.global.hint', { defaultValue: '影响闹钟与音效的整体输出音量。' })}</div>
+            <div className="settings-card-title">{t('settings.sound.global.title', { defaultValue: 'Global Volume' })}</div>
+            <div className="settings-card-subtitle">{t('settings.sound.global.hint', { defaultValue: 'Controls the overall output for alarms and effects.' })}</div>
           </div>
           <div className="settings-opacity-slider-row">
             <input
@@ -103,8 +80,8 @@ export function SoundSettingsPage(): ReactElement {
 
         <div className="settings-card">
           <div className="settings-card-header">
-            <div className="settings-card-title">{t('settings.sound.alarmVolume.title', { defaultValue: '闹钟音量' })}</div>
-            <div className="settings-card-subtitle">{t('settings.sound.alarmVolume.hint', { defaultValue: '仅影响闹钟响铃与试听音量。' })}</div>
+            <div className="settings-card-title">{t('settings.sound.alarmVolume.title', { defaultValue: 'Alarm Volume' })}</div>
+            <div className="settings-card-subtitle">{t('settings.sound.alarmVolume.hint', { defaultValue: 'Only affects alarm ringing and ringtone preview volume.' })}</div>
           </div>
           <div className="settings-opacity-slider-row">
             <input
@@ -122,8 +99,8 @@ export function SoundSettingsPage(): ReactElement {
 
         <div className="settings-card">
           <div className="settings-card-header">
-            <div className="settings-card-title">{t('settings.sound.effectVolume.title', { defaultValue: '音效音量' })}</div>
-            <div className="settings-card-subtitle">{t('settings.sound.effectVolume.hint', { defaultValue: '影响 STT 触发音与木鱼敲击音。' })}</div>
+            <div className="settings-card-title">{t('settings.sound.effectVolume.title', { defaultValue: 'Effect Volume' })}</div>
+            <div className="settings-card-subtitle">{t('settings.sound.effectVolume.hint', { defaultValue: 'Affects STT trigger sound and Mokugyo strike sound.' })}</div>
           </div>
           <div className="settings-opacity-slider-row">
             <input

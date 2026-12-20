@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file animationSettingsInteractions.test.ts
  * @description 动画设置真实读取生命周期、持久化错误和视频预览事件回归。
- * @author 鸡哥
+       
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { AnimationSettingsPage } from '../AnimationSettingsPage';
@@ -141,7 +123,7 @@ describe('真实配置读取与取消', () => {
     runEffects();
     unmountHooks();
     pending.forEach((operation) => {
-      if (failure) operation.reject(new Error('offline'));else operation.resolve(false);
+      if (failure) operation.reject(new Error('offline')); else operation.resolve(false);
     });
     await settle();
     expect(elements(render()).filter((node) => elementProps(node).type === 'checkbox').slice(1)
@@ -197,7 +179,7 @@ describe('真实视频预览Ref和结束事件', () => {
     };
     const play = vi.fn<() => Promise<void>>();
     const pause = vi.fn();
-    if (failure) play.mockRejectedValue(new Error('codec'));else play.mockResolvedValue(undefined);
+    if (failure) play.mockRejectedValue(new Error('codec')); else play.mockResolvedValue(undefined);
     const media = {
       play,
       pause,

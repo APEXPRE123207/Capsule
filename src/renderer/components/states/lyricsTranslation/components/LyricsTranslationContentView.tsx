@@ -1,11 +1,11 @@
 /*
  * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
+  
  *
- * Copyright (C) 2026 JNTMTMTM
+      
  * Copyright (C) 2026 pyisland.com
  *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+   [](https://github.com/  APEX)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,8 +20,7 @@
 
 /**
  * @file LyricsTranslationContentView.tsx
- * @description 带翻译歌词状态的纯展示组件
- * @author 鸡哥
+       
  */
 
 import type { ReactElement } from 'react';
@@ -31,11 +30,6 @@ import { AlbumCover } from './AlbumCover';
 import { BeijingClock } from './BeijingClock';
 import { LyricsWithTranslation } from './LyricsWithTranslation';
 
-/**
- * @description 渲染带翻译歌词的歌词状态内容。
- * @param props - 视图参数。
- * @returns 歌词翻译内容视图节点。
- */
 export function LyricsTranslationContentView(props: LyricsTranslationContentViewProps): ReactElement {
   const {
     currentPositionMs,

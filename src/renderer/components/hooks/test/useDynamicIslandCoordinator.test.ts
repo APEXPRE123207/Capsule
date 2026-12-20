@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file useDynamicIslandCoordinator.test.ts
  * @description 灵动岛协调器真实公共状态、全部子Hook、原生设置与媒体/计时/CLI操作集成测试。
- * @author 鸡哥
+       
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -94,11 +76,13 @@ beforeEach(() => {
   // eslint-disable-next-line prefer-arrow-callback -- 真实封面 Hook 使用 new Image，叶构造器必须可构造。
   vi.stubGlobal('Image', function ImageLeaf() { const image: ImageBoundary = { crossOrigin: '', src: '', onload: null }; images.push(image); return image; });
   native.shapeModeGet.mockResolvedValue('notch'); native.idleClickExpandGet.mockResolvedValue(false);
-  useIslandStore.setState({ state: 'idle', uiStateLocked: false, shapeMode: 'notch', animationSpeed: 'medium', springAnimation: true,
+  useIslandStore.setState({
+    state: 'idle', uiStateLocked: false, shapeMode: 'notch', animationSpeed: 'medium', springAnimation: true,
     isMusicPlaying: false, isPlaying: false, coverImage: null, dominantColor: [0, 0, 0], syncedLyrics: null, lyricsLoading: false,
     translationLyrics: null, currentPositionMs: 0, notification: { title: '', body: '' },
     timerData: { state: 'idle', remainingSeconds: 0, inputHours: '00', inputMinutes: '00', inputSeconds: '00' },
-    maxExpandAppModeEnabled: false, maxExpandLauncherVisible: false, maxExpandTab: 'todo', hoverTab: 'time' });
+    maxExpandAppModeEnabled: false, maxExpandLauncherVisible: false, maxExpandTab: 'todo', hoverTab: 'time'
+  });
 });
 afterEach(() => { unmountHooks(); completeIslandWindowTransition(getIslandWindowTransitionId()); vi.useRealTimers(); vi.unstubAllGlobals(); });
 /**
@@ -162,9 +146,11 @@ describe('协调器真实子 Hook 和公共状态贯通', () => {
   });
   it('真实本地背景设置更新媒体、音量和视频事件，原生settings广播清空媒体', async () => {
     const initial = await mount(); const video = createVideo(); initial.bgVideoElementRef.current = video.element;
-    surface.dispatchEvent(new CustomEvent(LOCAL_ISLAND_BG_SYNC_EVENT, { detail: {
-      media: { type: 'video', source: 'movie.mp4' }, previewUrl: 'file:///movie.mp4', videoVolume: 0.8, videoRate: 2, videoMuted: false, videoFit: 'contain', videoHwDecode: false,
-    } }));
+    surface.dispatchEvent(new CustomEvent(LOCAL_ISLAND_BG_SYNC_EVENT, {
+      detail: {
+        media: { type: 'video', source: 'movie.mp4' }, previewUrl: 'file:///movie.mp4', videoVolume: 0.8, videoRate: 2, videoMuted: false, videoFit: 'contain', videoHwDecode: false,
+      }
+    }));
     const updated = commit();
     expect(updated).toMatchObject({ bgMedia: { type: 'video', previewUrl: 'file:///movie.mp4' }, bgVideoVolume: 0.8, bgVideoMuted: false, bgVideoFit: 'contain', bgVideoHwDecode: false });
     updated.handleVideoLoadedMetadata(videoEvent(video.element)); updated.handleVideoCanPlay(videoEvent(video.element)); await settleBackground();

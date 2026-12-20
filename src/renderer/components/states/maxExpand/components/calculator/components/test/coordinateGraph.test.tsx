@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file coordinateGraph.test.tsx
  * @description CoordinateGraph 的真实渲染分支、用户交互与边界状态测试。
- * @author 鸡哥
+       
  */
 
 import { describe, expect, it, vi, afterEach } from 'vitest';
@@ -30,7 +12,7 @@ import { Chart, type FunctionPlotOptions } from 'function-plot';
 import { CoordinateGraph as Component } from '../CoordinateGraph';
 const plot = vi.hoisted(() => vi.fn());
 vi.mock('function-plot', () => ({ default: plot, Chart: { cache: {} } }));
-vi.mock('../../utils/FullWidthChart', () => ({ FullWidthChart: class {} }));
+vi.mock('../../utils/FullWidthChart', () => ({ FullWidthChart: class { } }));
 describe('CoordinateGraph', () => {
   afterEach(() => vi.unstubAllGlobals());
   it('renders a zero expression and ignores resize after its native target detaches', () => {

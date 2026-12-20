@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file weatherApi.ts
- * @description 天气数据接口模块
- * @author 鸡哥
+       
  */
 
 import type { WeatherData } from '../../store/types';
@@ -41,7 +22,6 @@ import type { WeatherAlertLocation, WeatherAlertSummary, StartupWeatherAlertPayl
 
 export type { WeatherApiConfig, WeatherAlertSummary, StartupWeatherAlertPayload };
 
-/** Open-Meteo JSON 响应结构 */
 interface OpenMeteoResponse {
   current?: {
     temperature_2m?: number;
@@ -233,41 +213,36 @@ export async function fetchStartupWeatherAlerts(tokenInput?: string | null): Pro
   };
 }
 
-/**
- * 将 WMO 天气代码映射为中文描述
- * @param code - WMO 天气代码
- * @returns 中文天气描述
- */
 function mapWeatherDescription(code: number): string {
   const map: Record<number, string> = {
-    0: '晴',
-    1: '晴',
-    2: '多云',
-    3: '阴',
-    45: '雾',
-    48: '雾',
-    51: '毛毛雨',
-    53: '毛毛雨',
-    55: '毛毛雨',
-    61: '小雨',
-    63: '中雨',
-    65: '大雨',
-    66: '冻雨',
-    67: '冻雨',
-    71: '小雪',
-    73: '中雪',
-    75: '大雪',
-    77: '雪粒',
-    80: '阵雨',
-    81: '中阵雨',
-    82: '强阵雨',
-    85: '阵雪',
-    86: '强阵雪',
-    95: '雷雨',
-    96: '雷暴',
-    99: '雷暴'
+    0: 'Clear',
+    1: 'Mainly clear',
+    2: 'Partly cloudy',
+    3: 'Overcast',
+    45: 'Fog',
+    48: 'Rime fog',
+    51: 'Light drizzle',
+    53: 'Drizzle',
+    55: 'Dense drizzle',
+    61: 'Light rain',
+    63: 'Moderate rain',
+    65: 'Heavy rain',
+    66: 'Freezing rain',
+    67: 'Heavy freezing rain',
+    71: 'Light snow',
+    73: 'Moderate snow',
+    75: 'Heavy snow',
+    77: 'Snow grains',
+    80: 'Rain showers',
+    81: 'Moderate showers',
+    82: 'Heavy showers',
+    85: 'Snow showers',
+    86: 'Heavy snow showers',
+    95: 'Thunderstorm',
+    96: 'Thunderstorm & hail',
+    99: 'Severe thunderstorm',
   };
-  return map[code] ?? '未知';
+  return map[code] ?? 'Unknown';
 }
 
 function parseWindPowerToSpeed(power?: string): number {
@@ -530,11 +505,6 @@ function mapOpenMeteoToData(data: OpenMeteoResponse): WeatherData {
   };
 }
 
-/**
- * 根据经纬度获取天气数据（通过主进程 netFetch 代理绕过 CORS）
- * @param config - 经纬度配置
- * @returns WeatherData
- */
 export async function fetchWeather(config: WeatherApiConfig): Promise<WeatherData> {
   const params = new URLSearchParams({
     latitude: String(config.latitude),

@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file check-i18n-completeness.ts
  * @description 检查 i18n 翻译完整性：翻译文件键对齐、源码 t() 调用有效性、源码硬编码中文检测
- * @author 鸡哥
+       
  */
 
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -61,7 +43,7 @@ function flattenTranslations(obj: Record<string, unknown>, prefix = ''): Record<
   return values;
 }
 
-/** 读取并解析 JSON 文件 */
+
 function loadJson(filePath: string, label: string): Record<string, unknown> {
   try {
     return JSON.parse(readFileSync(filePath, 'utf-8'));
@@ -71,7 +53,7 @@ function loadJson(filePath: string, label: string): Record<string, unknown> {
   }
 }
 
-/** 递归收集目录下的源文件 */
+
 function collectSourceFiles(dir: string): string[] {
   const files: string[] = [];
   for (const entry of readdirSync(dir, { withFileTypes: true })) {

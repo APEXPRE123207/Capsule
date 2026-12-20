@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file useStandaloneWindowShell.test.ts
  * @description 独立窗口壳层 Hook 真实标签/认证、背景配置与视频子 Hook 集成及参数边界测试。
- * @author 鸡哥
+       
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -61,9 +43,11 @@ function local(detail: unknown): void {
 describe('独立窗口壳层真实子 Hook 集成', () => {
   it('无存储配置时暴露默认状态，切换标签持久化且处理写入失败', async () => {
     const initial = await mount();
-    expect(initial).toMatchObject({ activeTab: 'todo', bgMedia: null, bgVideoFit: 'cover', bgVideoMuted: true,
+    expect(initial).toMatchObject({
+      activeTab: 'todo', bgMedia: null, bgVideoFit: 'cover', bgVideoMuted: true,
       bgVideoLoop: true, bgVideoVolume: 0.6, bgVideoRate: 1, bgVideoHwDecode: true, bgImageOpacity: 30,
-      bgImageBlur: 0, standaloneMacControls: false });
+      bgImageBlur: 0, standaloneMacControls: false
+    });
     expect(initial.bgVideoElementRef.current).toBeNull();
     ipc.storeWrite.mockRejectedValue(new Error('write-failed')); initial.switchTab('album'); await settleBackground();
     expect(commit().activeTab).toBe('album'); expect(ipc.storeWrite).toHaveBeenCalledWith(ACTIVE_TAB_STORE_KEY, 'album');
@@ -76,9 +60,11 @@ describe('独立窗口壳层真实子 Hook 集成', () => {
     values.set('island-bg-video-rate', 1.5); values.set('island-bg-video-hw-decode', false);
     values.set('island-bg-opacity', 43.7); values.set('island-bg-blur', 2.4); values.set('standalone-window-mac-controls', true);
     const state = await mount();
-    expect(state).toMatchObject({ activeTab: 'settings', bgMedia: { type: 'video', previewUrl: 'https://example.test/background.mp4' },
+    expect(state).toMatchObject({
+      activeTab: 'settings', bgMedia: { type: 'video', previewUrl: 'https://example.test/background.mp4' },
       bgVideoFit: 'contain', bgVideoMuted: false, bgVideoLoop: false, bgVideoVolume: 0.2,
-      bgVideoRate: 1.5, bgVideoHwDecode: false, bgImageOpacity: 44, bgImageBlur: 2, standaloneMacControls: true });
+      bgVideoRate: 1.5, bgVideoHwDecode: false, bgImageOpacity: 44, bgImageBlur: 2, standaloneMacControls: true
+    });
     expect(useIslandStore.getState().state).toBe('register');
   });
   it('本地媒体和预览缺失分别清空媒体，有效预览更新类型和地址', async () => {

@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file maxExpandContentShell.test.ts
  * @description 应用导航壳层的可见性、返回操作与传统导航恢复回归测试。
- * @author 鸡哥
+       
  */
 
 import { Children, createElement, isValidElement, type ReactElement, type ReactNode } from 'react';
@@ -112,15 +94,15 @@ vi.mock('../components/app', () => ({
     'data-app-navigation': true,
     'data-launcher-visible': props.launcherVisible,
   },
-  createElement('button', {
-    'data-launcher': true,
-    hidden: !props.launcherVisible,
-    onClick: () => props.onSelectApp('calendar'),
-  }),
-  !props.launcherVisible && createElement('div', {}, props.children, createElement('button', {
-    'data-home-control': true,
-    onClick: props.onBackToLauncher,
-  }))),
+    createElement('button', {
+      'data-launcher': true,
+      hidden: !props.launcherVisible,
+      onClick: () => props.onSelectApp('calendar'),
+    }),
+    !props.launcherVisible && createElement('div', {}, props.children, createElement('button', {
+      'data-home-control': true,
+      onClick: props.onBackToLauncher,
+    }))),
 }));
 
 interface TreeProps {
@@ -194,7 +176,7 @@ describe('MaxExpandContentShell app mode', () => {
     mocks.startupMode = 'integrated';
     content = new EventTarget();
     vi.stubGlobal('window', new EventTarget());
-    vi.stubGlobal('HTMLElement', class {});
+    vi.stubGlobal('HTMLElement', class { });
   });
 
   afterEach(() => {

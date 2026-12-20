@@ -1,28 +1,6 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
 
-/**
- * @file MokugyoWidget.tsx
- * @description Overview 电子木鱼小组件，支持点击敲击动画与功德计数。
- * @author 鸡哥
- */
+
+
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -39,7 +17,7 @@ interface MokugyoFloatingMerit {
   driftX: number;
 }
 
-/** 电子木鱼小组件，支持点击敲击动画与功德计数。 */
+
 export function MokugyoWidget(): React.ReactElement {
   const { t } = useTranslation();
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -105,15 +83,15 @@ export function MokugyoWidget(): React.ReactElement {
     audio.play().then(async () => {
       const targetVolume = await readEffectiveAudioVolume('effect').catch(() => 1);
       audio.volume = targetVolume;
-    }).catch(() => {});
+    }).catch(() => { });
   }, []);
 
   return (
     <div className="ov-dash-widget ov-dash-mokugyo-widget">
       <div className="ov-dash-widget-header">
-        <span className="ov-dash-widget-title">{t('overview.mokugyo.title', { defaultValue: '电子木鱼' })}</span>
+        <span className="ov-dash-widget-title">{t('overview.mokugyo.title', { defaultValue: 'Electronic Mokugyo' })}</span>
         <span className="ov-dash-mokugyo-count">
-          {t('overview.mokugyo.total', { defaultValue: '累计功德' })} {meritCount}
+          {t('overview.mokugyo.total', { defaultValue: 'Total Merit' })} {meritCount}
         </span>
       </div>
       <div className="ov-dash-mokugyo-body">
@@ -124,7 +102,7 @@ export function MokugyoWidget(): React.ReactElement {
               className="ov-dash-mokugyo-float"
               style={{ '--mokugyo-float-dx': `${item.driftX}px` } as React.CSSProperties}
             >
-              {t('overview.mokugyo.plusOne', { defaultValue: '功德+1' })}
+              {t('overview.mokugyo.plusOne', { defaultValue: 'Merit +1' })}
             </span>
           ))}
         </div>
@@ -132,8 +110,8 @@ export function MokugyoWidget(): React.ReactElement {
           className="ov-dash-mokugyo-hit-btn"
           type="button"
           onClick={handleStrike}
-          title={t('overview.mokugyo.strike', { defaultValue: '敲一下' })}
-          aria-label={t('overview.mokugyo.strike', { defaultValue: '敲一下' })}
+          title={t('overview.mokugyo.strike', { defaultValue: 'Strike once' })}
+          aria-label={t('overview.mokugyo.strike', { defaultValue: 'Strike once' })}
         >
           <img
             src={SvgIcon.APP}

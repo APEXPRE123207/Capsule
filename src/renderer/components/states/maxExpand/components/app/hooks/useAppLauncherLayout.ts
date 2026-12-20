@@ -1,22 +1,16 @@
 /*
  * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
+ *     /eIsland
  *
- * Copyright (C) 2026 JNTMTMTM
+      
  * Copyright (C) 2026 pyisland.com
  *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+   [](    )
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
- */
-
-/**
- * @file useAppLauncherLayout.ts
- * @description 订阅应用导航与 MaxExpand Layout 共用的排序及可见性，持久化拖动排序和隐藏操作。
- * @author 鸡哥
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -26,10 +20,6 @@ import { getAppLauncherTabs, hideAppLauncherLayout, reorderAppLauncherLayout } f
 import type { MaxExpandTab } from '../../../../../../store/types';
 import type { MaxExpandNavLayoutConfig } from '../../setting/utils/settingsConfig';
 
-/**
- * 当前窗口立即预览排序或隐藏结果，依次保存连续操作，失败时恢复最近已保存布局。
- * @returns 可见应用顺序、加载与保存状态、错误状态及移动、隐藏入口。
- */
 export default function useAppLauncherLayout(): {
   tabs: MaxExpandTab[];
   ready: boolean;
@@ -47,7 +37,7 @@ export default function useAppLauncherLayout(): {
   const pendingSaveRef = useRef<Promise<void> | null>(null);
   const mountedRef = useRef(true);
   const currentLayout = previewLayout ?? navLayoutConfig;
-  // 配置读取完成前不展示默认入口，避免已隐藏应用短暂出现并被打开。
+
   const tabs = useMemo(() => navLayoutLoaded ? getAppLauncherTabs(currentLayout) : [], [currentLayout, navLayoutLoaded]);
 
   useEffect(() => {
@@ -79,7 +69,7 @@ export default function useAppLauncherLayout(): {
       } catch {
         failed = true;
       } finally {
-        // 后续快照已包含先前操作，不能让较早保存的失败回滚最新预览。
+
         if (latestLayoutRef.current === updated) {
           if (failed) {
             latestLayoutRef.current = savedLayoutRef.current;

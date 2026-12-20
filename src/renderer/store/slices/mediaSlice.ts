@@ -1,28 +1,4 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
 
-/**
- * @file mediaSlice.ts
- * @description 媒体/音乐相关逻辑
- * @author 鸡哥
- */
 
 import type { StateCreator } from 'zustand';
 import type { MediaInfo, MediaSlice, LrcMode } from '../types';
@@ -33,11 +9,6 @@ function sameMediaInfo(left: MediaInfo, right: MediaInfo): boolean {
     && left.album === right.album && left.duration_ms === right.duration_ms;
 }
 
-/**
- * 创建媒体状态切片，保持未变化元数据的引用，避免进度推送触发整页重渲染。
- * @param set - Zustand 状态更新函数。
- * @returns 媒体状态及其更新方法。
- */
 export const createMediaSlice: StateCreator<
   MediaSlice,
   [],

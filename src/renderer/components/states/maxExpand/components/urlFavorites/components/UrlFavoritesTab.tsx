@@ -1,11 +1,11 @@
 /*
  * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
+  
  *
- * Copyright (C) 2026 JNTMTMTM
+      
  * Copyright (C) 2026 pyisland.com
  *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+   [](https://github.com/  APEX)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,8 +20,7 @@
 
 /**
  * @file UrlFavoritesTab.tsx
- * @description 最大展开模式 URL 收藏 Tab 组合层。
- * @author 鸡哥
+       
  */
 
 import type { ReactElement } from 'react';
@@ -34,11 +33,6 @@ import { UrlFavoritesImportExportPanel } from './UrlFavoritesImportExportPanel';
 import { UrlFavoritesStatus } from './UrlFavoritesStatus';
 import { UrlFavoritesItem } from './UrlFavoritesItem';
 
-/**
- * URL 收藏页
- * @description 最大展开状态下的 URL 收藏管理与编辑面板
- * @returns ReactElement
- */
 export function UrlFavoritesTab(): ReactElement {
   const { t } = useTranslation();
   const hook = useUrlFavorites();
@@ -97,8 +91,8 @@ export function UrlFavoritesTab(): ReactElement {
         {hook.visibleFavorites.length === 0 ? (
           <div className="url-favorites-empty">
             {hook.favorites.length === 0
-              ? t('urlFavoritesTab.empty', { defaultValue: '还没有收藏，先添加一个 URL 吧。' })
-              : t('urlFavoritesTab.folders.emptyFiltered', { defaultValue: '当前文件夹还没有收藏。' })}
+              ? t('urlFavoritesTab.empty', { defaultValue: 'No favorites yet, add a URL first.' })
+              : t('urlFavoritesTab.folders.emptyFiltered', { defaultValue: 'No favorites in the current folder.' })}
           </div>
         ) : hook.visibleFavorites.map((item) => (
           <UrlFavoritesItem

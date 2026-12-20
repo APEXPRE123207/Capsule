@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file userAccountApi.oauth.test.ts
  * @description OAuth 接口真实调用参数、授权码编码、超时、可选邮箱及传输失败透传测试。
- * @author 鸡哥
+       
  */
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -44,7 +26,7 @@ describe('OAuth authorization and result transport', () => {
     { provider: 'kook', authorize: getKookAuthorizeUrl },
   ])('requests $provider authorization and returns the transport promise unchanged', ({ provider, authorize }) => {
     const result = authorize();
-    expect(leaf.githubRequest).toHaveBeenCalledExactlyOnceWith(`/auth/oauth/${  provider  }/authorize`, { method: 'GET' });
+    expect(leaf.githubRequest).toHaveBeenCalledExactlyOnceWith(`/auth/oauth/${provider}/authorize`, { method: 'GET' });
     expect(result).toBe(leaf.githubRequest.mock.results[0].value);
   });
   it.each([
@@ -53,7 +35,7 @@ describe('OAuth authorization and result transport', () => {
     { callback: consumeOAuthResult, path: '/auth/oauth/consume?sessionId=', timeoutMs: 5000 },
   ])('encodes the identifier for $path and preserves timeout $timeoutMs', async ({ callback, path, timeoutMs }) => {
     await callback('中 &/?=');
-    expect(leaf.githubRequest).toHaveBeenLastCalledWith(`${path  }%E4%B8%AD%20%26%2F%3F%3D`, { timeoutMs, method: 'GET' });
+    expect(leaf.githubRequest).toHaveBeenLastCalledWith(`${path}%E4%B8%AD%20%26%2F%3F%3D`, { timeoutMs, method: 'GET' });
     await callback('');
     expect(leaf.githubRequest).toHaveBeenLastCalledWith(path, { timeoutMs, method: 'GET' });
   });

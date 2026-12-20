@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file useIslandHoverInteraction.test.ts
  * @description 悬停交互 Hook 的真实鼠标工具、状态配置、歌词比对、轮询与资源清理测试。
- * @author 鸡哥
+       
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -41,8 +23,10 @@ beforeEach(() => {
   vi.useFakeTimers(); resetBrowser(); query.mockReturnValue(null); mouse.mockImplementation(() => Promise.resolve({ mousePosition: { x: 20, y: 20 }, bounds: { x: 0, y: 0, width: 100, height: 100 } }));
   vi.stubGlobal('document', { querySelector: query });
   vi.stubGlobal('window', Object.assign(browser, { api: { ...browser.api, getMouseWindowState: mouse } }));
-  useIslandStore.setState({ uiStateLocked: false, isPlaying: false, isMusicPlaying: false, hoverReturnLyrics: false, syncedLyrics: null, translationLyrics: null, lyricsLoading: false, currentPositionMs: 0,
-    timerData: { ...useIslandStore.getState().timerData, state: 'idle' } });
+  useIslandStore.setState({
+    uiStateLocked: false, isPlaying: false, isMusicPlaying: false, hoverReturnLyrics: false, syncedLyrics: null, translationLyrics: null, lyricsLoading: false, currentPositionMs: 0,
+    timerData: { ...useIslandStore.getState().timerData, state: 'idle' }
+  });
   useLyricsDisplayStore.setState({ lyricsEnabled: true });
 });
 afterEach(() => { unmountHooks(); vi.useRealTimers(); vi.unstubAllGlobals(); });
@@ -52,9 +36,11 @@ afterEach(() => { unmountHooks(); vi.useRealTimers(); vi.unstubAllGlobals(); });
  * @returns 交互 Hook 参数。
  */
 function options(state: Options['state'] = 'idle') {
-  return { state, setHover: vi.fn(), setIdle: vi.fn(), setLyrics: vi.fn(), setLyricsTranslation: vi.fn(), setHoverTab: vi.fn(),
+  return {
+    state, setHover: vi.fn(), setIdle: vi.fn(), setLyrics: vi.fn(), setLyricsTranslation: vi.fn(), setHoverTab: vi.fn(),
     isHoveringRef: { current: false }, idleClickExpandRef: { current: false }, expandLeaveIdleRef: { current: false }, maxExpandLeaveIdleRef: { current: false },
-    enterTimerRef: { current: null as ReturnType<typeof setTimeout> | null }, leaveTimerRef: { current: null as ReturnType<typeof setTimeout> | null } };
+    enterTimerRef: { current: null as ReturnType<typeof setTimeout> | null }, leaveTimerRef: { current: null as ReturnType<typeof setTimeout> | null }
+  };
 }
 /**
  * 让鼠标定位叶边界返回窗口外的坐标。
@@ -134,8 +120,10 @@ describe('useIslandHoverInteraction 真实轮询和状态交互', () => {
     ['paused', false, false, 'idle'], ['timer', true, false, 'running'], ['loading', true, true, 'idle'], ['lyrics', true, false, 'idle'],
   ] as const)('离开 hover 时根据 %s 选择歌词或 idle', async (scenario, isPlaying, lyricsLoading, timerState) => {
     const input = options('hover'); input.isHoveringRef.current = true; outside();
-    useIslandStore.setState({ isPlaying, lyricsLoading, syncedLyrics: scenario === 'lyrics' ? [{ time_ms: 0, text: 'Original' }] : null,
-      timerData: { ...useIslandStore.getState().timerData, state: timerState } });
+    useIslandStore.setState({
+      isPlaying, lyricsLoading, syncedLyrics: scenario === 'lyrics' ? [{ time_ms: 0, text: 'Original' }] : null,
+      timerData: { ...useIslandStore.getState().timerData, state: timerState }
+    });
     await mount(input);
     expect(input.setLyrics).toHaveBeenCalledTimes(scenario === 'loading' || scenario === 'lyrics' ? 1 : 0);
     expect(input.setIdle).toHaveBeenCalledTimes(scenario === 'loading' || scenario === 'lyrics' ? 0 : 1);
@@ -143,8 +131,10 @@ describe('useIslandHoverInteraction 真实轮询和状态交互', () => {
   it.each(['same', 'different', 'empty', 'missing'] as const)('离开时翻译状态 %s 通过真实当前歌词比对决定目标', async (mode) => {
     const input = options('hover'); input.isHoveringRef.current = true; outside();
     const lines = mode === 'empty' ? [] : [{ time_ms: 0, text: mode === 'same' ? 'Original' : 'Translated' }];
-    useIslandStore.setState({ isPlaying: true, syncedLyrics: [{ time_ms: 0, text: 'Original' }],
-      translationLyrics: { status: 'available', lines: mode === 'missing' ? null : lines } });
+    useIslandStore.setState({
+      isPlaying: true, syncedLyrics: [{ time_ms: 0, text: 'Original' }],
+      translationLyrics: { status: 'available', lines: mode === 'missing' ? null : lines }
+    });
     await mount(input);
     expect(input.setLyricsTranslation).toHaveBeenCalledTimes(mode === 'different' ? 1 : 0);
     expect(input.setLyrics).toHaveBeenCalledTimes(mode === 'different' ? 0 : 1);
@@ -152,8 +142,10 @@ describe('useIslandHoverInteraction 真实轮询和状态交互', () => {
   it.each([['Song', 1], ['', 0]] as const)('只显示歌名时离开 hover：歌名「%s」决定进入歌词状态且不进入翻译', async (title, lyricsCalls) => {
     const input = options('hover'); input.isHoveringRef.current = true; outside();
     useLyricsDisplayStore.setState({ lyricsEnabled: false });
-    useIslandStore.setState({ isPlaying: true, syncedLyrics: null, mediaInfo: { title, artist: '', album: '', duration_ms: 0 },
-      translationLyrics: { status: 'available', lines: [{ time_ms: 0, text: 'Translated' }] } });
+    useIslandStore.setState({
+      isPlaying: true, syncedLyrics: null, mediaInfo: { title, artist: '', album: '', duration_ms: 0 },
+      translationLyrics: { status: 'available', lines: [{ time_ms: 0, text: 'Translated' }] }
+    });
     await mount(input);
     expect(input.setLyrics).toHaveBeenCalledTimes(lyricsCalls);
     expect(input.setLyricsTranslation).not.toHaveBeenCalled();
@@ -164,8 +156,10 @@ describe('useIslandHoverInteraction 真实轮询和状态交互', () => {
     ['lyrics（会话已结束）', 'hover', false, null, 'idle'], ['lyrics（经展开页离开）', 'expanded', true, null, 'idle'],
   ] as const)('暂停后从 %s 进入 hover，离开时回到原状态', async (from, leaving, session, translated, target) => {
     const input = options(leaving); input.isHoveringRef.current = true; input.expandLeaveIdleRef.current = true; outside();
-    useIslandStore.setState({ isPlaying: false, isMusicPlaying: session, hoverReturnLyrics: from !== 'idle', syncedLyrics: [{ time_ms: 0, text: 'Original' }],
-      translationLyrics: translated ? { status: 'available', lines: [{ time_ms: 0, text: translated }] } : null });
+    useIslandStore.setState({
+      isPlaying: false, isMusicPlaying: session, hoverReturnLyrics: from !== 'idle', syncedLyrics: [{ time_ms: 0, text: 'Original' }],
+      translationLyrics: translated ? { status: 'available', lines: [{ time_ms: 0, text: translated }] } : null
+    });
     await mount(input);
     expect(input.setLyrics).toHaveBeenCalledTimes(target === 'lyrics' ? 1 : 0);
     expect(input.setLyricsTranslation).toHaveBeenCalledTimes(target === 'lyricsTranslation' ? 1 : 0);
@@ -173,8 +167,10 @@ describe('useIslandHoverInteraction 真实轮询和状态交互', () => {
   });
   it('歌词开启但未获取到歌词时离开 hover，以前奏样式进入歌词状态且不进入翻译', async () => {
     const input = options('hover'); input.isHoveringRef.current = true; outside();
-    useIslandStore.setState({ isPlaying: true, syncedLyrics: null, lyricsLoading: false, mediaInfo: { title: 'Song', artist: '', album: '', duration_ms: 0 },
-      translationLyrics: { status: 'available', lines: [{ time_ms: 0, text: 'Translated' }] } });
+    useIslandStore.setState({
+      isPlaying: true, syncedLyrics: null, lyricsLoading: false, mediaInfo: { title: 'Song', artist: '', album: '', duration_ms: 0 },
+      translationLyrics: { status: 'available', lines: [{ time_ms: 0, text: 'Translated' }] }
+    });
     await mount(input);
     expect(input.setLyrics).toHaveBeenCalledOnce(); expect(input.setLyricsTranslation).not.toHaveBeenCalled(); expect(input.setIdle).not.toHaveBeenCalled();
   });

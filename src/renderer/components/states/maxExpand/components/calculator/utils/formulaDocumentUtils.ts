@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file formulaDocumentUtils.ts
- * @description 结构化公式文档的创建、编辑、导航与 DSL 序列化。
- * @author 鸡哥
+       
  */
 
 import type {
@@ -72,10 +53,6 @@ function updateDocumentAtPath(
   return { segments };
 }
 
-/**
- * 创建初始公式文档。
- * @returns 内容为 0 的公式文档与末尾光标
- */
 export function createInitialFormula(): { document: FormulaDocument; cursor: FormulaCursor } {
   return {
     document: createTextDocument('0'),
@@ -83,20 +60,10 @@ export function createInitialFormula(): { document: FormulaDocument; cursor: For
   };
 }
 
-/**
- * 获取结构节点的可编辑槽位顺序。
- * @param kind - 结构节点类型
- * @returns 从第一个输入槽到最后一个输入槽的顺序
- */
 export function getStructureSlotOrder(kind: FormulaStructureKind): FormulaSlotName[] {
   return SLOT_ORDER[kind];
 }
 
-/**
- * 创建包含空槽位的公式结构。
- * @param kind - 结构节点类型
- * @returns 可插入公式文档的结构节点
- */
 export function createFormulaStructure(kind: FormulaStructureKind): FormulaStructure {
   const slots = Object.fromEntries(SLOT_ORDER[kind].map((slot) => [slot, createTextDocument()])) as Partial<
     Record<FormulaSlotName, FormulaDocument>
@@ -104,11 +71,6 @@ export function createFormulaStructure(kind: FormulaStructureKind): FormulaStruc
   return { id: `formula-${nextStructureId++}`, kind, slots };
 }
 
-/**
- * 将结构化公式序列化为求值器使用的规范 DSL。
- * @param document - 结构化公式文档
- * @returns 线性 DSL 公式
- */
 export function serializeFormulaDocument(document: FormulaDocument): string {
   return document.segments.map((segment) => {
     if (segment.type === 'text') return segment.value;
@@ -125,15 +87,6 @@ export function serializeFormulaDocument(document: FormulaDocument): string {
   }).join('');
 }
 
-/**
- * 在当前槽位光标处插入文本。
- * @param document - 当前公式文档
- * @param cursor - 当前槽位光标
- * @param text - 插入文本
- * @param replaceInitial - 是否用输入替换初始 0
- * @param cursorOffset - 插入后向左回退的字符数
- * @returns 更新后的文档与光标
- */
 export function insertFormulaText(
   document: FormulaDocument,
   cursor: FormulaCursor,
@@ -161,13 +114,6 @@ export function insertFormulaText(
   return { document: nextDocument, cursor: { ...cursor, offset: nextOffset } };
 }
 
-/**
- * 在当前文本槽位插入结构节点并激活其第一个槽位。
- * @param document - 当前公式文档
- * @param cursor - 当前槽位光标
- * @param kind - 要插入的结构类型
- * @returns 更新后的文档与第一个结构槽位光标
- */
 export function insertFormulaStructure(
   document: FormulaDocument,
   cursor: FormulaCursor,
@@ -238,13 +184,6 @@ function cursorMatches(left: FormulaCursor, right: FormulaCursor): boolean {
     && left.path.every((step, index) => step.segmentIndex === right.path[index].segmentIndex && step.slot === right.path[index].slot);
 }
 
-/**
- * 将光标按视觉槽位顺序向左或向右移动。
- * @param document - 当前公式文档
- * @param cursor - 当前槽位光标
- * @param direction - -1 向左，1 向右
- * @returns 移动后的槽位光标
- */
 export function moveFormulaCursor(
   document: FormulaDocument,
   cursor: FormulaCursor,
@@ -266,12 +205,6 @@ export function moveFormulaCursor(
   };
 }
 
-/**
- * 将光标移动到整个公式的首个或末个槽位。
- * @param document - 当前公式文档
- * @param boundary - 目标边界
- * @returns 边界槽位光标
- */
 export function moveFormulaCursorBoundary(document: FormulaDocument, boundary: 'start' | 'end'): FormulaCursor {
   const leaves = collectEditableLeaves(document);
   const leaf = boundary === 'start' ? leaves[0] : leaves.at(-1);
@@ -279,13 +212,6 @@ export function moveFormulaCursorBoundary(document: FormulaDocument, boundary: '
   return { ...leaf.cursor, offset: boundary === 'start' ? 0 : leaf.value.length };
 }
 
-/**
- * 删除光标前方或后方的字符，空槽边界处按结构原子删除。
- * @param document - 当前公式文档
- * @param cursor - 当前槽位光标
- * @param direction - -1 表示退格，1 表示向前删除
- * @returns 更新后的文档与光标
- */
 export function deleteFormulaContent(
   document: FormulaDocument,
   cursor: FormulaCursor,

@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file settingsTabConfig.test.ts
  * @description 设置页配置常量与通用工具函数单元测试
- * @author 鸡哥
+       
  */
 
 import { describe, it, expect, vi } from 'vitest';
@@ -242,7 +224,7 @@ describe('normalizeBgMediaConfig', () => {
 /* ------------------------------------------------------------------ */
 
 describe('getRoleFromToken', () => {
-  /** Helper: build a minimal JWT with the given role in the payload. */
+
   function makeToken(role: unknown): string {
     const header = btoa(JSON.stringify({ alg: 'HS256', typ: 'JWT' }));
     // Use URL-safe encoding variants to also exercise the - -> + and _ -> / normalization

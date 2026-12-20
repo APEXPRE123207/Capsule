@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file translationTab.test.tsx
  * @description 展开翻译页输入、按钮边界、语言菜单定位及外部点击清理测试。
- * @author 鸡哥
+       
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -49,9 +31,11 @@ function dropdown(): ReactElement<LanguageProps> {
 describe('TranslationTab', () => {
   let state: UseTranslateToolResult;
   beforeEach(() => {
-    state = { sourceLang: 'auto', targetLang: 'en', sourceText: '', resultText: '', translating: false,
+    state = {
+      sourceLang: 'auto', targetLang: 'en', sourceText: '', resultText: '', translating: false,
       setSourceLang: vi.fn(), setTargetLang: vi.fn(), setSourceText: vi.fn(), handleSwapLanguages: vi.fn(),
-      handleTranslate: vi.fn(), handleCopyResult: vi.fn(), handleClearAll: vi.fn() };
+      handleTranslate: vi.fn(), handleCopyResult: vi.fn(), handleClearAll: vi.fn()
+    };
     hook.mockImplementation(() => state);
     vi.stubGlobal('document', Object.assign(new EventTarget(), { body: {} }));
     vi.stubGlobal('window', { innerHeight: 200 });
@@ -113,8 +97,10 @@ describe('TranslationTab', () => {
     const tree = render(type, props);
     const contains = vi.fn(() => false);
     const wrapper = value(tree, '.translation-lang-dropdown', 'ref') as { current: unknown };
-    wrapper.current = { contains, getBoundingClientRect: () => ({ bottom: 100, left: 12, width: 90 }),
-      closest: () => ({ getBoundingClientRect: () => ({ bottom: 150 }) }) };
+    wrapper.current = {
+      contains, getBoundingClientRect: () => ({ bottom: 100, left: 12, width: 90 }),
+      closest: () => ({ getBoundingClientRect: () => ({ bottom: 150 }) })
+    };
     const cleanups = flushEffects();
     expect(value(render(type, props), '.translation-lang-dropdown-menu', 'style')).toEqual({ position: 'fixed', top: 104, left: 12, width: 90, maxHeight: 80 });
     document.dispatchEvent(new Event('mousedown'));

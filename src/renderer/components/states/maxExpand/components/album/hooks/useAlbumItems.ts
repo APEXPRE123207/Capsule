@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file useAlbumItems.ts
- * @description 相册条目管理 hook — 初始化加载、CRUD、持久化、媒体元数据与 EXIF 加载、文件导入。
- * @author 鸡哥
+       
  */
 
 import { useCallback, useEffect, useRef, useState, type SetStateAction } from 'react';
@@ -51,7 +32,6 @@ import {
   sanitizeAlbumItems,
 } from '../utils/albumUtils';
 
-/** 相册条目管理 hook */
 export function useAlbumItems(): UseAlbumItemsReturn {
   const { t } = useTranslation();
   const [items, setItems] = useState<AlbumItem[]>([]);
@@ -80,7 +60,7 @@ export function useAlbumItems(): UseAlbumItemsReturn {
   const fullImageProbeRef = useRef<HTMLImageElement | null>(null);
   const exifLoadingRef = useRef<Set<number>>(new Set());
   const mediaActiveCountRef = useRef(0);
-  const drainMediaQueueRef = useRef<() => void>(() => {});
+  const drainMediaQueueRef = useRef<() => void>(() => { });
   const itemsRef = useRef(items);
   const itemIdsRef = useRef(new Set(items.map((item) => item.id)));
   const lifetimeRef = useRef(0);
@@ -127,7 +107,6 @@ export function useAlbumItems(): UseAlbumItemsReturn {
     };
   }, []);
 
-  /** 初次加载持久化数据 */
   useEffect(() => {
     let cancelled = false;
     Promise.all([
@@ -162,19 +141,16 @@ export function useAlbumItems(): UseAlbumItemsReturn {
     return () => { cancelled = true; };
   }, []);
 
-  /** 延迟触发媒体加载，避免从 Expand 切到 MaxExpand 时动画被 IO/解码阻塞 */
   useEffect(() => {
     const timer = window.setTimeout(() => setMediaLoadReady(true), MEDIA_LOAD_DELAY_MS);
     return () => window.clearTimeout(timer);
   }, []);
 
-  /** 持久化条目变更 */
   useEffect(() => {
     if (!loaded) return;
     persistenceRef.current = persistAlbumItems(items);
   }, [items, loaded]);
 
-  /** 状态信息自动消失 */
   useEffect(() => {
     if (!statusMessage) return;
     const timer = window.setTimeout(() => setStatusMessage(''), 2400);
@@ -187,7 +163,6 @@ export function useAlbumItems(): UseAlbumItemsReturn {
     };
   }, []);
 
-  /** 主动加载媒体元数据（图像/视频），完成后自动驱动队列 */
   const loadItemMeta = useCallback((item: AlbumItem): void => {
     if (metaLoadingRef.current.has(item.id)) return;
     const lifetime = lifetimeRef.current;
@@ -266,7 +241,6 @@ export function useAlbumItems(): UseAlbumItemsReturn {
     });
   }, []);
 
-  /** 仅为当前查看项加载原图，并释放上一张原图字符串 */
   const loadFullImage = useCallback((item: AlbumItem): void => {
     if (item.mediaType !== 'image') return;
     requestedFullImageIdRef.current = item.id;
@@ -283,7 +257,7 @@ export function useAlbumItems(): UseAlbumItemsReturn {
         sizeBytes = estimateBytesFromDataUrl(dataUrl);
       } else {
         try {
-          // 本地资源协议通过 HEAD 返回文件大小，无需读取原图内容。
+
           const response = await fetch(dataUrl, { method: 'HEAD' });
           const contentLength = response.headers.get('content-length');
           const length = Number(contentLength);
@@ -291,7 +265,7 @@ export function useAlbumItems(): UseAlbumItemsReturn {
             sizeBytes = length;
           }
         } catch {
-          // 文件大小不可用时仍允许查看原图。
+
         }
       }
       if (requestedFullImageIdRef.current !== item.id) return;
@@ -333,7 +307,6 @@ export function useAlbumItems(): UseAlbumItemsReturn {
     });
   }, []);
 
-  /** 离开原图查看器时释放原图字符串和仍在解码的探针，缩略图继续用于网格。 */
   const releaseFullImage = useCallback((): void => {
     requestedFullImageIdRef.current = null;
     const image = fullImageProbeRef.current;
@@ -350,7 +323,6 @@ export function useAlbumItems(): UseAlbumItemsReturn {
     });
   }, []);
 
-  /** 只查找当前需求，滚动后不保留离屏任务队列；时长排序才主动扫描视频元数据。 */
   const drainMediaQueue = useCallback((): void => {
     const needsMeta = (item: AlbumItem): boolean => {
       if (deferredThumbnailsRef.current.has(item.id) || metaLoadingRef.current.has(item.id) || !itemIdsRef.current.has(item.id)) return false;
@@ -368,7 +340,6 @@ export function useAlbumItems(): UseAlbumItemsReturn {
 
   useEffect(() => { drainMediaQueueRef.current = drainMediaQueue; }, [drainMediaQueue]);
 
-  /** 可视区、导入或显式时长排序变更后重新评估需求，取消离屏的视频探测。 */
   useEffect(() => {
     durationScanRef.current = durationScanEnabled;
     mediaReadyRef.current = loaded && mediaLoadReady && pageVisible;
@@ -378,7 +349,6 @@ export function useAlbumItems(): UseAlbumItemsReturn {
     drainMediaQueue();
   }, [items, requestedItems, durationScanEnabled, loaded, mediaLoadReady, pageVisible, drainMediaQueue]);
 
-  /** 异步加载 JPEG 的 EXIF 信息（仅在单图视图时触发） */
   const loadExifIfNeeded = useCallback((item: AlbumItem): void => {
     if (item.mediaType !== 'image') return;
     if (item.ext !== 'jpg' && item.ext !== 'jpeg') return;
@@ -396,7 +366,6 @@ export function useAlbumItems(): UseAlbumItemsReturn {
     });
   }, [metaCache]);
 
-  /** 处理选择 / 拖拽进入的 File 列表 */
   const handleAddFiles = useCallback((files: FileList | File[] | null): void => {
     if (!files) return;
     const list = Array.from(files);
@@ -431,7 +400,6 @@ export function useAlbumItems(): UseAlbumItemsReturn {
     });
   }, [t]);
 
-  /** 删除单个条目 */
   const handleRemove = useCallback((id: number): void => {
     itemsRef.current = itemsRef.current.filter((item) => item.id !== id);
     itemIdsRef.current.delete(id);
@@ -448,7 +416,6 @@ export function useAlbumItems(): UseAlbumItemsReturn {
     });
   }, []);
 
-  /** 批量删除选中条目 */
   const handleRemoveSelected = useCallback((ids: Set<number>): void => {
     if (ids.size === 0) return;
     const idsToRemove = new Set(ids);
@@ -471,15 +438,13 @@ export function useAlbumItems(): UseAlbumItemsReturn {
     setStatusMessage(t('albumTab.status.removedSelected', { count: idsToRemove.size }));
   }, [t]);
 
-  /** 缩略图视频 hover 播放 */
   const handleThumbMouseEnter = useCallback((item: AlbumItem): void => {
     if (item.mediaType !== 'video') return;
     const el = gridVideoRefs.current[item.id];
     if (!el) return;
-    el.play().catch(() => {});
+    el.play().catch(() => { });
   }, []);
 
-  /** 缩略图视频 hover 离开 */
   const handleThumbMouseLeave = useCallback((item: AlbumItem): void => {
     if (item.mediaType !== 'video') return;
     const el = gridVideoRefs.current[item.id];
@@ -488,16 +453,14 @@ export function useAlbumItems(): UseAlbumItemsReturn {
     el.currentTime = 0;
   }, []);
 
-  /** 文件选择后处理并重置 input */
   const handleFileInputChange = useCallback((event: React.ChangeEvent<HTMLInputElement>): void => {
     handleAddFiles(event.target.files);
     event.target.value = '';
   }, [handleAddFiles]);
 
-  /** 通过原生对话框选择文件，保留操作系统提供的真实路径。 */
   const handlePickFiles = useCallback((): void => {
     const select = async (): Promise<void> => { handleAddFiles(await window.api.selectFiles()); };
-    // eslint-disable-next-line promise/prefer-await-to-then -- React 点击处理器同步返回，原生对话框异步完成。
+    // eslint-disable-next-line promise/prefer-await-to-then
     select().catch(console.error);
   }, [handleAddFiles]);
 

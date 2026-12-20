@@ -1,28 +1,6 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
 
-/**
- * @file index.test.ts
- * @description 单元测试文件
- * @author 鸡哥
- */
+
+
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { generateTotpFromBase32Seed } from '..';
@@ -31,7 +9,7 @@ describe('generateTotpFromBase32Seed', () => {
   const validSeed = 'JBSWY3DPEHPK3PXP';
   const fakeTimestamp = 1700000000;
 
-  /** Fixed 20-byte SHA-1 hash used as mock HMAC output */
+
   const fixedHash = new Uint8Array([
     0x1f, 0x86, 0x95, 0x73, 0x42, 0xab, 0xcd, 0xef,
     0x01, 0x23, 0x45, 0x67, 0x89, 0xab, 0xcd, 0xef,

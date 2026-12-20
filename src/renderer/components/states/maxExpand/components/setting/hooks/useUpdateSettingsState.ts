@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file useUpdateSettingsState.ts
- * @description 设置页更新模块状态 Hook，负责更新源、自动更新提示与更新流程控制
- * @author 鸡哥
+       
  */
 
 import { useEffect, useState } from 'react';
@@ -59,13 +40,6 @@ const UPDATE_ERROR_KEYS = new Map<string, string>([
   ['NATIVE_UPDATE_OPERATION_FAILED', 'settings.update.errors.operationFailed'],
 ]);
 
-/**
- * 本地化原生更新错误码，保留旧业务错误内容与操作上下文。
- * @param t - 当前语言翻译函数。
- * @param error - 原生错误码或旧业务异常。
- * @param fallbackKey - 未识别错误的操作上下文翻译键。
- * @returns 用户可读的更新失败原因。
- */
 function updateErrorMessage(t: TFunction, error: unknown, fallbackKey?: string): string {
   const message = error instanceof Error ? error.message : String(error);
   const key = UPDATE_ERROR_KEYS.get(message.trim());
@@ -79,14 +53,6 @@ interface UseUpdateSettingsStateArgs {
   sessionToken: string | null;
 }
 
-/**
- * 管理设置页更新相关状态与行为。
- * @param args - 更新状态 Hook 初始化参数
- * @param args.t - i18n 翻译函数
- * @param args.isProUser - 当前用户是否为 PRO
- * @param args.sessionToken - 当前登录会话 Token
- * @returns 更新模块状态与操作方法集合
- */
 export default function useUpdateSettingsState({ t, isProUser, sessionToken }: UseUpdateSettingsStateArgs) {
   const [updateStatus, setUpdateStatus] = useState<UpdateStatus>('idle');
   const [updateVersion, setUpdateVersion] = useState<string>('');
@@ -104,20 +70,20 @@ export default function useUpdateSettingsState({ t, isProUser, sessionToken }: U
 
     if (isProOnlyUpdateSource(nextSource) && !isProUser) {
       setUpdateStatus('error');
-      setUpdateError(t('settings.update.proOnlyError', { defaultValue: '该更新源仅 PRO 用户可用' }));
+      setUpdateError(t('settings.update.proOnlyError', { defaultValue: 'This update source is unavailable for current account' }));
       return;
     }
 
     setUpdateSource(nextSource);
     setUpdateError('');
-    window.api.storeWrite(UPDATE_SOURCE_STORE_KEY, nextSource).catch(() => {});
+    window.api.storeWrite(UPDATE_SOURCE_STORE_KEY, nextSource).catch(() => { });
   };
 
   useEffect(() => {
     if (isProUser) return;
     if (!isProOnlyUpdateSource(updateSource)) return;
     setUpdateSource(DEFAULT_UPDATE_SOURCE);
-    window.api.storeWrite(UPDATE_SOURCE_STORE_KEY, DEFAULT_UPDATE_SOURCE).catch(() => {});
+    window.api.storeWrite(UPDATE_SOURCE_STORE_KEY, DEFAULT_UPDATE_SOURCE).catch(() => { });
   }, [isProUser, updateSource]);
 
   const resolveUpdateSourceUrl = async (source: UpdateSourceKey): Promise<string | undefined> => {
@@ -125,22 +91,22 @@ export default function useUpdateSettingsState({ t, isProUser, sessionToken }: U
       return undefined;
     }
     if (!isProUser) {
-      throw new Error(t('settings.update.proOnlyError', { defaultValue: '该更新源仅 PRO 用户可用' }));
+      throw new Error(t('settings.update.proOnlyError', { defaultValue: 'This update source is unavailable for current account' }));
     }
     if (!sessionToken) {
-      throw new Error(t('settings.update.proOnlyNeedLogin', { defaultValue: '请先登录 PRO 账号后再使用该更新源' }));
+      throw new Error(t('settings.update.proOnlyNeedLogin', { defaultValue: 'Please sign in before using this source' }));
     }
 
     const result = await fetchUpdateSourceUrl(sessionToken, source);
     if (!result.ok || !result.data?.url) {
-      throw new Error(result.message || t('settings.update.sourceResolveFailed', { defaultValue: '获取更新源地址失败' }));
+      throw new Error(result.message || t('settings.update.sourceResolveFailed', { defaultValue: 'Failed to resolve update source URL' }));
     }
     return result.data.url;
   };
 
   const handleUpdateAutoPromptEnabledChange = (enabled: boolean): void => {
     setUpdateAutoPromptEnabled(enabled);
-    window.api.storeWrite(UPDATE_AUTO_PROMPT_STORE_KEY, enabled).catch(() => {});
+    window.api.storeWrite(UPDATE_AUTO_PROMPT_STORE_KEY, enabled).catch(() => { });
   };
 
   const handleAnnouncementShowModeChange = (mode: AnnouncementShowMode): void => {
@@ -153,7 +119,7 @@ export default function useUpdateSettingsState({ t, isProUser, sessionToken }: U
     window.api.storeRead(UPDATE_SOURCE_STORE_KEY).then((value) => {
       if (cancelled) return;
       setUpdateSource(normalizeUpdateSource(value));
-    }).catch(() => {});
+    }).catch(() => { });
     return () => { cancelled = true; };
   }, []);
 
@@ -162,7 +128,7 @@ export default function useUpdateSettingsState({ t, isProUser, sessionToken }: U
     window.api.storeRead(UPDATE_AUTO_PROMPT_STORE_KEY).then((value) => {
       if (cancelled) return;
       setUpdateAutoPromptEnabled(typeof value === 'boolean' ? value : true);
-    }).catch(() => {});
+    }).catch(() => { });
     return () => { cancelled = true; };
   }, []);
 
@@ -171,7 +137,7 @@ export default function useUpdateSettingsState({ t, isProUser, sessionToken }: U
     readAnnouncementShowMode().then((mode) => {
       if (cancelled) return;
       setAnnouncementShowMode(mode);
-    }).catch(() => {});
+    }).catch(() => { });
     return () => { cancelled = true; };
   }, []);
 

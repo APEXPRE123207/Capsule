@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file useSettingsInitialEffects.ts
- * @description 网络、邮箱账户及偏好配置初始化
- * @author 鸡哥
+       
  */
 
 import { useEffect } from 'react';
@@ -53,11 +34,6 @@ interface SettingsInitialEffectsOptions {
   networkTimeoutMs: ReturnType<typeof useSettingsNetwork>['networkTimeoutMs'];
 }
 
-/**
- * 设置页基础配置加载与子页重置，保留原有依赖数组与卸载清理。
- * @param options - 初始化与同步所需的状态和操作
- * @returns 无返回值
- */
 export function useSettingsInitialEffects(options: SettingsInitialEffectsOptions): void {
   const {
     setNetworkTimeoutMs,
@@ -75,7 +51,6 @@ export function useSettingsInitialEffects(options: SettingsInitialEffectsOptions
     networkTimeoutMs,
   } = options;
 
-  /** 加载网络配置 */
   useEffect(() => {
     const cfg = loadNetworkConfig();
     setNetworkTimeoutMs(cfg.timeoutMs);

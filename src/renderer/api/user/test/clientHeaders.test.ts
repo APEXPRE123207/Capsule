@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file clientHeaders.test.ts
  * @description 账号客户端真实防重放头、角色静态节点、版本缓存、开发域名与响应解析测试。
- * @author 鸡哥
+       
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -36,7 +18,7 @@ const storage = vi.fn();
  * @returns 测试令牌。
  */
 function token(payload: unknown): string {
-  return `header.${  Buffer.from(JSON.stringify(payload)).toString('base64url')  }.signature`;
+  return `header.${Buffer.from(JSON.stringify(payload)).toString('base64url')}.signature`;
 }
 
 beforeEach(() => {
@@ -53,7 +35,7 @@ describe('client domain and version resolution', () => {
   it.each([{ hostname: 'localhost', expected: 'test.server.pyisland.com' }, { hostname: '127.0.0.1', expected: 'test.server.pyisland.com' }, { hostname: 'app.local', expected: 'server.pyisland.com' }])('resolves renderer $hostname and keeps OAuth production domain', async ({ hostname, expected }) => {
     vi.stubGlobal('window', { location: { hostname }, api: { netFetch: net, updaterVersion: version } });
     const client = await import('../userAccountApi.client');
-    expect(client.USER_ACCOUNT_API_BASE).toBe(`https://${  expected  }/api`);
+    expect(client.USER_ACCOUNT_API_BASE).toBe(`https://${expected}/api`);
     await client.githubRequest('/auth/oauth/providers');
     expect(net).toHaveBeenCalledWith('https://server.pyisland.com/api/auth/oauth/providers', expect.objectContaining({ method: 'GET', timeoutMs: 10000 }));
   });
@@ -97,13 +79,13 @@ describe('client role-based static asset selection', () => {
     { auth: token({ role: 'pro' }), stored: 'invalid json', expected: 'r2' },
     { auth: token({ role: 'pro' }), stored: '{"staticAssetNode":"unexpected"}', expected: 'r2' },
     { auth: token({ role: 'pro' }), stored: '{"staticAssetNode":"oss"}', expected: 'oss' },
-    { auth: `Bearer ${  token({ role: ' ROLE_ADMIN ' })}`, stored: '{"staticAssetNode":"cos"}', expected: 'cos' },
+    { auth: `Bearer ${token({ role: ' ROLE_ADMIN ' })}`, stored: '{"staticAssetNode":"cos"}', expected: 'cos' },
   ])('selects $expected using the real token and storage parser', async ({ auth, stored, expected }) => {
     storage.mockReturnValue(stored);
     const client = await import('../userAccountApi.client');
     const headers = await client.buildUploadHeaders(auth);
     expect(headers['X-Static-Asset-Node']).toBe(expected);
-    expect(headers.Authorization).toBe(`Bearer ${  auth}`);
+    expect(headers.Authorization).toBe(`Bearer ${auth}`);
     expect(headers['X-Timestamp']).toMatch(/^\d+$/);
     expect(headers['X-Nonce']).toMatch(/^[a-f\d]{32}$/i);
   });

@@ -1,39 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
 
-/**
- * @file useWaveCanvas.ts
- * @description 频谱波形画布的尺寸同步与 requestAnimationFrame 绘制循环。
- * @author 鸡哥
- */
 
 import { useCallback, useEffect, useRef, type RefObject } from 'react';
 import { WAVE_LAYERS, WAVE_TIME_STEP } from '../config/songConfig';
 import type { RgbColor } from '../types/songTypes';
 
-/**
- * 驱动三层正弦波动画，暂停时保持当前相位静止。
- * @param color - RGB 主题色
- * @param playing - 是否处于播放状态
- * @returns 画布引用
- */
 export function useWaveCanvas(color: RgbColor, playing: boolean): RefObject<HTMLCanvasElement | null> {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const rafRef = useRef<number>(0);

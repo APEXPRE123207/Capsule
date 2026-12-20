@@ -1,11 +1,11 @@
 /*
  * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
+  
  *
- * Copyright (C) 2026 JNTMTMTM
+      
  * Copyright (C) 2026 pyisland.com
  *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+   [](https://github.com/  APEX)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,40 +20,33 @@
 
 /**
  * @file useWhitelistSelect.ts
- * @description 引导播放器白名单选择逻辑 Hook
- * @author 鸡哥
+       
  */
 
 import { useState, useCallback, useEffect, useRef } from 'react';
 import { canonicalizeMusicWhitelistEntry, normalizeMusicWhitelist } from '../../../../../utils/musicWhitelist';
 import { WHITELIST_OPTIONS } from '../config/whitelistOptions';
 
-/** 默认选中值 */
 const DEFAULT_SELECTED = WHITELIST_OPTIONS.filter((opt) => opt.defaultSelected).map((opt) => opt.value);
 
 interface UseWhitelistSelectReturn {
-  /** 当前选中的白名单列表 */
+
   selected: string[];
-  /** 切换选项选中状态 */
+
   toggle: (value: string) => void;
 }
 
-/**
- * 白名单选择逻辑 Hook
- * @description 从存储加载当前白名单，管理多选状态
- */
 export function useWhitelistSelect(): UseWhitelistSelectReturn {
   const [selected, setSelected] = useState<string[]>(DEFAULT_SELECTED);
   const selectionChangedRef = useRef(false);
 
-  /** 初始化时从存储加载当前白名单 */
   useEffect(() => {
     let cancelled = false;
     window.api.musicWhitelistGet().then((list) => {
       if (!cancelled && !selectionChangedRef.current && Array.isArray(list)) {
         setSelected(normalizeMusicWhitelist(list));
       }
-    }).catch(() => {});
+    }).catch(() => { });
     return () => { cancelled = true; };
   }, []);
 
@@ -65,7 +58,7 @@ export function useWhitelistSelect(): UseWhitelistSelectReturn {
       const next = current.includes(sourceId)
         ? current.filter((v) => v !== sourceId)
         : [...current, sourceId];
-      window.api.musicWhitelistSet(next).catch(() => {});
+      window.api.musicWhitelistSet(next).catch(() => { });
       return next;
     });
   }, []);

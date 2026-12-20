@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file fileCompressionToolSection.test.tsx
  * @description 验证图片压缩的输入、任务状态、历史操作和异步清理。
- * @author 鸡哥
+       
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -48,9 +30,11 @@ const mocks = vi.hoisted(() => ({
  * @returns 完整的压缩状态快照。
  */
 function task(id: string, success: boolean, createdAt = 10): CompressionTask {
-  return { id, success, createdAt, fileName: '', inputPath: '/input/a.png', outputPath: success ? '/output/a.png' : '',
+  return {
+    id, success, createdAt, fileName: '', inputPath: '/input/a.png', outputPath: success ? '/output/a.png' : '',
     quality: 80, status: success ? 'completed' : 'failed', originalBytes: 2048, compressedBytes: 1024,
-    ratio: 0.5, error: success ? undefined : 'unsupported', updatedAt: 20 };
+    ratio: 0.5, error: success ? undefined : 'unsupported', updatedAt: 20
+  };
 }
 
 describe('FileCompressionToolSection', () => {
@@ -63,11 +47,13 @@ describe('FileCompressionToolSection', () => {
     mocks.subscribe.mockReturnValue(mocks.unsubscribe);
     mocks.remove.mockResolvedValue(true);
     mocks.open.mockResolvedValue(true);
-    vi.stubGlobal('window', { api: {
-      imageCompressionPickImages: mocks.pick, imageCompressionPickOutputDir: mocks.output, imageCompressionStart: mocks.start,
-      imageCompressionList: mocks.list, onImageCompressionTaskUpdated: mocks.subscribe, imageCompressionRemove: mocks.remove,
-      openInExplorer: mocks.open,
-    } });
+    vi.stubGlobal('window', {
+      api: {
+        imageCompressionPickImages: mocks.pick, imageCompressionPickOutputDir: mocks.output, imageCompressionStart: mocks.start,
+        imageCompressionList: mocks.list, onImageCompressionTaskUpdated: mocks.subscribe, imageCompressionRemove: mocks.remove,
+        openInExplorer: mocks.open,
+      }
+    });
   });
   afterEach(() => { vi.unstubAllGlobals(); });
 

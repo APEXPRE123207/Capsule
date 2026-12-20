@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file toolboxTab.test.tsx
  * @description 验证工具箱全部入口、页面状态、导航编辑与持久化边界。
- * @author 鸡哥
+       
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -136,7 +118,7 @@ describe('ToolboxTab', () => {
     expect(text(renderToolbox())).toContain('saveError');
     expect(nodes(renderToolbox(), '.settings-index-card-remove')).toHaveLength(12);
     fire(renderToolbox(), '.settings-nav-edit-btn', 'onClick', 0);
-    expect(nodes(renderToolbox(), '.settings-index-card').map((node) => node.key)).toEqual(DEFAULT_TOOLBOX_NAV_ORDER.map((id) => `.$${  id}`));
+    expect(nodes(renderToolbox(), '.settings-index-card').map((node) => node.key)).toEqual(DEFAULT_TOOLBOX_NAV_ORDER.map((id) => `.$${id}`));
   });
 
   it('拖拽改序、悬停及离开清理，未开始或同位置放下保持顺序', async () => {
@@ -154,9 +136,11 @@ describe('ToolboxTab', () => {
     fire(renderToolbox(), '.settings-index-card', 'onDragEnd', 2);
     fire(renderToolbox(), '.settings-nav-edit-btn', 'onClick', 1);
     await vi.waitFor(() => { expect(mocks.save).toHaveBeenCalled(); });
-    expect(mocks.save).toHaveBeenCalledWith('toolbox-nav-config', null, { visibleOrder: [
-      ...DEFAULT_TOOLBOX_NAV_ORDER.slice(1, 3), DEFAULT_TOOLBOX_NAV_ORDER[0], ...DEFAULT_TOOLBOX_NAV_ORDER.slice(3),
-    ], hiddenOrder: [] });
+    expect(mocks.save).toHaveBeenCalledWith('toolbox-nav-config', null, {
+      visibleOrder: [
+        ...DEFAULT_TOOLBOX_NAV_ORDER.slice(1, 3), DEFAULT_TOOLBOX_NAV_ORDER[0], ...DEFAULT_TOOLBOX_NAV_ORDER.slice(3),
+      ], hiddenOrder: []
+    });
   });
 
   it('存储配置过滤无效值、重复项并补齐缺失入口', async () => {

@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file songTab.test.tsx
  * @description 歌曲页媒体控制、歌词加载与前奏、逐字进度及天气倒计时边界测试。
- * @author 鸡哥
+       
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -40,9 +22,11 @@ vi.mock('../../../../../../../store/slices', () => ({ default: (selector: (state
 describe('SongTab', () => {
   beforeEach(() => {
     vi.useFakeTimers(); vi.setSystemTime(new Date('2026-10-06T12:00:00Z'));
-    mocks.state = { isMusicPlaying: false, isPlaying: false, mediaInfo: { title: '', artist: '', album: '', duration_ms: 0 },
+    mocks.state = {
+      isMusicPlaying: false, isPlaying: false, mediaInfo: { title: '', artist: '', album: '', duration_ms: 0 },
       syncedLyrics: null, lyricsLoading: false, coverImage: null, dominantColor: [20, 30, 40], weather: null,
-      countdown: { enabled: false, label: '', targetDate: '' }, timerData: { state: 'idle', remainingSeconds: 0, inputHours: '', inputMinutes: '', inputSeconds: '' }, currentPositionMs: 0 };
+      countdown: { enabled: false, label: '', targetDate: '' }, timerData: { state: 'idle', remainingSeconds: 0, inputHours: '', inputMinutes: '', inputSeconds: '' }, currentPositionMs: 0
+    };
     mocks.karaoke.mockResolvedValue(false);
     vi.stubGlobal('window', { api: { mediaPrev: mocks.prev, mediaNext: mocks.next, mediaPlayPause: mocks.play, musicLyricsKaraokeGet: mocks.karaoke } });
   });
@@ -74,7 +58,7 @@ describe('SongTab', () => {
     expect(nodes(render(SongTab), '.ov-lrc-loading-dot')).toHaveLength(3);
     mocks.state.lyricsLoading = false;
     expect(text(render(SongTab))).toContain('songTab.lyrics.empty');
-    mocks.state.syncedLyrics = [...Array.from({ length: 7 }).keys()].map((index) => ({ time_ms: (index + 1) * 1000, text: `line${  index}` }));
+    mocks.state.syncedLyrics = [...Array.from({ length: 7 }).keys()].map((index) => ({ time_ms: (index + 1) * 1000, text: `line${index}` }));
     expect(nodes(render(SongTab), '.ov-lrc-intro-icon')).toHaveLength(1);
     expect(nodes(render(SongTab), '.ov-lrc-line')).toHaveLength(2);
     mocks.state.currentPositionMs = 4000;
@@ -85,10 +69,12 @@ describe('SongTab', () => {
 
   it('逐字模式传递真实音节进度，零时长和已完成音节正确限制到边界', async () => {
     mocks.state.isMusicPlaying = true; mocks.state.currentPositionMs = 1500;
-    mocks.state.syncedLyrics = [{ time_ms: 1000, text: 'ABC', syllables: [
-      { text: 'A', start_offset_ms: 0, duration_ms: 1000 }, { text: 'B', start_offset_ms: 1000, duration_ms: 0 },
-      { text: 'C', start_offset_ms: 0, duration_ms: 100 },
-    ] }];
+    mocks.state.syncedLyrics = [{
+      time_ms: 1000, text: 'ABC', syllables: [
+        { text: 'A', start_offset_ms: 0, duration_ms: 1000 }, { text: 'B', start_offset_ms: 1000, duration_ms: 0 },
+        { text: 'C', start_offset_ms: 0, duration_ms: 100 },
+      ]
+    }];
     mocks.karaoke.mockResolvedValue(true);
     const initial = render(SongTab); expect(initial).toBeDefined();
     const cleanup = flushEffects(); await Promise.resolve();
@@ -111,7 +97,7 @@ describe('SongTab', () => {
     mocks.state.timerData.state = 'paused'; mocks.state.timerData.remainingSeconds = 125;
     mocks.state.weather = { temperature: 25.6, description: '晴' };
     const tree = render(SongTab);
-    expect(text(nodes(tree, '.ov-countdown'))).toContain(`songTab.countdown.${  key}`);
+    expect(text(nodes(tree, '.ov-countdown'))).toContain(`songTab.countdown.${key}`);
     expect(text(nodes(tree, '.ov-timer'))).toBe('02:05');
     expect(text(nodes(tree, '.ov-weather-temp'))).toBe('26°');
   });

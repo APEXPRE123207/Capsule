@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file qqTransport.test.ts
  * @description QQ 逐字歌词的真实分页、备用搜索、独立密文解密及 XML 下载边界测试。
- * @author 鸡哥
+       
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -45,7 +27,7 @@ let xml: string | null;
 
 beforeEach(() => {
   vi.resetAllMocks();
-  primary = payload([song]); secondary = null; fallback = null; xml = `<![CDATA[${  cipher  }]]>`;
+  primary = payload([song]); secondary = null; fallback = null; xml = `<![CDATA[${cipher}]]>`;
   netFetch.mockImplementation((url, options) => {
     let value: unknown;
     if (url.includes('musicu.fcg')) {
@@ -57,9 +39,9 @@ beforeEach(() => {
   });
   vi.stubGlobal('window', { api: { netFetch } });
   vi.stubGlobal('localStorage', { getItem: vi.fn().mockReturnValue(null) });
-  vi.spyOn(console, 'log').mockImplementation(() => {});
-  vi.spyOn(console, 'warn').mockImplementation(() => {});
-  vi.spyOn(console, 'error').mockImplementation(() => {});
+  vi.spyOn(console, 'log').mockImplementation(() => { });
+  vi.spyOn(console, 'warn').mockImplementation(() => { });
+  vi.spyOn(console, 'error').mockImplementation(() => { });
 });
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 
@@ -100,12 +82,12 @@ describe('QQ real QRC search and encrypted download', () => {
     netFetch.mockRejectedValueOnce(new Error('offline'));
     expect(await fetchKaraokeFromQQMusic('Song', 'Artist')).toEqual(expected);
   });
-  it.each([null, '', '<xml/>', '<![CDATA[ZZ]]>', '<![CDATA[A]]>', '<![CDATA[0000000000000000]]>', `<![CDATA[${  untimedCipher  }]]>`])('returns null for invalid XML or unusable encrypted payload %s', async (value) => {
+  it.each([null, '', '<xml/>', '<![CDATA[ZZ]]>', '<![CDATA[A]]>', '<![CDATA[0000000000000000]]>', `<![CDATA[${untimedCipher}]]>`])('returns null for invalid XML or unusable encrypted payload %s', async (value) => {
     xml = value;
     expect(await fetchKaraokeFromQQMusic('Song', 'Artist')).toBeNull();
   });
   it('preserves untimed lines after successful independent decryption', async () => {
-    xml = `<![CDATA[${  mixedCipher  }]]>`;
+    xml = `<![CDATA[${mixedCipher}]]>`;
     expect(await fetchKaraokeFromQQMusic('Song', 'Artist')).toEqual([
       ...expected,
       { time_ms: 2000, duration_ms: 500, text: 'untimed', syllables: [] },

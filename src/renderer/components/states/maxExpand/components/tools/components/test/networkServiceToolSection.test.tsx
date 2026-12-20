@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file networkServiceToolSection.test.tsx
  * @description 验证 IP 查询的输入、请求、加载互斥、响应兼容与失败分支。
- * @author 鸡哥
+       
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -104,10 +86,14 @@ describe('NetworkServiceToolSection', () => {
   });
 
   it('完整网络响应保留地区、运营商、ASN与IP范围', async () => {
-    netFetch.mockResolvedValue({ ok: true, status: 200, body: JSON.stringify({ data: {
-      ip: '192.0.2.1', asn: 'AS64500', region: 'Example region', isp: 'Example ISP', llc: 'Example company',
-      beginip: '192.0.2.0', endip: '192.0.2.255', latitude: 30, longitude: 120,
-    } }) });
+    netFetch.mockResolvedValue({
+      ok: true, status: 200, body: JSON.stringify({
+        data: {
+          ip: '192.0.2.1', asn: 'AS64500', region: 'Example region', isp: 'Example ISP', llc: 'Example company',
+          beginip: '192.0.2.0', endip: '192.0.2.255', latitude: 30, longitude: 120,
+        }
+      })
+    });
     fire(render(NetworkServiceToolSection), 'input', 'onChange', 0, { target: { value: '192.0.2.1' } });
     await fireAsync(render(NetworkServiceToolSection), 'button', 'onClick');
     const tree = render(NetworkServiceToolSection);

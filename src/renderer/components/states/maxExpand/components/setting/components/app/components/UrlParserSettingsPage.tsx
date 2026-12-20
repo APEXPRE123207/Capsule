@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file UrlParserSettingsPage.tsx
- * @description 设置页面 - 软件设置剪贴板 URL 识别子界面
- * @author 鸡哥
+       
  */
 
 import { useState } from 'react';
@@ -52,18 +33,6 @@ const normalizeBlacklistDomain = (raw: string): string => {
   }
 };
 
-/**
- * 渲染剪贴板 URL 识别设置页面
- * @param clipboardUrlMonitorEnabled - URL 监听开关
- * @param setClipboardUrlMonitorEnabled - 更新 URL 监听开关方法
- * @param clipboardUrlDetectMode - URL 识别模式
- * @param setClipboardUrlDetectMode - 更新识别模式方法
- * @param clipboardUrlBlacklist - URL 域名黑名单
- * @param setClipboardUrlBlacklist - 更新 URL 域名黑名单方法
- * @param clipboardUrlSuppressInFavorites - 收藏界面抑制通知开关
- * @param setClipboardUrlSuppressInFavorites - 更新收藏界面抑制通知开关方法
- * @returns URL 识别设置页面
- */
 export function UrlParserSettingsPage({
   clipboardUrlMonitorEnabled,
   setClipboardUrlMonitorEnabled,
@@ -81,12 +50,12 @@ export function UrlParserSettingsPage({
   const addDomain = (): void => {
     const domain = normalizeBlacklistDomain(clipboardBlacklistDraft);
     if (!domain) {
-      setClipboardBlacklistError(t('settings.app.urlParser.errors.invalidDomain', { defaultValue: '请输入有效域名' }));
+      setClipboardBlacklistError(t('settings.app.urlParser.errors.invalidDomain', { defaultValue: 'Please enter a valid domain' }));
       return;
     }
     const exists = clipboardUrlBlacklist.some((item) => item === domain);
     if (exists) {
-      setClipboardBlacklistError(t('settings.app.urlParser.errors.domainExists', { defaultValue: '该域名已在黑名单中' }));
+      setClipboardBlacklistError(t('settings.app.urlParser.errors.domainExists', { defaultValue: 'Domain already exists in blacklist' }));
       return;
     }
     const prev = clipboardUrlBlacklist;
@@ -95,7 +64,7 @@ export function UrlParserSettingsPage({
     setClipboardBlacklistDraft('');
     window.api.clipboardUrlBlacklistSet(next).catch(() => {
       setClipboardUrlBlacklist(prev);
-      setClipboardBlacklistError(t('settings.app.urlParser.errors.saveFailed', { defaultValue: '保存失败，请稍后重试' }));
+      setClipboardBlacklistError(t('settings.app.urlParser.errors.saveFailed', { defaultValue: 'Save failed, please retry' }));
     });
   };
 
@@ -104,8 +73,8 @@ export function UrlParserSettingsPage({
       <div className="settings-cards">
         <div className="settings-card">
           <div className="settings-card-header">
-            <div className="settings-card-title">{t('settings.app.urlParser.title', { defaultValue: '剪贴板 URL 监听' })}</div>
-            <div className="settings-card-subtitle">{t('settings.app.urlParser.hint', { defaultValue: '启用后，检测到剪贴板含链接时会弹出询问通知' })}</div>
+            <div className="settings-card-title">{t('settings.app.urlParser.title', { defaultValue: 'Clipboard URL Monitor' })}</div>
+            <div className="settings-card-subtitle">{t('settings.app.urlParser.hint', { defaultValue: 'Show prompt when URL is detected in clipboard' })}</div>
           </div>
           <div className="settings-card-inline-row">
             <label className="settings-card-check">
@@ -120,21 +89,21 @@ export function UrlParserSettingsPage({
                   });
                 }}
               />
-              {t('settings.app.urlParser.enableToggle', { defaultValue: '启用剪贴板 URL 监听' })}
+              {t('settings.app.urlParser.enableToggle', { defaultValue: 'Enable clipboard URL monitor' })}
             </label>
           </div>
         </div>
 
         <div className="settings-card">
           <div className="settings-card-header">
-            <div className="settings-card-title">{t('settings.app.urlParser.detectModes', { defaultValue: '识别项目' })}</div>
-            <div className="settings-card-subtitle">{t('settings.app.urlParser.detectModesHint', { defaultValue: '选择剪贴板中被识别为 URL 的匹配范围，并可在收藏界面临时静音通知。' })}</div>
+            <div className="settings-card-title">{t('settings.app.urlParser.detectModes', { defaultValue: 'Detection mode' })}</div>
+            <div className="settings-card-subtitle">{t('settings.app.urlParser.detectModesHint', { defaultValue: 'Choose what is treated as a URL, and optionally silence prompts while the favorites view is open.' })}</div>
           </div>
           <div className="settings-lyrics-source-options">
             {([
-              { value: 'https-only', label: t('settings.app.urlParser.modeHttpsOnly', { defaultValue: '强制包含 https 头' }) },
-              { value: 'http-https', label: t('settings.app.urlParser.modeHttpHttps', { defaultValue: '包含 http 头' }) },
-              { value: 'domain-only', label: t('settings.app.urlParser.modeDomainOnly', { defaultValue: '仅含有域名' }) },
+              { value: 'https-only', label: t('settings.app.urlParser.modeHttpsOnly', { defaultValue: 'Require https prefix' }) },
+              { value: 'http-https', label: t('settings.app.urlParser.modeHttpHttps', { defaultValue: 'Allow http/https' }) },
+              { value: 'domain-only', label: t('settings.app.urlParser.modeDomainOnly', { defaultValue: 'Allow domain-only' }) },
             ] as Array<{ value: 'https-only' | 'http-https' | 'domain-only'; label: string }>).map((opt) => (
               <button
                 key={opt.value}
@@ -142,7 +111,7 @@ export function UrlParserSettingsPage({
                 type="button"
                 onClick={() => {
                   setClipboardUrlDetectMode(opt.value);
-                  window.api.clipboardUrlDetectModeSet(opt.value).catch(() => {});
+                  window.api.clipboardUrlDetectModeSet(opt.value).catch(() => { });
                 }}
               >
                 {opt.label}
@@ -173,21 +142,21 @@ export function UrlParserSettingsPage({
                   });
                 }}
               />
-              {t('settings.app.urlParser.suppressInFavorites', { defaultValue: '在 URL 收藏界面时不弹通知' })}
+              {t('settings.app.urlParser.suppressInFavorites', { defaultValue: 'Do not notify in favorites view' })}
             </label>
           </div>
         </div>
 
         <div className="settings-card">
           <div className="settings-card-header">
-            <div className="settings-card-title">{t('settings.app.urlParser.blacklistTitle', { defaultValue: 'URL 黑名单（按域名）' })}</div>
-            <div className="settings-card-subtitle">{t('settings.app.urlParser.blacklistHint', { defaultValue: '命中黑名单域名时：单个链接不弹窗，多链接自动剔除' })}</div>
+            <div className="settings-card-title">{t('settings.app.urlParser.blacklistTitle', { defaultValue: 'URL Blacklist (by domain)' })}</div>
+            <div className="settings-card-subtitle">{t('settings.app.urlParser.blacklistHint', { defaultValue: 'Blocked domains are filtered from notifications' })}</div>
           </div>
           <div className="settings-hotkey-row" style={{ gap: 8 }}>
             <input
               className="settings-whitelist-input"
               type="text"
-              placeholder={t('settings.app.urlParser.blacklistPlaceholder', { defaultValue: '输入域名，如 example.com' })}
+              placeholder={t('settings.app.urlParser.blacklistPlaceholder', { defaultValue: 'Enter domain, e.g. example.com' })}
               value={clipboardBlacklistDraft}
               onChange={(e) => {
                 setClipboardBlacklistDraft(e.target.value);
@@ -200,14 +169,14 @@ export function UrlParserSettingsPage({
               }}
             />
             <button className="settings-whitelist-add-btn" type="button" onClick={addDomain}>
-              {t('settings.app.urlParser.addDomain', { defaultValue: '添加域名' })}
+              {t('settings.app.urlParser.addDomain', { defaultValue: 'Add domain' })}
             </button>
           </div>
           {clipboardBlacklistError && <div className="settings-hotkey-error">{clipboardBlacklistError}</div>}
 
           <div className="settings-hide-selected">
             {clipboardUrlBlacklist.length === 0 ? (
-              <span className="settings-hide-selected-empty">{t('settings.app.urlParser.emptyBlacklist', { defaultValue: '暂无黑名单域名' })}</span>
+              <span className="settings-hide-selected-empty">{t('settings.app.urlParser.emptyBlacklist', { defaultValue: 'No blacklisted domains' })}</span>
             ) : clipboardUrlBlacklist.map((domain) => (
               <button
                 key={domain}
@@ -219,10 +188,10 @@ export function UrlParserSettingsPage({
                   setClipboardUrlBlacklist(next);
                   window.api.clipboardUrlBlacklistSet(next).catch(() => {
                     setClipboardUrlBlacklist(prev);
-                    setClipboardBlacklistError(t('settings.app.urlParser.errors.saveFailed', { defaultValue: '保存失败，请稍后重试' }));
+                    setClipboardBlacklistError(t('settings.app.urlParser.errors.saveFailed', { defaultValue: 'Save failed, please retry' }));
                   });
                 }}
-                title={t('settings.app.urlParser.removeDomain', { defaultValue: '移除该域名' })}
+                title={t('settings.app.urlParser.removeDomain', { defaultValue: 'Remove domain' })}
               >
                 {domain} ×
               </button>

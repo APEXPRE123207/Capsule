@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file updater-services.test.mjs
  * @description 隔离 WebView2 中验证官方签名更新、错误拒绝和事件；从不执行更新安装。
- * @author 鸡哥
+       
  */
 /* global window -- Playwright callbacks execute in the isolated WebView2. */
 import assert from 'node:assert/strict';
@@ -88,7 +70,7 @@ test('official updater validates signed downloads through a real isolated WebVie
   const requests = []; let currentVersion; const fixture = { base: '' };
   const upstream = createServer((request, response) => {
     const path = new URL(request.url, 'http://fixture.invalid').pathname;
-    requests.push(path); response.on('error', () => {});
+    requests.push(path); response.on('error', () => { });
     const [, mode] = path.split('/');
     if (path.endsWith('/latest.json')) {
       if (mode === 'failure') { response.writeHead(503); response.end('{}'); return; }
@@ -115,10 +97,12 @@ test('official updater validates signed downloads through a real isolated WebVie
   upstream.listen(0, '127.0.0.1'); await once(upstream, 'listening');
   const base = `http://127.0.0.1:${upstream.address().port}`; fixture.base = base;
   const port = 9227;
-  const app = spawn(binary, [], { windowsHide: true, stdio: ['ignore', 'ignore', 'pipe'], env: {
-    ...withoutSigningSecrets(process.env), EISLAND_DATA_DIR: store, EISLAND_WEBVIEW_DATA_DIR: join(directory, 'webview'), EISLAND_WEBVIEW_DEBUG_ARGS: `--remote-debugging-port=${port}`,
-    EISLAND_TAURI_UPDATE_ESA_URL: `${base}/esa/latest.json`, EISLAND_TAURI_UPDATE_R2_URL: `${base}/valid/latest.json`, EISLAND_TAURI_UPDATE_GITHUB_URL: `${base}/valid/latest.json`,
-  } });
+  const app = spawn(binary, [], {
+    windowsHide: true, stdio: ['ignore', 'ignore', 'pipe'], env: {
+      ...withoutSigningSecrets(process.env), EISLAND_DATA_DIR: store, EISLAND_WEBVIEW_DATA_DIR: join(directory, 'webview'), EISLAND_WEBVIEW_DEBUG_ARGS: `--remote-debugging-port=${port}`,
+      EISLAND_TAURI_UPDATE_ESA_URL: `${base}/esa/latest.json`, EISLAND_TAURI_UPDATE_R2_URL: `${base}/valid/latest.json`, EISLAND_TAURI_UPDATE_GITHUB_URL: `${base}/valid/latest.json`,
+    }
+  });
   let diagnostics = ''; app.stderr.on('data', (chunk) => { diagnostics = (diagnostics + chunk.toString()).slice(-16000); });
   let browser; let page;
   try {

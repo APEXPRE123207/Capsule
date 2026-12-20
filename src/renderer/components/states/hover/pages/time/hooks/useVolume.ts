@@ -1,11 +1,11 @@
 /*
  * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
+  
  *
- * Copyright (C) 2026 JNTMTMTM
+      
  * Copyright (C) 2026 pyisland.com
  *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+   [](https://github.com/  APEX)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,25 +20,18 @@
 
 /**
  * @file useVolume.ts
- * @description 系统音量状态与调节逻辑 Hook
- * @author 鸡哥
+       
  */
 
 import { type ChangeEvent, useCallback, useEffect, useRef, useState } from 'react';
 import { VOLUME_UPDATE_DELAY_MS } from '../config/volumeConfig';
 
-/** useVolume 返回值类型 */
 interface UseVolumeReturn {
   volume: number;
   isAvailable: boolean;
   handleVolumeChange: (event: ChangeEvent<HTMLInputElement>) => void;
 }
 
-/**
- * 系统音量逻辑 Hook
- * @description 读取默认播放设备音量，并在滑动时通过主进程更新系统音量
- * @returns 音量状态与调节回调
- */
 export function useVolume(): UseVolumeReturn {
   const [volume, setVolume] = useState(50);
   const [isAvailable, setIsAvailable] = useState(false);

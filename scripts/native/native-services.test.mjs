@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file native-services.test.mjs
  * @description 在隔离的原生 Tauri 进程中验证本地 HTTP 下载、暂停续传、Range 和资产流并发。
- * @author 鸡哥
+       
  */
 /* global window -- Playwright 回调在被测 WebView2 中运行。 */
 import assert from 'node:assert/strict';
@@ -91,9 +73,11 @@ test('native services use real streams, resume data and concurrent local assets'
   });
   upstream.listen(0, '127.0.0.1'); await once(upstream, 'listening');
   const port = 9225;
-  const app = spawn(binary, [], { windowsHide: true, stdio: ['ignore', 'ignore', 'pipe'], env: {
-    ...withoutSigningSecrets(process.env), EISLAND_DATA_DIR: store, EISLAND_WEBVIEW_DATA_DIR: join(directory, 'webview'), EISLAND_WEBVIEW_DEBUG_ARGS: `--remote-debugging-port=${port}`,
-  } });
+  const app = spawn(binary, [], {
+    windowsHide: true, stdio: ['ignore', 'ignore', 'pipe'], env: {
+      ...withoutSigningSecrets(process.env), EISLAND_DATA_DIR: store, EISLAND_WEBVIEW_DATA_DIR: join(directory, 'webview'), EISLAND_WEBVIEW_DEBUG_ARGS: `--remote-debugging-port=${port}`,
+    }
+  });
   let diagnostics = ''; app.stderr.on('data', (chunk) => { diagnostics += chunk.toString(); });
   let browser;
   let mainPage;
@@ -132,7 +116,7 @@ test('native services use real streams, resume data and concurrent local assets'
       const destination = join(directory, 'download.bin');
       const result = await invoke('download:start', { url: `http://127.0.0.1:${upstream.address().port}/file`, savePath: destination, threads: 4 });
       assert.equal(result.ok, true);
-      const {id} = result.task;
+      const { id } = result.task;
       assert.equal(result.task.totalBytes, data.length, 'HEAD representation length must come from Content-Length');
       assert.equal(result.task.threads, 4);
       await until(() => invoke('download:get', id), (task) => task.downloadedBytes > 65536);
@@ -150,7 +134,7 @@ test('native services use real streams, resume data and concurrent local assets'
       const destination = join(directory, 'cancelled.bin');
       const result = await invoke('download:start', { url: `http://127.0.0.1:${upstream.address().port}/cancel`, savePath: destination, threads: 4 });
       assert.equal(result.ok, true);
-      const {id} = result.task;
+      const { id } = result.task;
       await until(() => invoke('download:get', id), (task) => task.downloadedBytes > 65536);
       assert.equal(await invoke('download:cancel', id), true);
       await until(() => invoke('download:remove', id), (removed) => removed === true);

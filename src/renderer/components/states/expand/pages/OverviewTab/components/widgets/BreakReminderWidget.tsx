@@ -1,28 +1,6 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
 
-/**
- * @file BreakReminderWidget.tsx
- * @description Overview 休息提醒小组件，展示各提醒事项的剩余时间。
- * @author 鸡哥
- */
+
+
 
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -43,7 +21,7 @@ interface BreakReminderWidgetProps {
   openBreakReminderPage: () => void;
 }
 
-/** 休息提醒小组件，展示各提醒事项的剩余时间（精确到分钟）。 */
+
 export function BreakReminderWidget({ openBreakReminderPage }: BreakReminderWidgetProps): React.ReactElement {
   const { t } = useTranslation();
   const [items, setItems] = useState<BreakReminderItem[]>([]);
@@ -62,8 +40,8 @@ export function BreakReminderWidget({ openBreakReminderPage }: BreakReminderWidg
       }
     };
 
-    window.api.storeRead(BREAK_REMINDER_STORE_KEY).then((v) => { if (!cancelled) loadItems(v); }).catch(() => {});
-    window.api.storeRead(BREAK_REMINDER_LAST_FIRED_KEY).then((v) => { if (!cancelled) loadFired(v); }).catch(() => {});
+    window.api.storeRead(BREAK_REMINDER_STORE_KEY).then((v) => { if (!cancelled) loadItems(v); }).catch(() => { });
+    window.api.storeRead(BREAK_REMINDER_LAST_FIRED_KEY).then((v) => { if (!cancelled) loadFired(v); }).catch(() => { });
 
     const unsub = window.api.onSettingsChanged((channel: string, value: unknown) => {
       if (cancelled) return;
@@ -85,15 +63,15 @@ export function BreakReminderWidget({ openBreakReminderPage }: BreakReminderWidg
     <div className="ov-dash-widget ov-dash-break-reminder-widget">
       <div className="ov-dash-widget-header">
         <span className="ov-dash-widget-title ov-dash-widget-title--link" onClick={openBreakReminderPage}>
-          {t('overview.breakReminder.title', { defaultValue: '休息提醒' })}
+          {t('overview.breakReminder.title', { defaultValue: 'Break Reminder' })}
         </span>
         <span className="ov-dash-break-reminder-count">
-          {t('overview.breakReminder.count', { defaultValue: '{{count}} 项', count: enabledItems.length })}
+          {t('overview.breakReminder.count', { defaultValue: '{{count}} items', count: enabledItems.length })}
         </span>
       </div>
       {enabledItems.length === 0 ? (
         <div className="ov-dash-break-reminder-empty">
-          {t('overview.breakReminder.empty', { defaultValue: '暂无启用的提醒' })}
+          {t('overview.breakReminder.empty', { defaultValue: 'No enabled reminders' })}
         </div>
       ) : (
         <div className="ov-dash-break-reminder-list">
@@ -126,8 +104,8 @@ export function BreakReminderWidget({ openBreakReminderPage }: BreakReminderWidg
                 </div>
                 <span className="ov-dash-break-reminder-remain">
                   {remainMin > 0
-                    ? t('overview.breakReminder.remain', { defaultValue: '{{min}} 分钟', min: remainMin })
-                    : t('overview.breakReminder.due', { defaultValue: '即将提醒' })}
+                    ? t('overview.breakReminder.remain', { defaultValue: '{{min}} min', min: remainMin })
+                    : t('overview.breakReminder.due', { defaultValue: 'Due soon' })}
                 </span>
               </div>
             );

@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file eslint.config.mjs
  * @description 按 docs 前端与注释规范配置分环境、类型感知的 ESLint 检查
- * @author 鸡哥
+       
  */
 
 import { fileURLToPath } from 'node:url';
@@ -56,8 +38,8 @@ export default defineConfig([
   {
     // 仅排除产物、工具元数据及第三方拷贝，不按历史违规程度排除业务源码。
     ignores: [
-      '**/node_modules/**', '**/dist/**', '**/out/**', '**/build/**', '**/coverage/**',
-      '**/.git/**', '**/.codegraph/**', '**/.temp/**', '**/.cache/**', '**/.next/**',
+      '**/node_modules  dist  out  build  coverage/**',
+      '**/.git  .codegraph  .temp  .cache  .next/**',
       '.agents/**', '.claude/**', '.cursor/**', '.gemini/**', '.kiro/**',
       'resources/qishui-auth-v6/bdms.js', 'resources/qishui-auth-v6/react.js',
       'resources/qishui-auth-v6/react-dom.js',
@@ -183,7 +165,7 @@ export default defineConfig([
     languageOptions: { globals: globals.node },
   },
   {
-    files: ['src/renderer/**', 'resources/**/*.js', 'web/**/src/**'],
+    files: ['src/renderer  *.js', 'web/**/src/**'],
     languageOptions: { globals: globals.browser },
   },
   {

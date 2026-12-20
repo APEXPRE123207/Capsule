@@ -1,28 +1,10 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file matcher.ts
  * @description 歌词搜索匹配器 — 移植自 Lyrix searchers/mod.rs::compare_track()
  *              评分算法 + 多查询策略 + 最佳匹配选择
- * @author 鸡哥
+       
  * @docs https://github.com/cXp1r/lyricify-lyrics-provider-rs
  */
 
@@ -30,10 +12,10 @@ import { cleanTitle, cleanArtist } from './helpers';
 import type { SearchCandidate, ScoreInput } from './searchTypes';
 import { logger } from '../../../../utils/logger';
 
-/** 默认最低匹配分数线 */
+
 export const DEFAULT_MIN_SCORE = 5;
 
-/** 惊喜分数线（超过此分直接采纳，跳过后续查询） */
+
 export const DEFAULT_WOW_SCORE = 7;
 
 /**

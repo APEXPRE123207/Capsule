@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file MaxExpandContentShell.tsx
- * @description MaxExpand 内容壳组件，承载导航、滚轮切换与通用加载态。
- * @author 鸡哥
+       
  */
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -60,9 +41,6 @@ function isEditableTarget(target: EventTarget | null): boolean {
   return target.isContentEditable || tagName === 'input' || tagName === 'textarea' || tagName === 'select';
 }
 
-/**
- * 渲染 MaxExpand 通用壳层，负责导航与内容切换控制。
- */
 export function MaxExpandContentShell({ renderActiveTab, deferContent = true, performanceModeEnabled = false }: MaxExpandContentShellProps): React.ReactElement {
   const { t } = useTranslation();
   const { setExpanded, maxExpandTab: activeTab, setMaxExpandTab: setActiveTab, maxExpandLauncherVisible, showMaxExpandLauncher } = useIslandStore(useShallow((store) => ({
@@ -105,7 +83,7 @@ export function MaxExpandContentShell({ renderActiveTab, deferContent = true, pe
   navDotsRef.current = NAV_DOTS;
 
   useEffect(() => {
-    // 导航配置加载前不能判定目标页不可见，否则会覆盖入口指定的标签。
+
     if (!appModeLoaded || appModeEnabled || !navLayoutLoaded || !contentActive) return;
 
     if (startupMode === 'standalone' && navLayoutLoaded && NAV_DOTS.length === 1) {
@@ -220,7 +198,7 @@ export function MaxExpandContentShell({ renderActiveTab, deferContent = true, pe
               className={`settings-nav-dot ${activeTab === id ? 'active' : ''}`}
               onClick={() => handleNavClick(id)}
               title={label}
-              aria-label={t('maxExpand.nav.switchTo', { defaultValue: '切换到{{label}}', label })}
+              aria-label={t('maxExpand.nav.switchTo', { defaultValue: 'Switch to {{label}}', label })}
             />
           ))}
         </div>

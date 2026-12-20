@@ -1,28 +1,6 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
 
-/**
- * @file test-signing.test.mjs
- * @description 验证 CI 临时签名身份隔离、无私钥输出与失败后的限定目录清理。
- * @author 鸡哥
- */
+
+
 import assert from 'node:assert/strict';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -49,10 +27,12 @@ test('signing-secret stripping clones the input and retains only public configur
 
 test('CI preparation publishes only temporary paths and public key, then cleans its owned directory', (t) => {
   const f = fixture(t); const calls = [];
-  const result = prepareTestSigning({ env: f.env, root: f.root, run: (binary, args, options) => {
-    calls.push({ binary, args, options });
-    const key = args.at(-1); writeFileSync(key, 'not-a-key'); writeFileSync(`${key}.pub`, Buffer.from('public-only-boundary').toString('base64')); return { status: 0 };
-  } });
+  const result = prepareTestSigning({
+    env: f.env, root: f.root, run: (binary, args, options) => {
+      calls.push({ binary, args, options });
+      const key = args.at(-1); writeFileSync(key, 'not-a-key'); writeFileSync(`${key}.pub`, Buffer.from('public-only-boundary').toString('base64')); return { status: 0 };
+    }
+  });
   const output = readFileSync(f.env.GITHUB_ENV, 'utf8');
   assert(output.includes(`TAURI_SIGNING_PRIVATE_KEY=${result.key}`)); assert(!output.includes('not-a-key'));
   assert.equal(calls[0].options.stdio, 'ignore'); assert.equal(calls[0].options.env.TAURI_SIGNING_PRIVATE_KEY, undefined);

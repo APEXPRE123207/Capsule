@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file clipboardHistorySettingsInteractions.test.ts
  * @description 剪贴板设置实际配置边界、取消、保存回滚和缓存清理失败回归。
- * @author 鸡哥
+       
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ClipboardHistorySettingsSection } from '../ClipboardHistorySettingsSection';
@@ -185,9 +167,11 @@ describe('真实设置保存与回滚', () => {
     storageFailure
   }) => {
     if (failure) api.storeWrite.mockRejectedValue(new Error('offline'));
-    if (storageFailure) {removeItem.mockImplementation(() => {
-      throw new Error('denied');
-    });}
+    if (storageFailure) {
+      removeItem.mockImplementation(() => {
+        throw new Error('denied');
+      });
+    }
     clear();
     expect(removeItem).toHaveBeenCalledWith('eIsland_clipboard_history_recent');
     expect(api.storeWrite).toHaveBeenCalledWith('clipboard-history-recent', []);

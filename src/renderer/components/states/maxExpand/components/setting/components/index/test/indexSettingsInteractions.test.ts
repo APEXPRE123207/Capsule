@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file indexSettingsInteractions.test.ts
  * @description 快速导航真实拖拽、问卷、重复隐藏与恢复边界回归。
- * @author 鸡哥
+       
  */
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -82,7 +64,7 @@ describe('实际导航完整交互', () => {
     expect(elementProps(banner).count).toBe(2); invoke(banner, 'onOpen', {}); invoke(banner, 'onDismiss'); expect(store.setQuestionnaire).toHaveBeenCalledOnce(); expect(reminder.dismiss).toHaveBeenCalledOnce();
   });
   it('拖拽经过、离开、同源放置与结束均更新实际高亮及公开 ref', () => {
-    const props = makeProps(); props.navEditMode = true; props.visibleCards = [{ id: 'a', label: 'A', desc: '', tab: 'app', icon: 'a.svg' }, { id: 'b', label: 'B', desc: '', tab: 'music' }]; props.navOrder = ['a','b'];
+    const props = makeProps(); props.navEditMode = true; props.visibleCards = [{ id: 'a', label: 'A', desc: '', tab: 'app', icon: 'a.svg' }, { id: 'b', label: 'B', desc: '', tab: 'music' }]; props.navOrder = ['a', 'b'];
     const getCards = () => elements(render(props)).filter((node) => elementProps(node).draggable === true); const [first, second] = getCards(); const preventDefault = vi.fn();
     invoke(second, 'onDragOver', { preventDefault }); expect(elementProps(getCards()[1]).className).toContain('drag-over');
     invoke(second, 'onDragLeave'); expect(elementProps(getCards()[1]).className).not.toContain('drag-over');
@@ -90,11 +72,11 @@ describe('实际导航完整交互', () => {
     invoke(second, 'onDragOver', { preventDefault }); invoke(second, 'onDragEnd'); expect(props.dragIdxRef.current).toBeNull(); expect(elementProps(getCards()[1]).className).not.toContain('drag-over');
   });
   it('已隐藏卡片再次删除不重复，已显示卡片再次恢复不重复', () => {
-    const props = makeProps(); props.navEditMode = true; props.visibleCards = [{ id: 'a', label: 'A', desc: '', tab: 'app' }]; props.navOrder = ['a']; props.hiddenNavOrder = ['a']; props.hiddenCards = [{id:'a',label:'A'}];
-    const tree = render(props); invoke(findElement(tree,(node)=>elementProps(node).className === 'settings-index-card-remove'),'onClick'); expect(props.setHiddenNavOrder).toHaveBeenCalledWith(['a']);
-    invoke(findElement(tree,(node)=>elementProps(node).className === 'settings-nav-add-item'),'onClick'); expect(props.setNavOrder).toHaveBeenLastCalledWith(['a']); expect(props.setHiddenNavOrder).toHaveBeenLastCalledWith([]);
+    const props = makeProps(); props.navEditMode = true; props.visibleCards = [{ id: 'a', label: 'A', desc: '', tab: 'app' }]; props.navOrder = ['a']; props.hiddenNavOrder = ['a']; props.hiddenCards = [{ id: 'a', label: 'A' }];
+    const tree = render(props); invoke(findElement(tree, (node) => elementProps(node).className === 'settings-index-card-remove'), 'onClick'); expect(props.setHiddenNavOrder).toHaveBeenCalledWith(['a']);
+    invoke(findElement(tree, (node) => elementProps(node).className === 'settings-nav-add-item'), 'onClick'); expect(props.setNavOrder).toHaveBeenLastCalledWith(['a']); expect(props.setHiddenNavOrder).toHaveBeenLastCalledWith([]);
   });
   it('进入编辑模式无需保存当前配置', () => {
-    const props = makeProps(); invoke(findElement(render(props),(node)=>node.type === 'button' && textContent(node) === 'settings.index.edit'),'onClick'); expect(props.setNavEditMode).toHaveBeenCalledWith(true); expect(props.persistNavConfig).not.toHaveBeenCalled();
+    const props = makeProps(); invoke(findElement(render(props), (node) => node.type === 'button' && textContent(node) === 'settings.index.edit'), 'onClick'); expect(props.setNavEditMode).toHaveBeenCalledWith(true); expect(props.persistNavConfig).not.toHaveBeenCalled();
   });
 });

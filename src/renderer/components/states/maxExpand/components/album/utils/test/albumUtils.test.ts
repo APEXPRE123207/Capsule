@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file albumUtils.test.ts
  * @description 相册媒体格式、路径清洗、排序、持久化和损坏输入契约测试。
- * @author 鸡哥
+       
  */
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -70,7 +52,7 @@ describe('album formatting and media extensions', () => {
     expect(formatDateGroup(Number.MAX_VALUE, 'en-US')).toBe('-');
   });
   it('revokes only nonempty blob URLs', () => {
-    const revoke = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {});
+    const revoke = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => { });
     [undefined, '', 'https://example.test/image', 'blob:local'].forEach((url) => {
       revokeBlobUrl(url);
     });

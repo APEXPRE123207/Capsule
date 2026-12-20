@@ -1,43 +1,21 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
 
-/**
- * @file localFileSearchTypes.ts
- * @description 本地文件搜索模块类型定义。
- * @author 鸡哥
- */
 
-/** 匹配方式 */
+
+
+
 export type MatchMode = 'contains' | 'startsWith' | 'endsWith' | 'exact';
 
-/** 匹配范围 */
+
 export type MatchScope = 'name' | 'path';
 
-/** 文件搜索结果条目 */
+
 export interface LocalFileSearchItem {
   name: string;
   path: string;
   isDirectory: boolean;
 }
 
-/** useLocalFileSearch hook 返回值类型 */
+
 export interface UseLocalFileSearchReturn {
   rootDir: string;
   setRootDir: React.Dispatch<React.SetStateAction<string>>;
@@ -73,19 +51,19 @@ export interface UseLocalFileSearchReturn {
   handleSearch: () => void;
 }
 
-/** LocalFileSearchHeader 组件入参 */
+
 export interface LocalFileSearchHeaderProps {
   countText: string;
 }
 
-/** LocalFileSearchRootRow 组件入参 */
+
 export interface LocalFileSearchRootRowProps {
   rootDir: string;
   setRootDir: React.Dispatch<React.SetStateAction<string>>;
   onPickRootDir: () => void;
 }
 
-/** LocalFileSearchQueryRow 组件入参 */
+
 export interface LocalFileSearchQueryRowProps {
   keyword: string;
   setKeyword: React.Dispatch<React.SetStateAction<string>>;
@@ -95,7 +73,7 @@ export interface LocalFileSearchQueryRowProps {
   onSearch: () => void;
 }
 
-/** LocalFileSearchConfigPanel 组件入参 */
+
 export interface LocalFileSearchConfigPanelProps {
   resultLimit: number;
   setResultLimit: React.Dispatch<React.SetStateAction<number>>;
@@ -119,7 +97,7 @@ export interface LocalFileSearchConfigPanelProps {
   setCaseSensitive: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
-/** LocalFileSearchResults 组件入参 */
+
 export interface LocalFileSearchResultsProps {
   loading: boolean;
   results: LocalFileSearchItem[];

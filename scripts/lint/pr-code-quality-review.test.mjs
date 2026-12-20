@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file pr-code-quality-review.test.mjs
  * @description 直接运行 PR 工作流原始检查脚本，验证真实违规、误报及规则豁免，不访问 GitHub 或执行待审代码
- * @author 鸡哥
+       
  */
 
 import assert from 'node:assert/strict';
@@ -62,7 +44,7 @@ async function review(files, body = '') {
     github: {
       paginate: async () => Object.keys(files).map((filename) => ({ filename, status: 'modified' })),
       rest: {
-        pulls: { listFiles: () => {} },
+        pulls: { listFiles: () => { } },
         repos: {
           getContent: async ({ path }) => {
             if (files[path] === null) throw new Error('Fixture read failure');

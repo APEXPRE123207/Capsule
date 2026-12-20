@@ -1,34 +1,12 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file qrcDes.ts
- * @description QQ 音乐 QRC 专用的 TripleDES 位运算实现 — 逐行移植自
  *              lyricify-lyrics-provider-rs::parsers/decrypt/qrc.rs
- *              注意: SBOX2[23]=15、SBOX4[53]=10 为 QRC 非标准 S-box(Tencent 定制),
- *              不能使用 Node/WebCrypto 的标准 des-ede3 替代
- * @author 鸡哥
+       
  * @docs https://github.com/cXp1r/lyricify-lyrics-provider-rs
  */
 
-/** QRC 固定 24 字节密钥 */
 const QQ_KEY: Uint8Array = new Uint8Array([
   0x21, 0x40, 0x23, 0x29, 0x28, 0x2a, 0x24, 0x25, // !@#)(*$%
   0x31, 0x32, 0x33, 0x5a, 0x58, 0x43, 0x21, 0x40, // 123ZXC!@
@@ -88,40 +66,25 @@ const SBOX8 = [
 ];
 /* eslint-enable @typescript-eslint/naming-convention */
 
-/**
- * 从 8 字节输入中按 Rust `bitnum` 的规则取出第 b 位并置入目的位 c(u32)
- * @param a - 8 字节数组
- * @param b - 输入位索引(0..63),采用 QRC 的内部大端字序
- * @param c - 目标位在 u32 中的位置
- */
 function bitnum(a: Uint8Array, b: number, c: number): number {
   const byteIdx = Math.floor(b / 32) * 4 + 3 - Math.floor((b % 32) / 8);
   return ((((a[byteIdx] >>> (7 - (b % 8))) & 0x01) << c) >>> 0);
 }
 
-/**
- * 从 u32 中取第 b 位(MSB=0),放入 u8 的第 c 位
- */
 function bitnumIntr(a: number, b: number, c: number): number {
   return (((a >>> (31 - b)) & 1) << c) & 0xff;
 }
 
-/**
- * 将 a 左移 b 位后,取 bit31,再右移 c 位 — 对应 Rust `bitnum_intl`
- */
 function bitnumIntl(a: number, b: number, c: number): number {
   return ((((a << b) >>> 0) & 0x80000000) >>> c) >>> 0;
 }
 
-/** 6 位 S-box 输入位重排: bits[5,4,3,2,1,0] → [5,0,4,3,2,1],还原标准 DES S-box 行列索引 */
 function sboxBit(a: number): number {
   return ((a & 0x20) | ((a & 0x1f) >>> 1) | ((a & 0x01) << 4)) & 0x3f;
 }
 
-/** 16 轮轮密钥: schedule[round] 为 6 字节 */
 type KeySchedule = Uint8Array[];
 
-/** 生成 8 字节子密钥的 16 轮轮密钥表 */
 function keySchedule(key: Uint8Array, mode: number): KeySchedule {
   const KEY_RND_SHIFT = [1, 1, 2, 2, 2, 2, 2, 2, 1, 2, 2, 2, 2, 2, 2, 1];
   const KEY_PERM_C = [
@@ -173,7 +136,6 @@ function keySchedule(key: Uint8Array, mode: number): KeySchedule {
   return schedule;
 }
 
-/** IP: 初始置换,8 字节 → 两个 u32 */
 function ip(input: Uint8Array): [number, number] {
   const s0 = (
     bitnum(input, 57, 31) | bitnum(input, 49, 30) | bitnum(input, 41, 29) | bitnum(input, 33, 28)
@@ -200,7 +162,6 @@ function ip(input: Uint8Array): [number, number] {
   return [s0, s1];
 }
 
-/** 逆 IP: 两个 u32 → 8 字节 */
 function invIp(state: [number, number], output: Uint8Array): void {
   const s0 = state[0];
   const s1 = state[1];
@@ -223,7 +184,6 @@ function invIp(state: [number, number], output: Uint8Array): void {
     | bitnumIntr(s1, 16, 3) | bitnumIntr(s0, 16, 2) | bitnumIntr(s1, 24, 1) | bitnumIntr(s0, 24, 0);
 }
 
-/** 轮函数 f: 32 位 state + 48 位轮密钥 → 32 位 */
 function f(state: number, key: Uint8Array): number {
   const lrgstate = new Uint8Array(6);
 
@@ -313,7 +273,6 @@ function f(state: number, key: Uint8Array): number {
   ) >>> 0;
 }
 
-/** 单一 8 字节块的 DES 加/解密(由 schedule 内的轮密钥顺序决定方向) */
 function cryptBlock(input: Uint8Array, output: Uint8Array, schedule: KeySchedule): void {
   const state = ip(input);
 
@@ -327,7 +286,6 @@ function cryptBlock(input: Uint8Array, output: Uint8Array, schedule: KeySchedule
   invIp(state, output);
 }
 
-/** 3DES 三组子密钥装配(DECRYPT / ENCRYPT) */
 function tripleDesKeySetup(key: Uint8Array, mode: number): [KeySchedule, KeySchedule, KeySchedule] {
   if (mode === ENCRYPT) {
     return [
@@ -336,14 +294,13 @@ function tripleDesKeySetup(key: Uint8Array, mode: number): [KeySchedule, KeySche
       keySchedule(key.subarray(16, 24), mode),
     ];
   }
-  // DECRYPT: 对外表现为 D_K1(E_K2(D_K3(C))) 的逆向序 (索引 [2,1,0])
+
   const s2 = keySchedule(key.subarray(0, 8), mode);
   const s1 = keySchedule(key.subarray(8, 16), ENCRYPT);
   const s0 = keySchedule(key.subarray(16, 24), mode);
   return [s0, s1, s2];
 }
 
-/** 按 Rust triple_des_crypt 顺序依次应用 schedule[0..2] */
 function tripleDesCrypt(
   input: Uint8Array,
   output: Uint8Array,
@@ -356,7 +313,6 @@ function tripleDesCrypt(
   cryptBlock(tmp2, output, schedules[2]);
 }
 
-/** 将 hex 字符串解码为字节数组(严格偶数长度) */
 function hexToBytes(hex: string): Uint8Array {
   if (hex.length % 2 !== 0) throw new Error('QRC: hex string has odd length');
   const out = new Uint8Array(hex.length / 2);
@@ -368,11 +324,6 @@ function hexToBytes(hex: string): Uint8Array {
   return out;
 }
 
-/**
- * QRC 3DES 解密(输出仍为压缩流,需后续 inflate)
- * @param hexCipher - 服务端返回的大写 hex 字符串(长度须为 8 字节对齐的 2 倍)
- * @returns 解密后的原始字节(通常是 zlib 数据)
- */
 export function qrcTripleDesDecrypt(hexCipher: string): Uint8Array {
   const clean = hexCipher.replace(/\s+/g, '');
   const cipher = hexToBytes(clean);

@@ -309,7 +309,7 @@
           }
         },
         "shortcut": {
-          "togglCapsule": "Hide/Show",
+          "toggleIsland": "Hide/Show",
           "quitIsland": "Quit Capsule",
           "resetPosition": "Reset position shortcut",
           "screenshot": "Area screenshot",
@@ -451,7 +451,7 @@
       "switchToPage": "Switch to {{label}} page"
     },
     "actions": {
-      "hidCapsule": "Hide Dynamic Island",
+      "hideIsland": "Hide Dynamic Island",
       "hide": "Hide",
       "quitIsland": "Quit Dynamic Island",
       "quit": "Quit"
@@ -1749,6 +1749,7 @@
     "toolbox": {
       "sidebar": {
         "index": "Navigation",
+        "qrCode": "QR Code",
         "download": "MT Download",
         "software": "Software",
         "translate": "Translate",
@@ -1777,6 +1778,10 @@
         "emptyAddable": "No cards available to add"
       },
       "nav": {
+        "qrCode": {
+          "label": "QR Code Generator",
+          "desc": "Create scannable QR codes for links, text, Wi-Fi, or email with PNG/SVG export."
+        },
         "download-create": {
           "label": "Create Download",
           "desc": "Configure URL, save path, and thread settings to start a task."
@@ -3791,7 +3796,7 @@
         "clearBtn": "Clear"
       },
       "window": {
-        "togglCapsule": {
+        "toggleIsland": {
           "title": "Show/Hide Island Shortcut",
           "hint": "Click Edit and press keys (e.g. Alt+X, Ctrl+Shift+H)"
         },
@@ -4268,9 +4273,9 @@
           }
         }
       },
-      "copyright": "© JNTMTMTM, pyisland.com. All rights reserved.",
+      "copyright": "©   APEX, pyisland.com. All rights reserved.",
       "slogan": "Algorithms explain everything",
-      "authorName": "JNTMTMTM"
+      "authorName": "  APEX"
     },
     "user": {
       "pagination": "User center pagination",
@@ -4875,7 +4880,7 @@
   },
   "tray": {
     "showIsland": "Show Island",
-    "hidCapsule": "Hide Island",
+    "hideIsland": "Hide Island",
     "openSettings": "Open Settings",
     "alwaysOnTop": "Always on Top",
     "openLogFolder": "Open Log Folder",

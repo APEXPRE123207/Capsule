@@ -1,8 +1,8 @@
 /*
  * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
+ *     /eIsland
  *
- * Copyright (C) 2026 JNTMTMTM
+      
  * Copyright (C) 2026 pyisland.com
  *
  * This program is free software: you can redistribute it and/or modify
@@ -11,19 +11,8 @@
  * (at your option) any later version.
  */
 
-/**
- * @file selectDynamicIslandState.ts
- * @description 主窗口所需状态选择器，隔离播放进度与聊天流式更新。
- * @author 鸡哥
- */
-
 import type { IIslandStore } from '../../store/types';
 
-/**
- * 选取主窗口及其协调器使用的状态；高频进度由歌词组件单独订阅。
- * @param store - 当前完整应用状态。
- * @returns 用于浅比较的主窗口状态。
- */
 export default function selectDynamicIslandState(store: IIslandStore) {
   return {
     state: store.state,

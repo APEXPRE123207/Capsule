@@ -1,11 +1,11 @@
 /*
  * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
+  
  *
- * Copyright (C) 2026 JNTMTMTM
+      
  * Copyright (C) 2026 pyisland.com
  *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+   [](https://github.com/  APEX)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,8 +20,7 @@
 
 /**
  * @file GuideContent.tsx
- * @description 引导页组件，首次启动或更新后展示，帮助用户了解灵动岛功能
- * @author 鸡哥
+       
  */
 
 import { useShallow } from 'zustand/react/shallow';
@@ -51,10 +50,6 @@ import {
 import { useGuideNavigation } from './hooks/useGuideNavigation';
 import { readLocalToken } from '../../../utils/userAccount';
 
-/**
- * 引导页内容组件
- * @description 分页导航点展示，完成后标记当前版本并切回 idle
- */
 export function GuideContent(): React.ReactElement {
   const { t } = useTranslation();
   const isLoggedIn = !!readLocalToken();
@@ -90,16 +85,16 @@ export function GuideContent(): React.ReactElement {
     resetGuideState();
     window.api?.updaterVersion?.().then((v) => {
       if (v) window.api?.storeWrite?.('guide-shown-version', v);
-    }).catch(() => {});
+    }).catch(() => { });
     setIdle(true);
   }, [resetGuideState, setIdle]);
 
   const openAuthFromGuide = useCallback(async (target: 'login' | 'register'): Promise<void> => {
     const mode = await readStandaloneWindowMode();
     if (mode === 'standalone') {
-      await window.api.storeWrite(STANDALONE_WINDOW_ACTIVE_TAB_STORE_KEY, 'settings').catch(() => {});
-      await window.api.storeWrite(STANDALONE_WINDOW_AUTH_INTENT_STORE_KEY, target).catch(() => {});
-      await window.api.openStandaloneWindow().catch(() => {});
+      await window.api.storeWrite(STANDALONE_WINDOW_ACTIVE_TAB_STORE_KEY, 'settings').catch(() => { });
+      await window.api.storeWrite(STANDALONE_WINDOW_AUTH_INTENT_STORE_KEY, target).catch(() => { });
+      await window.api.openStandaloneWindow().catch(() => { });
       return;
     }
     if (target === 'login') {
@@ -116,12 +111,12 @@ export function GuideContent(): React.ReactElement {
   const cards: Array<{ iconSrc: string; title: string; desc: string }> =
     isBasic ? interactionCards : isMusic ? musicCards : isTools ? toolCards : settingCards;
   const hint = isBasic
-    ? t('guide.hints.basicWheel', { defaultValue: '在此区域附近滚动滚轮可切换灵动岛状态' })
+    ? t('guide.hints.basicWheel', { defaultValue: 'Scroll in this area to switch Dynamic Island states' })
     : isMusic
-      ? t('guide.hints.musicWheel', { defaultValue: '滚动查看更多音乐功能' })
+      ? t('guide.hints.musicWheel', { defaultValue: 'Scroll to view more music features' })
       : isTools
-        ? t('guide.hints.toolsWheel', { defaultValue: '滚动查看更多实用工具' })
-        : t('guide.hints.settingsWheel', { defaultValue: '滚动查看个性化设置' });
+        ? t('guide.hints.toolsWheel', { defaultValue: 'Scroll to view more practical tools' })
+        : t('guide.hints.settingsWheel', { defaultValue: 'Scroll to view personalization settings' });
 
   return (
     <div className="guide-content" onClick={(e) => e.stopPropagation()}>

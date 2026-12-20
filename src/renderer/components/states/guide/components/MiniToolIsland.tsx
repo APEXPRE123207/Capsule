@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file MiniToolIsland.tsx
- * @description 迷你工具岛演示组件 — 布局与样式参照各实际功能面板
- * @author 鸡哥
+       
  */
 
 import React, { useEffect, useState } from 'react';
@@ -29,7 +10,6 @@ import { SvgIcon } from '../../../../utils/SvgIcon';
 import i18n from '../../../../i18n';
 import type { MiniToolDemo } from '../config/guideContentConfig';
 
-/** 迷你工具岛演示组件 — 布局与样式参照各实际功能面板 */
 export function MiniToolIsland({ demo }: { demo: MiniToolDemo }): React.ReactElement {
   const tr = (key: string, fallback: string, options?: Record<string, unknown>): string => i18n.t(key, { defaultValue: fallback, ...(options ?? {}) });
   const [tick, setTick] = useState(0);
@@ -41,7 +21,7 @@ export function MiniToolIsland({ demo }: { demo: MiniToolDemo }): React.ReactEle
 
   const renderContent = () => {
     switch (demo) {
-      /* ── 待办事项：参照 TodoTab / ov-dash-todo ── */
+
       case 'todo': {
         const items: { text: string; priority?: string; pColor?: string; done?: boolean }[] = [
           { text: tr('guide.mini.tool.todo.items.design', '完成设计稿'), priority: 'P0', pColor: '#ff5252' },
@@ -74,7 +54,7 @@ export function MiniToolIsland({ demo }: { demo: MiniToolDemo }): React.ReactEle
           </div>
         );
       }
-      /* ── AI 对话：参照 AiChatTab 消息气泡 ── */
+
       case 'ai':
         return (
           <div className="mt-chat">
@@ -89,7 +69,7 @@ export function MiniToolIsland({ demo }: { demo: MiniToolDemo }): React.ReactEle
             </div>
           </div>
         );
-      /* ── 倒数日：参照 CountdownTab 卡片 ── */
+
       case 'timer': {
         const days = 42 - (tick % 30);
         return (
@@ -112,7 +92,7 @@ export function MiniToolIsland({ demo }: { demo: MiniToolDemo }): React.ReactEle
           </div>
         );
       }
-      /* ── 番茄钟：参照 PomodoroWidget 环形进度 ── */
+
       case 'pomodoro': {
         const total = 25 * 60;
         const remaining = total - (tick % total);

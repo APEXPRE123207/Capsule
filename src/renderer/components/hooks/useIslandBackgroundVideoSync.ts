@@ -1,11 +1,11 @@
 /*
  * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
+  
  *
- * Copyright (C) 2026 JNTMTMTM
+      
  * Copyright (C) 2026 pyisland.com
  *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+   [](https://github.com/  APEX)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,8 +20,7 @@
 
 /**
  * @file useIslandBackgroundVideoSync.ts
- * @description 灵动岛背景视频参数同步 Hook。
- * @author 鸡哥
+       
  */
 
 import { useEffect, useRef } from 'react';
@@ -37,10 +36,6 @@ interface UseIslandBackgroundVideoSyncOptions {
   bgVideoHwDecode: boolean;
 }
 
-/**
- * @description 同步背景视频的音量、倍速与循环控制。
- * @param options - 背景视频同步配置。
- */
 export function useIslandBackgroundVideoSync(options: UseIslandBackgroundVideoSyncOptions): void {
   const {
     bgMedia,
@@ -73,7 +68,7 @@ export function useIslandBackgroundVideoSync(options: UseIslandBackgroundVideoSy
     const restart = (): void => {
       if (!bgVideoLoopRef.current || !canPlayBackgroundVideo(el)) return;
       try { el.currentTime = 0; } catch { /* ignore */ }
-      el.play().catch(() => {});
+      el.play().catch(() => { });
     };
 
     const onEnded = (): void => { restart(); };
@@ -101,7 +96,7 @@ export function useIslandBackgroundVideoSync(options: UseIslandBackgroundVideoSy
     if (!el) return;
     if (el.ended && canPlayBackgroundVideo(el)) {
       try { el.currentTime = 0; } catch { /* ignore */ }
-      el.play().catch(() => {});
+      el.play().catch(() => { });
     }
   }, [bgVideoLoop, bgVideoElementRef]);
 }

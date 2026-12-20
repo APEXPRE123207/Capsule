@@ -1,11 +1,11 @@
 /*
  * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
+  
  *
- * Copyright (C) 2026 JNTMTMTM
+      
  * Copyright (C) 2026 pyisland.com
  *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+   [](https://github.com/  APEX)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,8 +20,7 @@
 
 /**
  * @file useToolButtons.ts
- * @description 工具按钮逻辑 Hook（截图模式读取、截图/任务管理器操作）
- * @author 鸡哥
+       
  */
 
 import { useCallback, useEffect, useState } from 'react';
@@ -29,11 +28,6 @@ import type { HoverScreenshotMode } from '../types/timeTabTypes';
 
 const HOVER_SCREENSHOT_MODE_STORE_KEY = 'hover-screenshot-mode';
 
-/**
- * 工具按钮逻辑 Hook
- * @description 管理截图模式状态，提供截图和打开任务管理器的回调
- * @returns 截图模式和操作回调
- */
 export function useToolButtons(): {
   handleScreenshot: () => Promise<void>;
   handleTaskManager: () => void;

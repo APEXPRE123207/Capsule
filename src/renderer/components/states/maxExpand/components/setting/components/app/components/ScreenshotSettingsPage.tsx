@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file ScreenshotSettingsPage.tsx
- * @description 设置页面 - 软件设置截图设置子界面
- * @author 鸡哥
+       
  */
 
 import { useEffect, useRef, useState, type ReactElement } from 'react';
@@ -36,18 +17,11 @@ import {
   SCREENSHOT_OCR_ENGINE_STORE_KEY,
 } from '../../../config/settingsTabConfig';
 
-/** 翻译语言选项 */
 interface LangOption {
   readonly code: string;
   readonly labelKey: string;
 }
 
-/**
- * 翻译语言下拉选择器
- * @param options - 可选语言列表
- * @param value - 当前选中的语言代码
- * @param onChange - 语言变更回调
- */
 function TranslateLangDropdown({
   options,
   value,
@@ -132,10 +106,6 @@ function TranslateLangDropdown({
   );
 }
 
-/**
- * 渲染截图设置页面
- * @returns 截图设置页面
- */
 export function ScreenshotSettingsPage(): ReactElement {
   const { t } = useTranslation();
   const isMac = typeof navigator !== 'undefined' && /Macintosh/.test(navigator.userAgent);
@@ -149,19 +119,19 @@ export function ScreenshotSettingsPage(): ReactElement {
     window.api.storeRead(SCREENSHOT_TRANSLATE_SOURCE_LANG_STORE_KEY).then((value) => {
       if (cancelled || typeof value !== 'string') return;
       setSourceLang(value);
-    }).catch(() => {});
+    }).catch(() => { });
     window.api.storeRead(SCREENSHOT_TRANSLATE_TARGET_LANG_STORE_KEY).then((value) => {
       if (cancelled || typeof value !== 'string') return;
       setTargetLang(value);
-    }).catch(() => {});
+    }).catch(() => { });
     window.api.storeRead(SCREENSHOT_ENGINE_STORE_KEY).then((value) => {
       if (cancelled) return;
       setScreenshotEngine(value === 'js' ? 'js' : 'plugin');
-    }).catch(() => {});
+    }).catch(() => { });
     window.api.storeRead(SCREENSHOT_OCR_ENGINE_STORE_KEY).then((value) => {
       if (cancelled) return;
       setOcrEngine(value === 'local' ? 'local' : 'server');
-    }).catch(() => {});
+    }).catch(() => { });
     return () => {
       cancelled = true;
     };
@@ -255,10 +225,10 @@ export function ScreenshotSettingsPage(): ReactElement {
         <div className="settings-card">
           <div className="settings-card-header">
             <div className="settings-card-title">
-              {t('settings.app.screenshotSettings.translateTitle', { defaultValue: '截图翻译语言' })}
+              {t('settings.app.screenshotSettings.translateTitle', { defaultValue: 'Screenshot Translation Language' })}
             </div>
             <div className="settings-card-subtitle">
-              {t('settings.app.screenshotSettings.translateHint', { defaultValue: '配置截图翻译的源语言和目标语言。' })}
+              {t('settings.app.screenshotSettings.translateHint', { defaultValue: 'Configure source and target languages for screenshot translation.' })}
             </div>
           </div>
           <div className="settings-card-body">

@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file MaxExpandLayoutSettingsPage.tsx
- * @description 设置页面 - 全展开界面布局配置子界面（拖拽排序 + 可见性开关）
- * @author 鸡哥
+       
  */
 
 import { useCallback, useEffect, useRef, useState, type ReactElement } from 'react';
@@ -35,12 +16,6 @@ interface MaxExpandLayoutSettingsPageProps {
   updateMaxExpandNavLayout: (layout: MaxExpandNavLayoutConfig) => void;
 }
 
-/**
- * 渲染全展开布局配置页面
- * @param maxExpandNavLayout - 当前全展开导航布局配置
- * @param updateMaxExpandNavLayout - 更新布局配置方法
- * @returns 全展开布局设置页面
- */
 export function MaxExpandLayoutSettingsPage({
   maxExpandNavLayout,
   updateMaxExpandNavLayout,
@@ -55,7 +30,7 @@ export function MaxExpandLayoutSettingsPage({
     window.api.storeRead(MAXEXPAND_APP_MODE_ENABLED_STORE_KEY).then((value) => {
       if (cancelled) return;
       setAppModeEnabled(value === true);
-    }).catch(() => {});
+    }).catch(() => { });
     const unsubscribe = window.api.onSettingsChanged((channel: string, value: unknown) => {
       if (cancelled) return;
       if (channel === `store:${MAXEXPAND_APP_MODE_ENABLED_STORE_KEY}`) {
@@ -70,8 +45,8 @@ export function MaxExpandLayoutSettingsPage({
 
   const handleAppModeChange = (enabled: boolean): void => {
     setAppModeEnabled(enabled);
-    window.api.storeWrite(MAXEXPAND_APP_MODE_ENABLED_STORE_KEY, enabled).catch(() => {});
-    window.api.settingsPreview(`store:${MAXEXPAND_APP_MODE_ENABLED_STORE_KEY}`, enabled).catch(() => {});
+    window.api.storeWrite(MAXEXPAND_APP_MODE_ENABLED_STORE_KEY, enabled).catch(() => { });
+    window.api.settingsPreview(`store:${MAXEXPAND_APP_MODE_ENABLED_STORE_KEY}`, enabled).catch(() => { });
     window.dispatchEvent(new CustomEvent(MAXEXPAND_APP_MODE_CHANGED_EVENT, { detail: enabled }));
   };
 
@@ -148,11 +123,10 @@ export function MaxExpandLayoutSettingsPage({
           </div>
         </div>
 
-        {/* 预览区域 */}
         <div className="settings-card">
           <div className="settings-card-header">
-            <div className="settings-card-title">{t('settings.app.maxExpandLayout.previewTitle', { defaultValue: '全展开导航预览' })}</div>
-            <div className="settings-card-subtitle">{t('settings.app.maxExpandLayout.previewHint', { defaultValue: '预览底部导航点的排列顺序，灰色表示已隐藏的页面。' })}</div>
+            <div className="settings-card-title">{t('settings.app.maxExpandLayout.previewTitle', { defaultValue: 'MaxExpand Navigation Preview' })}</div>
+            <div className="settings-card-subtitle">{t('settings.app.maxExpandLayout.previewHint', { defaultValue: 'Preview the bottom navigation order. Dimmed items are hidden.' })}</div>
           </div>
           <div className="maxexpand-layout-preview-wrap">
             <div className="maxexpand-layout-preview-dots">
@@ -169,23 +143,22 @@ export function MaxExpandLayoutSettingsPage({
           </div>
         </div>
 
-        {/* 排序与可见性配置 */}
         <div className="settings-card">
           <div className="settings-card-header">
             <div className="settings-card-title-row">
-              <div className="settings-card-title">{t('settings.app.maxExpandLayout.orderTitle', { defaultValue: '页面排序与可见性' })}</div>
+              <div className="settings-card-title">{t('settings.app.maxExpandLayout.orderTitle', { defaultValue: 'Page Order & Visibility' })}</div>
               <button
                 className="maxexpand-layout-reset-btn"
                 type="button"
                 onClick={() => updateMaxExpandNavLayout([...DEFAULT_MAXEXPAND_NAV_LAYOUT])}
-                title={t('settings.app.maxExpandLayout.resetDefault', { defaultValue: '恢复默认' })}
+                title={t('settings.app.maxExpandLayout.resetDefault', { defaultValue: 'Restore Defaults' })}
               >
                 <img src={SvgIcon.REVERT} alt="" className="maxexpand-layout-reset-btn-icon" />
-                {t('settings.app.maxExpandLayout.resetDefault', { defaultValue: '恢复默认' })}
+                {t('settings.app.maxExpandLayout.resetDefault', { defaultValue: 'Restore Defaults' })}
               </button>
             </div>
             <div className="settings-card-subtitle">
-              {t('settings.app.maxExpandLayout.orderHint', { defaultValue: '拖拽调整页面顺序，点击开关切换是否显示。当前显示 {{count}} / {{total}} 个页面。', count: visibleCount, total: maxExpandNavLayout.length })}
+              {t('settings.app.maxExpandLayout.orderHint', { defaultValue: 'Drag to reorder pages and use the toggle to show/hide them. Currently visible: {{count}} / {{total}}.', count: visibleCount, total: maxExpandNavLayout.length })}
             </div>
           </div>
           <div className="maxexpand-layout-list">
@@ -209,7 +182,7 @@ export function MaxExpandLayoutSettingsPage({
                     type="button"
                     disabled={idx === 0}
                     onClick={() => moveItem(idx, 'up')}
-                    title={t('settings.app.maxExpandLayout.moveUp', { defaultValue: '上移' })}
+                    title={t('settings.app.maxExpandLayout.moveUp', { defaultValue: 'Move Up' })}
                   >
                     <img src={SvgIcon.MOVE_UP} alt="" className="maxexpand-layout-item-btn-icon" />
                   </button>
@@ -218,7 +191,7 @@ export function MaxExpandLayoutSettingsPage({
                     type="button"
                     disabled={idx === maxExpandNavLayout.length - 1}
                     onClick={() => moveItem(idx, 'down')}
-                    title={t('settings.app.maxExpandLayout.moveDown', { defaultValue: '下移' })}
+                    title={t('settings.app.maxExpandLayout.moveDown', { defaultValue: 'Move Down' })}
                   >
                     <img src={SvgIcon.MOVE_DOWN} alt="" className="maxexpand-layout-item-btn-icon" />
                   </button>
@@ -227,8 +200,8 @@ export function MaxExpandLayoutSettingsPage({
                     type="button"
                     onClick={() => toggleVisible(idx)}
                     title={item.visible
-                      ? t('settings.app.maxExpandLayout.hideTab', { defaultValue: '隐藏此页面' })
-                      : t('settings.app.maxExpandLayout.showTab', { defaultValue: '显示此页面' })
+                      ? t('settings.app.maxExpandLayout.hideTab', { defaultValue: 'Hide this page' })
+                      : t('settings.app.maxExpandLayout.showTab', { defaultValue: 'Show this page' })
                     }
                   >
                     <img src={item.visible ? SvgIcon.VISIBLE : SvgIcon.INVISIBLE} alt="" className="maxexpand-layout-item-btn-icon" />

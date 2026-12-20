@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file IndexSettingsSection.tsx
- * @description 设置页面 - 总览导航配置区块
- * @author 鸡哥
+       
  */
 
 import { memo, useState, type MutableRefObject, type ReactElement } from 'react';
@@ -61,11 +42,6 @@ interface IndexSettingsSectionProps {
   onAction?: (actionId: string) => void;
 }
 
-/**
- * 渲染设置总览导航区块
- * @param props - 总览导航配置参数
- * @returns 总览导航设置区域
- */
 export const IndexSettingsSection = memo(({
   visibleCards,
   hiddenCards,
@@ -95,8 +71,8 @@ export const IndexSettingsSection = memo(({
     <div className="max-expand-settings-section settings-index-section">
       <div className="settings-index-header">
         <div className="max-expand-settings-title">
-          {t('settings.index.title', { defaultValue: '快速导航' })}
-          <button className="settings-nav-edit-btn" type="button" onClick={resetNavConfig}>{t('settings.index.reset', { defaultValue: '恢复默认' })}</button>
+          {t('settings.index.title', { defaultValue: 'Quick Navigation' })}
+          <button className="settings-nav-edit-btn" type="button" onClick={resetNavConfig}>{t('settings.index.reset', { defaultValue: 'Reset' })}</button>
           <button
             className={`settings-nav-edit-btn ${navEditMode ? 'active' : ''}`}
             type="button"
@@ -108,8 +84,8 @@ export const IndexSettingsSection = memo(({
             }}
           >
             {navEditMode
-              ? t('settings.index.done', { defaultValue: '完成' })
-              : t('settings.index.edit', { defaultValue: '编辑' })}
+              ? t('settings.index.done', { defaultValue: 'Done' })
+              : t('settings.index.edit', { defaultValue: 'Edit' })}
           </button>
           <IndexSettingsSearch
             setAppSettingsPage={setAppSettingsPage}
@@ -121,86 +97,86 @@ export const IndexSettingsSection = memo(({
           />
         </div>
       </div>
-      <div className="settings-index-cards" aria-label={t('settings.index.ariaNav', { defaultValue: '设置快速导航' })}>
-          {visibleCards.map((card, idx) => (
-            navEditMode ? (
-              <div
-                key={card.id}
-                className={`settings-index-card editing${getCardOutlineClass(card.id)}${dragOverIdx === idx ? ' drag-over' : ''}`}
-                draggable
-                onDragStart={(e) => {
-                  dragIdxRef.current = idx;
-                  e.dataTransfer.effectAllowed = 'move';
-                }}
-                onDragOver={(e) => {
-                  e.preventDefault();
-                  setDragOverIdx(idx);
-                }}
-                onDragLeave={() => setDragOverIdx(null)}
-                onDrop={(e) => {
-                  e.preventDefault();
-                  setDragOverIdx(null);
-                  const from = dragIdxRef.current;
-                  if (from === null || from === idx) return;
-                  const newOrder = visibleCards.map((c) => c.id);
-                  const [moved] = newOrder.splice(from, 1);
-                  newOrder.splice(idx, 0, moved);
-                  setNavOrder(newOrder);
-                }}
-                onDragEnd={() => {
-                  dragIdxRef.current = null;
-                  setDragOverIdx(null);
-                }}
-              >
-                <span className="settings-index-card-drag-handle">⠿</span>
-                <button
-                  className="settings-index-card-remove"
-                  type="button"
-                  onClick={() => {
-                    const nextVisible = navOrder.filter((id) => id !== card.id);
-                    const nextHidden = hiddenNavOrder.includes(card.id) ? hiddenNavOrder : [...hiddenNavOrder, card.id];
-                    setNavOrder(nextVisible);
-                    setHiddenNavOrder(nextHidden);
-                  }}
-                  aria-label={t('settings.index.removeCard', { defaultValue: '删除 {{label}}', label: getCardLabel(card) })}
-                >
-                  −
-                </button>
-                <span className="settings-index-card-title">{getCardLabel(card)}</span>
-                <span className="settings-index-card-desc">{getCardDesc(card)}</span>
-                {card.icon && <img className="settings-index-card-layout-icon" src={card.icon} alt="" aria-hidden="true" />}
-              </div>
-            ) : (
+      <div className="settings-index-cards" aria-label={t('settings.index.ariaNav', { defaultValue: 'Settings quick navigation' })}>
+        {visibleCards.map((card, idx) => (
+          navEditMode ? (
+            <div
+              key={card.id}
+              className={`settings-index-card editing${getCardOutlineClass(card.id)}${dragOverIdx === idx ? ' drag-over' : ''}`}
+              draggable
+              onDragStart={(e) => {
+                dragIdxRef.current = idx;
+                e.dataTransfer.effectAllowed = 'move';
+              }}
+              onDragOver={(e) => {
+                e.preventDefault();
+                setDragOverIdx(idx);
+              }}
+              onDragLeave={() => setDragOverIdx(null)}
+              onDrop={(e) => {
+                e.preventDefault();
+                setDragOverIdx(null);
+                const from = dragIdxRef.current;
+                if (from === null || from === idx) return;
+                const newOrder = visibleCards.map((c) => c.id);
+                const [moved] = newOrder.splice(from, 1);
+                newOrder.splice(idx, 0, moved);
+                setNavOrder(newOrder);
+              }}
+              onDragEnd={() => {
+                dragIdxRef.current = null;
+                setDragOverIdx(null);
+              }}
+            >
+              <span className="settings-index-card-drag-handle">⠿</span>
               <button
-                key={card.id}
-                className={`settings-index-card${getCardOutlineClass(card.id)}`}
+                className="settings-index-card-remove"
                 type="button"
                 onClick={() => {
-                  if (card.actionId && onAction) {
-                    onAction(card.actionId);
-                  } else if (card.appPage) {
-                    setAppSettingsPage(card.appPage);
-                    setActiveTab('app');
-                  } else if (card.musicPage) {
-                    setMusicSettingsPage(card.musicPage);
-                    setActiveTab('music');
-                  } else {
-                    setActiveTab(card.tab);
-                  }
+                  const nextVisible = navOrder.filter((id) => id !== card.id);
+                  const nextHidden = hiddenNavOrder.includes(card.id) ? hiddenNavOrder : [...hiddenNavOrder, card.id];
+                  setNavOrder(nextVisible);
+                  setHiddenNavOrder(nextHidden);
                 }}
+                aria-label={t('settings.index.removeCard', { defaultValue: 'Remove {{label}}', label: getCardLabel(card) })}
               >
-                <span className="settings-index-card-title">{getCardLabel(card)}</span>
-                <span className="settings-index-card-desc">{getCardDesc(card)}</span>
-                {card.icon && <img className="settings-index-card-layout-icon" src={card.icon} alt="" aria-hidden="true" />}
+                −
               </button>
-            )
-          ))}
+              <span className="settings-index-card-title">{getCardLabel(card)}</span>
+              <span className="settings-index-card-desc">{getCardDesc(card)}</span>
+              {card.icon && <img className="settings-index-card-layout-icon" src={card.icon} alt="" aria-hidden="true" />}
+            </div>
+          ) : (
+            <button
+              key={card.id}
+              className={`settings-index-card${getCardOutlineClass(card.id)}`}
+              type="button"
+              onClick={() => {
+                if (card.actionId && onAction) {
+                  onAction(card.actionId);
+                } else if (card.appPage) {
+                  setAppSettingsPage(card.appPage);
+                  setActiveTab('app');
+                } else if (card.musicPage) {
+                  setMusicSettingsPage(card.musicPage);
+                  setActiveTab('music');
+                } else {
+                  setActiveTab(card.tab);
+                }
+              }}
+            >
+              <span className="settings-index-card-title">{getCardLabel(card)}</span>
+              <span className="settings-index-card-desc">{getCardDesc(card)}</span>
+              {card.icon && <img className="settings-index-card-layout-icon" src={card.icon} alt="" aria-hidden="true" />}
+            </button>
+          )
+        ))}
       </div>
       {navEditMode && (
-        <div className="settings-nav-add-panel" aria-label={t('settings.index.ariaAddPanel', { defaultValue: '可添加导航卡片' })}>
-          <div className="settings-music-label">{t('settings.index.addableTitle', { defaultValue: '可添加卡片' })}</div>
+        <div className="settings-nav-add-panel" aria-label={t('settings.index.ariaAddPanel', { defaultValue: 'Addable navigation cards' })}>
+          <div className="settings-music-label">{t('settings.index.addableTitle', { defaultValue: 'Addable Cards' })}</div>
           {hiddenCards.length === 0 ? (
-            <div className="settings-music-hint">{t('settings.index.emptyAddable', { defaultValue: '当前没有可添加的卡片' })}</div>
+            <div className="settings-music-hint">{t('settings.index.emptyAddable', { defaultValue: 'No cards available to add' })}</div>
           ) : (
             <div className="settings-nav-add-list">
               {hiddenCards.map((card) => (

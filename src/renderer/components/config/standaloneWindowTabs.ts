@@ -2,10 +2,7 @@
  * Capsule - A sleek, Apple Dynamic Island inspired floating widget for Windows.
  */
 
-/**
- * @file standaloneWindowTabs.ts
- * @description 独立窗口标签页配置。
- */
+
 
 import type { WindowTab } from './standaloneWindowTypes';
 

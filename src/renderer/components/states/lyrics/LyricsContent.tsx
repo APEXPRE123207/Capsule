@@ -15,10 +15,6 @@ import { KaraokeSyllableLine } from './components/KaraokeSyllableLine';
 import { ScrollingText } from './components/ScrollingText';
 import '../../../styles/lyrics/lyrics.css';
 
-/**
- * 歌词状态内容组件
- * @description 鼠标离开 hover 且正在播放音乐时显示，左侧专辑封面+光晕，右侧歌词
- */
 const LYRICS_WIDTH_STORAGE_KEY = 'capsule-lyrics-custom-width';
 const MIN_LYRICS_WIDTH = 320;
 const MAX_LYRICS_WIDTH = 820;
@@ -93,7 +89,7 @@ export function LyricsContent(): ReactElement {
   const karaokeScrollProgress = useKaraokeScrollProgress(karaokeEnabled, currentLine, hasSyllables, isIntro, currentPositionMs);
 
   const [r, g, b] = dominantColor;
-  // 前奏、未获取到歌词与歌词功能关闭时共用同一套元数据展示：居中歌名与浮动音符。
+  
   const showSongMetadata = songTitleMode || (!lyricsLoading && (!hasLyrics || isIntro));
 
   return (
@@ -132,12 +128,10 @@ export function LyricsContent(): ReactElement {
         )}
       </div>
 
-      {/* 中间：当前北京时间 */}
       {clockEnabled && clockText && (
         <span className="lyrics-time">{clockText}</span>
       )}
 
-      {/* 右侧：歌词 / 前奏居中；歌词功能关闭时只显示歌名 */}
       <div className="lyrics-right">
         {showSongMetadata ? (
           <>

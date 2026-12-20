@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file useExpandedContent.ts
- * @description 展开面板的导航点序列、启动模式解析、最大展开入口、隐藏页校正与切换方向状态。
- * @author 鸡哥
+       
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -43,10 +24,6 @@ import type {
   UseExpandedContentReturn,
 } from '../types/expandTypes';
 
-/**
- * 管理展开面板的导航与页面切换。
- * @returns 当前页、容器引用、切换动画状态、导航点与点击回调
- */
 export function useExpandedContent(): UseExpandedContentReturn {
   const active = useIslandContentActive();
   const { expandTab, setExpandTab, setHover, setMaxExpand, maxExpandTab, setMaxExpandTab, showMaxExpandLauncher } = useIslandStore(useShallow((state) => ({
@@ -62,7 +39,6 @@ export function useExpandedContent(): UseExpandedContentReturn {
   const expandTabRef = useRef(expandTab);
   expandTabRef.current = expandTab;
 
-  // 首次挂载只播放容器淡入，用户切换标签后才启用方向动画。
   const [slideDir, setSlideDir] = useState<ExpandSlideDirection>(null);
   const [startupMode, setStartupMode] = useState<ExpandStartupMode>(isStartupModeResolved() ? getStartupMode() : 'integrated');
 

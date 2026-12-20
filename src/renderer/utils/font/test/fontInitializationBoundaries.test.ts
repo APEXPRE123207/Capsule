@@ -1,33 +1,15 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file fontInitializationBoundaries.test.ts
  * @description 字体初始化默认值、自定义字体读取失败、真实 Blob MIME 与样式重用测试。
- * @author 鸡哥
+       
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { initFonts, injectFontFace, PRESET_FONTS, releaseCustomFonts } from '../index';
 
-/** 浏览器样式节点边界，删除操作同步更新文档的 ID 索引。 */
+
 interface StyleEntry {
   id: string;
   dataset: { fontUrl?: string };
@@ -55,7 +37,7 @@ beforeEach(() => {
   store.mockReset().mockResolvedValue(null);
   read.mockReset().mockResolvedValue(null);
   apply.mockReset();
-  create.mockReset().mockImplementation(() => `blob:${  create.mock.calls.length}`);
+  create.mockReset().mockImplementation(() => `blob:${create.mock.calls.length}`);
   revoke.mockReset();
   vi.stubGlobal('window', { api: { storeRead: store, readFontFile: read } });
   vi.spyOn(URL, 'createObjectURL').mockImplementation((blob) => create(blob) as string);
@@ -110,7 +92,7 @@ describe('font Blob and existing style handling', () => {
     const blob = create.mock.calls[0][0] as Blob;
     expect(blob.type).toBe(mime);
     expect(await blob.text()).toBe('font-data');
-    expect(styles.get('custom-font-Fixture')?.textContent).toContain(`format('${  format  }')`);
+    expect(styles.get('custom-font-Fixture')?.textContent).toContain(`format('${format}')`);
   });
   it('reuses an existing style and revokes its previous URL', () => {
     injectFontFace('Fixture', btoa('first'), 'ttf');

@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file PerformanceMonitorSettingsPage.tsx
- * @description 设置页面 - 性能监控设置页
- * @author 鸡哥
+       
  */
 
 import { useEffect, useRef, useState } from 'react';
@@ -144,9 +125,6 @@ function HardwareSelectDropdown({
   );
 }
 
-/**
- * 渲染性能监控设置页面。
- */
 export function PerformanceMonitorSettingsPage(): ReactElement {
   const { t } = useTranslation();
   const [colors, setColors] = useState<PerformanceMonitorChartColors>(DEFAULT_PERFORMANCE_MONITOR_CHART_COLORS);
@@ -158,7 +136,7 @@ export function PerformanceMonitorSettingsPage(): ReactElement {
     window.api.storeRead(PERFORMANCE_MONITOR_CHART_COLORS_STORE_KEY).then((value) => {
       if (cancelled) return;
       setColors(normalizePerformanceMonitorChartColors(value));
-    }).catch(() => {});
+    }).catch(() => { });
     const hydrateHardwareOptions = (value: unknown): void => {
       if (cancelled) return;
       const nextSelection = normalizePerformanceMonitorHardwareSelection(value);
@@ -166,7 +144,7 @@ export function PerformanceMonitorSettingsPage(): ReactElement {
       loadHardwareOptions(nextSelection).then((nextOptions) => {
         if (cancelled) return;
         setHardwareOptions(nextOptions);
-      }).catch(() => {});
+      }).catch(() => { });
     };
     window.api.storeRead(PERFORMANCE_MONITOR_HARDWARE_SELECTION_STORE_KEY)
       .then(hydrateHardwareOptions)
@@ -178,28 +156,28 @@ export function PerformanceMonitorSettingsPage(): ReactElement {
     if (!isPerformanceMonitorColor(value)) return;
     const next = { ...colors, [key]: value };
     setColors(next);
-    window.api.storeWrite(PERFORMANCE_MONITOR_CHART_COLORS_STORE_KEY, next).catch(() => {});
-    window.api.settingsPreview(`store:${PERFORMANCE_MONITOR_CHART_COLORS_STORE_KEY}`, next).catch(() => {});
+    window.api.storeWrite(PERFORMANCE_MONITOR_CHART_COLORS_STORE_KEY, next).catch(() => { });
+    window.api.settingsPreview(`store:${PERFORMANCE_MONITOR_CHART_COLORS_STORE_KEY}`, next).catch(() => { });
   };
 
   const resetColors = (): void => {
     const next = { ...DEFAULT_PERFORMANCE_MONITOR_CHART_COLORS };
     setColors(next);
-    window.api.storeWrite(PERFORMANCE_MONITOR_CHART_COLORS_STORE_KEY, next).catch(() => {});
-    window.api.settingsPreview(`store:${PERFORMANCE_MONITOR_CHART_COLORS_STORE_KEY}`, next).catch(() => {});
+    window.api.storeWrite(PERFORMANCE_MONITOR_CHART_COLORS_STORE_KEY, next).catch(() => { });
+    window.api.settingsPreview(`store:${PERFORMANCE_MONITOR_CHART_COLORS_STORE_KEY}`, next).catch(() => { });
   };
 
   const updateHardwareSelection = (key: keyof PerformanceMonitorHardwareSelection, value: string): void => {
     const next = { ...hardwareSelection, [key]: value };
     setHardwareSelection(next);
-    window.api.storeWrite(PERFORMANCE_MONITOR_HARDWARE_SELECTION_STORE_KEY, next).catch(() => {});
-    window.api.settingsPreview(`store:${PERFORMANCE_MONITOR_HARDWARE_SELECTION_STORE_KEY}`, next).catch(() => {});
+    window.api.storeWrite(PERFORMANCE_MONITOR_HARDWARE_SELECTION_STORE_KEY, next).catch(() => { });
+    window.api.settingsPreview(`store:${PERFORMANCE_MONITOR_HARDWARE_SELECTION_STORE_KEY}`, next).catch(() => { });
   };
 
   const getHardwareOptionLabel = (type: keyof PerformanceMonitorHardwareSelection, id: string, label: string): string => {
-    if (type === 'cpu' && id === 'all') return t('settings.app.performanceMonitor.hardwareOptions.allCpu', { defaultValue: '全部 CPU' });
-    if (type === 'gpu' && id === 'auto') return t('settings.app.performanceMonitor.hardwareOptions.autoGpu', { defaultValue: '自动选择 GPU' });
-    if (type === 'disk' && id === 'all') return t('settings.app.performanceMonitor.hardwareOptions.allDisks', { defaultValue: '全部磁盘' });
+    if (type === 'cpu' && id === 'all') return t('settings.app.performanceMonitor.hardwareOptions.allCpu', { defaultValue: 'All CPU' });
+    if (type === 'gpu' && id === 'auto') return t('settings.app.performanceMonitor.hardwareOptions.autoGpu', { defaultValue: 'Auto GPU' });
+    if (type === 'disk' && id === 'all') return t('settings.app.performanceMonitor.hardwareOptions.allDisks', { defaultValue: 'All Disks' });
     return label;
   };
 
@@ -208,8 +186,8 @@ export function PerformanceMonitorSettingsPage(): ReactElement {
       <div className="settings-cards">
         <div className="settings-card">
           <div className="settings-card-header">
-            <div className="settings-card-title">{t('settings.app.performanceMonitor.hardwareTitle', { defaultValue: '监控硬件' })}</div>
-            <div className="settings-card-subtitle">{t('settings.app.performanceMonitor.hardwareHint', { defaultValue: '选择性能监控图表读取的 CPU、GPU 和磁盘目标。' })}</div>
+            <div className="settings-card-title">{t('settings.app.performanceMonitor.hardwareTitle', { defaultValue: 'Monitored Hardware' })}</div>
+            <div className="settings-card-subtitle">{t('settings.app.performanceMonitor.hardwareHint', { defaultValue: 'Choose which CPU, GPU, and disk targets the performance monitor charts should read.' })}</div>
           </div>
           <div className="settings-performance-monitor-hardware-grid">
             {(['cpu', 'gpu', 'disk'] as Array<keyof PerformanceMonitorHardwareSelection>).map((key) => (
@@ -231,18 +209,18 @@ export function PerformanceMonitorSettingsPage(): ReactElement {
         <div className="settings-card">
           <div className="settings-card-header">
             <div className="settings-performance-monitor-color-title-row">
-              <div className="settings-card-title">{t('settings.app.performanceMonitor.colorsTitle', { defaultValue: '图表颜色' })}</div>
+              <div className="settings-card-title">{t('settings.app.performanceMonitor.colorsTitle', { defaultValue: 'Chart Colors' })}</div>
               <button
                 className="settings-performance-monitor-reset-icon-btn"
                 type="button"
                 onClick={resetColors}
-                title={t('settings.app.performanceMonitor.resetColors', { defaultValue: '恢复默认颜色' })}
-                aria-label={t('settings.app.performanceMonitor.resetColors', { defaultValue: '恢复默认颜色' })}
+                title={t('settings.app.performanceMonitor.resetColors', { defaultValue: 'Restore Default Colors' })}
+                aria-label={t('settings.app.performanceMonitor.resetColors', { defaultValue: 'Restore Default Colors' })}
               >
                 <img src={SvgIcon.REVERT} alt="" className="settings-performance-monitor-reset-icon" />
               </button>
             </div>
-            <div className="settings-card-subtitle">{t('settings.app.performanceMonitor.colorsHint', { defaultValue: '调整 Expand 性能监控中 CPU、GPU、内存和磁盘图表颜色。' })}</div>
+            <div className="settings-card-subtitle">{t('settings.app.performanceMonitor.colorsHint', { defaultValue: 'Adjust CPU, GPU, memory, and disk chart colors in the Expand performance monitor.' })}</div>
           </div>
           <div className="settings-performance-monitor-color-grid">
             {PERFORMANCE_MONITOR_METRIC_KEYS.map((key) => (

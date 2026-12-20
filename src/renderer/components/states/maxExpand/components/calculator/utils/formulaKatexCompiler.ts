@@ -1,11 +1,11 @@
 /*
  * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
+ *     /eIsland
  *
- * Copyright (C) 2026 JNTMTMTM
+      
  * Copyright (C) 2026 pyisland.com
  *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+   [](    )
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -15,8 +15,7 @@
 
 /**
  * @file formulaKatexCompiler.ts
- * @description 将结构化公式编译为 KaTeX TeX 与可交互锚点。
- * @author 鸡哥
+       
  */
 
 import type {
@@ -211,20 +210,10 @@ class FormulaKatexCompiler {
   }
 }
 
-/**
- * 将公式文档编译为 KaTeX TeX 和源光标锚点。
- * @param document - 结构化公式文档
- * @returns KaTeX TeX 字符串与可交互锚点
- */
 export function compileFormulaToKatex(document: FormulaDocument): FormulaKatexCompilation {
   return new FormulaKatexCompiler().compile(document);
 }
 
-/**
- * 获取结构节点的 KaTeX 槽位编译顺序。
- * @param structure - 结构节点
- * @returns 结构节点的逻辑槽位名称
- */
 export function getKatexSlotOrder(structure: FormulaStructure): FormulaSlotName[] {
   return getStructureSlotOrder(structure.kind);
 }

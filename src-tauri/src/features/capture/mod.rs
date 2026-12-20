@@ -1,22 +1,4 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+ 
 
 pub(crate) mod tools;
 
@@ -28,7 +10,6 @@ use image::{ImageEncoder, RgbaImage};
 use serde_json::{json, Value};
 use tauri::{AppHandle, Manager};
 
-/// 在启动截屏或修改窗口状态前检查平台是否支持截图。
 pub(crate) fn check_supported() -> Result<()> {
     if cfg!(target_os = "macos") {
         return Err("Screen capture is unavailable on this platform".into());
@@ -68,7 +49,7 @@ impl Frame {
 
 #[cfg(windows)]
 fn prefers_compatibility(app: &AppHandle) -> bool {
-    // 保留旧版截图设置值。js 指向 Rust 的兼容后端。
+    
     app.state::<Desktop>()
         .store
         .lock()
@@ -108,7 +89,6 @@ fn capture_frame(_app: &AppHandle, all: bool) -> Result<Frame> {
     capture_displays(all)
 }
 
-/// 截取主显示器并返回 PNG data URL。
 pub async fn primary(app: &AppHandle) -> Result<Value> {
     check_supported()?;
     static BUSY: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
@@ -130,7 +110,6 @@ pub async fn primary(app: &AppHandle) -> Result<Value> {
     result
 }
 
-/// 启动一次选区截图。进行中的重复触发会被忽略；旧选区窗口正在销毁时，请求在恢复后重新执行。
 pub async fn start(app: &AppHandle) -> Result<()> {
     check_supported()?;
     {
@@ -157,13 +136,12 @@ async fn capture_hidden_desktop(app: &AppHandle) -> Result<()> {
 
     let capture_app = app.clone();
     let frame = tauri::async_runtime::spawn_blocking(move || {
-        // 保留合成器清除主窗口的时间，这段等待与隐藏 WebView 初始化重叠。
+        
         std::thread::sleep(std::time::Duration::from_millis(80));
         let frame = capture_frame(&capture_app, true)?;
         Ok::<_, String>((frame, visible_windows()?))
     });
 
-    // 隐藏的 WebView 与系统抓屏同时启动。收到像素并绘制前不会显示选区窗口。
     let window = windows::create(app, "capture")?;
     let (frame, visible_windows) = frame.await.map_err(|e| e.to_string())??;
     install_frame(app, &window, frame, visible_windows)
@@ -230,7 +208,6 @@ fn frame_from_displays(
     compose_desktop(screens.into_iter().zip(images).collect(), source)
 }
 
-/// 在统一的像素密度下拼接屏幕，保留系统坐标以对齐选区和可见窗口。
 fn compose_desktop(mut shots: Vec<(Screen, RgbaImage)>, source: &'static str) -> Result<Frame> {
     let first = shots.first().ok_or("No monitors available")?.0;
     let (mut x, mut y) = (first.x, first.y);
@@ -355,7 +332,6 @@ fn install_frame(
     send_frame_if_ready(app)
 }
 
-/// 选区渲染器可以在抓屏之前或之后就绪。
 pub fn ready(app: &AppHandle) -> Result<()> {
     app.state::<Desktop>()
         .inner
@@ -380,7 +356,6 @@ fn send_frame_if_ready(app: &AppHandle) -> Result<()> {
     Ok(())
 }
 
-/// 领取当前截图的 RGBA 像素，交付后立即从 Rust 状态中移除。
 pub(crate) fn take_pixels(app: &AppHandle) -> Result<Vec<u8>> {
     app.state::<Desktop>()
         .inner
@@ -391,7 +366,6 @@ pub(crate) fn take_pixels(app: &AppHandle) -> Result<Vec<u8>> {
         .ok_or_else(|| "No screenshot pixels available".into())
 }
 
-/// 第一帧已绘制后显示选区窗口。
 pub(crate) fn show(window: &tauri::WebviewWindow) -> Result<()> {
     #[cfg(windows)]
     if let Err(error) = crate::infrastructure::platform::window::disable_transitions(window) {
@@ -404,7 +378,7 @@ pub(crate) fn show(window: &tauri::WebviewWindow) -> Result<()> {
 
 pub fn close(app: &AppHandle) -> Result<()> {
     if let Some(window) = app.get_webview_window("capture") {
-        // Destroyed 事件负责恢复主窗口并释放本次截图状态。
+        
         app.state::<Desktop>().inner.lock().unwrap().capture_closing = true;
         return window.destroy().map_err(|e| e.to_string());
     }

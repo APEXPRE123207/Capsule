@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file upload-release.mjs
  * @description 发布 Tauri 安装包与原生更新清单，成功后精确刷新 ESA 缓存。
- * @author 鸡哥
+       
  */
 import { extname, resolve, join } from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -180,7 +162,7 @@ export async function uploadRelease(argv = [], dependencies = {}) {
   const env = { ...(dependencies.env || process.env) };
   loadEnvFile(resolve(root, '.env'), env);
   const artifact = await releaseArtifact(root, options, env, dependencies.run);
-  const {companion} = dependencies;
+  const { companion } = dependencies;
   if (companion && companion.version !== artifact.version) throw new Error('Adapter and Tauri versions must match');
   const prefix = objectPrefix(env.EISLAND_TAURI_UPLOAD_PREFIX || 'eisland-update/tauri');
   const legacyManifestKeys = (env.EISLAND_TAURI_LEGACY_UPLOAD_PREFIXES ?? 'tauri').split(',')
@@ -216,8 +198,10 @@ export async function uploadRelease(argv = [], dependencies = {}) {
   try {
     targets.forEach((target) => {
       const session = awsSession(binary, target, env, dependencies.run);
-      sessions.push({ close: session.close, upload: (file, key, metadata) => session.upload(file, mirrorKey(target, key), metadata),
-        download: (key, file) => session.download(mirrorKey(target, key), file), remove: (key) => session.remove(mirrorKey(target, key)) });
+      sessions.push({
+        close: session.close, upload: (file, key, metadata) => session.upload(file, mirrorKey(target, key), metadata),
+        download: (key, file) => session.download(mirrorKey(target, key), file), remove: (key) => session.remove(mirrorKey(target, key))
+      });
     });
     if (github) github.preflight(run, env);
     // 上传任何文件前保存每个更新源的现有清单：既拒绝旧版本覆盖新版本，也用于清单写入失败时回滚。

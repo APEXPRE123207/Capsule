@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file standaloneWindowViewport.test.ts
  * @description StandaloneWindowViewport 实际渲染分支、事件与边界输入测试。
- * @author 鸡哥
+       
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -63,7 +45,7 @@ describe('StandaloneWindowViewport', () => {
     const tree = StandaloneWindowViewport({ activeTab: 'todo', state: 'idle' });
     const child = findElement(tree, (node) => typeof node.type === 'function');
     expect(imports.todo).not.toHaveBeenCalled();
-    await (child.type as unknown as {load: () => Promise<unknown>}).load();
+    await (child.type as unknown as { load: () => Promise<unknown> }).load();
     expect(imports.todo).toHaveBeenCalledOnce();
     expect(imports.album).not.toHaveBeenCalled();
   });
@@ -71,13 +53,13 @@ describe('StandaloneWindowViewport', () => {
     const tree = StandaloneWindowViewport({ activeTab, state: 'idle' });
     const children = elements(tree).filter((node) => typeof node.type === 'function');
     expect(children).toHaveLength(1);
-    const loaded = await (children[0].type as unknown as { load: () => Promise<{default: {displayName: string}}> }).load();
+    const loaded = await (children[0].type as unknown as { load: () => Promise<{ default: { displayName: string } }> }).load();
     expect(loaded.default.displayName).toBe(expected);
   });
   it.each([['login', 'LoginContent'], ['register', 'RegisterContent'], ['resetPassword', 'ResetPasswordContent'], ['payment', 'PaymentContent'], ['musicProvidersLogin', 'MusicProvidersLoginContent'], ['fileTransfer', 'FileTransferContent'], ['idle', 'SettingsTab']] as const)('routes settings authentication state %s to %s', async (state, expected) => {
     const tree = StandaloneWindowViewport({ state, activeTab: 'settings' });
     const child = findElement(tree, (node) => typeof node.type === 'function');
-    const loaded = await (child.type as unknown as { load: () => Promise<{default: {displayName: string}}> }).load();
+    const loaded = await (child.type as unknown as { load: () => Promise<{ default: { displayName: string } }> }).load();
     expect(loaded.default.displayName).toBe(expected);
   });
 });

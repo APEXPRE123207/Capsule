@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file spotify.ts
- * @description Spotify 歌词拉取 — TOTP 认证 → GraphQL 搜索 → color-lyrics API → LINE_SYNCED 解析
- * @author 鸡哥
+       
  * @docs https://github.com/cXp1r/lyricify-lyrics-provider-rs
  */
 
@@ -34,8 +15,6 @@ import { buildTotp, totpGenerateNow } from './spotifyTotp';
 const LOG_TAG = '[Spotify]';
 
 const USER_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36';
-
-/* ── Token 管理 ────────────────────────────────────────────────────── */
 
 interface SpotifyTokens {
   accessToken: string;
@@ -118,7 +97,7 @@ async function initTokens(): Promise<SpotifyTokens | null> {
       accessToken,
       clientId,
       clientToken,
-      expiresAt: Date.now() + 30 * 60 * 1000, // 30 分钟有效期
+      expiresAt: Date.now() + 30 * 60 * 1000,
     };
     cachedTokens = tokens;
     logger.info(`${LOG_TAG} Token 初始化成功`);
@@ -135,8 +114,6 @@ async function getTokens(): Promise<SpotifyTokens | null> {
   }
   return initTokens();
 }
-
-/* ── 搜索 ──────────────────────────────────────────────────────────── */
 
 interface SpotifySearchItem {
   item?: {
@@ -215,8 +192,6 @@ async function searchSpotify(keyword: string): Promise<{ id: string; name: strin
   };
 }
 
-/* ── 歌词获取 ──────────────────────────────────────────────────────── */
-
 interface SpotifyLyricsLine {
   startTimeMs?: string;
   words?: string;
@@ -265,11 +240,6 @@ async function fetchTrackLyrics(trackId: string): Promise<LyricLine[] | null> {
   return result.length > 0 ? result : null;
 }
 
-/* ── 对外入口 ──────────────────────────────────────────────────────── */
-
-/**
- * 搜索并获取 Spotify 歌词
- */
 async function searchSpotifyLyrics(queryTitle: string, queryArtist: string): Promise<LyricLine[] | null> {
   const query = `${queryTitle} ${queryArtist}`.trim();
   logger.info(`${LOG_TAG} 开始获取, query="${query}"`);
@@ -296,9 +266,6 @@ async function searchSpotifyLyrics(queryTitle: string, queryArtist: string): Pro
   }
 }
 
-/**
- * Spotify 歌词对外入口 — 原词失败则用 cleanTitle/cleanArtist 重试
- */
 export async function fetchLyricsFromSpotify(title: string, artist: string): Promise<LyricLine[] | null> {
   const raw = await searchSpotifyLyrics(title, artist);
   if (raw) return raw;

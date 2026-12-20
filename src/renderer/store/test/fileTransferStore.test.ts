@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file fileTransferStore.test.ts
  * @description 文件中转站列表解析、合并与串行比较快照持久化测试。
- * @author 鸡哥
+       
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -32,7 +14,7 @@ const api = {
   storeRead: vi.fn<(key: string, strict?: boolean) => Promise<unknown>>(),
   storeCompareAndSwap: vi.fn<(key: string, expected: unknown, data: unknown) => Promise<'updated' | 'conflict' | 'error'>>(),
 };
-/** 模拟共享存储中的当前值，比较快照时按引用判断是否被其他窗口改写 */
+
 let stored: unknown = null;
 
 /**
@@ -53,7 +35,7 @@ beforeEach(() => {
     return Promise.resolve('updated');
   });
   vi.stubGlobal('window', { api });
-  vi.spyOn(console, 'error').mockImplementation(() => {});
+  vi.spyOn(console, 'error').mockImplementation(() => { });
 });
 afterEach(() => {
   vi.unstubAllGlobals();

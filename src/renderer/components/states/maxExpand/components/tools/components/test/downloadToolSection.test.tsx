@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file downloadToolSection.test.tsx
  * @description 验证下载创建、历史状态、任务操作和错误反馈。
- * @author 鸡哥
+       
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -45,9 +27,11 @@ vi.mock('../../hooks/useDownloadTasks', () => ({ useDownloadTasks: mocks.hook })
  * @returns 包含进度越界和错误信息的快照。
  */
 function task(status: DownloadTaskStatus): DownloadTaskSnapshot {
-  return { status, id: 'task', url: 'https://example.test/file.bin', fileName: '', savePath: '/downloads/file.bin',
+  return {
+    status, id: 'task', url: 'https://example.test/file.bin', fileName: '', savePath: '/downloads/file.bin',
     totalBytes: 0, downloadedBytes: 100, progress: 1.2, speedBytesPerSecond: 20, estimatedFinishAt: null,
-    threads: 8, createdAt: 10, updatedAt: 5010, errorMessage: 'task error' };
+    threads: 8, createdAt: 10, updatedAt: 5010, errorMessage: 'task error'
+  };
 }
 
 describe('DownloadToolSection', () => {
@@ -63,9 +47,13 @@ describe('DownloadToolSection', () => {
     mocks.resume.mockResolvedValue({ ok: true });
     mocks.remove.mockResolvedValue(true);
     mocks.open.mockResolvedValue(true);
-    vi.stubGlobal('window', { api: { downloadPickSavePath: mocks.pick, downloadStart: mocks.start,
-      downloadCancel: mocks.cancel, downloadPause: mocks.pause, downloadResume: mocks.resume,
-      downloadRemove: mocks.remove, openInExplorer: mocks.open } });
+    vi.stubGlobal('window', {
+      api: {
+        downloadPickSavePath: mocks.pick, downloadStart: mocks.start,
+        downloadCancel: mocks.cancel, downloadPause: mocks.pause, downloadResume: mocks.resume,
+        downloadRemove: mocks.remove, openInExplorer: mocks.open
+      }
+    });
   });
   afterEach(() => { vi.unstubAllGlobals(); });
 

@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file ttmlBoundaries.test.ts
  * @description TTML 真实解析器的逐字时间、缺失属性、空文本、排序与行级边界测试。
- * @author 鸡哥
+       
  */
 
 import { describe, expect, it } from 'vitest';
@@ -43,10 +25,12 @@ describe('real TTML syllable parser', () => {
     const raw = '<p in="01:00:02.00" nd="01:00:04.00"><span in="01:00:02.50" nd="01:00:03.00">Late</span></p>'
       + '<p in="00:01.00" nd="00:03.00"><span in="00:01.00" nd="00:02.00">你</span><span in="00:02.00" nd="00:03.00">好</span></p>';
     expect(parseTTML(raw)).toEqual([
-      { time_ms: 1000, duration_ms: 2000, text: '你好', syllables: [
-        { start_offset_ms: 0, duration_ms: 1000, text: '你' },
-        { start_offset_ms: 1000, duration_ms: 1000, text: '好' },
-      ] },
+      {
+        time_ms: 1000, duration_ms: 2000, text: '你好', syllables: [
+          { start_offset_ms: 0, duration_ms: 1000, text: '你' },
+          { start_offset_ms: 1000, duration_ms: 1000, text: '好' },
+        ]
+      },
       { time_ms: 3602000, duration_ms: 2000, text: 'Late', syllables: [{ start_offset_ms: 500, duration_ms: 500, text: 'Late' }] },
     ]);
   });
@@ -92,10 +76,12 @@ describe('real TTML syllable parser', () => {
     const raw = '<p begin="00:01" end="00:04">（<span begin="00:01" end="00:02">Hello</span>'
       + ', <span>“</span><span begin="00:03" end="00:04">world</span><span>！”</span>）</p>';
     expect(parseTTML(raw)).toEqual([
-      { time_ms: 1000, duration_ms: 3000, text: '（Hello, “world！”）', syllables: [
-        { start_offset_ms: 0, duration_ms: 1000, text: '（Hello, “' },
-        { start_offset_ms: 2000, duration_ms: 1000, text: 'world！”）' },
-      ] },
+      {
+        time_ms: 1000, duration_ms: 3000, text: '（Hello, “world！”）', syllables: [
+          { start_offset_ms: 0, duration_ms: 1000, text: '（Hello, “' },
+          { start_offset_ms: 2000, duration_ms: 1000, text: 'world！”）' },
+        ]
+      },
     ]);
   });
 
@@ -103,9 +89,11 @@ describe('real TTML syllable parser', () => {
     const raw = '<p begin="00:01" end="00:03"><span begin="00:01.5" end="00:02.5">'
       + 'Don<span>’</span>t <span>stop</span>!</span></p>';
     expect(parseTTML(raw)).toEqual([
-      { time_ms: 1000, duration_ms: 2000, text: 'Don’t stop!', syllables: [
-        { start_offset_ms: 500, duration_ms: 1000, text: 'Don’t stop!' },
-      ] },
+      {
+        time_ms: 1000, duration_ms: 2000, text: 'Don’t stop!', syllables: [
+          { start_offset_ms: 500, duration_ms: 1000, text: 'Don’t stop!' },
+        ]
+      },
     ]);
   });
 
@@ -114,18 +102,22 @@ describe('real TTML syllable parser', () => {
       + '&quot;I&apos;m&quot; &amp; &lt;3 &#33; &#x266A; &#x1F3B5; &amp;lt;</span></p>';
     const text = '"I\'m" & <3 ! ♪ 🎵 &lt;';
     expect(parseTTML(raw)).toEqual([
-      { text, time_ms: 1000, duration_ms: 1000, syllables: [
-        { text, start_offset_ms: 0, duration_ms: 1000 },
-      ] },
+      {
+        text, time_ms: 1000, duration_ms: 1000, syllables: [
+          { text, start_offset_ms: 0, duration_ms: 1000 },
+        ]
+      },
     ]);
   });
 
   it('retains CDATA symbols and punctuation-only timed syllables', () => {
     const raw = '<p begin="00:01" end="00:02"><span begin="00:01" end="00:02"><![CDATA[<&♪>]]></span></p>';
     expect(parseTTML(raw)).toEqual([
-      { time_ms: 1000, duration_ms: 1000, text: '<&♪>', syllables: [
-        { start_offset_ms: 0, duration_ms: 1000, text: '<&♪>' },
-      ] },
+      {
+        time_ms: 1000, duration_ms: 1000, text: '<&♪>', syllables: [
+          { start_offset_ms: 0, duration_ms: 1000, text: '<&♪>' },
+        ]
+      },
     ]);
   });
 
@@ -134,9 +126,11 @@ describe('real TTML syllable parser', () => {
       + '<p begin="00:02" end="00:03"><span begin="00:02" end="00:03">Hello</span></p>';
     expect(parseTTML(raw)).toEqual([
       { time_ms: 1000, duration_ms: 1000, text: '♪ & …', syllables: [] },
-      { time_ms: 2000, duration_ms: 1000, text: 'Hello', syllables: [
-        { start_offset_ms: 0, duration_ms: 1000, text: 'Hello' },
-      ] },
+      {
+        time_ms: 2000, duration_ms: 1000, text: 'Hello', syllables: [
+          { start_offset_ms: 0, duration_ms: 1000, text: 'Hello' },
+        ]
+      },
     ]);
   });
 
@@ -145,10 +139,12 @@ describe('real TTML syllable parser', () => {
       + '<span begin="00:01" end="00:02">A</span><!-- note --><span/>'
       + '<span begin="00:03" end="00:04">B</span></span>!</p>';
     expect(parseTTML(raw)).toEqual([
-      { time_ms: 1000, duration_ms: 3000, text: 'AB!', syllables: [
-        { start_offset_ms: 0, duration_ms: 1000, text: 'A' },
-        { start_offset_ms: 2000, duration_ms: 1000, text: 'B!' },
-      ] },
+      {
+        time_ms: 1000, duration_ms: 3000, text: 'AB!', syllables: [
+          { start_offset_ms: 0, duration_ms: 1000, text: 'A' },
+          { start_offset_ms: 2000, duration_ms: 1000, text: 'B!' },
+        ]
+      },
     ]);
   });
 });

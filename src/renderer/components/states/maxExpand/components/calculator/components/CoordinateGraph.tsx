@@ -1,29 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file CoordinateGraph.tsx
- * @description 多函数绘图、坐标追踪与交点零点分析。
- * @author 鸡哥
+       
  */
-
 
 import { useCallback, useEffect, useRef, useState, type ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -38,16 +18,9 @@ import { GraphSetResults, type GraphSetEntry } from './GraphSetResults';
 
 const COLORS = ['#6390ff', '#f5a65b', '#6dd3a0', '#d88cf5', '#f57186'];
 interface GraphPoint { x: number; y: number; label: string; kind: 'zero' | 'intersection' }
-/** 绘图库支持单条曲线的图例格式回调，但未在 datum 类型中声明。 */
+
 interface TracedPlotDatum extends FunctionPlotDatum { renderer: (x: number, y: number) => string }
 
-/** 绘制多条函数，并提供坐标追踪、零点和交点数值分析。
- * @param expression - 当前公式编辑器中的表达式
- * @param initialExtra - 历史恢复时的附加函数
- * @param onAnalyze - 成功分析后的记录回调
- * @param renderLayout - 组合图像与独立分析区的页面布局
- * @returns 图像、附加函数和分析控制区
- */
 export function CoordinateGraph({ expression, initialExtra = '', onAnalyze, renderLayout }: {
   expression: string; initialExtra?: string; onAnalyze?: (extra: string, result: string) => void;
   renderLayout?: (graph: ReactElement, analysis: ReactElement) => ReactElement;
@@ -169,23 +142,23 @@ export function CoordinateGraph({ expression, initialExtra = '', onAnalyze, rend
     {error && <div className="coordinate-graph-error" role="status">{error}</div>}
   </div>;
   const analysis = <section className="calc-graph-analysis" aria-label={t('calculator.graph.controls')}>
-      <label>{t('calculator.graph.extra')}<textarea rows={3} value={extra} onChange={(event) => setExtra(event.target.value)} /></label>
-      <div className="calc-tools">
-        <button className="calc-tool-btn" type="button" onClick={analyze}>{t('calculator.graph.analyze')}</button>
-        <button className="calc-tool-btn" type="button" onClick={() => analyzeSet('domain')}>{t('calculator.graph.domainFind')}</button>
-        <button className="calc-tool-btn" type="button" onClick={() => analyzeSet('range')}>{t('calculator.graph.rangeFind')}</button>
-        <button className="calc-tool-btn calc-tangent-toggle" type="button" aria-pressed={tangentEnabled}
-          onClick={() => setTangentEnabled((enabled) => !enabled)}>{t(tangentEnabled ? 'calculator.graph.tangentStop' : 'calculator.graph.tangentStart')}</button>
-        <button className="calc-tool-btn" type="button" onClick={() => { if (optionsRef.current) { optionsRef.current.xAxis!.domain = [-10, 10]; optionsRef.current.yAxis!.domain = [-10, 10]; } renderPlot(); }}>{t('calculator.graph.reset')}</button>
-      </div>
-      {setResults.domain && <GraphSetResults kind="domain" entries={setResults.domain} />}
-      {setResults.range && <GraphSetResults kind="range" entries={setResults.range} />}
-      {analyzed && <div role="status">
-        <p>{t('calculator.graph.hint')}</p>
-        {points.length === 0 && !identical && <p>{t('calculator.graph.none')}</p>}
-        {identical && <p>{t('calculator.graph.identical')}</p>}
-        {points.map((point) => <p key={point.kind + point.label + point.x}>{t(point.kind === 'zero' ? 'calculator.graph.zero' : 'calculator.graph.intersection')} {point.label}: ({formatDisplay(point.x)}, {formatDisplay(point.y)})</p>)}
-      </div>}
-    </section>;
+    <label>{t('calculator.graph.extra')}<textarea rows={3} value={extra} onChange={(event) => setExtra(event.target.value)} /></label>
+    <div className="calc-tools">
+      <button className="calc-tool-btn" type="button" onClick={analyze}>{t('calculator.graph.analyze')}</button>
+      <button className="calc-tool-btn" type="button" onClick={() => analyzeSet('domain')}>{t('calculator.graph.domainFind')}</button>
+      <button className="calc-tool-btn" type="button" onClick={() => analyzeSet('range')}>{t('calculator.graph.rangeFind')}</button>
+      <button className="calc-tool-btn calc-tangent-toggle" type="button" aria-pressed={tangentEnabled}
+        onClick={() => setTangentEnabled((enabled) => !enabled)}>{t(tangentEnabled ? 'calculator.graph.tangentStop' : 'calculator.graph.tangentStart')}</button>
+      <button className="calc-tool-btn" type="button" onClick={() => { if (optionsRef.current) { optionsRef.current.xAxis!.domain = [-10, 10]; optionsRef.current.yAxis!.domain = [-10, 10]; } renderPlot(); }}>{t('calculator.graph.reset')}</button>
+    </div>
+    {setResults.domain && <GraphSetResults kind="domain" entries={setResults.domain} />}
+    {setResults.range && <GraphSetResults kind="range" entries={setResults.range} />}
+    {analyzed && <div role="status">
+      <p>{t('calculator.graph.hint')}</p>
+      {points.length === 0 && !identical && <p>{t('calculator.graph.none')}</p>}
+      {identical && <p>{t('calculator.graph.identical')}</p>}
+      {points.map((point) => <p key={point.kind + point.label + point.x}>{t(point.kind === 'zero' ? 'calculator.graph.zero' : 'calculator.graph.intersection')} {point.label}: ({formatDisplay(point.x)}, {formatDisplay(point.y)})</p>)}
+    </div>}
+  </section>;
   return renderLayout ? renderLayout(graph, analysis) : graph;
 }

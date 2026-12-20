@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file expandedContent.test.tsx
  * @description 展开态全部页面渲染、导航方向、最大展开模式入口和未激活边界测试。
- * @author 鸡哥
+       
  */
 
 import { isValidElement, type ReactElement, type ReactNode } from 'react';
@@ -37,15 +19,19 @@ const mocks = vi.hoisted(() => ({
   nav: [{ id: 'overview', visible: true }, { id: 'song', visible: true }, { id: 'tools', visible: true }, { id: 'translation', visible: true }, { id: 'performanceMonitor', visible: true }, { id: 'agentUsage', visible: true }],
   maxNav: [{ id: 'todo', visible: true }, { id: 'album', visible: true }],
 }));
-vi.mock('../../../../../store/slices', () => ({ default: (selector: (state: object) => unknown) => selector({
-  expandTab: mocks.tab, maxExpandTab: mocks.maxTab, setExpandTab: mocks.expand, setHover: mocks.hover,
-  setMaxExpand: mocks.max, setMaxExpandTab: mocks.selectMax, showMaxExpandLauncher: mocks.launcher,
-}) }));
+vi.mock('../../../../../store/slices', () => ({
+  default: (selector: (state: object) => unknown) => selector({
+    expandTab: mocks.tab, maxExpandTab: mocks.maxTab, setExpandTab: mocks.expand, setHover: mocks.hover,
+    setMaxExpand: mocks.max, setMaxExpandTab: mocks.selectMax, showMaxExpandLauncher: mocks.launcher,
+  })
+}));
 vi.mock('zustand/react/shallow', () => ({ useShallow: (selector: unknown) => selector }));
 vi.mock('../../../../hooks/islandContentActivity', () => ({ useIslandContentActive: () => mocks.active }));
-vi.mock('../../hooks/useExpandNavLayout', () => ({ useExpandNavLayout: () => ({
-  navLayoutConfig: mocks.nav, maxExpandNavLayoutConfig: mocks.maxNav, preloadEagerWhenPerformanceModeDisabled: mocks.preload,
-}) }));
+vi.mock('../../hooks/useExpandNavLayout', () => ({
+  useExpandNavLayout: () => ({
+    navLayoutConfig: mocks.nav, maxExpandNavLayoutConfig: mocks.maxNav, preloadEagerWhenPerformanceModeDisabled: mocks.preload,
+  })
+}));
 vi.mock('../../hooks/useExpandTabAnimation', () => ({ useExpandTabAnimation: () => mocks.animation }));
 vi.mock('../../hooks/useExpandWheelNav', () => ({ useExpandWheelNav: mocks.wheel }));
 vi.mock('../../../maxExpand/hooks/useAppMode', () => ({ useAppMode: () => ({ appModeEnabled: mocks.app, appModeLoaded: mocks.loaded }) }));

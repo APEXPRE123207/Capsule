@@ -1,28 +1,4 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
 
-/**
- * @file initWaveGl.ts
- * @description 波浪背景 WebGL 上下文初始化工具
- * @author 鸡哥
- */
 
 import {
   WAVE_FRAGMENT_SHADER,
@@ -31,12 +7,6 @@ import {
 import type { WaveGlContext } from '../types';
 import { compileWaveShader } from './compileWaveShader';
 
-/**
- * 初始化波浪背景 WebGL 上下文。
- * 创建 WebGL 着色器程序、绑定全屏三角形缓冲区、获取所有 uniform 位置。
- * @param canvas - 承载渲染的画布元素
- * @returns 初始化后的上下文，失败时返回 null
- */
 export function initWaveGl(canvas: HTMLCanvasElement): WaveGlContext | null {
   const gl = canvas.getContext('webgl', {
     alpha: true,

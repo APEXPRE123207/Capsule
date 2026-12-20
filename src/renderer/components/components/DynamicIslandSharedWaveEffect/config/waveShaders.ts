@@ -1,30 +1,10 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file waveShaders.ts
- * @description 波浪背景 WebGL 着色器配置。
- * @author 鸡哥
+       
  */
 
-/** 顶点着色器 */
 export const WAVE_VERTEX_SHADER = `
 attribute vec2 aPosition;
 varying vec2 vUv;
@@ -34,7 +14,6 @@ void main(){
 }
 `;
 
-/** 片段着色器 — 电子音浪效果（eisland 主题色） */
 export const WAVE_FRAGMENT_SHADER = `
 precision highp float;
 varying vec2 vUv;

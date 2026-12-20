@@ -2,10 +2,7 @@
  * Capsule - A sleek Dynamic Island inspired floating widget for Windows.
  */
 
-/**
- * @file i18n/index.ts
- * @description English-only localization setup.
- */
+
 
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
@@ -63,11 +60,11 @@ i18n
       useSuspense: false,
     },
   })
-  .catch(() => {});
+  .catch(() => { });
 
 window.api?.onSettingsChanged?.((channel: string, value: unknown) => {
   if (channel === 'i18n:language' && typeof value === 'string') {
-    setLanguage(normalizeLanguage(value)).catch(() => {});
+    setLanguage(normalizeLanguage(value)).catch(() => { });
   }
 });
 

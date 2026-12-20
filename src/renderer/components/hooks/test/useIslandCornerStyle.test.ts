@@ -1,28 +1,6 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
 
-/**
- * @file useIslandCornerStyle.test.ts
- * @description 验证边角设置只展示已提交值、保存失败反馈以及过期请求隔离。
- * @author 鸡哥
- */
+
+
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useIslandCornerStyle } from '../useIslandCornerStyle';
@@ -42,7 +20,7 @@ const api = {
  * @returns 当前 Hook 的状态与保存函数。
  */
 function render() { return renderWithHooks(useIslandCornerStyle); }
-/** 等待保存请求的微任务完成。 */
+
 async function settle(): Promise<void> { await Promise.resolve(); await Promise.resolve(); }
 beforeEach(() => {
   resetLifecycle();
@@ -74,7 +52,7 @@ describe('committed corner styles', () => {
     expect(render()[2]).toBe(false);
   });
   it('ignores a stale failure after a newer selection succeeds', async () => {
-    let rejectOld: (error: Error) => void = () => {};
+    let rejectOld: (error: Error) => void = () => { };
     api.storeWrite.mockImplementationOnce(() => new Promise((resolve, reject) => { void resolve; rejectOld = reject; }));
     render(); runEffects(); await settle();
     render()[1]('concave');
@@ -87,7 +65,7 @@ describe('committed corner styles', () => {
     expect(render()[2]).toBe(false);
   });
   it('does not update error state after unmount', async () => {
-    let resolveSave: (saved: boolean) => void = () => {};
+    let resolveSave: (saved: boolean) => void = () => { };
     api.storeWrite.mockImplementation(() => new Promise((resolve) => { resolveSave = resolve; }));
     render(); runEffects(); await settle();
     render()[1]('concave');

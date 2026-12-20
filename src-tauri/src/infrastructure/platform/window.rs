@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+ 
 
 use crate::shared::geometry::Rect;
 use tauri::WebviewWindow;
 
-/// 在窗口首次显示前禁用 Windows 桌面合成过渡。
 #[cfg(windows)]
 pub fn disable_transitions(window: &WebviewWindow) -> Result<(), String> {
     use windows_sys::Win32::{
@@ -76,14 +57,13 @@ pub fn clip(_window: &WebviewWindow, _backing: Rect, _visible: Rect) -> Result<(
     Ok(())
 }
 
-/// 先约束原生层级，再由 Tauri 显示，保持框架的可见性状态与 HWND 一致。
 #[cfg(windows)]
 pub fn show_below(window: &WebviewWindow, above: &WebviewWindow) -> Result<(), String> {
     let handle = window.hwnd().map_err(|e| e.to_string())?.0 as usize;
     let above = above.hwnd().map_err(|e| e.to_string())?.0 as usize;
     let effect = window.clone();
     let (send, receive) = std::sync::mpsc::sync_channel(1);
-    // 子类化必须在 HWND 所在线程执行；Tauri 在主线程调用时直接执行此回调。
+    
     window
         .run_on_main_thread(move || {
             let result = keep_below_handles(handle as _, above as _)
@@ -106,7 +86,6 @@ fn keep_below_handles(
     Ok(())
 }
 
-/// 在显示/置顶请求生效之前约束插入位置；不等待可见后的第二次重排。
 #[cfg(windows)]
 unsafe extern "system" fn effect_order(
     window: windows_sys::Win32::Foundation::HWND,
@@ -199,7 +178,7 @@ mod effect_layer_tests {
     struct TestWindow(HWND);
     impl TestWindow {
         fn new(topmost: bool) -> Self {
-            // 独立、无激活的屏幕外窗口；不复用用户窗口或改变前台焦点。
+            
             let class = "STATIC\0".encode_utf16().collect::<Vec<_>>();
             let window = unsafe {
                 CreateWindowExW(
@@ -257,7 +236,7 @@ mod effect_layer_tests {
             assert_eq!(unsafe { IsWindowVisible(effect.0) }, 0);
             keep_below_handles(effect.0, island.0).unwrap();
             unsafe { ShowWindow(effect.0, SW_SHOWNOACTIVATE) };
-            // 重复 ready 以及隐藏后的重开均不能把效果窗口抬到灵动岛上方。
+            
             keep_below_handles(effect.0, island.0).unwrap();
             unsafe { ShowWindow(effect.0, SW_SHOWNOACTIVATE) };
             unsafe { ShowWindow(effect.0, SW_HIDE) };

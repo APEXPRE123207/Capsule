@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file useStandaloneWindowBackgroundSettingsSync.ts
- * @description 独立窗口背景设置同步 Hook。
- * @author 鸡哥
+       
  */
 
 import { useEffect } from 'react';
@@ -58,10 +39,6 @@ interface UseStandaloneWindowBackgroundSettingsSyncOptions {
   applyBgBlur: (blurValue: unknown) => void;
 }
 
-/**
- * @description 同步独立窗口背景与视频相关配置。
- * @param options - 独立窗口背景设置同步配置。
- */
 export function useStandaloneWindowBackgroundSettingsSync(options: UseStandaloneWindowBackgroundSettingsSyncOptions): void {
   const {
     setBgVideoFit,
@@ -106,19 +83,19 @@ export function useStandaloneWindowBackgroundSettingsSync(options: UseStandalone
       const previewUrl = await resolveBgMediaPreviewUrl(media);
       if (cancelled) return;
       applyBgMedia(media, previewUrl);
-    }).catch(() => {});
+    }).catch(() => { });
 
     window.api.storeRead(ISLAND_BG_OPACITY_STORE_KEY).then((opacity) => {
       if (!cancelled) applyBgOpacity(opacity);
-    }).catch(() => {});
+    }).catch(() => { });
 
     window.api.storeRead(ISLAND_BG_BLUR_STORE_KEY).then((blur) => {
       if (!cancelled) applyBgBlur(blur);
-    }).catch(() => {});
+    }).catch(() => { });
 
     window.api.storeRead(STANDALONE_WINDOW_MAC_CONTROLS_STORE_KEY).then((value) => {
       if (!cancelled && typeof value === 'boolean') setStandaloneMacControls(value);
-    }).catch(() => {});
+    }).catch(() => { });
 
     const unsub = window.api.onSettingsChanged((channel: string, value: unknown) => {
       if (cancelled) return;
@@ -130,7 +107,7 @@ export function useStandaloneWindowBackgroundSettingsSync(options: UseStandalone
         }
         resolveBgMediaPreviewUrl(media).then((previewUrl) => {
           if (!cancelled) applyBgMedia(media, previewUrl);
-        }).catch(() => {});
+        }).catch(() => { });
       }
       if (channel === `store:${ISLAND_BG_OPACITY_STORE_KEY}`) applyBgOpacity(value);
       if (channel === `store:${ISLAND_BG_BLUR_STORE_KEY}`) applyBgBlur(value);

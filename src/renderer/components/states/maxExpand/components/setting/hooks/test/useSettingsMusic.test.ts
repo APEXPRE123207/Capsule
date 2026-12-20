@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file useSettingsMusic.test.ts
  * @description 音乐来源检测等待互斥、白名单去重及 SMTC 保存失败与边界回归。
- * @author 鸡哥
+       
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useSettingsMusic } from '../useSettingsMusic';
@@ -157,9 +139,11 @@ describe('SMTC设置保存', () => {
     await render().saveMusicSmtcUnsubscribeConfig();
     expect(api.musicSmtcUnsubscribeMsSet).toHaveBeenCalledWith(never ? 0 : 1234.5);
     expect(render().musicSmtcConfigMessage?.text).toBe(never ? 'settings.music.smtc.savedNeverUnsubscribe' : 'settings.music.smtc.savedAutoUnsubscribe');
-    if (!never) {expect(t).toHaveBeenCalledWith('settings.music.smtc.savedAutoUnsubscribe', expect.objectContaining({
-      ms: 1235
-    }));}
+    if (!never) {
+      expect(t).toHaveBeenCalledWith('settings.music.smtc.savedAutoUnsubscribe', expect.objectContaining({
+        ms: 1235
+      }));
+    }
   });
   it('保存返回false提示失败，Promise拒绝保留外层错误契约', async () => {
     api.musicSmtcUnsubscribeMsSet.mockResolvedValue(false);

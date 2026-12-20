@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file useSettingsAppearanceEffects.test.ts
  * @description 外观初始化、天气会员限制、屏幕选择、媒体解析和监听清理回归。
- * @author 鸡哥
+       
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -306,19 +288,19 @@ describe('位置、屏幕和数值边界', () => {
     x: '1',
     y: NaN
   }, {
-    x: Infinity,
-    y: '2'
-  }])('初始位置%o保持有限整数', async (offset) => {
-    api.getIslandPositionOffset.mockResolvedValue(offset);
-    mount();
-    await settle();
-    if (offset) {
-      expect(setters.setIslandPositionOffset).toHaveBeenCalledWith({
-        x: 0,
-        y: 0
-      });
-    } else expect(setters.setIslandPositionOffset).not.toHaveBeenCalled();
-  });
+      x: Infinity,
+      y: '2'
+    }])('初始位置%o保持有限整数', async (offset) => {
+      api.getIslandPositionOffset.mockResolvedValue(offset);
+      mount();
+      await settle();
+      if (offset) {
+        expect(setters.setIslandPositionOffset).toHaveBeenCalledWith({
+          x: 0,
+          y: 0
+        });
+      } else expect(setters.setIslandPositionOffset).not.toHaveBeenCalled();
+    });
   it('位置事件忽略空值并夹紧数据类型，清理监听', async () => {
     mount();
     await settle();

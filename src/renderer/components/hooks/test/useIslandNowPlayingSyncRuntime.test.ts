@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file useIslandNowPlayingSyncRuntime.test.ts
  * @description 音乐同步逐字歌词回退、播放时钟校准、状态版本、启动拉取当前会话和原生监听清理边界测试。
- * @author 鸡哥
+       
  */
 import i18n from 'i18next';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -153,7 +135,7 @@ beforeEach(() => {
   vi.setSystemTime(10000);
   nowPlaying = undefined;
   settingsChanged = undefined;
-  vi.spyOn(console, 'log').mockImplementation(() => {});
+  vi.spyOn(console, 'log').mockImplementation(() => { });
   // 每个用例从「尚未读取开关」开始，由各自的原生读取结果决定歌词是否启用。
   useLyricsDisplayStore.setState({ lyricsEnabled: null });
   enabled.mockResolvedValue(true);
@@ -288,7 +270,7 @@ describe('useIslandNowPlayingSync runtime', () => {
     }
   });
   it('lyrics switch read failure falls back to disabled and sends no lyric requests', async () => {
-    vi.spyOn(console, 'error').mockImplementation(() => {});
+    vi.spyOn(console, 'error').mockImplementation(() => { });
     enabled.mockRejectedValue(new Error('setting'));
     mount();
     await emit(song());
@@ -855,10 +837,12 @@ describe('useIslandNowPlayingSync runtime', () => {
     expect(calibrationLogs().filter(([message]) => String(message).includes('status=scheduled '))).toEqual([]);
   });
   it.each(['normal', 'karaoke'] as const)('skips calibration for the %s instrumental notice and retranslates it on language change', async (source) => {
-    await i18n.init({ lng: 'zh-CN', resources: {
-      'zh-CN': { translation: { songTab: { lyrics: { instrumental: '纯音乐，请欣赏' } } } },
-      'en-US': { translation: { songTab: { lyrics: { instrumental: 'Instrumental' } } } },
-    } });
+    await i18n.init({
+      lng: 'zh-CN', resources: {
+        'zh-CN': { translation: { songTab: { lyrics: { instrumental: '纯音乐，请欣赏' } } } },
+        'en-US': { translation: { songTab: { lyrics: { instrumental: 'Instrumental' } } } },
+      }
+    });
     if (source === 'karaoke') {
       karaokeEnabled.mockResolvedValue(true);
       leaves.karaoke.mockResolvedValue([{ time_ms: 0, duration_ms: 0, text: '纯音乐，请欣赏', syllables: [], instrumental: true }]);

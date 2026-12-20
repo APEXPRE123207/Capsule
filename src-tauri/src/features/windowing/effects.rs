@@ -1,24 +1,4 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
-
-//! 透明效果窗口的创建、淡出与按代次销毁。
+ 
 
 use super::{create, emit};
 use crate::shared::Result;
@@ -28,7 +8,6 @@ use tauri::AppHandle;
 use tauri::Manager;
 use tauri::WebviewWindow;
 
-/// 首次显示就位于灵动岛下层，避免先 show 再抬升主窗口产生短暂遮挡。
 fn show_effect(app: &AppHandle, window: &WebviewWindow) -> Result<()> {
     #[cfg(windows)]
     {

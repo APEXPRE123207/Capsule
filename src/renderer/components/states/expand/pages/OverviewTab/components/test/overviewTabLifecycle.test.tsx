@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file overviewTabLifecycle.test.tsx
  * @description 总览真实 Zustand、控件导航、待办回写、存储同步和卸载竞态集成测试。
- * @author 鸡哥
+       
  */
 
 import {
@@ -261,9 +243,11 @@ describe('OverviewTab 真实状态与控件集成', () => {
     values.set('todos', []);
     if (mode === 'reject') api.storeRead.mockImplementation((key) => key === 'todos' ? Promise.reject(new Error('offline')) : Promise.resolve(values.get(key)));
     getItem.mockReturnValue(mode === 'malformed' ? '{' : '[{"id":5,"text":"Legacy","done":false,"createdAt":1}]');
-    if (mode === 'denied') {getItem.mockImplementation(() => {
-      throw new Error('denied');
-    });}
+    if (mode === 'denied') {
+      getItem.mockImplementation(() => {
+        throw new Error('denied');
+      });
+    }
     const root = await commit();
     const child = find(root, (node) => node.type === TodoWidget);
     expect(child.props.todos).toHaveLength(mode === 'malformed' || mode === 'denied' ? 0 : 1);
@@ -313,9 +297,11 @@ describe('OverviewTab 真实状态与控件集成', () => {
     invoke(find(root, (node) => node.type === AlbumCarouselWidget), 'openAlbumPage');
     await commit();
     if (mode === 'legacy-standalone') expect(api.openStandaloneWindow).toHaveBeenCalledOnce();
-    else {expect(useIslandStore.getState()).toMatchObject({
-      state: 'maxExpand', maxExpandTab: 'album'
-    });}
+    else {
+      expect(useIslandStore.getState()).toMatchObject({
+        state: 'maxExpand', maxExpandTab: 'album'
+      });
+    }
     root = view();
     invoke(find(root, (node) => node.type === WorldClockWidget), 'onOpenWorldClockPage');
     expect(useIslandStore.getState()).toMatchObject({

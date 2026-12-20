@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file useBackgroundMediaSettingsState.ts
- * @description 设置页背景媒体状态 Hook，统一管理背景预览、持久化与桌面壁纸同步
- * @author 鸡哥
+       
  */
 
 import { useRef, useState } from 'react';
@@ -40,10 +21,6 @@ import {
   type IslandBgMediaConfig,
 } from '../config/settingsTabConfig';
 
-/**
- * 管理背景媒体配置状态与相关操作。
- * @returns 背景媒体状态、持久化方法、预览应用方法与用户交互处理函数
- */
 export default function useBackgroundMediaSettingsState() {
   const [bgMedia, setBgMedia] = useState<IslandBgMediaConfig | null>(null);
   const [bgMediaPreviewUrl, setBgMediaPreviewUrl] = useState<string | null>(null);
@@ -145,35 +122,35 @@ export default function useBackgroundMediaSettingsState() {
   };
 
   const persistBgMedia = (media: IslandBgMediaConfig | null): void => {
-    window.api.storeWrite(ISLAND_BG_MEDIA_STORE_KEY, media).catch(() => {});
+    window.api.storeWrite(ISLAND_BG_MEDIA_STORE_KEY, media).catch(() => { });
     const legacyImage = media?.type === 'image' ? media.source : null;
-    window.api.storeWrite(ISLAND_BG_IMAGE_STORE_KEY, legacyImage).catch(() => {});
+    window.api.storeWrite(ISLAND_BG_IMAGE_STORE_KEY, legacyImage).catch(() => { });
   };
 
   const persistBgVideoFit = (value: 'cover' | 'contain'): void => {
-    window.api.storeWrite(ISLAND_BG_VIDEO_FIT_STORE_KEY, value).catch(() => {});
+    window.api.storeWrite(ISLAND_BG_VIDEO_FIT_STORE_KEY, value).catch(() => { });
   };
 
   const persistBgVideoMuted = (value: boolean): void => {
-    window.api.storeWrite(ISLAND_BG_VIDEO_MUTED_STORE_KEY, value).catch(() => {});
+    window.api.storeWrite(ISLAND_BG_VIDEO_MUTED_STORE_KEY, value).catch(() => { });
   };
 
   const persistBgVideoLoop = (value: boolean): void => {
-    window.api.storeWrite(ISLAND_BG_VIDEO_LOOP_STORE_KEY, value).catch(() => {});
+    window.api.storeWrite(ISLAND_BG_VIDEO_LOOP_STORE_KEY, value).catch(() => { });
   };
 
   const persistBgVideoVolume = (value: number): void => {
     const safe = Math.max(0, Math.min(1, value));
-    window.api.storeWrite(ISLAND_BG_VIDEO_VOLUME_STORE_KEY, safe).catch(() => {});
+    window.api.storeWrite(ISLAND_BG_VIDEO_VOLUME_STORE_KEY, safe).catch(() => { });
   };
 
   const persistBgVideoRate = (value: number): void => {
     const safe = Math.max(0.25, Math.min(3, value));
-    window.api.storeWrite(ISLAND_BG_VIDEO_RATE_STORE_KEY, safe).catch(() => {});
+    window.api.storeWrite(ISLAND_BG_VIDEO_RATE_STORE_KEY, safe).catch(() => { });
   };
 
   const persistBgVideoHwDecode = (value: boolean): void => {
-    window.api.storeWrite(ISLAND_BG_VIDEO_HW_DECODE_STORE_KEY, value).catch(() => {});
+    window.api.storeWrite(ISLAND_BG_VIDEO_HW_DECODE_STORE_KEY, value).catch(() => { });
   };
 
   const resolveDesktopWallpaperPreviewUrl = (previewUrl: string | null): string | null => {
@@ -214,11 +191,11 @@ export default function useBackgroundMediaSettingsState() {
   };
 
   const persistBgOpacity = (value: number): void => {
-    window.api.storeWrite('island-bg-opacity', value).catch(() => {});
+    window.api.storeWrite('island-bg-opacity', value).catch(() => { });
   };
 
   const persistBgBlur = (value: number): void => {
-    window.api.storeWrite('island-bg-blur', value).catch(() => {});
+    window.api.storeWrite('island-bg-blur', value).catch(() => { });
   };
 
   const handleSelectBgImage = async (): Promise<void> => {
@@ -246,10 +223,10 @@ export default function useBackgroundMediaSettingsState() {
   const handleClearBgImage = (): void => {
     applyBgMedia(null, null);
     persistBgMedia(null);
-    window.api.storeWrite(ISLAND_BG_IMAGE_STORE_KEY, null).catch(() => {});
-    window.api.settingsPreview('store:island-bg-image', null).catch(() => {});
+    window.api.storeWrite(ISLAND_BG_IMAGE_STORE_KEY, null).catch(() => { });
+    window.api.settingsPreview('store:island-bg-image', null).catch(() => { });
     window.api.setSystemDesktopWallpaper({ clear: true }).catch(() => false);
-    window.api.clearWallpaperCache?.().catch(() => {});
+    window.api.clearWallpaperCache?.().catch(() => { });
   };
 
   const handleSelectBuiltinBgImage = (src: string, defaultOpacity: number): void => {
@@ -270,9 +247,9 @@ export default function useBackgroundMediaSettingsState() {
     persistBgMedia(media);
     void syncSystemDesktopWallpaperIfNeeded(media, mediaUrl);
     if (mediaType === 'image') {
-      window.api.settingsPreview('store:island-bg-image', mediaUrl).catch(() => {});
+      window.api.settingsPreview('store:island-bg-image', mediaUrl).catch(() => { });
     }
-    window.api.settingsPreview('store:island-bg-media', media).catch(() => {});
+    window.api.settingsPreview('store:island-bg-media', media).catch(() => { });
   };
 
   return {

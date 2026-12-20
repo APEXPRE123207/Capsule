@@ -1,22 +1,4 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+ 
 
 //! Download and install registered native helper extensions without executing JavaScript.
 use crate::shared::Result;
@@ -43,7 +25,7 @@ struct Extension {
     executable: &'static str,
 }
 const REGISTRY: &[Extension] = &[];
-/// 已下线的扩展仅用于展示和卸载旧版本遗留的安装。
+
 const RETIRED: [Extension; 3] = [
     Extension {
         id: "volume-helper",
@@ -100,7 +82,7 @@ fn registry(id: &str) -> Result<&'static Extension> {
         .find(|entry| entry.id == id)
         .ok_or_else(|| "Unknown extension".into())
 }
-/// 查找可卸载的扩展，包含已下线但可能仍有旧安装的助手。
+
 fn removable(id: &str) -> Result<&'static Extension> {
     REGISTRY
         .iter()
@@ -114,7 +96,7 @@ fn root(app: &AppHandle) -> Result<PathBuf> {
 fn base_url(app: &AppHandle, source: &str, resolved: &str) -> Result<String> {
     let value = match source {
         "github" => format!(
-            "https://github.com/JNTMTMTM/eIsland/releases/download/v{}",
+            "    /eIsland/releases/download/v{}",
             app.package_info().version
         ),
         "tencent-cos" | "aliyun-oss" if !resolved.is_empty() => {
@@ -162,7 +144,7 @@ fn status(app: &AppHandle, remote: &[Remote]) -> Result<Value> {
   let remote=remote.iter().find(|value|value.id==extension.id).map(|value|value.version.clone()).unwrap_or_else(||app.package_info().version.to_string());
   json!({"id":extension.id,"name":extension.name,"description":extension.description,"availableVersion":remote,"installedVersion":if installed{version}else{None},"isInstalled":installed,"requiredRestart":true})
  }).chain(RETIRED.iter().filter(|extension|root.join(extension.id).exists()).map(|extension|{
-  // 下线助手没有可用新版本，以已安装版本作为可用版本，避免提示更新。
+  
   let version=fs::read_to_string(root.join(extension.id).join(".version")).map(|v|v.trim().to_owned()).unwrap_or_default();
   json!({"id":extension.id,"name":extension.name,"description":extension.description,"availableVersion":version,"installedVersion":version,"isInstalled":true,"requiredRestart":true})
  })).collect::<Vec<_>>()))

@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file toolbox-rust-coverage.mjs
  * @description 隔离原生插桩构建和 CDP profile，分别报告全库与工具箱完整文件的真实 LLVM 覆盖率。
- * @author 鸡哥
+       
  */
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -237,22 +219,22 @@ export function report(output, environment, scope = 'toolbox') {
   const belowThreshold = metricNames.filter((metric) => toolbox[metric].count === 0 || toolbox[metric].covered * 100 < toolbox[metric].count * 99);
   const excludedTestOnlyFiles = Array.from(new Set(scopePatterns.flatMap((pattern) => globSync(pattern, { cwd: root })).map(repositoryPath))).filter(standaloneTestModule);
   const audit = { scope, inventory, perFile, belowThreshold, scopePatterns, global, excludedTestOnlyFiles, scoped: toolbox, ...(scope === 'toolbox' ? { toolbox } : { refactor: toolbox }), generatedAt: new Date().toISOString(), language: 'rust', targetDirectory: environment.overrides.CARGO_TARGET_DIR, profilePattern: environment.overrides.LLVM_PROFILE_FILE, threshold: 99, globalSourceFileCount: globSync('src-tauri/src/**/*.rs', { cwd: root }).length, globalReportedFileCount: allFiles.length, missingInstrumentedFiles: missing, coveragePassed: missing.length === 0 && belowThreshold.length === 0, limitations: ['Metrics describe compiled Windows code and instantiated functions.', 'Whole-file LLVM summaries may include inline cfg(test) code; standalone cfg(test) tests.rs files are excluded only from the scoped business inventory and remain in the raw global report.', 'No JavaScript percentage is combined with the native metrics.'] };
-  writeFileSync(join(output, 'scope-audit.json'), `${JSON.stringify(audit, null, 2)  }\n`);
-  writeFileSync(join(toolboxDir, 'coverage.json'), `${JSON.stringify({ language: 'rust', scope: `${scope}-whole-files`, summary: toolbox, files: scoped, functions: raw.data.flatMap((data) => data.functions).filter((fn) => fn.filenames.some((path) => names.has(repositoryPath(path)))) }, null, 2)  }\n`);
+  writeFileSync(join(output, 'scope-audit.json'), `${JSON.stringify(audit, null, 2)}\n`);
+  writeFileSync(join(toolboxDir, 'coverage.json'), `${JSON.stringify({ language: 'rust', scope: `${scope}-whole-files`, summary: toolbox, files: scoped, functions: raw.data.flatMap((data) => data.functions).filter((fn) => fn.filenames.some((path) => names.has(repositoryPath(path)))) }, null, 2)}\n`);
   const records = readFileSync(globalLcov, 'utf8').split('end_of_record');
   writeFileSync(join(toolboxDir, 'lcov.info'), records.filter((record) => {
     const path = record.match(/^SF:(.+)$/mu)?.[1];
     return path && names.has(repositoryPath(path.trim()));
-  }).map((record) => `${record  }end_of_record\n`).join(''));
+  }).map((record) => `${record}end_of_record\n`).join(''));
   const excluded = raw.data.flatMap((data) => data.files).filter((file) => !names.has(repositoryPath(file.filename))).map((file) => file.filename.split(/[\\/]/u).map((part) => part.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&')).join('[/\\\\]'));
   const htmlArgs = ['llvm-cov', 'report', '--html', '--output-dir', toolboxDir];
-  if (excluded.length) htmlArgs.push('--ignore-filename-regex', `^(${  excluded.join('|')  })$`);
+  if (excluded.length) htmlArgs.push('--ignore-filename-regex', `^(${excluded.join('|')})$`);
   cargo(htmlArgs, environment.base);
   const uncovered = raw.data.flatMap((data) => data.functions).filter((fn) => fn.filenames.some((path) => names.has(repositoryPath(path)))).flatMap((fn) => {
     const regions = fn.regions.filter((region) => region[4] === 0);
     return regions.length ? [{ regions, name: fn.name, filenames: fn.filenames.map(repositoryPath) }] : [];
   });
-  writeFileSync(join(toolboxDir, 'uncovered.json'), `${JSON.stringify(uncovered, null, 2)  }\n`);
+  writeFileSync(join(toolboxDir, 'uncovered.json'), `${JSON.stringify(uncovered, null, 2)}\n`);
   console.log(JSON.stringify({ scope, belowThreshold, rustGlobal: global, rustScoped: toolbox, missingInstrumentedFiles: missing }, null, 2));
   return audit.coveragePassed;
 }
@@ -268,22 +250,22 @@ export function main(argv) {
     if (['--prepare', '--env', '--env-pwsh', '--report'].includes(arg)) mode = arg;
     else if (arg === '--scope') { const value = argv[++index]; if (!value || value.startsWith('--')) throw new Error('--scope requires toolbox or refactor'); scope = value; rustScopePatterns(scope); }
     else if (arg === '--target-dir' || arg === '--output') {
-      const value = argv[++index]; if (!value || value.startsWith('--')) throw new Error(`${arg  } requires a directory`);
+      const value = argv[++index]; if (!value || value.startsWith('--')) throw new Error(`${arg} requires a directory`);
       if (arg === '--target-dir') target = value; else output = value;
-    } else throw new Error(`Unknown native coverage option: ${  arg}`);
+    } else throw new Error(`Unknown native coverage option: ${arg}`);
   }
   target ||= scope === 'refactor' ? process.env.EISLAND_REFACTOR_RUST_TARGET_DIR || join(tmpdir(), 'eisland-refactor-coverage-target') : process.env.EISLAND_TOOLBOX_RUST_TARGET_DIR || join(tmpdir(), 'eisland-toolbox-coverage-target');
   output ||= `coverage/${scope}/rust`;
   target = resolve(root, target); output = resolve(root, output);
   const environment = instrumentation(target, scope);
   if (mode === '--env') console.log(JSON.stringify(environment.overrides, null, 2));
-  else if (mode === '--env-pwsh') Object.entries(environment.overrides).forEach(([key, value]) => console.log(`$env:${  key  } = '${  value.replaceAll("'", "''")  }'`));
+  else if (mode === '--env-pwsh') Object.entries(environment.overrides).forEach(([key, value]) => console.log(`$env:${key} = '${value.replaceAll("'", "''")}'`));
   else if (mode === '--prepare') {
     cargo(['llvm-cov', 'test', '--no-report', '--locked', scope === 'refactor' ? '--all-targets' : '--lib'], environment.base);
     cargo(['build', '--locked', '--features', 'custom-protocol'], environment.env);
     recordCoverageBinaries(target, output);
-    writeFileSync(join(output, 'instrumentation-environment.json'), `${JSON.stringify(environment.overrides, null, 2)  }\n`);
-    writeFileSync(join(output, 'scope-manifest.json'), `${JSON.stringify(rustInventory(scope), null, 2)  }\n`);
+    writeFileSync(join(output, 'instrumentation-environment.json'), `${JSON.stringify(environment.overrides, null, 2)}\n`);
+    writeFileSync(join(output, 'scope-manifest.json'), `${JSON.stringify(rustInventory(scope), null, 2)}\n`);
     console.log('Instrumented binary ready. Run CDP tests with --env-pwsh environment and normal app:quit before --report.');
   } else return report(output, environment, scope) ? 0 : 1;
   return 0;

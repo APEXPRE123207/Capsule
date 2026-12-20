@@ -1,28 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file qqmusic.ts
- * @description QQ 音乐逐字歌词(QRC)拉取 — 多策略搜索 + 评分匹配 → QRC 密文 → TripleDES+inflate → 后缀式音节解析
- *              移植自 Lyrix fetchers/qqmusic.rs + searchers/qqmusic.rs + parsers/qqmusic.rs
- * @author 鸡哥
+       
  * @docs https://github.com/cXp1r/lyricify-lyrics-provider-rs
  */
 
@@ -40,8 +20,6 @@ const QQ_HEADERS = {
   Referer: 'https://c.y.qq.com/',
   'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36',
 };
-
-/* ── 主搜索接口（page 1 → page 2 回退）────────────────────────────── */
 
 interface QQSong {
   id?: number;
@@ -94,8 +72,6 @@ async function searchPrimary(query: string, page: string = '1'): Promise<SearchC
   }));
 }
 
-/* ── 备用搜索接口 ─────────────────────────────────────────────────── */
-
 interface QQSong2 {
   songname?: string;
   albumname?: string;
@@ -126,8 +102,6 @@ async function searchFallback(query: string): Promise<SearchCandidate[]> {
   }));
 }
 
-/* ── 统一搜索函数 ─────────────────────────────────────────────────── */
-
 async function searchQQMusicAll(query: string): Promise<SearchCandidate[]> {
   let results = await searchPrimary(query, '1');
   if (results.length > 0) return results;
@@ -137,8 +111,6 @@ async function searchQQMusicAll(query: string): Promise<SearchCandidate[]> {
 
   return searchFallback(query);
 }
-
-/* ── QRC 获取与解密 ────────────────────────────────────────────────── */
 
 async function fetchQrc(id: string): Promise<KaraokeLine[] | null> {
   const form = `version=15&miniversion=82&lrctype=4&musicid=${encodeURIComponent(id)}`;
@@ -170,7 +142,7 @@ async function fetchQrc(id: string): Promise<KaraokeLine[] | null> {
   }
 
   const lines = parseSyncedLines(plaintext, 'suffix', 'absolute');
-  // 只用音节判断来源是否可用，混合内容中的普通行与纯符号行仍需显示。
+
   if (!lines.some((line) => line.syllables.length > 0)) {
     logger.warn(`${LOG_TAG} 解密成功但解析出 0 行逐字, id=${id}`);
     return null;
@@ -178,8 +150,6 @@ async function fetchQrc(id: string): Promise<KaraokeLine[] | null> {
   logger.info(`${LOG_TAG} QRC 获取成功, id=${id}, 行数=${lines.length}`);
   return lines;
 }
-
-/* ── 对外入口 ──────────────────────────────────────────────────────── */
 
 export async function fetchKaraokeFromQQMusic(title: string, artist: string): Promise<KaraokeLine[] | null> {
   logger.info(`${LOG_TAG} 开始获取 QRC, title="${title}", artist="${artist}"`);
@@ -199,7 +169,6 @@ export async function fetchKaraokeFromQQMusic(title: string, artist: string): Pr
 
   logger.info(`${LOG_TAG} 匹配到: "${matched.title}" - "${matched.artists.join(', ')}" (id=${matched.id})`);
 
-  // 用数字 id 获取 QRC
   if (matched.id) {
     const lines = await fetchQrc(matched.id);
     if (lines) return lines;

@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file IdleForm.tsx
- * @description Idle 状态表单组件
- * @author 鸡哥
+       
  */
 
 import type { ReactElement } from 'react';
@@ -31,7 +12,6 @@ import { abbreviateWeatherDescription } from '../../../../utils/weatherText';
 
 type IdleFormProps = ReturnType<typeof useIdle>;
 
-/** Idle 状态表单组件 */
 export function IdleForm(props: IdleFormProps): ReactElement {
   const {
     timeStr,
@@ -60,7 +40,7 @@ export function IdleForm(props: IdleFormProps): ReactElement {
     if (isTimerActive) {
       return (
         <div className="flex items-center gap-1.5">
-          <span className="text-xs text-[var(--color-island-text)] opacity-60">{t('hover.timer.title', { defaultValue: '倒计时' })}</span>
+          <span className="text-xs text-[var(--color-island-text)] opacity-60">{t('hover.timer.title', { defaultValue: 'Countdown' })}</span>
           <span className="text-sm text-[var(--color-island-text)] font-medium tabular-nums">
             {padZero(h)}:{padZero(m)}:{padZero(s)}
           </span>
@@ -71,8 +51,8 @@ export function IdleForm(props: IdleFormProps): ReactElement {
       return (
         <div className="flex items-center gap-1.5">
           <span className="flex items-center gap-1 text-xs text-[var(--color-island-text)] opacity-60">
-            <img src={SvgIcon.POMODORO} alt={t('idle.pomodoro.label', { defaultValue: '番茄钟' })} style={{ width: pomodoroIconSize, height: pomodoroIconSize }} />
-            {t('idle.pomodoro.label', { defaultValue: '番茄钟' })}
+            <img src={SvgIcon.POMODORO} alt={t('idle.pomodoro.label', { defaultValue: 'Pomodoro' })} style={{ width: pomodoroIconSize, height: pomodoroIconSize }} />
+            {t('idle.pomodoro.label', { defaultValue: 'Pomodoro' })}
           </span>
           <span className="text-sm text-[var(--color-island-text)] font-medium tabular-nums">
             {padZero(pomodoroM)}:{padZero(pomodoroS)}

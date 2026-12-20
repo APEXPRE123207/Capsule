@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file useUrlFavorites.ts
- * @description URL 收藏模块主 hook，组合持久化、导入导出、拖拽子 hook。
- * @author 鸡哥
+       
  */
 
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -32,13 +13,9 @@ import { useUrlFavoritesDnd } from './useUrlFavoritesDnd';
 import type { UrlFavoriteItem, UseUrlFavoritesReturn } from '../types/urlFavoritesTypes';
 import { normalizeUrl, normalizeFolder } from '../utils/urlFavoritesUtils';
 
-/**
- * URL 收藏模块主 hook
- * @returns UseUrlFavoritesReturn
- */
 export function useUrlFavorites(): UseUrlFavoritesReturn {
   const { t } = useTranslation();
-  /* UI 状态 */
+
   const [urlInput, setUrlInput] = useState('');
   const [expandedId, setExpandedId] = useState<number | null>(null);
   const [focusedId, setFocusedId] = useState<number | null>(null);
@@ -52,7 +29,6 @@ export function useUrlFavorites(): UseUrlFavoritesReturn {
   const [editFolderInput, setEditFolderInput] = useState('');
   const statusTimerRef = useRef<number | null>(null);
 
-  /* 状态消息（带自动清除） */
   const showStatusMessage = (message: string): void => {
     if (statusTimerRef.current !== null) window.clearTimeout(statusTimerRef.current);
     setStatusMessage(message);
@@ -66,7 +42,6 @@ export function useUrlFavorites(): UseUrlFavoritesReturn {
     if (statusTimerRef.current !== null) window.clearTimeout(statusTimerRef.current);
   }, []);
 
-  /* 焦点恢复回调（传给持久化 hook） */
   const handleExpandForFocus = (item: UrlFavoriteItem): void => {
     setExpandedId(item.id);
     setEditUrlInput(item.url);
@@ -81,7 +56,6 @@ export function useUrlFavorites(): UseUrlFavoritesReturn {
     }, 1800);
   };
 
-  /* 子 hooks */
   const { favorites, setFavorites, loaded } = useUrlFavoritesPersistence(
     handleExpandForFocus,
     handleFocusedForFocus,
@@ -90,7 +64,6 @@ export function useUrlFavorites(): UseUrlFavoritesReturn {
   const importExport = useUrlFavoritesImportExport(favorites, setFavorites, showStatusMessage);
   const dnd = useUrlFavoritesDnd(setFavorites);
 
-  /* 收藏操作 */
   const handleAdd = (): void => {
     const normalizedUrl = normalizeUrl(urlInput);
     if (!normalizedUrl) return;
@@ -112,7 +85,7 @@ export function useUrlFavorites(): UseUrlFavoritesReturn {
   };
 
   const handleOpen = (url: string): void => {
-    window.api.clipboardOpenUrl(url).catch(() => {});
+    window.api.clipboardOpenUrl(url).catch(() => { });
   };
 
   const handleToggleExpand = (item: UrlFavoriteItem): void => {
@@ -181,7 +154,6 @@ export function useUrlFavorites(): UseUrlFavoritesReturn {
     if (activeFolder === folder) setActiveFolder('');
   };
 
-  /* 派生数据 */
   const totalCount = favorites.length;
   const folders = useMemo(
     () => Array.from(new Set(favorites.map((item) => item.folder).filter(Boolean))).sort((a, b) => a.localeCompare(b)),
@@ -195,8 +167,8 @@ export function useUrlFavorites(): UseUrlFavoritesReturn {
 
   const placeholder = useMemo(
     () => (totalCount > 0
-      ? t('urlFavoritesTab.input.placeholderWithItems', { defaultValue: '输入并添加新的 URL 收藏' })
-      : t('urlFavoritesTab.input.placeholderEmpty', { defaultValue: '输入 URL，例如 github.com' })),
+      ? t('urlFavoritesTab.input.placeholderWithItems', { defaultValue: 'Type and add a new URL favorite' })
+      : t('urlFavoritesTab.input.placeholderEmpty', { defaultValue: 'Enter URL, e.g. github.com' })),
     [totalCount, t],
   );
 

@@ -1,39 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
 
-/**
- * @file appLauncherExpansion.ts
- * @description 计算应用图标放大时向相邻各圈传播的避让位移。
- * @author 鸡哥
- */
 
 import { ICON_GAP, MAX_SEPARATION_PASSES, SEPARATION_TOLERANCE } from '../config/appLauncherExpansionConfig';
 import type { AppLauncherExpansionPosition, AppLauncherHoverOffset } from '../types/appLauncherTypes';
 
-/**
- * 固定选中图标的圆心，将放大造成的碰撞逐圈向外传播。
- * @param positions - 当前图标圆心和直径，包含已有悬停变换。
- * @param activeIndex - 放大图标的索引，找不到时返回零位移。
- * @param scale - 相对当前直径的放大比例，小于等于 1 时保持原位。
- * @returns 与输入顺序相同的连续像素位移，不改变输入坐标。
- */
 export function getAppLauncherExpansionOffsets(
   positions: readonly AppLauncherExpansionPosition[],
   activeIndex: number,
@@ -60,7 +29,6 @@ export function getAppLauncherExpansionOffsets(
     };
   });
 
-  // 近邻必须继续推动后排；只避让选中圆会把第一圈挤进第二圈。
   for (let pass = 0; pass < MAX_SEPARATION_PASSES; pass += 1) {
     let greatestOverlap = 0;
     centers.forEach((first, firstIndex) => {

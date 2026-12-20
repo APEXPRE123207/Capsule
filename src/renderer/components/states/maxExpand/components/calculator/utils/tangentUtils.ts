@@ -1,36 +1,7 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
- */
 
-/**
- * @file tangentUtils.ts
- * @description 数值切线的左右导数检查与可见区间裁剪。
- * @author 鸡哥
- */
 
 export interface TangentPoint { x: number; y: number; slope: number }
 
-/** 比较左右二阶差分和相邻步长的收敛结果，估计有限导数。
- * @param evaluate - 与曲线绘制一致的单变量求值函数
- * @param x - 鼠标追踪点的横坐标
- * @returns 数值切点和斜率；尖点、断点、定义域边界或不收敛时返回空值
- */
 export function estimateTangent(evaluate: (x: number) => number, x: number): TangentPoint | null {
   if (!Number.isFinite(x)) return null;
   try {
@@ -57,12 +28,6 @@ export function estimateTangent(evaluate: (x: number) => number, x: number): Tan
   return null;
 }
 
-/** 将切线裁剪为可见坐标范围内的线段，避免产生无限大 SVG 坐标。
- * @param tangent - 有限导数对应的切点和斜率
- * @param xDomain - 当前可见横坐标范围
- * @param yDomain - 当前可见纵坐标范围
- * @returns 线段的两个端点；切线不经过视图时返回空值
- */
 export function clipTangent(tangent: TangentPoint, xDomain: readonly number[], yDomain: readonly number[]): [[number, number], [number, number]] | null {
   const { x, y, slope } = tangent;
   let left = Math.min(...xDomain); let right = Math.max(...xDomain);

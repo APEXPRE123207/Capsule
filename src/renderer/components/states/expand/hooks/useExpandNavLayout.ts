@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file useExpandNavLayout.ts
- * @description 展开导航布局配置与性能模式 Hook
- * @author 鸡哥
+       
  */
 
 import { useCallback, useEffect, useState } from 'react';
@@ -43,12 +24,6 @@ import {
 } from '../../maxExpand/components/setting/utils/performanceSettings';
 import { preloadMaxExpandContentEager } from '../../maxExpand/maxExpandContentEagerLoader';
 
-/**
- * 管理展开导航布局配置和性能模式设置
- * @returns navLayoutConfig - 当前导航布局配置
- * @returns maxExpandPerformanceModeEnabled - 性能模式是否启用
- * @returns preloadEagerWhenPerformanceModeDisabled - 非性能模式下预加载大展开内容
- */
 export function useExpandNavLayout() {
   const [navLayoutConfig, setNavLayoutConfig] = useState<ExpandNavLayoutConfig>(DEFAULT_EXPAND_NAV_LAYOUT);
   const [maxExpandNavLayoutConfig, setMaxExpandNavLayoutConfig] = useState<MaxExpandNavLayoutConfig>(DEFAULT_MAXEXPAND_NAV_LAYOUT);
@@ -63,11 +38,10 @@ export function useExpandNavLayout() {
   useEffect(() => {
     let cancelled = false;
 
-    // 读取并监听导航布局配置
     window.api.storeRead(EXPAND_NAV_LAYOUT_STORE_KEY).then((data: unknown) => {
       if (cancelled) return;
       setNavLayoutConfig(normalizeExpandNavLayoutConfig(data));
-    }).catch(() => {});
+    }).catch(() => { });
     const unsubExpand = window.api.onSettingsChanged((channel: string, value: unknown) => {
       if (cancelled) return;
       if (channel === `store:${EXPAND_NAV_LAYOUT_STORE_KEY}`) {
@@ -84,7 +58,7 @@ export function useExpandNavLayout() {
     window.api.storeRead(MAXEXPAND_NAV_LAYOUT_STORE_KEY).then((data: unknown) => {
       if (cancelled) return;
       setMaxExpandNavLayoutConfig(normalizeMaxExpandNavLayoutConfig(data));
-    }).catch(() => {});
+    }).catch(() => { });
     const unsubMaxExpand = window.api.onSettingsChanged((channel: string, value: unknown) => {
       if (cancelled) return;
       if (channel === `store:${MAXEXPAND_NAV_LAYOUT_STORE_KEY}`) {
@@ -98,7 +72,6 @@ export function useExpandNavLayout() {
     };
     window.addEventListener('maxexpand-nav-layout-changed', handleLocalMaxExpandLayoutChange);
 
-    // 读取并监听性能模式设置
     if (!readCachedMaxExpandPerformanceModeEnabled()) {
       preloadMaxExpandContentEager();
     }
@@ -108,7 +81,7 @@ export function useExpandNavLayout() {
       cacheMaxExpandPerformanceModeEnabled(enabled);
       setMaxExpandPerformanceModeEnabled(enabled);
       if (!enabled) preloadMaxExpandContentEager();
-    }).catch(() => {});
+    }).catch(() => { });
     const unsubscribe = window.api.onSettingsChanged((channel: string, value: unknown) => {
       if (cancelled) return;
       if (channel === `store:${MAXEXPAND_PERFORMANCE_MODE_STORE_KEY}`) {

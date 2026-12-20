@@ -1,11 +1,11 @@
 /*
  * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
+  
  *
- * Copyright (C) 2026 JNTMTMTM
+      
  * Copyright (C) 2026 pyisland.com
  *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+   [](https://github.com/  APEX)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,18 +20,12 @@
 
 /**
  * @file trayUserSummary.ts
- * @description 从本地账号缓存生成托盘用户卡片摘要，Pro 判定与用户中心一致
- * @author 鸡哥
+       
  */
 
 import { getRoleFromToken, readLocalProfile, readLocalToken } from '../../../../utils/userAccount';
 import type { TrayUserSummary } from '../types';
 
-/**
- * 将 ISO 时间格式化为 YYYY-MM-DD
- * @param value - ISO 时间字符串
- * @returns 格式化后的日期，无法解析时返回 null
- */
 export function formatTrayDate(value: string | null | undefined): string | null {
   if (!value) return null;
   const date = new Date(value);
@@ -41,11 +35,6 @@ export function formatTrayDate(value: string | null | undefined): string | null 
   return `${date.getFullYear()}-${month}-${day}`;
 }
 
-/**
- * 读取当前登录用户的托盘摘要
- * @description 托盘菜单与主窗口同源共享 localStorage，每次打开菜单时重新读取以反映最新登录态
- * @returns 用户摘要；未登录时 loggedIn 为 false
- */
 export function readTrayUserSummary(): TrayUserSummary {
   const token = readLocalToken();
   const profile = readLocalProfile();

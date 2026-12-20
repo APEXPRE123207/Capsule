@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file AlbumCarouselWidget.tsx
- * @description Overview 相册轮播小组件，支持图片/视频自动轮播、筛选与手动切换。
- * @author 鸡哥
+       
  */
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
@@ -42,7 +23,6 @@ interface AlbumCarouselWidgetProps {
   openAlbumPage: () => void;
 }
 
-/** 相册轮播小组件，展示照片/视频并支持自动轮播与手动切换。 */
 export function AlbumCarouselWidget({ openAlbumPage }: AlbumCarouselWidgetProps): React.ReactElement {
   const { t } = useTranslation();
   const [items, setItems] = useState<OverviewAlbumItem[]>([]);
@@ -80,7 +60,7 @@ export function AlbumCarouselWidget({ openAlbumPage }: AlbumCarouselWidgetProps)
     window.api.storeRead(PHOTO_ALBUM_STORE_KEY).then((value) => {
       if (cancelled) return;
       applyItems(value);
-    }).catch(() => {});
+    }).catch(() => { });
 
     const unsub = window.api.onSettingsChanged((channel, value) => {
       if (cancelled) return;
@@ -154,7 +134,7 @@ export function AlbumCarouselWidget({ openAlbumPage }: AlbumCarouselWidgetProps)
       videoPosterCacheRef.current = null;
       window.api.loadWallpaperFile(activeItem.path).then((dataUrl) => {
         if (!controller.signal.aborted) setImagePreviewUrl(dataUrl || null);
-      }).catch(() => {});
+      }).catch(() => { });
       return () => controller.abort();
     }
 
@@ -166,9 +146,9 @@ export function AlbumCarouselWidget({ openAlbumPage }: AlbumCarouselWidgetProps)
       videoPosterCacheRef.current = null;
       const metadata = await probeVideo(info.url, controller.signal, true);
       if (controller.signal.aborted || !metadata?.poster) return;
-      videoPosterCacheRef.current = {id: activeItem.id, poster: metadata.poster};
+      videoPosterCacheRef.current = { id: activeItem.id, poster: metadata.poster };
       setVideoPosterUrl(metadata.poster);
-    }).catch(() => {});
+    }).catch(() => { });
 
     return () => controller.abort();
   }, [mediaLoadReady, activeItem?.id, activeItem?.mediaType, activeItem?.path, activeItem?.ext]);
@@ -230,15 +210,15 @@ export function AlbumCarouselWidget({ openAlbumPage }: AlbumCarouselWidgetProps)
   return (
     <div className="ov-dash-widget ov-dash-album-widget">
       <div className="ov-dash-widget-header">
-        <span className="ov-dash-widget-title ov-dash-widget-title--link" onClick={openAlbumPage}>{t('overview.album.title', { defaultValue: '相册轮播' })}</span>
+        <span className="ov-dash-widget-title ov-dash-widget-title--link" onClick={openAlbumPage}>{t('overview.album.title', { defaultValue: 'Album Carousel' })}</span>
       </div>
       {!activeItem ? (
-        <div className="ov-dash-album-empty">{t('overview.album.empty', { defaultValue: '相册暂无媒体' })}</div>
+        <div className="ov-dash-album-empty">{t('overview.album.empty', { defaultValue: 'No media in album' })}</div>
       ) : (
         <div
           className="ov-dash-album-card"
           onClick={canOpenAlbum ? openAlbumPage : undefined}
-          title={canOpenAlbum ? t('overview.album.open', { defaultValue: '点击进入相册' }) : ''}
+          title={canOpenAlbum ? t('overview.album.open', { defaultValue: 'Open album' }) : ''}
         >
           <div className="ov-dash-album-count">{t('overview.album.position', { defaultValue: '{{index}} / {{total}}', index: activeIndex + 1, total: displayItems.length })}</div>
           <div className={`ov-dash-album-media ov-dash-album-media--${slideDir}`} key={`${activeItem.id}-${activeItem.mediaType}`}>
@@ -268,8 +248,8 @@ export function AlbumCarouselWidget({ openAlbumPage }: AlbumCarouselWidgetProps)
             <div className="ov-dash-album-name" title={activeItem.name}>{activeItem.name}</div>
           </div>
           <div className="ov-dash-album-controls" onClick={(e) => e.stopPropagation()}>
-            <button className="ov-dash-album-btn" type="button" onClick={goPrev} title={t('overview.album.prev', { defaultValue: '上一张' })}>
-              <img src={SvgIcon.PREVIOUS} alt={t('overview.album.prev', { defaultValue: '上一张' })} className="ov-dash-album-btn-icon" />
+            <button className="ov-dash-album-btn" type="button" onClick={goPrev} title={t('overview.album.prev', { defaultValue: 'Previous' })}>
+              <img src={SvgIcon.PREVIOUS} alt={t('overview.album.prev', { defaultValue: 'Previous' })} className="ov-dash-album-btn-icon" />
             </button>
             <button
               className="ov-dash-album-btn ov-dash-album-btn-play"
@@ -279,16 +259,16 @@ export function AlbumCarouselWidget({ openAlbumPage }: AlbumCarouselWidgetProps)
                 setPaused((v) => !v);
               }}
               disabled={!albumConfig.autoRotate}
-              title={paused ? t('overview.album.play', { defaultValue: '继续轮播' }) : t('overview.album.pause', { defaultValue: '暂停轮播' })}
+              title={paused ? t('overview.album.play', { defaultValue: 'Resume carousel' }) : t('overview.album.pause', { defaultValue: 'Pause carousel' })}
             >
               <img
                 src={paused ? SvgIcon.CONTINUE : SvgIcon.PAUSE}
-                alt={paused ? t('overview.album.play', { defaultValue: '继续轮播' }) : t('overview.album.pause', { defaultValue: '暂停轮播' })}
+                alt={paused ? t('overview.album.play', { defaultValue: 'Resume carousel' }) : t('overview.album.pause', { defaultValue: 'Pause carousel' })}
                 className="ov-dash-album-btn-icon"
               />
             </button>
-            <button className="ov-dash-album-btn" type="button" onClick={goNext} title={t('overview.album.next', { defaultValue: '下一张' })}>
-              <img src={SvgIcon.NEXT} alt={t('overview.album.next', { defaultValue: '下一张' })} className="ov-dash-album-btn-icon" />
+            <button className="ov-dash-album-btn" type="button" onClick={goNext} title={t('overview.album.next', { defaultValue: 'Next' })}>
+              <img src={SvgIcon.NEXT} alt={t('overview.album.next', { defaultValue: 'Next' })} className="ov-dash-album-btn-icon" />
             </button>
           </div>
         </div>

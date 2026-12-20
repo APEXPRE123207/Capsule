@@ -1,28 +1,6 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
 
-/**
- * @file scrollingTextLifecycle.test.tsx
- * @description 滚动文本真实布局effect、ResizeObserver宽度测量、进度CSS、尺寸变化与卸载断开测试。
- * @author 鸡哥
- */
+
+
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { lifecycleHooks, renderWithHooks, resetLifecycle, runEffects, unmountHooks } from '../../../../components/test/contentLifecycleHarness';
@@ -78,7 +56,7 @@ describe('实际滚动文本布局与清理', () => {
   });
   it.each([[118, '6s'], [280, '14s']])('内容宽%s启用往返滚动，持续时间%s', (width, duration) => {
     const { root } = commit(100, Number(width)); expect(root.props).toHaveProperty('className', 'line scroll-text is-overflowing');
-    expect(style(root)).toEqual({ '--scroll-text-distance': `${String(Number(width) - 100)  }px`, '--scroll-text-duration': duration, '--scroll-text-offset': '0px' });
+    expect(style(root)).toEqual({ '--scroll-text-distance': `${String(Number(width) - 100)}px`, '--scroll-text-duration': duration, '--scroll-text-offset': '0px' });
   });
   it.each([[-1, '0px'], [0, '0px'], [0.5, '90px'], [1, '180px'], [2, '180px']])('进度%s驱动溢出偏移%s且限制合法区间', (progress, offset) => {
     const { root } = commit(100, 280, Number(progress)); expect(root.props).toHaveProperty('className', 'line scroll-text is-overflowing is-progress-driven');

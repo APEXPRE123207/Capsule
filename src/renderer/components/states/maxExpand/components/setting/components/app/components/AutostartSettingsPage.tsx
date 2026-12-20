@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file AutostartSettingsPage.tsx
- * @description 设置页面 - 软件设置实用工具与开机自启子界面
- * @author 鸡哥
+       
  */
 
 import { useEffect, useRef, useState } from 'react';
@@ -31,12 +12,6 @@ import type { AppSettingsSectionProps } from './types';
 
 type AutostartSettingsPageProps = Pick<AppSettingsSectionProps, 'autostartMode' | 'setAutostartMode'>;
 
-/**
- * 渲染实用工具与开机自启设置页面
- * @param autostartMode - 当前开机自启模式
- * @param setAutostartMode - 更新开机自启模式方法
- * @returns 实用工具与开机自启设置页面
- */
 export function AutostartSettingsPage({ autostartMode, setAutostartMode }: AutostartSettingsPageProps): ReactElement {
   const { t } = useTranslation();
   const [clearLogsStatus, setClearLogsStatus] = useState<'idle' | 'clearing' | string>('idle');
@@ -66,13 +41,13 @@ export function AutostartSettingsPage({ autostartMode, setAutostartMode }: Autos
       <div className="settings-cards">
         <div className="settings-card">
           <div className="settings-card-header">
-            <div className="settings-card-title">{t('settings.labels.autostart', { defaultValue: '实用工具' })}</div>
-            <div className="settings-card-subtitle">{t('settings.app.autostart.toolsHint', { defaultValue: '常用应用操作与日志工具' })}</div>
+            <div className="settings-card-title">{t('settings.labels.autostart', { defaultValue: 'Utilities' })}</div>
+            <div className="settings-card-subtitle">{t('settings.app.autostart.toolsHint', { defaultValue: 'Common app actions and log tools' })}</div>
           </div>
           <div className="settings-hotkey-row" style={{ gap: 8 }}>
-            <button className="settings-hotkey-btn" type="button" onClick={() => { window.api.quitApp(); }}>{t('settings.app.autostart.quit', { defaultValue: '关闭灵动岛' })}</button>
-            <button className="settings-hotkey-btn" type="button" onClick={() => { window.api.restartApp().catch(() => {}); }}>{t('settings.app.autostart.restart', { defaultValue: '重启灵动岛' })}</button>
-            <button className="settings-hotkey-btn" type="button" onClick={() => { window.api.openLogsFolder().catch(() => {}); }}>{t('settings.app.autostart.openLogs', { defaultValue: '打开日志文件夹' })}</button>
+            <button className="settings-hotkey-btn" type="button" onClick={() => { window.api.quitApp(); }}>{t('settings.app.autostart.quit', { defaultValue: 'Quit Capsule' })}</button>
+            <button className="settings-hotkey-btn" type="button" onClick={() => { window.api.restartApp().catch(() => { }); }}>{t('settings.app.autostart.restart', { defaultValue: 'Restart Capsule' })}</button>
+            <button className="settings-hotkey-btn" type="button" onClick={() => { window.api.openLogsFolder().catch(() => { }); }}>{t('settings.app.autostart.openLogs', { defaultValue: 'Open logs folder' })}</button>
             <button
               className="settings-hotkey-btn"
               type="button"
@@ -82,21 +57,21 @@ export function AutostartSettingsPage({ autostartMode, setAutostartMode }: Autos
                 window.api.clearLogsCache().then((res) => {
                   if (res.success) {
                     const kb = (res.freedBytes / 1024).toFixed(1);
-                    setClearLogsStatus(t('settings.app.autostart.logsCleared', { defaultValue: '已清理 {{kb}} KB', kb }));
+                    setClearLogsStatus(t('settings.app.autostart.logsCleared', { defaultValue: 'Cleared {{kb}} KB', kb }));
                   } else {
-                    setClearLogsStatus(t('settings.app.autostart.logsClearFailed', { defaultValue: '清理失败' }));
+                    setClearLogsStatus(t('settings.app.autostart.logsClearFailed', { defaultValue: 'Clear failed' }));
                   }
                   scheduleClearLogsStatusReset();
                 }).catch(() => {
-                  setClearLogsStatus(t('settings.app.autostart.logsClearFailed', { defaultValue: '清理失败' }));
+                  setClearLogsStatus(t('settings.app.autostart.logsClearFailed', { defaultValue: 'Clear failed' }));
                   scheduleClearLogsStatusReset();
                 });
               }}
             >
               {clearLogsStatus === 'clearing'
-                ? t('settings.app.autostart.logsClearing', { defaultValue: '清理中…' })
+                ? t('settings.app.autostart.logsClearing', { defaultValue: 'Clearing...' })
                 : clearLogsStatus === 'idle'
-                  ? t('settings.app.autostart.clearLogs', { defaultValue: '清理日志缓存' })
+                  ? t('settings.app.autostart.clearLogs', { defaultValue: 'Clear log cache' })
                   : clearLogsStatus}
             </button>
           </div>
@@ -104,14 +79,14 @@ export function AutostartSettingsPage({ autostartMode, setAutostartMode }: Autos
 
         <div className="settings-card">
           <div className="settings-card-header">
-            <div className="settings-card-title">{t('settings.app.autostart.title', { defaultValue: '开机自启' })}</div>
-            <div className="settings-card-subtitle">{t('settings.app.autostart.hint', { defaultValue: '设置系统启动时是否自动运行灵动岛' })}</div>
+            <div className="settings-card-title">{t('settings.app.autostart.title', { defaultValue: 'Auto Start' })}</div>
+            <div className="settings-card-subtitle">{t('settings.app.autostart.hint', { defaultValue: 'Configure startup behavior on system login' })}</div>
           </div>
           <div className="settings-lyrics-source-options">
             {([
-              { value: 'disabled', label: t('settings.app.autostart.options.disabled', { defaultValue: '禁用' }) },
-              { value: 'enabled', label: t('settings.app.autostart.options.enabled', { defaultValue: '启用' }) },
-              { value: 'high-priority', label: t('settings.app.autostart.options.highPriority', { defaultValue: '高优先级' }) },
+              { value: 'disabled', label: t('settings.app.autostart.options.disabled', { defaultValue: 'Disabled' }) },
+              { value: 'enabled', label: t('settings.app.autostart.options.enabled', { defaultValue: 'Enabled' }) },
+              { value: 'high-priority', label: t('settings.app.autostart.options.highPriority', { defaultValue: 'High Priority' }) },
             ] as Array<{ value: 'disabled' | 'enabled' | 'high-priority'; label: string }>).map((opt) => (
               <button
                 key={opt.value}
@@ -119,7 +94,7 @@ export function AutostartSettingsPage({ autostartMode, setAutostartMode }: Autos
                 type="button"
                 onClick={() => {
                   setAutostartMode(opt.value);
-                  window.api.autostartSet(opt.value).catch(() => {});
+                  window.api.autostartSet(opt.value).catch(() => { });
                 }}
               >
                 {opt.label}
@@ -127,9 +102,9 @@ export function AutostartSettingsPage({ autostartMode, setAutostartMode }: Autos
             ))}
           </div>
           <div className="settings-music-hint">
-            {autostartMode === 'disabled' && t('settings.app.autostart.status.disabled', { defaultValue: '当前已禁用开机自启。' })}
-            {autostartMode === 'enabled' && t('settings.app.autostart.status.enabled', { defaultValue: '系统登录后将自动启动灵动岛。' })}
-            {autostartMode === 'high-priority' && t('settings.app.autostart.status.highPriority', { defaultValue: '以高优先级启动，更早完成加载。' })}
+            {autostartMode === 'disabled' && t('settings.app.autostart.status.disabled', { defaultValue: 'Auto start is disabled.' })}
+            {autostartMode === 'enabled' && t('settings.app.autostart.status.enabled', { defaultValue: 'Capsule will start on login.' })}
+            {autostartMode === 'high-priority' && t('settings.app.autostart.status.highPriority', { defaultValue: 'Starts with higher priority for faster load.' })}
           </div>
         </div>
       </div>

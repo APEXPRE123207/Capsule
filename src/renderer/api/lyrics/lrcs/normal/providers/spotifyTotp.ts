@@ -1,28 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file spotifyTotp.ts
- * @description Spotify TOTP 认证工具 — 移植自 Lyrix parsers/generate/spotify.rs
- *              实现 SHA1 / HMAC-SHA1 / HOTP / TOTP，用于 Spotify web player token 获取
- * @author 鸡哥
+       
  * @docs https://github.com/cXp1r/lyricify-lyrics-provider-rs
  */
 
@@ -108,7 +88,7 @@ function sha1(data: Uint8Array): Uint8Array {
   }
   buffer.fill(0, bufLen);
   const bitLen = totalLen * 8;
-  // 写入 64-bit 大端长度（高 32 位实际为 0，因 JS 安全整数限制）
+
   const view = new DataView(buffer.buffer, 56, 8);
   view.setUint32(0, Math.floor(bitLen / 0x100000000));
   view.setUint32(4, bitLen >>> 0);
@@ -127,7 +107,7 @@ function sha1(data: Uint8Array): Uint8Array {
 /* ── HMAC-SHA-1 ────────────────────────────────────────────────────── */
 
 function hmacSha1(key: Uint8Array, data: Uint8Array): Uint8Array {
-  // RFC 2104：超过分组长度的密钥先取摘要，不能直接截断。
+
   const normalizedKey = key.length > 64 ? sha1(key) : key;
   const k = new Uint8Array(64);
   k.set(normalizedKey);
@@ -155,7 +135,7 @@ function concat(a: Uint8Array, b: Uint8Array): Uint8Array {
 function counterToBytes(counter: number): Uint8Array {
   const buf = new Uint8Array(8);
   const view = new DataView(buf.buffer);
-  // counter 是 u64，JS number 安全到 2^53，足够用
+
   view.setUint32(0, Math.floor(counter / 0x100000000));
   view.setUint32(4, counter >>> 0);
   return buf;
@@ -184,11 +164,6 @@ function totpGenerate(config: TotpConfig, timestampMs: number): string {
   return hotp(config.secret, counter, config.digits);
 }
 
-/**
- * 使用当前时间生成 TOTP 验证码
- * @param config - TOTP 配置参数
- * @returns 当前时间对应的 TOTP 验证码字符串
- */
 export function totpGenerateNow(config: TotpConfig): string {
   return totpGenerate(config, Date.now());
 }
@@ -232,12 +207,6 @@ const TOTP_CONFIGS: TotpConfig[] = [
   },
 ];
 
-/**
- * 根据索引获取预置的 TOTP 配置
- * @param index - TOTP 配置索引（0=v61, 1=v60, 2=v59）
- * @returns 对应版本的 TOTP 配置
- * @throws 索引超出范围时抛出错误
- */
 export function buildTotp(index: number): TotpConfig {
   const config = TOTP_CONFIGS[index];
   if (!config) throw new Error(`Invalid TOTP index: ${index}`);

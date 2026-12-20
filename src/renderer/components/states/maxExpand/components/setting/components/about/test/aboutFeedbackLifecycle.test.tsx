@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file aboutFeedbackLifecycle.test.tsx
  * @description 关于页反馈、上传、历史、账号订阅与卸载清理的真实回调及生命周期覆盖测试。
- * @author 鸡哥
+       
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -117,7 +99,7 @@ function fill(kind: 'title' | 'content' | 'contact' | 'type', value: string): vo
     }
   });
 }
-/** 初始化 effect，并等待模拟服务完成。 */
+
 async function mount(): Promise<void> {
   view();
   flushEffects();
@@ -184,7 +166,7 @@ beforeEach(() => {
   revokeUrl.mockReset();
   vi.spyOn(URL, 'createObjectURL').mockImplementation(createUrl);
   vi.spyOn(URL, 'revokeObjectURL').mockImplementation(revokeUrl);
-  vi.spyOn(console, 'warn').mockImplementation(() => {});
+  vi.spyOn(console, 'warn').mockImplementation(() => { });
   vi.stubGlobal('window', {
     api: {
       pickFeedbackLogFile: io.pickLog,

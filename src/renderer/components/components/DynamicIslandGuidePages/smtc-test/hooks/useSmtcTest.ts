@@ -1,11 +1,11 @@
 /*
  * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
+  
  *
- * Copyright (C) 2026 JNTMTMTM
+      
  * Copyright (C) 2026 pyisland.com
  *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+   [](https://github.com/  APEX)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,8 +20,7 @@
 
 /**
  * @file useSmtcTest.ts
- * @description 引导 SMTC 媒体测试 Hook — 订阅单例状态
- * @author 鸡哥
+       
  */
 
 import { useState, useEffect } from 'react';
@@ -29,10 +28,6 @@ import type { UseSmtcTestReturn } from '../types';
 import { runtime } from '../utils/smtcStore';
 import { ensureInitialized, dispose } from '../utils/smtcActions';
 
-/**
- * SMTC 媒体测试 Hook
- * @description 订阅模块级单例状态，跨挂载持久化
- */
 export function useSmtcTest(): UseSmtcTestReturn {
   const [, forceUpdate] = useState(0);
 
@@ -42,7 +37,7 @@ export function useSmtcTest(): UseSmtcTestReturn {
     ensureInitialized();
     return () => {
       runtime.listeners.delete(listener);
-      // 最后一个订阅者离开时释放 IPC 订阅
+
       if (runtime.listeners.size === 0) {
         dispose();
       }

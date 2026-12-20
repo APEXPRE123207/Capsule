@@ -1,28 +1,6 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
 
-/**
- * @file smtcActions.test.ts
- * @description SMTC 引导页面封面缓存与异步销毁回归测试。
- * @author 鸡哥
- */
+
+
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { dominantColorCache, runtime } from '../smtcStore';
@@ -98,11 +76,13 @@ describe('SMTC guide memory lifecycle', () => {
   it('ignores a delayed initial snapshot after a newer playback notification', async () => {
     dispose();
     let resolveInitial!: (value: NowPlayingInfo | null) => void;
-    vi.stubGlobal('window', { api: {
-      mediaCurrentInfoGet: () => new Promise<NowPlayingInfo | null>((resolve) => { resolveInitial = resolve; }),
-      onNowPlayingInfo: () => vi.fn(),
-      musicDetectSourceAppId: () => Promise.resolve({ sources: [] }),
-    } });
+    vi.stubGlobal('window', {
+      api: {
+        mediaCurrentInfoGet: () => new Promise<NowPlayingInfo | null>((resolve) => { resolveInitial = resolve; }),
+        onNowPlayingInfo: () => vi.fn(),
+        musicDetectSourceAppId: () => Promise.resolve({ sources: [] }),
+      }
+    });
     ensureInitialized();
     await handleNowPlaying({ ...song, title: 'New song', thumbnail: 'new-cover' });
     resolveInitial({ ...song, title: 'Stale song', thumbnail: 'old-cover' });

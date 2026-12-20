@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file SmtcStep.tsx
- * @description 引导配置 — SMTC 媒体测试步骤组件
- * @author 鸡哥
+       
  */
 
 import type { ReactElement } from 'react';
@@ -32,9 +13,6 @@ import { SvgIcon, PlayerIcon } from '../../../../../utils/SvgIcon';
 import { MarqueeText } from './MarqueeText';
 import type { SmtcStepProps } from '../types';
 
-/**
- * SMTC 媒体测试步骤组件
- */
 export function SmtcStep({ onNext, onPrev }: SmtcStepProps): ReactElement {
   const { t } = useTranslation();
   const { status, meta } = useSmtcTest();
@@ -43,8 +21,8 @@ export function SmtcStep({ onNext, onPrev }: SmtcStepProps): ReactElement {
   return (
     <div className="guide-step">
       <div className="guide-step-header">
-        <h2>{t('guide.smtc.title', { defaultValue: 'SMTC 媒体测试' })}</h2>
-        <p>{t('guide.smtc.subtitle', { defaultValue: '检测系统媒体会话是否可用' })}</p>
+        <h2>{t('guide.smtc.title', { defaultValue: 'SMTC Media Test' })}</h2>
+        <p>{t('guide.smtc.subtitle', { defaultValue: 'Check if system media transport controls are available' })}</p>
       </div>
 
       <div className="guide-smtc-content">
@@ -52,7 +30,7 @@ export function SmtcStep({ onNext, onPrev }: SmtcStepProps): ReactElement {
           <div className="guide-smtc-empty">
             <div className="guide-smtc-spinner" />
             <p className="guide-smtc-hint">
-              {t('guide.smtc.hint', { defaultValue: '请使用播放器播放一首歌' })}
+              {t('guide.smtc.hint', { defaultValue: 'Play a song with your media player' })}
             </p>
           </div>
         )}
@@ -81,7 +59,7 @@ export function SmtcStep({ onNext, onPrev }: SmtcStepProps): ReactElement {
                 {meta.album && <MarqueeText className="guide-smtc-album">{meta.album}</MarqueeText>}
                 <div className="guide-smtc-info">
                   <span className="guide-smtc-info-label">
-                    {t('guide.smtc.player', { defaultValue: '播放器' })}
+                    {t('guide.smtc.player', { defaultValue: 'Player' })}
                   </span>
                   <span className="guide-smtc-info-value">
                     {getPlayerIcon(meta.sourceAppId) && (
@@ -91,7 +69,7 @@ export function SmtcStep({ onNext, onPrev }: SmtcStepProps): ReactElement {
                         className="guide-smtc-player-icon"
                       />
                     )}
-                    {extractPlayerName(meta.sourceAppId) || t('guide.smtc.unknownPlayer', { defaultValue: '未知' })}
+                    {extractPlayerName(meta.sourceAppId) || t('guide.smtc.unknownPlayer', { defaultValue: 'Unknown' })}
                   </span>
                 </div>
               </div>
@@ -101,7 +79,7 @@ export function SmtcStep({ onNext, onPrev }: SmtcStepProps): ReactElement {
               <button
                 className="guide-smtc-ctrl-btn"
                 onClick={(): void => { window.api?.mediaPrev(); }}
-                title={t('guide.smtc.prev', { defaultValue: '上一曲' })}
+                title={t('guide.smtc.prev', { defaultValue: 'Previous' })}
               >
                 <img src={SvgIcon.PREVIOUS_SONG} alt="" className="guide-smtc-ctrl-icon guide-smtc-ctrl-icon--sm" />
               </button>
@@ -109,8 +87,8 @@ export function SmtcStep({ onNext, onPrev }: SmtcStepProps): ReactElement {
                 className="guide-smtc-ctrl-btn guide-smtc-ctrl-btn--play"
                 onClick={(): void => { window.api?.mediaPlayPause(); }}
                 title={meta.isPlaying
-                  ? t('guide.smtc.pause', { defaultValue: '暂停' })
-                  : t('guide.smtc.play', { defaultValue: '播放' })}
+                  ? t('guide.smtc.pause', { defaultValue: 'Pause' })
+                  : t('guide.smtc.play', { defaultValue: 'Play' })}
               >
                 {meta.isPlaying ? (
                   <img src={SvgIcon.PAUSE} alt="" className="guide-smtc-ctrl-icon" />
@@ -121,7 +99,7 @@ export function SmtcStep({ onNext, onPrev }: SmtcStepProps): ReactElement {
               <button
                 className="guide-smtc-ctrl-btn"
                 onClick={(): void => { window.api?.mediaNext(); }}
-                title={t('guide.smtc.next', { defaultValue: '下一曲' })}
+                title={t('guide.smtc.next', { defaultValue: 'Next' })}
               >
                 <img src={SvgIcon.NEXT_SONG} alt="" className="guide-smtc-ctrl-icon guide-smtc-ctrl-icon--sm" />
               </button>
@@ -132,10 +110,10 @@ export function SmtcStep({ onNext, onPrev }: SmtcStepProps): ReactElement {
 
       <div className="guide-step-footer">
         <button className="guide-prev-btn" onClick={onPrev}>
-          {t('guide.actions.prev', { defaultValue: '上一步' })}
+          {t('guide.actions.prev', { defaultValue: 'Previous' })}
         </button>
         <button className="guide-next-btn" onClick={onNext}>
-          {t('guide.actions.next', { defaultValue: '下一步' })}
+          {t('guide.actions.next', { defaultValue: 'Next' })}
         </button>
       </div>
     </div>

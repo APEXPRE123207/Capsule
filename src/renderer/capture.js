@@ -1,30 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 /**
  * @file capture.js
- * @description 截图选区与涂鸦交互逻辑，负责选区绘制、马赛克/线条/矩形/画笔标注及结果导出
- * @author 鸡哥
+       
  */
 
-/* eslint no-use-before-define: ["error", { "functions": false }] -- 绘图函数声明会提升，事件回调按交互顺序组织。 */
-/* eslint no-param-reassign: ["error", { "props": true, "ignorePropertyModificationsFor": ["el", "cv", "ctx"] }] -- Canvas 绘图和 DOM 布局必须修改传入的原生对象。 */
 import { desktop } from '../tauri/runtime';
 import enUS from '../../i18n/en-US.json';
 
@@ -189,7 +168,7 @@ void initCaptureLanguage();
 
 async function initOcrEngine() {
   try {
-    // 与 src/shared/storeKeys.ts 中 SCREENSHOT_OCR_ENGINE_STORE_KEY 保持一致
+
     const stored = await desktop.invoke('store:read', 'screenshot-ocr-engine');
     ocrEngine = stored === 'local' ? 'local' : 'server';
   } catch {
@@ -202,10 +181,6 @@ async function initOcrEngine() {
 
 void initOcrEngine();
 
-/**
- * 初始化各层画布尺寸
- * @description 在窗口尺寸变化后同步四层画布，保证坐标系统一致
- */
 function initCanvases() {
   W = window.innerWidth;
   H = window.innerHeight;
@@ -250,10 +225,6 @@ function clearTemp() {
   tempCtx.clearRect(0, 0, W, H);
 }
 
-/**
- * 绘制遮罩层与选区边框
- * @description 非选区区域使用半透明遮罩，便于用户聚焦当前操作区域
- */
 function drawMask() {
   maskCtx.clearRect(0, 0, W, H);
   if (state === STATE.IDLE) {
@@ -319,12 +290,6 @@ function isInsideSelection(mx, my) {
   return mx >= selX && mx <= selX + selW && my >= selY && my <= selY + selH;
 }
 
-/**
- * 设置可见窗口矩形列表
- * @description 将窗口的虚拟屏幕坐标转换为画布相对坐标，支持多显示器偏移
- * @param windows - 原始窗口边界数组（虚拟屏幕坐标）
- * @param virtualScreen - 虚拟屏幕边界 { x, y, width, height }
- */
 function setVisibleWindowRects(windows, virtualScreen) {
   const vs = virtualScreen || { x: 0, y: 0, width: window.innerWidth, height: window.innerHeight };
   captureWindowRects = Array.isArray(windows)
@@ -376,10 +341,6 @@ function restoreClip(ctx) {
   ctx.restore();
 }
 
-/**
- * 保存当前绘制层的选区快照到历史栈
- * @description 仅存储选区范围内的 ImageData，避免在高分辨率屏幕下整屏快照导致内存暴涨
- */
 function pushHistory() {
   if (selW < 1 || selH < 1) return;
   historyStack.push({
@@ -430,11 +391,6 @@ function updateSizeInfo(mx, my) {
   sizeInfo.style.top = `${Math.min(my + 12, H - 28)}px`;
 }
 
-/**
- * 按当前语言显示实际使用的截图后端。
- * @param source - 原生或兼容后端标识。
- * @returns 无。
- */
 function setCaptureSource(source) {
   if (!captureSourceBadge) return;
   if (source !== 'native' && source !== 'compatibility') return;
@@ -653,13 +609,6 @@ function getMergedCanvas() {
   return merged;
 }
 
-/**
- * 对框选区域应用马赛克
- * @param x1 - 起点 x 坐标
- * @param y1 - 起点 y 坐标
- * @param x2 - 终点 x 坐标
- * @param y2 - 终点 y 坐标
- */
 function applyMosaic(x1, y1, x2, y2) {
   const x = Math.min(x1, x2);
   const y = Math.min(y1, y2);
@@ -680,7 +629,7 @@ function applyMosaic(x1, y1, x2, y2) {
   const merged = getMergedCanvas();
   const srcCtx = merged.getContext('2d');
   const imageData = srcCtx.getImageData(rx, ry, rw, rh);
-  const {data} = imageData;
+  const { data } = imageData;
 
   for (let yy = 0; yy < rh; yy += block) {
     for (let xx = 0; xx < rw; xx += block) {
@@ -750,10 +699,6 @@ function finishSelection(mx, my) {
   updateSizeInfo(mx, my);
 }
 
-/**
- * 裁剪选区并合并涂鸦图层
- * @returns PNG dataURL，若选区无效则返回 null
- */
 function cropSelectionWithAnnotations() {
   if (!bgImage || selW < 2 || selH < 2) return null;
 
@@ -786,10 +731,6 @@ function cropSelectionWithAnnotations() {
   return outCanvas.toDataURL('image/png');
 }
 
-/**
- * 释放截图页中的大对象资源
- * @description 截图窗口销毁前释放位图与历史栈
- */
 function releaseCaptureResources() {
   historyStack.length = 0;
   bgImage?.close?.();
@@ -804,11 +745,6 @@ function releaseCaptureResources() {
   });
 }
 
-/**
- * 接收选区截图，绘制首帧后通知后端显示窗口。
- * @param data - 截图尺寸、坐标和窗口元数据。
- * @returns 首帧已绘制。
- */
 async function displayCapture(data) {
   resetTranslationCache();
   scaleFactor = data.scaleFactor || 1;

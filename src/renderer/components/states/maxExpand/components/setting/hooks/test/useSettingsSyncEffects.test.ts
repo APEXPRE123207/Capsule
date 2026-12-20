@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file useSettingsSyncEffects.test.ts
  * @description 设置跨窗口及本地事件同步、媒体迟到结果、非法值隔离和监听清理回归。
- * @author 鸡哥
+       
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -235,12 +217,12 @@ describe('实际跨窗口配置事件', () => {
     [NaN, Infinity, 'wrong'].forEach((value) => {
       setters[setter].mockClear();
       changed?.(channel, value);
-      if (invalid === undefined) expect(setters[setter]).not.toHaveBeenCalled();else expect(setters[setter]).toHaveBeenLastCalledWith(invalid);
+      if (invalid === undefined) expect(setters[setter]).not.toHaveBeenCalled(); else expect(setters[setter]).toHaveBeenLastCalledWith(invalid);
     });
   });
   it.each(['cover', 'contain', 'invalid'])('视频fit%s有效性', (value) => {
     changed?.('store:island-bg-video-fit', value);
-    if (value === 'invalid') expect(setters.setBgVideoFit).not.toHaveBeenCalled();else expect(setters.setBgVideoFit).toHaveBeenCalledWith(value);
+    if (value === 'invalid') expect(setters.setBgVideoFit).not.toHaveBeenCalled(); else expect(setters.setBgVideoFit).toHaveBeenCalledWith(value);
   });
   it('全屏自动隐藏只接受true；白名单数组，更新源已知和未知回退', () => {
     changed?.('store:auto-hide-fullscreen-windows', true);

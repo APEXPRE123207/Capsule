@@ -1,28 +1,6 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
 
-/**
- * @file toolboxPersistenceLifecycle.test.tsx
- * @description 工具箱真实状态存储与初始化非数组、第二阶段失败及卸载晚返回回归测试。
- * @author 鸡哥
- */
+
+
 import { createStore, type StateCreator } from 'zustand/vanilla';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { elements, text } from '../../../../../test/tree';
@@ -66,7 +44,7 @@ beforeEach(async () => {
   vi.doMock('react', async (original) => ({
     ...createHookReactMock(await original<typeof import('react')>()),
     useSyncExternalStore: (...[, getSnapshot]: [unknown, () => unknown]) => getSnapshot(),
-    useDebugValue: () => {}
+    useDebugValue: () => { }
   }));
   // Node 无 DOM，使用真实 Zustand vanilla 状态，隔离其外部 React 订阅适配器。
   vi.doMock('zustand', () => ({

@@ -1,18 +1,10 @@
 /*
  * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
  *
- * Copyright (C) 2026 JNTMTMTM
+      
  * Copyright (C) 2026 pyisland.com
  */
 
-/**
- * @file settings-alarm.css
- * @description 闹钟 Tab 样式 — 与世界时钟统一的标题、卡片层级及左右分栏布局
- */
-
-/* ══════════════════════════════════════
-   容器：默认全宽纵向，编辑时横向分栏
-   ══════════════════════════════════════ */
 .alarm-tab-container {
   --alarm-sidebar-width: max(240px, calc(100% - 300px));
   position: relative;
@@ -23,9 +15,6 @@
   overflow: hidden;
 }
 
-/* ══════════════════════════════════════
-   左侧 侧边栏（闹钟列表）
-   ══════════════════════════════════════ */
 .alarm-tab-sidebar {
   position: absolute;
   top: 0;
@@ -37,7 +26,7 @@
   overflow: hidden;
   border-right: 1px solid transparent;
   transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1),
-              border-color 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    border-color 0.35s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .alarm-tab-sidebar--compact {
@@ -45,7 +34,6 @@
   border-right-color: rgba(var(--color-text-rgb), 0.06);
 }
 
-/* ── 头部 ── */
 .alarm-tab-header {
   display: flex;
   align-items: center;
@@ -120,7 +108,6 @@
   filter: brightness(0) invert(0);
 }
 
-/* ── 列表 ── */
 .alarm-tab-list {
   display: flex;
   flex-direction: column;
@@ -167,9 +154,6 @@
   letter-spacing: -0.01em;
 }
 
-/* ══════════════════════════════════════
-   闹钟卡片
-   ══════════════════════════════════════ */
 .alarm-card {
   position: relative;
   display: flex;
@@ -230,12 +214,10 @@
   color: rgba(var(--color-text-rgb), 0.5);
 }
 
-/* 侧边栏紧凑模式：缩小卡片字号 */
 .alarm-tab-sidebar--compact .alarm-card {
   gap: 8px;
   border-radius: 8px;
 }
-
 
 .alarm-tab-sidebar--compact .alarm-card-time {
   font-size: 22px;
@@ -301,7 +283,6 @@
   margin-right: 36px;
 }
 
-/* 与世界时钟一致：右侧居中，删除在上、展示按钮在下。 */
 .alarm-card-actions {
   position: absolute;
   top: 50%;
@@ -335,7 +316,6 @@
   background: rgba(var(--color-accent-rgb, 59, 130, 246), 0.12);
 }
 
-/* ── 开关 Toggle (iOS) ── */
 .alarm-toggle {
   position: relative;
   width: 51px;
@@ -346,7 +326,7 @@
   cursor: pointer;
   flex-shrink: 0;
   transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1),
-              height 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    height 0.35s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .alarm-toggle-track {
@@ -373,15 +353,14 @@
   background: #fff;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14), 0 1px 1px rgba(0, 0, 0, 0.05);
   transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-              width 0.35s cubic-bezier(0.4, 0, 0.2, 1),
-              height 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    width 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+    height 0.35s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .alarm-toggle--on .alarm-toggle-thumb {
   transform: translateX(20px);
 }
 
-/* ── 删除按钮 ── */
 .alarm-delete-btn,
 .alarm-overview-btn {
   display: flex;
@@ -422,9 +401,6 @@
   opacity: 0.9;
 }
 
-/* ══════════════════════════════════════
-   右侧 编辑面板
-   ══════════════════════════════════════ */
 .alarm-editor-panel {
   position: absolute;
   top: 0;
@@ -437,7 +413,7 @@
   opacity: 0;
   pointer-events: none;
   transition: left 0.35s cubic-bezier(0.4, 0, 0.2, 1),
-              opacity 0.28s 0.06s cubic-bezier(0.4, 0, 0.2, 1);
+    opacity 0.28s 0.06s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .alarm-editor-panel--visible {
@@ -446,7 +422,6 @@
   pointer-events: auto;
 }
 
-/* 固定顶栏 */
 .alarm-editor-panel-header {
   display: flex;
   align-items: center;
@@ -466,7 +441,6 @@
   color: rgba(var(--color-text-rgb), 0.85);
 }
 
-/* 可滚动表单区 */
 .alarm-editor-panel-body {
   flex: 1;
   min-height: 0;
@@ -486,7 +460,6 @@
   border-radius: 2px;
 }
 
-/* ── 时间轮盘选择器 ── */
 .alarm-editor-time-row {
   display: flex;
   align-items: center;
@@ -503,7 +476,6 @@
   margin: 0 2px;
 }
 
-/* 轮盘容器 */
 .alarm-wheel-picker {
   position: relative;
   width: 52px;
@@ -523,7 +495,6 @@
   background: rgba(var(--color-text-rgb), 0.06);
 }
 
-/* 中心高亮条 */
 .alarm-wheel-highlight {
   position: absolute;
   top: 50%;
@@ -542,7 +513,6 @@
   background: rgba(var(--color-text-rgb), 0.10);
 }
 
-/* 滚动区域 */
 .alarm-wheel-scroll {
   overflow-y: auto;
   overscroll-behavior-y: contain;
@@ -558,7 +528,6 @@
   display: none;
 }
 
-/* 每一项 */
 .alarm-wheel-item {
   display: flex;
   align-items: center;
@@ -585,7 +554,6 @@
   pointer-events: none;
 }
 
-/* ── 字段组 ── */
 .alarm-editor-field {
   display: flex;
   flex-direction: column;
@@ -688,7 +656,6 @@
   background: rgba(var(--color-text-rgb), 0.09);
 }
 
-/* ── 星期选择 ── */
 .alarm-editor-weekdays {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
@@ -735,7 +702,6 @@
   letter-spacing: -0.01em;
 }
 
-/* ── 操作按钮（固定在顶栏右侧） ── */
 .alarm-editor-actions {
   display: flex;
   align-items: center;
@@ -781,7 +747,6 @@
   background: rgba(var(--color-accent-rgb, 59, 130, 246), 0.32);
 }
 
-/* ══════ 浅色主题覆盖 ══════ */
 [data-theme='light'] .alarm-toggle--on .alarm-toggle-track {
   background: #34c759;
 }

@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file MatrixCalculator.tsx
- * @description 可视化矩阵编辑、完整矩阵运算和括号结果渲染。
- * @author 鸡哥
+       
  */
 
 import { useState, type ReactElement } from 'react';
@@ -36,10 +17,6 @@ import type { CalculatorHistoryFields, CalculatorHistoryInput } from '../utils/h
 const OPERATIONS: Record<MatrixOperation, string> = { add: 'calculator.matrix.add', subtract: 'calculator.matrix.subtract', multiply: 'calculator.matrix.multiply', scale: 'calculator.matrix.scale', transpose: 'calculator.matrix.transpose', determinant: 'calculator.matrix.determinant', inverse: 'calculator.matrix.inverse', rank: 'calculator.matrix.rank', solve: 'calculator.matrix.solve' };
 function restore(text: string, fallback: string): MatrixDraft { try { return readMatrixDraft(text); } catch { return readMatrixDraft(fallback); } }
 
-/** 渲染可编辑矩阵和矩阵结果，兼容之前的历史文本格式。
- * @param props - 历史恢复输入和成功计算回调
- * @returns 矩阵工作区
- */
 export function MatrixCalculator({ initial, onRecord }: {
   initial?: CalculatorHistoryFields<'matrix'>; onRecord?: (entry: CalculatorHistoryInput) => void;
 } = {}): ReactElement {
@@ -61,10 +38,12 @@ export function MatrixCalculator({ initial, onRecord }: {
     try {
       const next = calculateMatrix(operation, evaluateMatrixDraft(a), binary ? evaluateMatrixDraft(b) : undefined, operation === 'scale' ? evaluateFormula(scalar) : 1);
       setResult(next); setError('');
-      onRecord?.({ mode: 'matrix', formula: t(OPERATIONS[operation]) + '\nA = ' + a.map((row) => row.join(' ')).join('\n')
-        + (binary ? '\nB = ' + b.map((row) => row.join(' ')).join('\n') : operation === 'scale' ? '\nk = ' + scalar : ''),
+      onRecord?.({
+        mode: 'matrix', formula: t(OPERATIONS[operation]) + '\nA = ' + a.map((row) => row.join(' ')).join('\n')
+          + (binary ? '\nB = ' + b.map((row) => row.join(' ')).join('\n') : operation === 'scale' ? '\nk = ' + scalar : ''),
         result: typeof next === 'number' ? formatDisplay(next) : matrixText(next),
-        input: { a: serializeMatrixDraft(a), b: serializeMatrixDraft(b), scalar, operation } });
+        input: { a: serializeMatrixDraft(a), b: serializeMatrixDraft(b), scalar, operation }
+      });
     } catch (failure) {
       setResult(null); const message = failure instanceof Error ? failure.message : '';
       setError(t(message === 'Singular matrix' ? 'calculator.matrix.singular' : message === 'Matrix dimensions' ? 'calculator.matrix.dimensions'

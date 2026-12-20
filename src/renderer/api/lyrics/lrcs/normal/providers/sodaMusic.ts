@@ -1,30 +1,4 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
 
-/**
- * @file sodaMusic.ts
- * @description 汽水音乐歌词拉取 — 多策略搜索 + 评分匹配 → 详情接口 → KRC 格式解析
- *              移植自 Lyrix fetchers/soda_music.rs + searchers/soda_music.rs
- * @author 鸡哥
- * @docs https://github.com/cXp1r/lyricify-lyrics-provider-rs
- */
 
 import type { LyricsFetchResult, LyricLine } from '../types';
 import { parseKrc } from '../helpers';
@@ -54,13 +28,11 @@ async function searchSodaMusicApi(query: string): Promise<SearchCandidate[]> {
   }).filter((song) => song.id && song.title);
 }
 
-/* ── 详情 + 歌词获取 ───────────────────────────────────────────────── */
-
 async function fetchLyricsByTrackId(trackId: string): Promise<LyricsFetchResult | null> {
   const detailJson = await window.api.qishuiLyrics(trackId);
   const auth = detailJson && typeof detailJson.auth === 'string' ? detailJson.auth : 'unknown';
   const content = detailJson && typeof detailJson.lyric === 'string' ? detailJson.lyric : null;
-  // 纯音乐返回提示行作为确定结果，避免继续向其他歌词源回退。
+  
   if (!content && detailJson?.instrumental) {
     logger.info(`${LOG_TAG} 纯音乐, trackId=${trackId}, auth=${auth}`);
     return { lyrics: [{ time_ms: 0, text: instrumentalLyricText(), instrumental: true }], translation: missingTranslationLyrics() };
@@ -81,8 +53,6 @@ async function fetchLyricsByTrackId(trackId: string): Promise<LyricsFetchResult 
   logger.info(`${LOG_TAG} 获取成功, trackId=${trackId}, auth=${auth}, 行数=${lines.length}, 翻译歌词状态=${translation.status}`);
   return { lyrics: lines, translation };
 }
-
-/* ── 对外入口 ──────────────────────────────────────────────────────── */
 
 export async function fetchLyricsWithTranslationFromSodaMusic(
   title: string,

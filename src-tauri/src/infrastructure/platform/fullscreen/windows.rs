@@ -1,24 +1,4 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
-
-//! Win32/DWM 全屏检测；只读取窗口元数据，不抓屏或加载原生插件。
+ 
 
 use super::fills_display;
 use windows_sys::Win32::{
@@ -57,7 +37,7 @@ fn is_fullscreen(window: HWND, excluded_pid: u32) -> bool {
         {
             return false;
         }
-        // 桌面和任务栏不属于全屏应用，按类名过滤，不依赖系统显示语言或标题。
+        
         let mut class = [0u16; 128];
         let length = GetClassNameW(window, class.as_mut_ptr(), class.len() as i32);
         if length <= 0
@@ -101,7 +81,6 @@ fn is_fullscreen(window: HWND, excluded_pid: u32) -> bool {
     }
 }
 
-/// 枚举回调参数：排除的进程 ID 与是否已找到全屏窗口。
 struct Search {
     excluded_pid: u32,
     found: bool,
@@ -113,7 +92,6 @@ unsafe extern "system" fn visit(window: HWND, parameter: LPARAM) -> i32 {
     i32::from(!search.found)
 }
 
-/// 任一显示器存在其他进程的可见全屏窗口时返回 true；找到后立即停止枚举。
 pub(crate) fn any() -> Result<bool, String> {
     any_except(std::process::id())
 }

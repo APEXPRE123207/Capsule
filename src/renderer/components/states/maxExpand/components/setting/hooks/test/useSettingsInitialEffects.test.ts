@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file useSettingsInitialEffects.test.ts
  * @description 网络节点规范化、邮件账户兼容迁移、偏好读取和持久化生命周期回归。
- * @author 鸡哥
+       
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useSettingsInitialEffects } from '../useSettingsInitialEffects';
@@ -151,12 +133,14 @@ describe('网络和邮件初始化', () => {
     }), expect.objectContaining({})]);
     const [[actualAccounts]] = setters.setMailAccounts.mock.calls;
     expect(Array.isArray(actualAccounts)).toBe(true);
-    if (Array.isArray(actualAccounts)) {actualAccounts.forEach(({
-      id
-    }) => {
-      expect(id).toBeTypeOf('string');
-      expect(id.length).toBeGreaterThan(0);
-    });}
+    if (Array.isArray(actualAccounts)) {
+      actualAccounts.forEach(({
+        id
+      }) => {
+        expect(id).toBeTypeOf('string');
+        expect(id.length).toBeGreaterThan(0);
+      });
+    }
   });
   it.each([null, [], 42])('新配置%o回退兼容旧邮件账户', async (raw) => {
     values.set('mail-accounts-config', raw);
@@ -198,15 +182,15 @@ describe('网络和邮件初始化', () => {
   it.each([null, 'invalid', [], {
     imapHost: 42
   }, {
-    imapHost: '   '
-  }])('旧配置%o没有有效服务器时仍完成加载', async (raw) => {
-    values.set('mail-accounts-config', []);
-    values.set('mail-account-config', raw);
-    mount();
-    await settle();
-    expect(setters.setMailAccounts).not.toHaveBeenCalled();
-    expect(setters.setMailConfigLoaded).toHaveBeenCalledWith(true);
-  });
+      imapHost: '   '
+    }])('旧配置%o没有有效服务器时仍完成加载', async (raw) => {
+      values.set('mail-accounts-config', []);
+      values.set('mail-account-config', raw);
+      mount();
+      await settle();
+      expect(setters.setMailAccounts).not.toHaveBeenCalled();
+      expect(setters.setMailConfigLoaded).toHaveBeenCalledWith(true);
+    });
   it('账户读取失败仍完成加载，邮件限制读取失败不覆盖默认', async () => {
     api.storeRead.mockRejectedValue(new Error('read failed'));
     mount();
@@ -229,7 +213,7 @@ describe('网络和邮件初始化', () => {
     mount();
     await settle();
     unmountHooks();
-    if (stage === 'rejected') reject(new Error('late'));else resolve(stage === 'first' ? [account] : account);
+    if (stage === 'rejected') reject(new Error('late')); else resolve(stage === 'first' ? [account] : account);
     await settle();
     expect(setters.setMailAccounts).not.toHaveBeenCalled();
     expect(setters.setMailConfigLoaded).not.toHaveBeenCalled();

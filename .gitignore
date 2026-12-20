@@ -15,7 +15,7 @@ yarn-error.log*
 *.log
 /*.zip
 /*.mp4
-/capsule-windows-x64/
+/capsule-windows-x64*/
 /capsule_logo.png
 /logo_vdo_webm.webm
 /logo_video.mp4

@@ -1,28 +1,4 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
 
-/**
- * @file waveDrawFixture.ts
- * @description WebGL 绘制和初始化测试共用的原生 GPU、画布及 uniform 叶边界。
- * @author 鸡哥
- */
 
 import {
   vi
@@ -31,9 +7,7 @@ import createWaveGlFixture from './waveGlFixture';
 import type {
   WaveGlContext
 } from '../../types';
-/** 构造兼容实际初始化和单帧绘制的 GPU 叶边界。
- * @returns 真实函数所需的宿主边界和可观察调用。
- */
+
 export default function createWaveDrawFixture() {
   const fixture = createWaveGlFixture();
   const draw = {

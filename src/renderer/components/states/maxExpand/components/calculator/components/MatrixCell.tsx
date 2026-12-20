@@ -1,36 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
- */
 
-/**
- * @file MatrixCell.tsx
- * @description 数学矩阵中的直接编辑单元格，保留光标与纯文本粘贴。
- * @author 鸡哥
- */
 
 import { useEffect, useRef, type ReactElement } from 'react';
 import { evaluateFormula } from '../utils/calculatorUtils';
 
-/** 将单个矩阵元素显示为可直接编辑的数学内容。
- * @param props - 元素值、可访问名称和更新回调
- * @returns 无边框矩阵单元格
- */
 export function MatrixCell({ value, label, onChange }: { value: string; label: string; onChange: (value: string) => void }): ReactElement {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {

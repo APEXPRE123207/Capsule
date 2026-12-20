@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file pomodoroWidgetRuntime.test.tsx
  * @description 番茄钟真实 Zustand 状态、模块级计时、初始化与持久化失败边界测试。
- * @author 鸡哥
+       
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { flushHookEffects, renderHook, resetHook, settleHook, unmountHook } from '../../../../../../maxExpand/components/calendar/hooks/test/calendarHookHarness';
@@ -93,7 +75,7 @@ async function mount(): Promise<void> {
  * @param name - 翻译键末尾
  */
 function click(name: string): void {
-  invoke(find(run(), (node) => node.type === 'button' && node.props.title === `overview.pomodoro.${  name}`), 'onClick');
+  invoke(find(run(), (node) => node.type === 'button' && node.props.title === `overview.pomodoro.${name}`), 'onClick');
 }
 beforeEach(async () => {
   unmountHook();
@@ -208,7 +190,7 @@ describe('PomodoroWidget module runtime', () => {
     });
     expect(leaves.notify).toHaveBeenCalledWith(expect.objectContaining({
       title: 'notification.pomodoro.title',
-      body: `notification.pomodoro.${  message}`
+      body: `notification.pomodoro.${message}`
     }));
     expect(leaves.write).toHaveBeenCalledWith('pomodoro-state', {
       remaining,

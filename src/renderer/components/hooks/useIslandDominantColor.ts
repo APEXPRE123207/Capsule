@@ -1,11 +1,11 @@
 /*
  * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
+  
  *
- * Copyright (C) 2026 JNTMTMTM
+      
  * Copyright (C) 2026 pyisland.com
  *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+   [](https://github.com/  APEX)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,8 +20,7 @@
 
 /**
  * @file useIslandDominantColor.ts
- * @description 专辑封面主色提取 Hook。
- * @author 鸡哥
+       
  */
 
 import { useEffect } from 'react';
@@ -32,10 +31,6 @@ interface UseIslandDominantColorOptions {
   setDominantColor: (color: [number, number, number]) => void;
 }
 
-/**
- * @description 根据封面图提取并更新主色。
- * @param options - 主色提取配置。
- */
 export function useIslandDominantColor(options: UseIslandDominantColorOptions): void {
   const { coverImage, setDominantColor } = options;
 

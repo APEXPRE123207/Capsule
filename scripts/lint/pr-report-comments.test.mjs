@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file pr-report-comments.test.mjs
  * @description 验证当前 CI 评论、原生模块分类、命令和构建附件策略。
- * @author 鸡哥
+       
  */
 
 import assert from 'node:assert/strict';
@@ -75,10 +57,12 @@ test('PR 路径分类覆盖 Rust、Tauri API、插件和脚本', () => {
 
 test('PR 摘要按 Tauri 构建配置、原生服务和界面分组', () => {
   const script = classificationScript('pr-summary-comment.yml', 'const moduleRules =', '// ========== 4. Statistics');
-  const groups = runInNewContext(`${script}\ngroups`, { files: [
-    'src-tauri/Cargo.toml', 'src-tauri/tauri.conf.json', 'src-tauri/build.rs', 'vite.config.ts', 'package-lock.json',
-    'src-tauri/src/main.rs', 'src/tauri/api.ts', 'src/renderer/App.tsx',
-  ].map((filename) => ({ filename })) });
+  const groups = runInNewContext(`${script}\ngroups`, {
+    files: [
+      'src-tauri/Cargo.toml', 'src-tauri/tauri.conf.json', 'src-tauri/build.rs', 'vite.config.ts', 'package-lock.json',
+      'src-tauri/src/main.rs', 'src/tauri/api.ts', 'src/renderer/App.tsx',
+    ].map((filename) => ({ filename }))
+  });
   assert.equal(groups['Build / Config'].length, 5);
   assert.equal(groups['Tauri Core'].length, 2);
   assert.equal(groups.Renderer.length, 1);
@@ -198,8 +182,10 @@ workflows.forEach((file) => {
       const [, guard] = workflow.match(/if: (.*github.event_name.*full_name.*)/u);
       const canComment = (repository, eventName = 'pull_request') => runInNewContext(guard, {
         always: () => true,
-        github: { repository: 'fixture/repo', event_name: eventName,
-          event: { pull_request: { head: { repo: { full_name: repository } } } } },
+        github: {
+          repository: 'fixture/repo', event_name: eventName,
+          event: { pull_request: { head: { repo: { full_name: repository } } } }
+        },
       });
       assert.equal(canComment('fixture/repo'), true);
       assert.equal(canComment('contributor/fork'), false);
@@ -221,7 +207,7 @@ workflows.forEach((file) => {
       owner: 'fixture', repo: 'fixture', issue_number: 230, pr: { number: 230 },
       commentBody: body,
       context: { payload: { pull_request: { number: 230, head: { sha: 'current' } } } },
-      core: { notice: () => {} },
+      core: { notice: () => { } },
       github: {
         paginate: async (_method, params) => {
           assert.equal(params.issue_number, 230);
@@ -231,7 +217,7 @@ workflows.forEach((file) => {
         rest: {
           pulls: { get: async () => ({ data: { head: { sha: options.head ?? 'current' } } }) },
           issues: {
-            listComments: () => {},
+            listComments: () => { },
             updateComment: async ({ comment_id, body: updatedBody }) => {
               if (options.failUpdate) throw new Error('Update failed');
               calls.push(['update', comment_id]);

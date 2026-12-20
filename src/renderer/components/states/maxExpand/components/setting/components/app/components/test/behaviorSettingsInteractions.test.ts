@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file behaviorSettingsInteractions.test.ts
  * @description 行为设置真实配置迁移、异步取消、外部订阅和持久化错误回归。
- * @author 鸡哥
+       
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { BehaviorSettingsPage } from '../BehaviorSettingsPage';
@@ -180,7 +162,7 @@ describe('真实初始化和旧配置迁移', () => {
     render();
     runEffects();
     unmountHooks();
-    if (failure) reject(new Error('offline'));else resolve('standalone');
+    if (failure) reject(new Error('offline')); else resolve('standalone');
     await settle();
     expect(checked('standalone-window-mode')).toEqual([true, false]);
     expect(checked('hover-screenshot-mode')).toEqual([true, false]);
@@ -203,9 +185,11 @@ describe('真实初始化和旧配置迁移', () => {
 });
 describe('真实交互和公共外部事件', () => {
   it.each([true, false])('持久化失败=%s仍更新界面并提示重启', async (failure) => {
-    if (failure) {[api.storeWrite, api.settingsPreview, api.shapeModeSet, api.idleClickExpandSet, api.expandMouseleaveIdleSet, api.maxexpandMouseleaveIdleSet].forEach((mock) => {
-      mock.mockRejectedValue(new Error('offline'));
-    });}
+    if (failure) {
+      [api.storeWrite, api.settingsPreview, api.shapeModeSet, api.idleClickExpandSet, api.expandMouseleaveIdleSet, api.maxexpandMouseleaveIdleSet].forEach((mock) => {
+        mock.mockRejectedValue(new Error('offline'));
+      });
+    }
     elements(render()).filter((node) => elementProps(node).type === 'radio').forEach((node) => {
       invoke(node, 'onChange');
     });

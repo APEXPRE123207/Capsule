@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file adcodeApi.ts
- * @description Adcode 国内外行政区域查询接口
- * @author 鸡哥
+       
  */
 
 import { loadNetworkConfig } from '../../store/utils/storage';
@@ -93,10 +74,6 @@ function resolveDistrictCoordinates(item: DistrictItem): { latitude: number; lon
   return null;
 }
 
-/**
- * Adcode 国内外行政区域查询（UAPI）
- * @docs 文档: https://uapis.cn/docs/api-reference/get-misc-district
- */
 export async function fetchDistrictByAdcode(params: DistrictQueryParams): Promise<DistrictQueryResult> {
   const { timeoutMs } = loadNetworkConfig();
 
@@ -117,7 +94,7 @@ export async function fetchDistrictByAdcode(params: DistrictQueryParams): Promis
   if (typeof params.pageSize === 'number' && params.pageSize > 0) query.set('page_size', String(Math.floor(params.pageSize)));
 
   if (![...query.keys()].length) {
-    throw new Error(i18n.t('settings.weather.adcode.missingParams', { defaultValue: 'District API 缺少查询参数（adcode 或 keyword）' }));
+    throw new Error(i18n.t('settings.weather.adcode.missingParams', { defaultValue: 'District API is missing query params (adcode or keyword)' }));
   }
 
   const url = `https://uapis.cn/api/v1/misc/district?${query.toString()}`;
@@ -135,13 +112,13 @@ export async function fetchDistrictByAdcode(params: DistrictQueryParams): Promis
   }
 
   if (resp.body.trimStart().startsWith('<')) {
-    throw new Error(i18n.t('settings.weather.adcode.nonJson', { defaultValue: 'Adcode API 返回了非 JSON 内容，请检查网络环境' }));
+    throw new Error(i18n.t('settings.weather.adcode.nonJson', { defaultValue: 'Adcode API returned non-JSON content, please check your network' }));
   }
 
   const parsed = JSON.parse(resp.body) as DistrictQueryResult;
   if (typeof parsed.code === 'number' && parsed.code !== 200) {
     throw new Error(parsed.msg || parsed.message || i18n.t('settings.weather.adcode.errorCode', {
-      defaultValue: 'Adcode API 返回错误码 {{code}}',
+      defaultValue: 'Adcode API returned error code {{code}}',
       code: parsed.code,
     }));
   }
@@ -149,17 +126,14 @@ export async function fetchDistrictByAdcode(params: DistrictQueryParams): Promis
   return parsed;
 }
 
-/**
- * 通过城市关键字查询并解析经纬度
- */
 export async function resolveDistrictLocationByKeyword(keyword: string): Promise<DistrictResolvedLocation> {
   const text = keyword.trim();
-  if (!text) throw new Error(i18n.t('settings.weather.adcode.emptyKeyword', { defaultValue: '请输入城市名称' }));
+  if (!text) throw new Error(i18n.t('settings.weather.adcode.emptyKeyword', { defaultValue: 'Please enter a city name' }));
 
   const result = await fetchDistrictByAdcode({ keyword: text, subdistrict: 0, page: 1, pageSize: 10 });
   const list = extractDistrictItems(result);
   if (!list.length) {
-    throw new Error(i18n.t('settings.weather.adcode.notFound', { defaultValue: '未查询到该城市，请尝试更完整名称' }));
+    throw new Error(i18n.t('settings.weather.adcode.notFound', { defaultValue: 'No matching city found, try a more complete name' }));
   }
 
   const normalized = text.toLowerCase();
@@ -175,7 +149,7 @@ export async function resolveDistrictLocationByKeyword(keyword: string): Promise
     .sort((a, b) => b.score - a.score);
 
   if (!scored.length) {
-    throw new Error(i18n.t('settings.weather.adcode.noCoords', { defaultValue: '查询结果缺少经纬度信息' }));
+    throw new Error(i18n.t('settings.weather.adcode.noCoords', { defaultValue: 'Query result is missing coordinates' }));
   }
 
   const best = scored[0];
@@ -188,12 +162,6 @@ export async function resolveDistrictLocationByKeyword(keyword: string): Promise
   };
 }
 
-/**
- * 复用行政区域接口补齐自定义坐标的国家信息，保留请求坐标而非返回的行政区中心点。
- * @param latitude - 自定义纬度。
- * @param longitude - 自定义经度。
- * @returns 国家代码及名称、地区名称；接口未提供 ISO 州省代码时不推测。
- */
 export async function resolveDistrictLocationByCoordinates(latitude: number, longitude: number): Promise<LocationInfo> {
   if (!Number.isFinite(latitude) || !Number.isFinite(longitude) || Math.abs(latitude) > 90 || Math.abs(longitude) > 180) {
     throw new Error('Invalid custom location coordinates');

@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file siteMetaApi.ts
- * @description 网站元信息接口模块（标题、图标）
- * @author 鸡哥
+       
  */
 
 import type { SiteAuthorizationPolicy } from './types/SiteAuthorizationPolicy';
@@ -74,11 +55,6 @@ function saveSiteAuthorizationPolicies(policies: SiteAuthorizationPolicyMap): vo
   }
 }
 
-/**
- * 解析网页 HTML 中的标题
- * @param html - 原始 HTML 字符串
- * @returns 标题，失败返回空字符串
- */
 export function parseHtmlTitle(html: string): string {
   const matched = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
   if (!matched || !matched[1]) return '';
@@ -100,11 +76,6 @@ function buildOriginFaviconUrl(rawUrl: string): string {
   }
 }
 
-/**
- * 获取网站 favicon 候选地址列表
- * @param rawUrl - 网站 URL
- * @returns favicon 候选地址数组，失败返回空数组
- */
 export function getWebsiteFaviconUrls(rawUrl: string): string[] {
   try {
     const parsed = new URL(rawUrl);
@@ -117,21 +88,10 @@ export function getWebsiteFaviconUrls(rawUrl: string): string[] {
   }
 }
 
-/**
- * 获取网站 favicon 地址
- * @param rawUrl - 网站 URL
- * @returns favicon 地址，失败返回空字符串
- */
 export function getWebsiteFaviconUrl(rawUrl: string): string {
   return getWebsiteFaviconUrls(rawUrl)[0] ?? '';
 }
 
-/**
- * 首选获取网站 favicon（优先尝试站点自身 /favicon.ico）
- * @param rawUrl - 网站 URL
- * @param timeoutMs - 超时时间（毫秒）
- * @returns favicon 地址，失败回退到现有候选策略
- */
 export async function getWebsitePreferredFaviconUrl(rawUrl: string, timeoutMs = 3000): Promise<string> {
   const originFavicon = buildOriginFaviconUrl(rawUrl);
   if (originFavicon) {
@@ -170,11 +130,6 @@ export async function getWebsitePreferredFaviconUrl(rawUrl: string, timeoutMs = 
   return getWebsiteFaviconUrl(rawUrl);
 }
 
-/**
- * 解析网站主机名
- * @param rawUrl - 网站 URL
- * @returns 主机名，失败返回空字符串
- */
 export function getWebsiteHostname(rawUrl: string): string {
   try {
     return new URL(rawUrl).hostname;
@@ -183,11 +138,6 @@ export function getWebsiteHostname(rawUrl: string): string {
   }
 }
 
-/**
- * 读取域名授权策略（本地）
- * @param rawUrl - 网站 URL
- * @returns 授权策略
- */
 export function getWebsiteAuthorizationPolicy(rawUrl: string): SiteAuthorizationPolicy {
   const hostname = normalizeHostname(getWebsiteHostname(rawUrl));
   if (!hostname) {
@@ -197,11 +147,6 @@ export function getWebsiteAuthorizationPolicy(rawUrl: string): SiteAuthorization
   return normalizePolicy(policies[hostname]);
 }
 
-/**
- * 保存域名授权策略（本地）
- * @param rawUrl - 网站 URL
- * @param policy - 授权策略
- */
 export function setWebsiteAuthorizationPolicy(rawUrl: string, policy: SiteAuthorizationPolicy): void {
   const hostname = normalizeHostname(getWebsiteHostname(rawUrl));
   if (!hostname) {
@@ -217,12 +162,6 @@ export function setWebsiteAuthorizationPolicy(rawUrl: string, policy: SiteAuthor
   saveSiteAuthorizationPolicies(policies);
 }
 
-/**
- * 请求网页并解析标题
- * @param url - 目标网址
- * @param timeoutMs - 超时时间（毫秒）
- * @returns 网页标题，失败返回空字符串
- */
 export async function fetchWebsiteTitle(url: string, timeoutMs = 8000): Promise<string> {
   try {
     const resp = await window.api.netFetch(url, {

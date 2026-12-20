@@ -1,12 +1,4 @@
-/*
- * Capsule - A sleek Dynamic Island inspired floating widget for Windows.
- * Based on eIsland (https://github.com/JNTMTMTM/eIsland), GPL-3.0.
- */
 
-/**
- * @file AboutSettingsSection.tsx
- * @description Settings - About Capsule
- */
 
 import type { ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';

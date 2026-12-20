@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file weatherSettingsInteractions.test.ts
  * @description 天气设置真实异常反馈、提供商与导航交互回归。
- * @author 鸡哥
+       
  */
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -86,7 +68,7 @@ describe('实际天气错误与操作', () => {
   });
   it.each(['success', 'error'] as const)('两项提示状态%s显示匹配颜色', (status) => {
     const props = makeProps(); props.weatherLocationConfigMessage = { type: status, text: 'Saved result' }; props.weatherCustomLocationTestMessage = { type: status, text: 'Test result' };
-    const tree = render(props); ['Saved result', 'Test result'].forEach((text) => expect(elementProps(findElement(tree, (node) => node.type === 'div' && textContent(node) === text)).style).toEqual({ color: status === 'error' ? '#ff7f7f' : '#7be495' }));
+    const tree = render(props);['Saved result', 'Test result'].forEach((text) => expect(elementProps(findElement(tree, (node) => node.type === 'div' && textContent(node) === text)).style).toEqual({ color: status === 'error' ? '#ff7f7f' : '#7be495' }));
   });
   it('导航实际函数式切换并保留页面选择契约', () => {
     const props = makeProps(); invoke(findElement(render(props), (node) => typeof elementProps(node).onToggle === 'function'), 'onToggle');

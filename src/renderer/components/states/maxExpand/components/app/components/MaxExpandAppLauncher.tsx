@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file MaxExpandAppLauncher.tsx
- * @description 使用错列圆形图标呈现 MaxExpand Layout 配置为可见的应用入口。
- * @author 鸡哥
+       
  */
 
 import { useCallback, useLayoutEffect, useRef, useState } from 'react';
@@ -34,14 +15,6 @@ import type { CSSProperties, FocusEvent, MouseEvent, PointerEvent, ReactElement 
 import type { MaxExpandTab } from '../../../../../../store/types';
 import type { AppLauncherHoverOffset, MaxExpandAppLauncherProps } from '../types/appLauncherTypes';
 
-/**
- * 渲染应用导航页，保留原生按钮的键盘导航与焦点行为。
- * @param props - 应用导航页属性。
- * @param props.onSelectApp - 打开指定 MaxExpand 应用的回调。
- * @param props.transitionTab - 当前在网格内执行缩放挤压的应用。
- * @param props.interactive - 是否允许在当前导航页长按排序。
- * @returns 应用导航页。
- */
 export default function MaxExpandAppLauncher({ onSelectApp, transitionTab, interactive = true }: MaxExpandAppLauncherProps): ReactElement {
   const { t } = useTranslation();
   const gridRef = useRef<HTMLDivElement>(null);
@@ -58,7 +31,7 @@ export default function MaxExpandAppLauncher({ onSelectApp, transitionTab, inter
 
   useLayoutEffect(() => {
     const grid = gridRef.current;
-    // 切页期间由缩放动画接管位移，保留开始时的悬停位置以免跳动。
+
     if (!grid || transitionTab) return;
     if (!activeApp || dragging) {
       setOffsets([]);
@@ -66,7 +39,7 @@ export default function MaxExpandAppLauncher({ onSelectApp, transitionTab, inter
     }
     const updateOffsets = (): void => {
       const buttons = Array.from(grid.querySelectorAll<HTMLButtonElement>(':scope > button'));
-      // 只测量固定按钮，视觉层的动画不会反过来改变避让计算和鼠标命中。
+
       const positions = buttons.map((button) => ({
         x: button.offsetLeft + button.offsetWidth / 2,
         y: button.offsetTop + button.offsetHeight / 2,

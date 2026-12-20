@@ -1,39 +1,10 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
 
-/**
- * @file UrlFavoritesImportExportPanel.tsx
- * @description URL 收藏模块导入导出面板，包含格式选择与导入导出按钮。
- * @author 鸡哥
- */
 
 import type { ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SUPPORTED_FORMATS } from '../config/urlFavoritesConfig';
 import type { UrlFavoritesImportExportPanelProps } from '../types/urlFavoritesTypes';
 
-/**
- * URL 收藏导入导出面板
- * @param props - 组件入参
- * @returns ReactElement
- */
 export function UrlFavoritesImportExportPanel({
   importExportOpen,
   importInputRef,
@@ -60,7 +31,7 @@ export function UrlFavoritesImportExportPanel({
         accept={importFormat === 'json' ? '.json,application/json' : '.html,.htm,text/html'}
         onChange={(e) => onImportFile(e.target.files?.[0] ?? null)}
       />
-      <div className="url-favorites-format-group" aria-label={t('urlFavoritesTab.import.formatAria', { defaultValue: '导入格式' })}>
+      <div className="url-favorites-format-group" aria-label={t('urlFavoritesTab.import.formatAria', { defaultValue: 'Import format' })}>
         {SUPPORTED_FORMATS.map((format) => (
           <button
             key={`import-${format}`}
@@ -73,9 +44,9 @@ export function UrlFavoritesImportExportPanel({
         ))}
       </div>
       <button className="url-favorites-secondary-action" type="button" onClick={onImportClick}>
-        {t('urlFavoritesTab.actions.import', { defaultValue: '导入' })}
+        {t('urlFavoritesTab.actions.import', { defaultValue: 'Import' })}
       </button>
-      <div className="url-favorites-format-group" aria-label={t('urlFavoritesTab.export.formatAria', { defaultValue: '导出格式' })}>
+      <div className="url-favorites-format-group" aria-label={t('urlFavoritesTab.export.formatAria', { defaultValue: 'Export format' })}>
         {SUPPORTED_FORMATS.map((format) => (
           <button
             key={`export-${format}`}
@@ -93,7 +64,7 @@ export function UrlFavoritesImportExportPanel({
         onClick={onExport}
         disabled={!hasFavorites}
       >
-        {t('urlFavoritesTab.actions.export', { defaultValue: '导出' })}
+        {t('urlFavoritesTab.actions.export', { defaultValue: 'Export' })}
       </button>
     </div>
   );

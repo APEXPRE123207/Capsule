@@ -1,26 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /** @file smoke.mjs
  * @description 在真实 WebView2 中验证全部窗口和动画握手，使用隔离的数据目录。
- * @author 鸡哥
+       
  */
 /* global window, document -- Playwright 回调在被测 WebView 中运行。 */
 import assert from 'node:assert/strict';
@@ -45,8 +27,10 @@ const port = 9224;
 const binary = process.env.EISLAND_SMOKE_BINARY ?? resolve(cargoTargetDirectory(root), 'debug/eisland.exe');
 const app = spawn(binary, [], {
   cwd: root, windowsHide: true, stdio: ['ignore', 'ignore', 'pipe'],
-  env: { ...withoutSigningSecrets(process.env), EISLAND_WEBVIEW_DEBUG_ARGS: `--remote-debugging-port=${port}`,
-    EISLAND_DATA_DIR: resolve(output, 'store'), EISLAND_WEBVIEW_DATA_DIR: resolve(output, 'webview') },
+  env: {
+    ...withoutSigningSecrets(process.env), EISLAND_WEBVIEW_DEBUG_ARGS: `--remote-debugging-port=${port}`,
+    EISLAND_DATA_DIR: resolve(output, 'store'), EISLAND_WEBVIEW_DATA_DIR: resolve(output, 'webview')
+  },
 });
 let stderr = '';
 app.stderr.on('data', (chunk) => { stderr += chunk.toString(); });
@@ -244,9 +228,9 @@ try {
     assert(hardware.brightness === null || (hardware.brightness >= 0 && hardware.brightness <= 100));
     assert(hardware.muted === null || typeof hardware.muted === 'boolean');
     if (hardware.volume !== null) {
-      const writes = await Promise.all([0,1,2,3].map(() => ipc(main, 'system:volume:set', hardware.volume)));
+      const writes = await Promise.all([0, 1, 2, 3].map(() => ipc(main, 'system:volume:set', hardware.volume)));
       assert(writes.every((success) => success === true));
-      assert.equal(await ipc(main, 'system:volume:get'),hardware.volume);
+      assert.equal(await ipc(main, 'system:volume:get'), hardware.volume);
     }
     if (hardware.brightness !== null) assert.equal(await ipc(main, 'system:brightness:set', hardware.brightness), true);
     assert.equal(await ipc(main, 'system:volume:set', 'invalid'), false);
@@ -261,13 +245,13 @@ try {
       if (titledSource) {
         await ipc(main, 'music:whitelist:set', [titledSource.sourceAppId]);
         const playing = await ipc(main, 'media:current-info:get');
-        assert.equal(playing.deviceId,titledSource.sourceAppId);
-        assert.equal(typeof playing.title,'string');
-        assert.equal(typeof playing.positionTimestampMs,'number');
+        assert.equal(playing.deviceId, titledSource.sourceAppId);
+        assert.equal(typeof playing.title, 'string');
+        assert.equal(typeof playing.positionTimestampMs, 'number');
       }
       await ipc(main, 'music:whitelist:set', []);
-      assert.equal((await ipc(main, 'media:play-pause')).success,false);
-      assert.equal((await ipc(main, 'media:seek', -1)).success,false);
+      assert.equal((await ipc(main, 'media:play-pause')).success, false);
+      assert.equal((await ipc(main, 'media:seek', -1)).success, false);
     } finally {
       await ipc(main, 'music:whitelist:set', savedWhitelist);
     }
@@ -377,8 +361,10 @@ try {
   await main.evaluate(() => window.desktop.send('app:quit'));
   await Promise.race([exited, delay(3000).then(() => { throw new Error('Application did not quit'); })]);
 } catch (error) {
-  console.error('Native smoke state:', JSON.stringify({ exitCode: app.exitCode, signal: app.signalCode,
-    pages: browser?.contexts().flatMap((context) => context.pages()).map((page) => ({ url: page.url(), closed: page.isClosed() })) }));
+  console.error('Native smoke state:', JSON.stringify({
+    exitCode: app.exitCode, signal: app.signalCode,
+    pages: browser?.contexts().flatMap((context) => context.pages()).map((page) => ({ url: page.url(), closed: page.isClosed() }))
+  }));
   console.error(stderr);
   throw error;
 } finally {

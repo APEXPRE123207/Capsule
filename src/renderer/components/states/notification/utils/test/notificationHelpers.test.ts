@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file notificationHelpers.test.ts
  * @description 通知容量与 ETA 格式、图标地址、更新源和 URL 收藏双层持久化测试。
- * @author 鸡哥
+       
  */
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -50,7 +32,7 @@ describe('notification URLs and update sources', () => {
     expect(resolveNotificationIconUrl(input)).toBe('');
   });
   it.each(['http://example.test/icon', 'https://example.test/icon', 'data:image/png;base64,a', 'blob:icon', 'file:///icon', 'app:icon', 'chrome:icon', '//example.test/icon'])('preserves direct icon %s', (input) => {
-    expect(resolveNotificationIconUrl(` ${  input  } `)).toBe(input);
+    expect(resolveNotificationIconUrl(` ${input} `)).toBe(input);
   });
   it('resolves relative icons and preserves them when the base URL is invalid', () => {
     vi.stubGlobal('window', { location: { href: 'https://example.test/app/index.html' } });

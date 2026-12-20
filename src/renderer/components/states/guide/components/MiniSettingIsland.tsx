@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file MiniSettingIsland.tsx
- * @description 迷你设置岛演示组件 — 带实际生效的设置切换按钮
- * @author 鸡哥
+       
  */
 
 import React, { useEffect, useState } from 'react';
@@ -29,7 +10,6 @@ import { setThemeMode as applyThemeMode, getThemeMode, type ThemeMode } from '..
 import i18n from '../../../../i18n';
 import type { MiniSettingDemo } from '../config/guideContentConfig';
 
-/** 迷你设置岛演示组件 — 带实际生效的设置切换按钮 */
 export function MiniSettingIsland({ demo }: { demo: MiniSettingDemo }): React.ReactElement {
   const tr = (key: string, fallback: string): string => i18n.t(key, { defaultValue: fallback });
   const [themeMode, setThemeMode] = useState<ThemeMode>(getThemeMode);
@@ -42,13 +22,13 @@ export function MiniSettingIsland({ demo }: { demo: MiniSettingDemo }): React.Re
       window.api.islandOpacityGet().then((v) => {
         const safe = typeof v === 'number' ? Math.max(10, Math.min(100, Math.round(v))) : 100;
         setOpacity(safe);
-      }).catch(() => {});
+      }).catch(() => { });
     }
     if (demo === 'position') {
-      window.api.getIslandPositionOffset().then(setOffset).catch(() => {});
+      window.api.getIslandPositionOffset().then(setOffset).catch(() => { });
     }
     if (demo === 'autostart') {
-      window.api.autostartGet().then((v) => setAutostart(v || 'disabled')).catch(() => {});
+      window.api.autostartGet().then((v) => setAutostart(v || 'disabled')).catch(() => { });
     }
   }, [demo]);
 
@@ -61,7 +41,7 @@ export function MiniSettingIsland({ demo }: { demo: MiniSettingDemo }): React.Re
     setOpacity((prev) => {
       const next = Math.max(10, Math.min(100, prev + delta));
       document.documentElement.style.setProperty('--island-opacity', String(next));
-      window.api.islandOpacitySet(next).catch(() => {});
+      window.api.islandOpacitySet(next).catch(() => { });
       return next;
     });
   };
@@ -69,14 +49,14 @@ export function MiniSettingIsland({ demo }: { demo: MiniSettingDemo }): React.Re
   const handleOffset = (dx: number, dy: number) => {
     setOffset((prev) => {
       const next = { x: prev.x + dx, y: prev.y + dy };
-      window.api.setIslandPositionOffset(next).catch(() => {});
+      window.api.setIslandPositionOffset(next).catch(() => { });
       return next;
     });
   };
 
   const handleAutostart = (mode: string) => {
     setAutostart(mode);
-    window.api.autostartSet(mode).catch(() => {});
+    window.api.autostartSet(mode).catch(() => { });
   };
 
   const renderDemo = () => {

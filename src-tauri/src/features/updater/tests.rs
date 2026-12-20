@@ -1,22 +1,4 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+ 
 
 //! Official plugin protocol tests use ephemeral keys and never execute an installer.
 use super::*;
@@ -214,7 +196,7 @@ fn official_signatures_reject_wrong_key_replayed_version_missing_signature_and_t
 #[test]
 fn source_compatibility_has_one_default_and_preserves_explicit_server_feeds() {
     use sources::endpoint;
-    // 构建或运行时显式覆盖 ESA 地址时，默认值本就不是官方地址。
+    
     if std::env::var_os("EISLAND_TAURI_UPDATE_ESA_URL").is_none()
         && option_env!("EISLAND_TAURI_UPDATE_ESA_URL").is_none()
     {

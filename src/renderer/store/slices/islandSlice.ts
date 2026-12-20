@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file islandSlice.ts
- * @description 灵动岛 UI 状态相关逻辑
- * @author 鸡哥
+       
  */
 
 import { emptyNotification } from '../constants/defaults';
@@ -79,7 +60,7 @@ export const createIslandSlice: StateCreator<
   setIdle: (force?: boolean) => set((prev) => {
     if (prev.uiStateLocked && prev.state !== 'idle') return prev;
     if (!force && (prev.state === 'expanded' || prev.state === 'maxExpand' || prev.state === 'guide' || prev.state === 'login' || prev.state === 'register' || prev.state === 'resetPassword' || prev.state === 'setPassword' || prev.state === 'bindOAuth' || prev.state === 'bindEmail' || prev.state === 'payment' || prev.state === 'announcement' || prev.state === 'questionnaire' || prev.state === 'musicProvidersLogin' || prev.state === 'fileTransfer')) return prev;
-    // 每次切换都传完整保护时长；快速反向切换时，原生画布可能仍比 prev.state 大。
+
     beginIslandWindowTransition(prev.state, 'idle');
     window.api?.collapseWindow(getIslandMorphDuration(prev.animationSpeed, prev.springAnimation));
     window.api?.enableMousePassthrough();
@@ -91,7 +72,7 @@ export const createIslandSlice: StateCreator<
     beginIslandWindowTransition(prev.state, 'hover');
     window.api?.expandWindow(getIslandMorphDuration(prev.animationSpeed, prev.springAnimation));
     window.api?.disableMousePassthrough();
-    // 只记录从常驻歌词页进入 hover；从展开页等返回 hover 时不再沿用更早的歌词页。
+
     const hoverReturnLyrics = prev.state === 'hover'
       ? prev.hoverReturnLyrics
       : prev.state === 'lyrics' || prev.state === 'lyricsTranslation';
@@ -356,7 +337,7 @@ export const createIslandSlice: StateCreator<
     try {
       window.localStorage.setItem('eisland-cli-provider', provider);
     } catch {
-      // 无持久化能力时仍保留当前渲染进程内的选择。
+
     }
     set({ cliProvider: provider });
   },

@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file userAccountApi.client.ts
- * @description 用户账号 API 的通用请求客户端与头部构造工具。
- * @author 鸡哥
+       
  */
 
 import { buildReplayHeaders as buildSecurityReplayHeaders } from '../../utils/security';
@@ -37,7 +18,6 @@ export const USER_ACCOUNT_API_BASE = IS_DEV_RENDERER
   ? 'https://test.server.pyisland.com/api'
   : 'https://server.pyisland.com/api';
 
-/** GitHub OAuth 固定使用生产域名 */
 export const GITHUB_API_BASE = 'https://server.pyisland.com/api';
 
 const DEFAULT_TIMEOUT_MS = 10000;
@@ -58,10 +38,6 @@ let cachedClientVersion: string | null = null;
 
 type StaticAssetNode = 'r2' | 'cos' | 'oss';
 
-/**
- * 构建防重放请求头。
- * @returns 防重放请求头对象。
- */
 export function buildReplayHeaders(): Record<string, string> {
   return buildSecurityReplayHeaders(REPLAY_TIMESTAMP_HEADER, REPLAY_NONCE_HEADER);
 }
@@ -125,10 +101,6 @@ function shouldAttachReplayHeaders(path: string, method: InternalRequestInit['me
     || path.startsWith('/v1/toolbox/image-translations/');
 }
 
-/**
- * 解析并缓存客户端版本号。
- * @returns 客户端版本号；不可用时返回 null。
- */
 export async function resolveClientVersion(): Promise<string | null> {
   if (cachedClientVersion && cachedClientVersion.length > 0) {
     return cachedClientVersion;
@@ -144,11 +116,6 @@ export async function resolveClientVersion(): Promise<string | null> {
   }
 }
 
-/**
- * 解析后端统一响应体。
- * @param body - 响应文本。
- * @returns 统一结果对象。
- */
 export function parsePayload<T>(body: string): UserAccountResult<T> {
   try {
     const payload = JSON.parse(body) as { code?: number; message?: string; data?: T };
@@ -162,11 +129,6 @@ export function parsePayload<T>(body: string): UserAccountResult<T> {
   }
 }
 
-/**
- * 构建上传接口所需请求头。
- * @param token - 用户 token。
- * @returns 上传请求头对象。
- */
 export async function buildUploadHeaders(token?: string | null): Promise<Record<string, string>> {
   const headers: Record<string, string> = {
     [APP_NAME_HEADER]: APP_NAME_VALUE,
@@ -183,22 +145,10 @@ export async function buildUploadHeaders(token?: string | null): Promise<Record<
   return headers;
 }
 
-/**
- * 执行用户账号 API 请求。
- * @param path - 接口路径。
- * @param init - 请求配置。
- * @returns 统一结果对象。
- */
 export async function request<T>(path: string, init: InternalRequestInit = {}): Promise<UserAccountResult<T>> {
   return rawRequest<T>(USER_ACCOUNT_API_BASE, path, init);
 }
 
-/**
- * 执行 GitHub OAuth 相关请求（固定使用生产域名）。
- * @param path - 接口路径。
- * @param init - 请求配置。
- * @returns 统一结果对象。
- */
 export async function githubRequest<T>(path: string, init: InternalRequestInit = {}): Promise<UserAccountResult<T>> {
   return rawRequest<T>(GITHUB_API_BASE, path, init);
 }

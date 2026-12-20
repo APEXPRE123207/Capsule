@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file musicSettingsInteractions.test.ts
  * @description 音乐设置实际生命周期、服务持久化、歌词和播放器交互分支回归。
- * @author 鸡哥
+       
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { MusicSettingsSection } from '../MusicSettingsSection';
@@ -64,7 +46,7 @@ const api = {
   musicLyricsCalibrateEnabledSet: vi.fn<(value: unknown) => Promise<void>>(),
   musicLyricsCalibrateDelaySet: vi.fn<(value: unknown) => Promise<void>>()
 };
-const dispatchEvent = vi.fn<(event: CustomEvent<{ channel: string; value: boolean }> ) => boolean>();
+const dispatchEvent = vi.fn<(event: CustomEvent<{ channel: string; value: boolean }>) => boolean>();
 let props: ComponentProps<typeof MusicSettingsSection>;
 /**
  * 构造隔离设置状态和可观察回调的完整配置。
@@ -359,32 +341,32 @@ describe('SMTC保存与反馈', () => {
     type: 'error',
     text: 'failed'
   }, {
-    type: 'success',
-    text: 'saved'
-  }] as const)('已有反馈%o时编辑清除并显示对应颜色', (message) => {
-    props.musicSettingsPage = 'smtc';
-    props.musicSmtcConfigMessage = message;
-    const tree = render();
-    if (message) {
-      const feedback = findElement(tree, (node) => textContent(node) === message.text);
-      expect(elementProps(feedback).style).toEqual({
-        color: message.type === 'error' ? '#ff8b8b' : '#7df2a0'
+      type: 'success',
+      text: 'saved'
+    }] as const)('已有反馈%o时编辑清除并显示对应颜色', (message) => {
+      props.musicSettingsPage = 'smtc';
+      props.musicSmtcConfigMessage = message;
+      const tree = render();
+      if (message) {
+        const feedback = findElement(tree, (node) => textContent(node) === message.text);
+        expect(elementProps(feedback).style).toEqual({
+          color: message.type === 'error' ? '#ff8b8b' : '#7df2a0'
+        });
+      }
+      invoke(findElement(tree, (node) => node.type === 'input' && elementProps(node).type === 'number'), 'onChange', {
+        target: {
+          value: '4000'
+        }
       });
-    }
-    invoke(findElement(tree, (node) => node.type === 'input' && elementProps(node).type === 'number'), 'onChange', {
-      target: {
-        value: '4000'
-      }
+      invoke(findElement(tree, (node) => node.type === 'input' && elementProps(node).type === 'checkbox'), 'onChange', {
+        target: {
+          checked: true
+        }
+      });
+      expect(props.setMusicSmtcUnsubscribeInput).toHaveBeenCalledWith('4000');
+      expect(props.setMusicSmtcNeverUnsubscribe).toHaveBeenCalledWith(true);
+      expect(props.setMusicSmtcConfigMessage).toHaveBeenCalledTimes(message ? 2 : 0);
     });
-    invoke(findElement(tree, (node) => node.type === 'input' && elementProps(node).type === 'checkbox'), 'onChange', {
-      target: {
-        checked: true
-      }
-    });
-    expect(props.setMusicSmtcUnsubscribeInput).toHaveBeenCalledWith('4000');
-    expect(props.setMusicSmtcNeverUnsubscribe).toHaveBeenCalledWith(true);
-    expect(props.setMusicSmtcConfigMessage).toHaveBeenCalledTimes(message ? 2 : 0);
-  });
   it.each([new Error('offline'), 'bad-value'])('保存拒绝%o生成具体或未知错误反馈', async (error) => {
     props.musicSettingsPage = 'smtc';
     // 非 Error 拒绝值来自 IPC 损坏返回，验证组件已有未知错误兜底。

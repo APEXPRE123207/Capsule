@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file appLauncherReorder.test.ts
  * @description 应用顺序恢复、布局同步、长按拖动与本地保存失败回归测试。
- * @author 鸡哥
+       
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -104,10 +86,12 @@ describe('应用导航排序', () => {
     const writes: ReturnType<typeof delaySaves> = [];
     storeWrite.mockImplementation((key: string, layout: typeof DEFAULT_MAXEXPAND_NAV_LAYOUT) => new Promise<boolean>((resolve, reject) => {
       expect(key).toBe(MAXEXPAND_NAV_LAYOUT_STORE_KEY);
-      writes.push({ layout, finish: (saved) => {
-        if (saved) storedLayout = structuredClone(layout);
-        resolve(saved);
-      }, fail: reject });
+      writes.push({
+        layout, finish: (saved) => {
+          if (saved) storedLayout = structuredClone(layout);
+          resolve(saved);
+        }, fail: reject
+      });
     }));
     return writes;
   }
@@ -451,10 +435,12 @@ describe('应用图标长按拖动', () => {
       ? { getBoundingClientRect: () => ({ left: index * 80, top: 0, width: 60, height: 60 }) }
       : { offsetWidth: 40, offsetHeight: 40, getBoundingClientRect: () => ({ left: index * 80 + 10, top: 10, width: 40, height: 40 }) },
   }));
-  const gridRef = { current: {
-    parentElement: Object.assign(new EventTarget(), { scrollTop: 0, getBoundingClientRect: () => ({ left: 0, right: 320, top: 0, bottom: 180 }) }),
-    querySelectorAll: () => buttons,
-  } as unknown as HTMLDivElement };
+  const gridRef = {
+    current: {
+      parentElement: Object.assign(new EventTarget(), { scrollTop: 0, getBoundingClientRect: () => ({ left: 0, right: 320, top: 0, bottom: 180 }) }),
+      querySelectorAll: () => buttons,
+    } as unknown as HTMLDivElement
+  };
 
   function renderDrag(): ReturnType<typeof useAppLauncherDrag> {
     return render(() => useAppLauncherDrag(gridRef, enabled, moveApp, hideZoneRef, hideApp));
@@ -589,9 +575,11 @@ describe('应用图标长按拖动', () => {
     expect(result.pressedTab).toBe('todo');
     expect(result.drag?.tab).toBe('todo');
     result.onPointerMove(pointer(110));
-    expect(renderDrag().drag).toEqual({ tab: 'todo', target: 'urlFavorites', x: 80, y: 0, hideTarget: false, offsets: [
-      { x: 0, y: 0 }, { x: -80, y: 0 }, { x: 0, y: 0 }, { x: 0, y: 0 },
-    ] });
+    expect(renderDrag().drag).toEqual({
+      tab: 'todo', target: 'urlFavorites', x: 80, y: 0, hideTarget: false, offsets: [
+        { x: 0, y: 0 }, { x: -80, y: 0 }, { x: 0, y: 0 }, { x: 0, y: 0 },
+      ]
+    });
     result.onPointerUp(pointer(110));
     expect(moveApp).toHaveBeenCalledExactlyOnceWith('todo', 'urlFavorites');
     expect(renderDrag().drag).toBeNull();

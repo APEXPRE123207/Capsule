@@ -1,28 +1,3 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
-
-/**
- * @file UnitConversion.tsx
- * @description 实时单位换算界面。
- * @author 鸡哥
- */
 
 
 import { useEffect, useState, type ReactElement } from 'react';
@@ -33,10 +8,6 @@ import type { CalculatorHistoryFields, CalculatorHistoryInput } from '../utils/h
 
 const CATEGORY_LABELS = { length: 'calculator.units.length', area: 'calculator.units.area', volume: 'calculator.units.volume', mass: 'calculator.units.mass', temperature: 'calculator.units.temperature', time: 'calculator.units.time', speed: 'calculator.units.speed' };
 
-/** 渲染实时单位换算和双向交换操作。
- * @param props - 历史恢复输入和成功换算记录回调
- * @returns 单位换算面板
- */
 export function UnitConversion({ initial, onRecord }: {
   initial?: CalculatorHistoryFields<'unitConversion'>; onRecord?: (entry: CalculatorHistoryInput) => void;
 } = {}): ReactElement {
@@ -52,8 +23,10 @@ export function UnitConversion({ initial, onRecord }: {
   const toSymbol = units.find((unit) => unit.id === to)?.symbol;
   useEffect(() => {
     if (!edited || result === null) return;
-    onRecord?.({ mode: 'unitConversion', formula: value + ' ' + fromSymbol + ' → ' + toSymbol,
-      result: formatDisplay(result) + ' ' + toSymbol, input: { category, from, to, value } });
+    onRecord?.({
+      mode: 'unitConversion', formula: value + ' ' + fromSymbol + ' → ' + toSymbol,
+      result: formatDisplay(result) + ' ' + toSymbol, input: { category, from, to, value }
+    });
   }, [edited, result, value, category, from, to, fromSymbol, toSymbol, onRecord]);
   return <section className="calc-feature-panel calc-workbench calc-unit-workbench">
     <header className="calc-workbench-heading">

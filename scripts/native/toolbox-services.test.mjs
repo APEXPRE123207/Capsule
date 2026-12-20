@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file toolbox-services.test.mjs
  * @description 在隔离原生进程中验证工具箱公开 API、真实文件哈希/ICO 和本地 HTTP 服务适配。
- * @author 鸡哥
+       
  */
 /* global window, document, Image -- 回调在真实 WebView2 页面执行。 */
 import assert from 'node:assert/strict';
@@ -112,9 +94,11 @@ test('toolbox public APIs operate on real native files and bounded local HTTP se
   upstream.listen(0, '127.0.0.1'); await once(upstream, 'listening');
   const base = `http://127.0.0.1:${upstream.address().port}`;
   const port = 9226;
-  const app = spawn(binary, [], { windowsHide: true, stdio: ['ignore', 'ignore', 'pipe'], env: {
-    ...withoutSigningSecrets(process.env), EISLAND_DATA_DIR: store, EISLAND_WEBVIEW_DATA_DIR: join(directory, 'webview'), EISLAND_WEBVIEW_DEBUG_ARGS: `--remote-debugging-port=${port}`,
-  } });
+  const app = spawn(binary, [], {
+    windowsHide: true, stdio: ['ignore', 'ignore', 'pipe'], env: {
+      ...withoutSigningSecrets(process.env), EISLAND_DATA_DIR: store, EISLAND_WEBVIEW_DATA_DIR: join(directory, 'webview'), EISLAND_WEBVIEW_DEBUG_ARGS: `--remote-debugging-port=${port}`,
+    }
+  });
   let diagnostics = ''; app.stderr.on('data', (chunk) => { diagnostics = (diagnostics + chunk.toString()).slice(-16000); });
   let browser; let page;
   try {

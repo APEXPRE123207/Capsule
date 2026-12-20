@@ -1,28 +1,4 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
 
-/**
- * @file MiniMusicIsland.tsx
- * @description 迷你音乐岛演示组件 — 布局与样式完全参照 LyricsContent
- * @author 鸡哥
- */
 
 import React, { useEffect, useState } from 'react';
 import i18n from '../../../../i18n';
@@ -30,7 +6,6 @@ import { getSampleLyrics, type MiniMusicDemo } from '../config/guideContentConfi
 import { extractDominantColor } from '../utils/guideContentUtils';
 import albumArt from '../../../../assets/logo/capsule_logo.png';
 
-/** 迷你音乐岛演示组件 — 布局与样式完全参照 LyricsContent */
 export function MiniMusicIsland({ demo }: { demo: MiniMusicDemo }): React.ReactElement {
   const tr = (key: string, fallback: string): string => i18n.t(key, { defaultValue: fallback });
   const sampleLyrics = getSampleLyrics(i18n.t.bind(i18n));
@@ -82,13 +57,12 @@ export function MiniMusicIsland({ demo }: { demo: MiniMusicDemo }): React.ReactE
     <div className="mini-island-wrapper">
       <div className={`mini-marquee-frame${state === 'hover' ? ' marquee-active' : ''}`} style={{ '--marquee-rgb': `${r}, ${g}, ${b}` } as React.CSSProperties}>
         <div className={`mini-island mini-music-${state}`}>
-          {/* 背景光晕 — 与 idle-glow 一致 */}
+          
           <div
             className={`mini-music-glow${state === 'hover' ? ' active' : ''}`}
             style={{ background: `radial-gradient(ellipse at 10% 50%, rgba(${r}, ${g}, ${b}, 0.35) 0%, transparent 60%)` }}
           />
 
-          {/* 左侧：专辑封面（仅播放状态显示） */}
           {state === 'hover' && (
             <div
               className="mini-music-cover"
@@ -99,7 +73,6 @@ export function MiniMusicIsland({ demo }: { demo: MiniMusicDemo }): React.ReactE
             />
           )}
 
-          {/* 右侧：歌词区 */}
           {state === 'hover' && (
             <div className="mini-music-lyrics">
               {demo === 'smtc' && (

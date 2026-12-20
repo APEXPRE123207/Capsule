@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file calculatorUtils.ts
- * @description 计算器公式 AST 解析、数值求值与科学公式片段构建。
- * @author 鸡哥
+       
  */
 
 import type { CalcAngleUnit, ScientificFn } from '../types/calculatorTypes';
@@ -44,16 +25,11 @@ const MAX_SUM_TERMS = 100_000;
 const INTEGRAL_TOLERANCE = 1e-8;
 const MAX_INTEGRAL_DEPTH = 20;
 
-/**
- * 将计算结果压缩为适合显示区的字符串。
- * @param value - 公式求值后的有限数值
- * @returns 最多包含十二位有效数字的文本
- */
 export function formatDisplay(value: number): string {
   if (!Number.isFinite(value)) return 'Error';
   const text = String(value);
   if (text.replace(/[^0-9]/g, '').length > 12) {
-    // 只裁剪小数尾零，保留整数位及科学计数法指数中的零。
+
     return value.toPrecision(12).replace(/(\.\d*?[1-9])0+(?=e|$)|\.0+(?=e|$)/, '$1');
   }
   return text;
@@ -69,7 +45,7 @@ function factorial(value: number): number {
 class FormulaParser {
   private position = 0;
 
-  public constructor(private readonly formula: string) {}
+  public constructor(private readonly formula: string) { }
 
   public parse(): ExpressionNode {
     const value = this.parseExpression();
@@ -325,31 +301,15 @@ function evaluateNode(node: ExpressionNode, environment: EvaluationEnvironment):
   }
 }
 
-/**
- * 对完整公式执行 AST 解析与数值求值。
- * @param formula - 使用规范 DSL 与计算器显示运算符的公式
- * @param angleUnit - 三角函数角度单位，默认使用数学公式中的弧度
- * @returns 公式计算结果
- */
 export function evaluateFormula(formula: string, angleUnit: CalcAngleUnit = 'radian'): number {
   return finite(evaluateNode(new FormulaParser(formula).parse(), { angleUnit }));
 }
 
-/** 编译单变量实数函数，供绘图分析与方程求解重复采样。
- * @param formula - 包含变量 x 的公式
- * @param angleUnit - 三角函数单位
- * @returns 可在指定 x 处求值的函数
- */
 export function compileNumericFormula(formula: string, angleUnit: CalcAngleUnit = 'radian'): (x: number) => number {
   const node = new FormulaParser(formula).parse();
   return (x) => finite(evaluateNode(node, { angleUnit, x }));
 }
 
-/** 提取实数二次及以下多项式系数，拒绝依赖采样猜测多项式。
- * @param formula - 单变量公式
- * @param angleUnit - 常量函数的角度单位
- * @returns 常数、一次、二次项系数，非多项式返回 null
- */
 export function getPolynomialCoefficients(formula: string, angleUnit: CalcAngleUnit): number[] | null {
   const trim = (values: number[]): number[] => { while (values.length > 1 && values.at(-1) === 0) values.pop(); return values; };
   const multiply = (a: number[], b: number[]): number[] | null => {
@@ -375,19 +335,10 @@ export function getPolynomialCoefficients(formula: string, angleUnit: CalcAngleU
   return read(new FormulaParser(formula).parse());
 }
 
-/** 将公式解析为复用的数学语法树。
- * @param formula - 输入公式
- * @returns 未执行求值的 AST
- */
 export function parseCalculatorFormula(formula: string): ExpressionNode {
   return new FormulaParser(formula).parse();
 }
 
-/**
- * 获取科学按钮写入线性公式槽位的片段。
- * @param fn - 科学运算按钮标识
- * @returns 要插入的公式文本和插入后的光标回退量
- */
 export function getScientificInput(fn: ScientificFn): { text: string; cursorOffset: number } {
   switch (fn) {
     case 'pi': return { text: 'π', cursorOffset: 0 };

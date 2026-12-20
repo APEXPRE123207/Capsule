@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file notificationContentRuntime.test.tsx
  * @description 通知真实收藏、进度、类型重置 Hook 联合运行，覆盖更新、天气、CLI、剪贴板操作与失败回退。
- * @author 鸡哥
+       
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -134,7 +116,7 @@ async function mount(): Promise<TreeElement> {
  * @returns 元素
  */
 function action(key: string): TreeElement {
-  return find(run(), (node) => node.type === 'button' && text(node) === `notification.actions.${  key}`);
+  return find(run(), (node) => node.type === 'button' && text(node) === `notification.actions.${key}`);
 }
 /** 用真实动作触发并等待异步处理。
  * @param key - 动作
@@ -469,17 +451,19 @@ describe('NotificationContent real hooks', () => {
     await mount();
     if (result === 'false') api.updaterDownload.mockResolvedValueOnce(false);
     if (result === 'reject') api.updaterDownload.mockRejectedValueOnce(new Error('fail'));
-    if (result === 'gone') {model.source.mockImplementationOnce(() => {
-      surface.api = undefined;
-      return Promise.resolve({
-        ok: true,
-        code: 200,
-        message: '',
-        data: {
-          url: 'https://update.example/latest'
-        }
+    if (result === 'gone') {
+      model.source.mockImplementationOnce(() => {
+        surface.api = undefined;
+        return Promise.resolve({
+          ok: true,
+          code: 200,
+          message: '',
+          data: {
+            url: 'https://update.example/latest'
+          }
+        });
       });
-    });}
+    }
     await click('downloadNow');
     if (result !== 'gone') expect(api.updaterDownload).toHaveBeenCalledWith('aliyun-oss', 'https://update.example/latest');
     expect(model.store.setNotification).toHaveBeenCalledTimes(result === 'success' ? 1 : 2);
@@ -497,7 +481,7 @@ describe('NotificationContent real hooks', () => {
   });
   it('clipboard navigation wraps, resets favicon for new URL, truncates long URLs and opens all', async () => {
     props.type = 'clipboard-url';
-    props.urls = ['https://pyisland.com', `https://sub.pyisland.com/${  'x'.repeat(60)}`];
+    props.urls = ['https://pyisland.com', `https://sub.pyisland.com/${'x'.repeat(60)}`];
     await mount();
     expect(text(run())).toContain('notification.clipboard.officialBadge');
     invoke(find(run(), (node) => node.props['aria-label'] === 'notification.clipboard.prevUrl'), 'onClick');
@@ -634,7 +618,7 @@ describe('NotificationContent real hooks', () => {
     props.type = 'default';
     run();
     flushHookEffects();
-    if (mode === 'remote') pending.resolve([favorite()]);else {
+    if (mode === 'remote') pending.resolve([favorite()]); else {
       local.set('eIsland_url_favorites', mode === 'corrupt' ? '{' : JSON.stringify([favorite()]));
       pending.reject(new Error('late'));
     }

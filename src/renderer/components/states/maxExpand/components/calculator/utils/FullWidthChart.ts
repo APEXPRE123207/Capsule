@@ -1,34 +1,12 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
- */
 
-/**
- * @file FullWidthChart.ts
- * @description 消除绘图库水平留白，让坐标绘图区与公式展示区同宽。
- * @author 鸡哥
- */
+
+
 
 import { Chart } from 'function-plot';
 
-/** 保持绘图库缩放与坐标映射，并让坐标绘图区使用完整宽度。 */
+
 export class FullWidthChart extends Chart {
-  /** 按完整宽度重新初始化坐标轴，保留上下刻度空间。 */
+
   override internalVars(): void {
     super.internalVars();
     const margin = this.meta.margin!;
@@ -38,7 +16,7 @@ export class FullWidthChart extends Chart {
     this.initializeAxes();
   }
 
-  /** 每次绘图和缩放时，将靠近边缘的刻度文字对齐到绘图区内部。 */
+
   override updateAxes(): void {
     super.updateAxes();
     const width = this.meta.width!;

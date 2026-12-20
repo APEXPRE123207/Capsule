@@ -1,18 +1,10 @@
 /*
  * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
  *
- * Copyright (C) 2026 JNTMTMTM
+      
  * Copyright (C) 2026 pyisland.com
  */
 
-/**
- * @file settings-world-clock.css
- * @description 世界时钟 Tab 样式 — 左侧边栏展开布局，实时时钟显示
- */
-
-/* ══════════════════════════════════════
-   容器：默认全宽纵向，展开时横向分栏
-   ══════════════════════════════════════ */
 .world-clock-container {
   position: relative;
   display: flex;
@@ -23,9 +15,6 @@
   overflow: hidden;
 }
 
-/* ══════════════════════════════════════
-   左侧 侧边栏（时钟卡片列表）
-   ══════════════════════════════════════ */
 .world-clock-sidebar {
   flex: 1;
   min-width: 0;
@@ -41,9 +30,6 @@
   border-right-color: rgba(var(--color-text-rgb), 0.06);
 }
 
-/* ══════════════════════════════════════
-   头部
-   ══════════════════════════════════════ */
 .world-clock-header {
   display: flex;
   align-items: center;
@@ -123,6 +109,7 @@
   transform: translateY(-50%) scale(0.85);
   transition: opacity 0.18s ease, transform 0.22s ease, visibility 0s linear 0.22s;
 }
+
 .world-clock-card:hover .world-clock-card-actions,
 .world-clock-card:has(:focus-visible) .world-clock-card-actions,
 .world-clock-card--remove-highlighted .world-clock-card-actions {
@@ -132,21 +119,21 @@
   transform: translateY(-50%) scale(1);
   transition-delay: 0s;
 }
+
 .world-clock-card-add-overview:hover:not(:disabled),
 .world-clock-card-add-overview.world-clock-card-add-overview--selected {
   background: rgba(var(--color-accent-rgb, 59, 130, 246), 0.24);
 }
+
 .world-clock-card-add-overview--selected .world-clock-card-add-overview-icon {
   opacity: 0.9;
 }
+
 .world-clock-card-add-overview:disabled {
   cursor: not-allowed;
   opacity: 0.35;
 }
 
-/* ══════════════════════════════════════
-   时钟网格
-   ══════════════════════════════════════ */
 .world-clock-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -167,9 +154,6 @@
   border-radius: 2px;
 }
 
-/* ══════════════════════════════════════
-   时钟卡片
-   ══════════════════════════════════════ */
 .world-clock-card {
   position: relative;
   display: grid;
@@ -306,7 +290,6 @@
   transition: font-size 0.35s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* 表盘复用每秒 tick，仅更新指针 transform，不添加独立定时器。 */
 .world-clock-card-dial {
   position: relative;
   grid-column: 2;
@@ -377,14 +360,10 @@
   color: rgba(var(--color-accent-rgb, 59, 130, 246), 0.7);
 }
 
-/* 侧边栏紧凑模式：仅水平压缩，垂直不变 */
 .world-clock-sidebar--compact .world-clock-card {
   border-radius: 8px;
 }
 
-/* ══════════════════════════════════════
-   右侧 城市选择器面板
-   ══════════════════════════════════════ */
 .world-clock-picker-sidebar {
   flex: none;
   width: 0;
@@ -394,7 +373,7 @@
   opacity: 0;
   pointer-events: none;
   transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1),
-              opacity 0.28s 0.06s cubic-bezier(0.4, 0, 0.2, 1);
+    opacity 0.28s 0.06s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .world-clock-picker-sidebar--visible {

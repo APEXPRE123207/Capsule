@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file autostartSettingsInteractions.test.ts
  * @description 自启动设置真实工具操作、清理异步反馈、计时重置和卸载回归。
- * @author 鸡哥
+       
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { AutostartSettingsPage } from '../AutostartSettingsPage';
@@ -139,10 +121,12 @@ describe('真实工具操作和模式切换', () => {
 });
 describe('真实清理状态和定时器生命周期', () => {
   it.each(['success', 'failed', 'rejected'])('清理%s异步反馈后3000ms恢复', async (result) => {
-    if (result === 'failed') {api.clearLogsCache.mockResolvedValue({
-      success: false,
-      freedBytes: 0
-    });}
+    if (result === 'failed') {
+      api.clearLogsCache.mockResolvedValue({
+        success: false,
+        freedBytes: 0
+      });
+    }
     if (result === 'rejected') api.clearLogsCache.mockRejectedValue(new Error('offline'));
     render();
     runEffects();

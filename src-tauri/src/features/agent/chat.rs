@@ -1,22 +1,4 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+ 
 
 use super::{emit, failure, local_tool, now};
 use crate::shared::Result;
@@ -585,7 +567,7 @@ async fn web_search(token: &str, args: &Value) -> Value {
         Err(error) => failure(&error, started.elapsed().as_millis()),
     }
 }
-/// 构造访问 eIsland 服务端 API 的鉴权请求，供服务端执行的工具复用。
+
 fn server_request(token: &str, path: &str) -> reqwest::RequestBuilder {
     let base = if cfg!(debug_assertions) {
         "https://test.server.pyisland.com/api"
@@ -601,7 +583,7 @@ fn server_request(token: &str, path: &str) -> reqwest::RequestBuilder {
         .header("X-Timestamp", now().to_string())
         .header("X-Nonce", uuid::Uuid::new_v4().to_string())
 }
-/// 从服务端读取 eIsland 知识库主题；服务端返回的错误（如可用主题列表）原样透传。
+
 async fn kb_read(token: &str, args: &Value) -> Value {
     let started = Instant::now();
     if token.trim().is_empty() {

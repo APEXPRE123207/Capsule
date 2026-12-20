@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file CalculatorHistory.tsx
- * @description 统一历史记录的数学卡片、分页与完整输入恢复。
- * @author 鸡哥
+       
  */
 
 import { useEffect, useMemo, useRef, useState, type ReactElement } from 'react';
@@ -64,10 +45,6 @@ function HistoryRow({ entry, onRestore, onRemove }: { entry: CalculatorHistoryEn
   </div>;
 }
 
-/** 展示按页排列的数学历史卡片并支持恢复、删除及清空。
- * @param props - 记录、存储状态及管理回调
- * @returns 历史面板
- */
 export function CalculatorHistory({ entries, storageError, onRestore, onRemove, onClear }: {
   entries: CalculatorHistoryEntry[]; storageError: boolean; onClear: () => void;
 } & HistoryActions): ReactElement {

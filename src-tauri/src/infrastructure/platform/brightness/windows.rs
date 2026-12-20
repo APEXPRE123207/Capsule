@@ -1,24 +1,4 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
-
-//! Windows 亮度控制：WMI 负责内置屏，DXVA2 负责支持 DDC/CI 的外接显示器。
+ 
 
 use crate::infrastructure::platform::wmi::{instances, property, with_service};
 use std::ptr::{null, null_mut};
@@ -43,7 +23,6 @@ use windows_sys::Win32::{
 const WMI_TIMEOUT_MS: i32 = 1000;
 const METHODS: &str = "WmiMonitorBrightnessMethods";
 
-/// 向全部活动的 WMI 内置屏写入亮度，按面板返回各自是否成功。
 fn set_wmi(service: &IWbemServices, percent: u8) -> Vec<bool> {
     let panels = instances(
         service,
@@ -81,7 +60,7 @@ fn wmi_input(service: &IWbemServices, percent: u8) -> Option<IWbemClassObject> {
         input
             .Put(w!("Brightness"), 0, &VARIANT::from(percent), 0)
             .ok()?;
-        // WMI 以 VT_I4 承载 CIM_UINT32 属性。
+        
         input.Put(w!("Timeout"), 0, &VARIANT::from(0i32), 0).ok()?;
         Some(input)
     }
@@ -144,7 +123,7 @@ fn monitors() -> impl Iterator<Item = PhysicalMonitors> {
         _: *mut RECT,
         data: LPARAM,
     ) -> i32 {
-        // EnumDisplayMonitors 同步调用此回调，data 指向下方的 displays 向量。
+        
         unsafe { &mut *(data as *mut Vec<HMONITOR>) }.push(monitor);
         1
     }
@@ -166,9 +145,6 @@ fn monitor_range(handle: HANDLE) -> Option<(u32, u32, u32)> {
     (ok != 0 && minimum <= maximum).then_some((minimum, current, maximum))
 }
 
-/// 读取当前亮度
-/// @description 优先读取首个活动的 WMI 内置屏，否则读取首个可读的 DDC/CI 外接显示器。
-/// @returns 亮度百分比（0~100）；没有可读显示器时返回 `None`
 pub(crate) fn get() -> Option<u8> {
     with_service(|service| {
         let panel = instances(
@@ -195,10 +171,6 @@ pub(crate) fn get() -> Option<u8> {
     })
 }
 
-/// 将亮度写入全部支持亮度调节的显示器
-/// @description WMI 内置屏与 DXVA2 外接显示器都会写入；不支持亮度调节的显示器跳过，不计为失败。
-/// @param percent - 目标亮度百分比（0~100）
-/// @returns 至少有一台可调显示器且全部写入成功时为 `true`；部分失败或无可调显示器时为 `false`
 pub(crate) fn set(percent: u8) -> bool {
     let mut outcomes = with_service(|service| Some(set_wmi(service, percent))).unwrap_or_default();
     for group in monitors() {

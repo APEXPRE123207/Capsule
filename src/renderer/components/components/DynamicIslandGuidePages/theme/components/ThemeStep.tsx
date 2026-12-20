@@ -1,11 +1,11 @@
 /*
  * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
+  
  *
- * Copyright (C) 2026 JNTMTMTM
+      
  * Copyright (C) 2026 pyisland.com
  *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+   [](https://github.com/  APEX)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,8 +20,7 @@
 
 /**
  * @file ThemeStep.tsx
- * @description 引导配置 — 主题与透明度设置步骤组件
- * @author 鸡哥
+       
  */
 
 import type { ReactElement } from 'react';
@@ -30,10 +29,6 @@ import { THEME_MODE_OPTIONS, OPACITY_MIN, OPACITY_MAX } from '../config/themeOpt
 import { useThemeSetting } from '../hooks/useThemeSetting';
 import type { ThemeStepProps } from '../types';
 
-/**
- * 主题设置步骤组件
- * @description 选择深色/浅色/跟随系统主题，调整灵动岛透明度
- */
 export function ThemeStep({ onNext, onPrev }: ThemeStepProps): ReactElement {
   const { t } = useTranslation();
   const { mode, opacity, setMode, setOpacity } = useThemeSetting();
@@ -41,13 +36,13 @@ export function ThemeStep({ onNext, onPrev }: ThemeStepProps): ReactElement {
   return (
     <div className="guide-step">
       <div className="guide-step-header">
-        <h2>{t('guide.theme.title', { defaultValue: '外观设置' })}</h2>
-        <p>{t('guide.theme.subtitle', { defaultValue: '选择主题模式并调整透明度' })}</p>
+        <h2>{t('guide.theme.title', { defaultValue: 'Appearance' })}</h2>
+        <p>{t('guide.theme.subtitle', { defaultValue: 'Choose theme mode and adjust transparency' })}</p>
       </div>
       <div className="guide-theme-content">
         <div className="guide-theme-section">
           <span className="guide-theme-label">
-            {t('guide.theme.modeLabel', { defaultValue: '主题模式' })}
+            {t('guide.theme.modeLabel', { defaultValue: 'Theme Mode' })}
           </span>
           <div className="guide-theme-mode-list">
             {THEME_MODE_OPTIONS.map((opt) => (
@@ -64,7 +59,7 @@ export function ThemeStep({ onNext, onPrev }: ThemeStepProps): ReactElement {
         </div>
         <div className="guide-theme-section">
           <span className="guide-theme-label">
-            {t('guide.theme.opacityLabel', { defaultValue: '透明度' })}
+            {t('guide.theme.opacityLabel', { defaultValue: 'Opacity' })}
           </span>
           <div className="guide-theme-opacity">
             <input
@@ -83,10 +78,10 @@ export function ThemeStep({ onNext, onPrev }: ThemeStepProps): ReactElement {
       </div>
       <div className="guide-step-footer">
         <button className="guide-prev-btn" onClick={onPrev}>
-          {t('guide.actions.prev', { defaultValue: '上一步' })}
+          {t('guide.actions.prev', { defaultValue: 'Previous' })}
         </button>
         <button className="guide-next-btn" onClick={onNext}>
-          {t('guide.actions.next', { defaultValue: '下一步' })}
+          {t('guide.actions.next', { defaultValue: 'Next' })}
         </button>
       </div>
     </div>

@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file toolsTab.test.tsx
  * @description 快捷启动的加载、拖拽、重复与容量边界、编辑、删除及卸载测试。
- * @author 鸡哥
+       
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -61,8 +43,12 @@ describe('ToolsTab', () => {
     mocks.write.mockResolvedValue(true);
     mocks.icon.mockResolvedValue('icon');
     mocks.open.mockResolvedValue(true);
-    vi.stubGlobal('window', { api: { storeRead: mocks.read, storeWrite: mocks.write, getPathForFile: mocks.path,
-      getFileIcon: mocks.icon, openFile: mocks.open } });
+    vi.stubGlobal('window', {
+      api: {
+        storeRead: mocks.read, storeWrite: mocks.write, getPathForFile: mocks.path,
+        getFileIcon: mocks.icon, openFile: mocks.open
+      }
+    });
     vi.stubGlobal('document', new EventTarget());
   });
   afterEach(() => { vi.clearAllTimers(); vi.useRealTimers(); vi.unstubAllGlobals(); });
@@ -113,7 +99,7 @@ describe('ToolsTab', () => {
   });
 
   it('已达18项不再添加，路径为空或图标获取异常不会添加', async () => {
-    mocks.read.mockResolvedValue([...Array.from({ length: 18 }).keys()].map((id) => ({ id, name: 'App', path: `${id  }.exe`, iconBase64: null })));
+    mocks.read.mockResolvedValue([...Array.from({ length: 18 }).keys()].map((id) => ({ id, name: 'App', path: `${id}.exe`, iconBase64: null })));
     await load();
     await fireAsync(render(ToolsTab), '.tools-drop-zone', 'onDrop', 0, drop(['new.exe', '']));
     expect(mocks.icon).not.toHaveBeenCalled();
@@ -143,7 +129,7 @@ describe('ToolsTab', () => {
   });
 
   it('剩余1个位置时批量或并行拖入始终最多18项', async () => {
-    mocks.read.mockResolvedValue([...Array.from({ length: 17 }).keys()].map((id) => ({ id, name: 'App', path: `${id  }.exe`, iconBase64: null })));
+    mocks.read.mockResolvedValue([...Array.from({ length: 17 }).keys()].map((id) => ({ id, name: 'App', path: `${id}.exe`, iconBase64: null })));
     await load();
     await fireAsync(render(ToolsTab), '.tools-drop-zone', 'onDrop', 0, drop(['a.exe', 'b.exe']));
     expect(nodes(render(ToolsTab), '.tools-app-row')).toHaveLength(18);

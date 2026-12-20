@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file eisland-icon.ts
- * @description eIsland 内置 SVG 图标路径枚举
- * @author 鸡哥
+       
  */
 
 export const SvgIcon = {
@@ -141,11 +122,6 @@ export const SvgIcon = {
 
 export type SvgIconKey = keyof typeof SvgIcon;
 
-/**
- * 将已持久化的旧版内置图标路径迁移到当前 HTML 入口所需的相对路径。
- * @param iconValue - 内置图标路径或自定义图标地址。
- * @returns 当前内置图标路径；自定义地址保持不变。
- */
 export function normalizeSvgIconPath(iconValue: string | null | undefined): string {
   if (!iconValue) return '';
   const candidate = iconValue.replace(/^(?:\.\/|\/)?svg\/app\//i, '../svg/app/');

@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file useIslandStateBridges.test.ts
  * @description 状态桥接 Hook 的真实 Zustand 选择器、歌词比对、原生及本地设置事件和订阅清理测试。
- * @author 鸡哥
+       
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -68,8 +50,10 @@ afterEach(() => { unmountHooks(); vi.unstubAllGlobals(); });
  * @returns 桥接参数。
  */
 function options(patch: Partial<Options> = {}): Options {
-  return { state: 'idle', timerState: 'idle', isPlaying: true, syncedLyrics: [{ time_ms: 0, text: 'Original' }], lyricsLoading: false, translationLyrics: null,
-    setLyrics: vi.fn(), setLyricsTranslation: vi.fn(), setAgentVoiceInput: vi.fn(), setIdle: vi.fn(), ...patch };
+  return {
+    state: 'idle', timerState: 'idle', isPlaying: true, syncedLyrics: [{ time_ms: 0, text: 'Original' }], lyricsLoading: false, translationLyrics: null,
+    setLyrics: vi.fn(), setLyricsTranslation: vi.fn(), setAgentVoiceInput: vi.fn(), setIdle: vi.fn(), ...patch
+  };
 }
 /**
  * 更新真实 Zustand 值并运行目标 Hook 的选择器与 effect。

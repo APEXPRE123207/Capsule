@@ -1,22 +1,4 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+ 
 
 //! Compatibility for existing source keys and server-issued feed directories.
 use crate::shared::Result;
@@ -64,7 +46,7 @@ pub(super) fn download_url(
 pub(super) fn endpoint(source: Option<&Value>, resolved: Option<&Value>) -> Result<reqwest::Url> {
     let raw = match source.and_then(Value::as_str) {
         Some("tencent-cos" | "aliyun-oss") => resolved.and_then(Value::as_str).filter(|value| !value.trim().is_empty()).ok_or("PRO update source requires a server-issued URL")?.to_owned(),
-        Some("github") => std::env::var("EISLAND_TAURI_UPDATE_GITHUB_URL").unwrap_or_else(|_| option_env!("EISLAND_TAURI_UPDATE_GITHUB_URL").unwrap_or("https://github.com/JNTMTMTM/eIsland/releases/latest/download/tauri-latest.yml").into()),
+        Some("github") => std::env::var("EISLAND_TAURI_UPDATE_GITHUB_URL").unwrap_or_else(|_| option_env!("EISLAND_TAURI_UPDATE_GITHUB_URL").unwrap_or("    /eIsland/releases/latest/download/tauri-latest.yml").into()),
         Some("cloudflare-r2") => std::env::var("EISLAND_TAURI_UPDATE_R2_URL").unwrap_or_else(|_| option_env!("EISLAND_TAURI_UPDATE_R2_URL").unwrap_or("https://pub-4c1e73c3c2004901aecd6ca014cb16bd.r2.dev/eisland-update/tauri/tauri-latest.yml").into()),
         _ => std::env::var("EISLAND_TAURI_UPDATE_ESA_URL").unwrap_or_else(|_| option_env!("EISLAND_TAURI_UPDATE_ESA_URL").unwrap_or("https://eisland-server-download-cdn.pyisland.com/eisland-update/tauri/tauri-latest.yml").into()),
     };

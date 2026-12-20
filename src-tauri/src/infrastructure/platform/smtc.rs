@@ -1,24 +1,4 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
-
-//! Windows 系统媒体会话，直接使用 WinRT。回调合并通知，监控线程统一读取快照。
+ 
 
 use crate::shared::{time::now_ms, Result};
 use base64::{engine::general_purpose::STANDARD, Engine};
@@ -53,10 +33,9 @@ const TICKS_PER_SECOND: f64 = 10_000_000.;
 const EPOCH_TICKS: i64 = 116_444_736_000_000_000;
 const ARTWORK_BUDGET: usize = 4 * 1024 * 1024;
 const READ_TIMEOUT: Duration = Duration::from_secs(1);
-/// 元数据与封面在独立线程读取，可以等待较慢的网络封面而不阻塞其他会话。
+
 const MEDIA_TIMEOUT: Duration = Duration::from_secs(5);
 
-/// 阻塞线程上的 WinRT 操作必须有超时，避免卡住的播放器阻塞后续通知或媒体控制。
 fn wait<T: RuntimeType>(
     task: windows::core::Result<IAsyncOperation<T>>,
     timeout: Duration,
@@ -77,7 +56,6 @@ fn wait<T: RuntimeType>(
     task.GetResults().map_err(|error| error.to_string())
 }
 
-/// 读取流失败或超时返回错误以便重试；图片过大或无法解码返回 `None`。
 fn read_artwork(
     reference: &IRandomAccessStreamReference,
     timeout: Duration,
@@ -130,7 +108,7 @@ fn decode_artwork(bytes: Vec<u8>) -> Option<String> {
 struct MediaRead {
     metadata: Value,
     cover: Option<String>,
-    /// 封面读取失败时为 false：元数据仍可使用，但需要重试封面。
+    
     complete: bool,
 }
 
@@ -169,7 +147,7 @@ struct TimelineClock {
 }
 
 impl TimelineClock {
-    /// 同一原始位置在暂停或变速时先按旧速率推进，再切换播放状态。
+    
     fn sample(&mut self, raw: RawTimeline, now: u64, playing: bool, rate: f64) -> f64 {
         let start = raw.start as f64 / TICKS_PER_SECOND;
         let end = raw.end as f64 / TICKS_PER_SECOND;
@@ -247,7 +225,7 @@ struct Subscription {
     events: [Option<i64>; 3],
     dirty: Arc<AtomicU8>,
     clock: TimelineClock,
-    /// 后台读取线程写入的元数据结果，由监控线程取走。
+    
     finished: Arc<Mutex<Option<Result<MediaRead>>>>,
     reading: bool,
     attempts: u8,
@@ -296,7 +274,6 @@ impl Subscription {
         Ok(subscription)
     }
 
-    /// 在独立线程读取元数据与封面，慢播放器不会拖延其他会话的播放状态更新。
     fn start_media_read(&mut self, wake: &SyncSender<()>) {
         self.reading = true;
         let session = self.session.clone();
@@ -310,7 +287,7 @@ impl Subscription {
                     Some(_) => read_media(&session, true, MEDIA_TIMEOUT),
                     None => Err("Cannot initialize SMTC COM".into()),
                 };
-                // 会话引用须在本线程退出 COM 套间之前释放。
+                
                 drop(session);
                 *finished.lock().unwrap() = Some(result);
                 let _ = wake.try_send(());
@@ -321,7 +298,6 @@ impl Subscription {
         }
     }
 
-    /// 取走已完成的读取结果；读取失败或封面不完整时在次数上限内安排重试。
     fn take_media(&mut self, id: &str) -> Option<(Value, Option<String>)> {
         let result = self.finished.lock().unwrap().take()?;
         self.reading = false;
@@ -362,7 +338,7 @@ pub(crate) struct Api {
 }
 
 impl Api {
-    /// 返回已缓存的完整快照；读取者不会等待播放器的异步封面查询。
+    
     pub(crate) fn snapshot(&self) -> Vec<Value> {
         self.snapshots
             .lock()
@@ -372,7 +348,6 @@ impl Api {
             .collect()
     }
 
-    /// 为过期后收到增量的会话恢复完整快照。
     pub(crate) fn session_snapshot(&self, source: &str) -> Option<Value> {
         self.snapshots
             .lock()
@@ -381,7 +356,6 @@ impl Api {
             .map(|(_, value)| value.clone())
     }
 
-    /// 对应用选中的精确会话发出媒体指令。
     pub(crate) fn command(&self, source: &str, name: &str, value: Option<f64>) -> Result<()> {
         let _apartment = super::ComApartment::enter().ok_or("Cannot initialize SMTC COM")?;
         let cached = self
@@ -390,7 +364,7 @@ impl Api {
             .unwrap()
             .get(source)
             .map(|(session, _)| session.clone());
-        // 播放器可能以相同来源重建会话，发送指令前重新查询，避免发给已失效的旧会话。
+        
         let session = match self.manager.GetSessions() {
             Ok(sessions) => {
                 let live: Vec<Session> = sessions
@@ -446,7 +420,7 @@ pub(crate) struct Monitor {
 }
 
 impl Monitor {
-    /// 必须在监控线程创建并销毁，确保 WinRT 事件注销先于 COM 退出。
+    
     pub(crate) fn open() -> Result<Self> {
         let apartment = super::ComApartment::enter().ok_or("Cannot initialize SMTC COM")?;
         let manager = wait(Manager::RequestAsync(), Duration::from_secs(4))?;
@@ -497,7 +471,7 @@ impl Monitor {
             else {
                 continue;
             };
-            // 同一来源有多个会话时保留已订阅的那个，避免每次同步在会话间来回切换。
+            
             let subscribed = self
                 .subscriptions
                 .get(&id)
@@ -530,7 +504,6 @@ impl Monitor {
         Ok(())
     }
 
-    /// 仅为收到事件的会话读取属性，播放进度事件不重新读取封面。
     pub(crate) fn refresh(&mut self) -> Result<Vec<Value>> {
         let mut changes = Vec::new();
         if self.topology_dirty.swap(false, Ordering::AcqRel)
@@ -540,7 +513,7 @@ impl Monitor {
         {
             self.topology_sampled = Some(Instant::now());
             if let Err(error) = self.sync_sessions(&mut changes) {
-                // 保留会话变更通知，下一轮立即重新同步。
+                
                 self.topology_dirty.store(true, Ordering::Release);
                 return Err(error);
             }
@@ -553,7 +526,7 @@ impl Monitor {
             }
             if flags & (MEDIA | RETRY) != 0 {
                 if watched.reading {
-                    // 上一次读取尚未结束，保留请求，待其完成后再读取最新属性。
+                    
                     watched
                         .dirty
                         .fetch_or(flags & (MEDIA | RETRY), Ordering::Release);
@@ -611,7 +584,7 @@ impl Api {
         let (current, snapshot) = entries
             .entry(id.into())
             .or_insert_with(|| (session.clone(), json!({"sourceAppId":id})));
-        // 同一来源重新订阅时保留已有元数据，新会话读取完成后按差异更新，避免界面闪烁。
+        
         if current != session {
             *current = session.clone();
         }
@@ -637,14 +610,12 @@ impl Api {
     }
 }
 
-/// 开发 CLI 读取会话的轻量快照，不解码封面，无需启动桌面窗口。
 pub(crate) fn list_sessions() -> Result<Vec<Value>> {
     let _apartment = super::ComApartment::enter().ok_or("Cannot initialize SMTC COM")?;
     let manager = wait(Manager::RequestAsync(), Duration::from_secs(4))?;
     collect_sessions(&manager)
 }
 
-/// 复用同一个管理器持续输出快照，`emit` 返回 false（如输出管道已关闭）时结束。
 pub(crate) fn watch_sessions(
     interval: Duration,
     mut emit: impl FnMut(&[Value]) -> bool,

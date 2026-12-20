@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file AppSettingsSection.tsx
- * @description 设置页面 - 应用设置区块
- * @author 鸡哥
+       
  */
 
 import { useState, type ReactElement } from 'react';
@@ -50,11 +31,6 @@ import { AppSettingsPageDots } from './components/AppSettingsPageDots';
 import { SettingsPageNavigationToggle } from '../SettingsPageNavigation';
 import type { AppSettingsSectionProps } from './components/types';
 
-/**
- * 渲染应用设置区块
- * @param props - 应用设置区域所需参数
- * @returns 应用设置区域
- */
 export function AppSettingsSection({
   currentAppSettingsPageLabel,
   appSettingsPage,
@@ -351,7 +327,7 @@ export function AppSettingsSection({
   return (
     <div className="max-expand-settings-section">
       <div className="max-expand-settings-title settings-app-title-line">
-        <span>{t('settings.labels.app', { defaultValue: '软件设置' })}</span>
+        <span>{t('settings.labels.app', { defaultValue: 'App Settings' })}</span>
         <span className="settings-app-title-sub">- {currentAppSettingsPageLabel}</span>
         <SettingsPageNavigationToggle
           expanded={pageNavigationExpanded}

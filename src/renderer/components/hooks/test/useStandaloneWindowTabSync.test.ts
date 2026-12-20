@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file useStandaloneWindowTabSync.test.ts
  * @description 独立窗口标签 Hook 的真实认证状态、主旧存储恢复、本地切换、IPC广播与卸载竞争测试。
- * @author 鸡哥
+       
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -70,12 +52,12 @@ describe('独立标签与真实认证状态', () => {
     expect(setActiveTab).not.toHaveBeenCalled(); expect(useIslandStore.getState().state).toBe('maxExpand'); expect(ipc.storeWrite).not.toHaveBeenCalled();
   });
   it.each([...VALID_TABS])('IPC设置广播恢复合法标签%s', async (tab) => {
-    await mount(); broadcast(`store:${  ACTIVE_TAB_STORE_KEY}`, tab);
+    await mount(); broadcast(`store:${ACTIVE_TAB_STORE_KEY}`, tab);
     expect(setActiveTab).toHaveBeenCalledExactlyOnceWith(tab); expect(ipc.storeWrite).not.toHaveBeenCalled();
   });
   it.each(['login', 'register'] as const)('原生认证广播%s使用真实状态操作且写入失败不阻止切换', async (intent) => {
     await mount(); ipc.storeWrite.mockRejectedValue(new Error('write-failed'));
-    broadcast(`store:${  AUTH_INTENT_STORE_KEY}`, intent); await settleBackground();
+    broadcast(`store:${AUTH_INTENT_STORE_KEY}`, intent); await settleBackground();
     expect(setActiveTab).toHaveBeenCalledExactlyOnceWith('settings'); expect(useIslandStore.getState().state).toBe(intent);
     expect(ipc.storeWrite).toHaveBeenCalledWith(AUTH_INTENT_STORE_KEY, null);
   });
@@ -83,7 +65,7 @@ describe('独立标签与真实认证状态', () => {
     values.set(AUTH_INTENT_STORE_KEY, 'login'); ipc.storeWrite.mockRejectedValue(new Error('write-failed')); await mount();
     expect(useIslandStore.getState().state).toBe('login'); expect(setActiveTab).toHaveBeenCalledWith('settings');
   });
-  it.each([['unrelated', 'todo'], [`store:${  ACTIVE_TAB_STORE_KEY}`, 'invalid'], [`store:${  AUTH_INTENT_STORE_KEY}`, 'none'], [`store:${  AUTH_INTENT_STORE_KEY}`, null]])('无效广播%s/%s不改变状态', async (channel, value) => {
+  it.each([['unrelated', 'todo'], [`store:${ACTIVE_TAB_STORE_KEY}`, 'invalid'], [`store:${AUTH_INTENT_STORE_KEY}`, 'none'], [`store:${AUTH_INTENT_STORE_KEY}`, null]])('无效广播%s/%s不改变状态', async (channel, value) => {
     await mount(); broadcast(channel, value);
     expect(setActiveTab).not.toHaveBeenCalled(); expect(useIslandStore.getState().state).toBe('maxExpand');
   });
@@ -91,7 +73,7 @@ describe('独立标签与真实认证状态', () => {
     await mount(); surface.dispatchEvent(new CustomEvent('standalone-tab-switch', { detail: tab }));
     expect(setActiveTab).toHaveBeenCalledExactlyOnceWith(tab); expect(ipc.storeWrite).toHaveBeenCalledWith(ACTIVE_TAB_STORE_KEY, tab);
     unmountHooks(); surface.dispatchEvent(new CustomEvent('standalone-tab-switch', { detail: 'settings' }));
-    broadcast(`store:${  ACTIVE_TAB_STORE_KEY}`, 'settings'); expect(setActiveTab).toHaveBeenCalledOnce();
+    broadcast(`store:${ACTIVE_TAB_STORE_KEY}`, 'settings'); expect(setActiveTab).toHaveBeenCalledOnce();
   });
   it('本地无效值不持久化，合法切换的写入失败也保留当前标签', async () => {
     await mount(); surface.dispatchEvent(new CustomEvent('standalone-tab-switch', { detail: 'invalid' }));
@@ -106,7 +88,7 @@ describe('独立标签与真实认证状态', () => {
   });
   it('原生监听器快照在同轮卸载后进入旧回调时取消状态更新', async () => {
     ipc.onSettingsChanged(() => { unmountHooks(); }); await mount();
-    broadcast(`store:${  ACTIVE_TAB_STORE_KEY}`, 'settings');
+    broadcast(`store:${ACTIVE_TAB_STORE_KEY}`, 'settings');
     expect(setActiveTab).not.toHaveBeenCalled();
   });
 });

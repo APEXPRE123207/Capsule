@@ -1,11 +1,11 @@
 /*
  * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
+  
  *
- * Copyright (C) 2026 JNTMTMTM
+      
  * Copyright (C) 2026 pyisland.com
  *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+   [](https://github.com/  APEX)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,8 +20,7 @@
 
 /**
  * @file TrayMusicCard.tsx
- * @description 托盘音乐控制卡片：展示当前播放歌曲，支持暂停、恢复、上一首、下一首；播放源提供时间线时下方显示进度条可调整播放进度；读取中显示骨架屏
- * @author 鸡哥
+       
  */
 
 import type { ReactElement } from 'react';
@@ -33,38 +32,24 @@ import type { TrayNowPlaying } from '../types';
 import '../styles/tray-menu-skeleton.css';
 
 interface TrayMusicCardProps {
-  /** 当前播放信息，无媒体时为 null */
+
   nowPlaying: TrayNowPlaying | null;
-  /** 播放信息读取中 */
+
   loading: boolean;
-  /** 菜单打开次数，变化时重建进度条，使其从打开时刻的进度开始显示并丢弃上次未完成的拖动 */
+
   openCount: number;
-  /** 菜单是否正在显示，收起后进度条停止计时 */
+
   menuVisible: boolean;
-  /** 暂停或恢复播放 */
+
   onTogglePlayback: () => void;
-  /** 上一首 */
+
   onPrevious: () => void;
-  /** 下一首 */
+
   onNext: () => void;
-  /** 跳转到指定进度（毫秒） */
+
   onSeek: (positionMs: number) => void;
 }
 
-/**
- * 托盘音乐控制卡片
- * @description 无媒体时保留卡片并禁用按钮；播放源未提供有效时间线（含无媒体）时隐藏进度条，卡片恢复单行高度
- * @param props - 组件属性
- * @param props.nowPlaying - 当前播放信息
- * @param props.loading - 播放信息读取中
- * @param props.openCount - 菜单打开次数
- * @param props.menuVisible - 菜单是否正在显示
- * @param props.onTogglePlayback - 暂停或恢复播放
- * @param props.onPrevious - 上一首
- * @param props.onNext - 下一首
- * @param props.onSeek - 跳转到指定进度（毫秒）
- * @returns 卡片元素
- */
 export function TrayMusicCard({ nowPlaying, loading, openCount, menuVisible, onTogglePlayback, onPrevious, onNext, onSeek }: TrayMusicCardProps): ReactElement {
   const { t } = useTranslation();
 
@@ -118,7 +103,7 @@ export function TrayMusicCard({ nowPlaying, loading, openCount, menuVisible, onT
           </button>
         </div>
       </div>
-      {/* 换歌时同样重建：丢弃上一首的拖动预览，并结束未松手的拖动，避免松手后把新歌跳到旧位置。 */}
+
       {seekable && <TrayMusicSeekBar key={`${openCount}\n${nowPlaying.title}\n${nowPlaying.artist}`} nowPlaying={nowPlaying} active={menuVisible} onSeek={onSeek} />}
     </div>
   );

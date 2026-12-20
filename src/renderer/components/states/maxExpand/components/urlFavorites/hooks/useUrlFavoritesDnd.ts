@@ -1,34 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
 
-/**
- * @file useUrlFavoritesDnd.ts
- * @description URL 收藏拖拽排序 hook：拖拽状态管理与列表重排。
- * @author 鸡哥
- */
 
 import { useRef, useState } from 'react';
 import type { Dispatch, DragEvent, RefObject, SetStateAction } from 'react';
 import type { UrlFavoriteItem } from '../types/urlFavoritesTypes';
 
-/** useUrlFavoritesDnd 返回值 */
 export interface UseUrlFavoritesDndReturn {
   draggingId: number | null;
   dragOverId: number | null;
@@ -39,11 +14,6 @@ export interface UseUrlFavoritesDndReturn {
   resetDragState: () => void;
 }
 
-/**
- * URL 收藏拖拽排序 hook
- * @param setFavorites - favorites setter
- * @returns 拖拽状态与处理函数
- */
 export function useUrlFavoritesDnd(
   setFavorites: Dispatch<SetStateAction<UrlFavoriteItem[]>>,
 ): UseUrlFavoritesDndReturn {

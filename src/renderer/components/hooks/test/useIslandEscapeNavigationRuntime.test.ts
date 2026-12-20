@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file useIslandEscapeNavigationRuntime.test.ts
  * @description Escape 导航 Hook 真实监听、层级返回、编辑目标与局部弹层边界测试。
- * @author 鸡哥
+       
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useIslandEscapeNavigation } from '../useIslandEscapeNavigation';
@@ -34,7 +16,7 @@ vi.mock('react', async (original) => {
   } = await import('./startupHookHarness');
   return createHookReactMock(actual);
 });
-/** 模拟原生目标边界，保留实际 instanceof/标签判定。 */
+
 class NativeElement extends EventTarget {
   tagName: string;
 

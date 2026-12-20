@@ -1,11 +1,11 @@
 /*
  * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
+  
  *
- * Copyright (C) 2026 JNTMTMTM
+      
  * Copyright (C) 2026 pyisland.com
  *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+   [](https://github.com/  APEX)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,8 +20,7 @@
 
 /**
  * @file useStandaloneWindowTabSync.ts
- * @description 独立窗口标签状态同步 Hook。
- * @author 鸡哥
+       
  */
 
 import { useEffect } from 'react';
@@ -38,10 +37,6 @@ interface UseStandaloneWindowTabSyncOptions {
   setActiveTab: React.Dispatch<React.SetStateAction<WindowTab>>;
 }
 
-/**
- * @description 同步独立窗口活动标签与认证跳转意图。
- * @param options - 标签同步配置。
- */
 export function useStandaloneWindowTabSync(options: UseStandaloneWindowTabSyncOptions): void {
   const { setActiveTab } = options;
 
@@ -59,17 +54,17 @@ export function useStandaloneWindowTabSync(options: UseStandaloneWindowTabSyncOp
         if (VALID_TABS.has(legacyTab as WindowTab)) {
           setActiveTab(legacyTab as WindowTab);
         }
-      }).catch(() => {});
-    }).catch(() => {});
+      }).catch(() => { });
+    }).catch(() => { });
 
     window.api.storeRead(AUTH_INTENT_STORE_KEY).then((intent) => {
       if (cancelled) return;
       if (intent === 'login' || intent === 'register') {
         setActiveTab('settings');
         applyAuthIntent(intent);
-        window.api.storeWrite(AUTH_INTENT_STORE_KEY, null).catch(() => {});
+        window.api.storeWrite(AUTH_INTENT_STORE_KEY, null).catch(() => { });
       }
-    }).catch(() => {});
+    }).catch(() => { });
 
     const unsub = window.api.onSettingsChanged((channel: string, value: unknown) => {
       if (cancelled) return;
@@ -79,7 +74,7 @@ export function useStandaloneWindowTabSync(options: UseStandaloneWindowTabSyncOp
       if (channel === `store:${AUTH_INTENT_STORE_KEY}` && (value === 'login' || value === 'register')) {
         setActiveTab('settings');
         applyAuthIntent(value);
-        window.api.storeWrite(AUTH_INTENT_STORE_KEY, null).catch(() => {});
+        window.api.storeWrite(AUTH_INTENT_STORE_KEY, null).catch(() => { });
       }
     });
 
@@ -88,7 +83,7 @@ export function useStandaloneWindowTabSync(options: UseStandaloneWindowTabSyncOp
       const tab = (e as CustomEvent).detail as WindowTab;
       if (VALID_TABS.has(tab)) {
         setActiveTab(tab);
-        window.api.storeWrite(ACTIVE_TAB_STORE_KEY, tab).catch(() => {});
+        window.api.storeWrite(ACTIVE_TAB_STORE_KEY, tab).catch(() => { });
       }
     };
     window.addEventListener('standalone-tab-switch', handleLocalTabSwitch);

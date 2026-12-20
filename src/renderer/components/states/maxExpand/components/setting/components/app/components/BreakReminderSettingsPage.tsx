@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file BreakReminderSettingsPage.tsx
- * @description 设置页面 - 软件设置/休息提醒子界面
- * @author 鸡哥
+       
  */
 
 import { useEffect, useState, useCallback } from 'react';
@@ -50,15 +31,11 @@ function generateId(): string {
 
 function getDefaultReminders(t: (key: string, opts?: Record<string, string>) => string): BreakReminderItem[] {
   return [
-    { id: generateId(), name: t('settings.breakReminder.defaultSedentary', { defaultValue: '起来动动' }), intervalMinutes: 30, enabled: true, icon: SvgIcon.PROLONGED_SITTING },
-    { id: generateId(), name: t('settings.breakReminder.defaultHydration', { defaultValue: '喝水' }), intervalMinutes: 60, enabled: true, icon: SvgIcon.DRINKING_WATER },
+    { id: generateId(), name: t('settings.breakReminder.defaultSedentary', { defaultValue: 'Get Up and Move' }), intervalMinutes: 30, enabled: true, icon: SvgIcon.PROLONGED_SITTING },
+    { id: generateId(), name: t('settings.breakReminder.defaultHydration', { defaultValue: 'Drink Water' }), intervalMinutes: 60, enabled: true, icon: SvgIcon.DRINKING_WATER },
   ];
 }
 
-/**
- * 渲染软件设置中的休息提醒配置区块
- * @returns 休息提醒配置区块
- */
 export function BreakReminderSettingsPage(): ReactElement {
   const { t } = useTranslation();
   const [items, setItems] = useState<BreakReminderItem[]>([]);
@@ -75,14 +52,14 @@ export function BreakReminderSettingsPage(): ReactElement {
         if (needsMigration) {
           const migrated = loaded.map((item) => ({ ...item, icon: normalizeSvgIconPath(item.icon || SvgIcon.PROLONGED_SITTING) }));
           setItems(migrated);
-          window.api.storeWrite(BREAK_REMINDER_STORE_KEY, migrated).catch(() => {});
+          window.api.storeWrite(BREAK_REMINDER_STORE_KEY, migrated).catch(() => { });
         } else {
           setItems(loaded);
         }
       } else if (value === null || value === undefined) {
         const defaults = getDefaultReminders(t);
         setItems(defaults);
-        window.api.storeWrite(BREAK_REMINDER_STORE_KEY, defaults).catch(() => {});
+        window.api.storeWrite(BREAK_REMINDER_STORE_KEY, defaults).catch(() => { });
       }
       setLoaded(true);
     }).catch(() => {
@@ -93,12 +70,12 @@ export function BreakReminderSettingsPage(): ReactElement {
       }
     });
     return () => { cancelled = true; };
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const persist = useCallback((next: BreakReminderItem[]) => {
     setItems(next);
-    window.api.storeWrite(BREAK_REMINDER_STORE_KEY, next).catch(() => {});
+    window.api.storeWrite(BREAK_REMINDER_STORE_KEY, next).catch(() => { });
   }, []);
 
   const handleAdd = (): void => {
@@ -125,22 +102,22 @@ export function BreakReminderSettingsPage(): ReactElement {
       <div className="settings-cards">
         <div className="settings-card">
           <div className="settings-card-header">
-            <div className="settings-card-title">{t('settings.breakReminder.listTitle', { defaultValue: '提醒事项' })}</div>
-            <div className="settings-card-subtitle">{t('settings.breakReminder.listHint', { defaultValue: '开启后，到达设定的间隔时间将弹出休息提醒通知。' })}</div>
+            <div className="settings-card-title">{t('settings.breakReminder.listTitle', { defaultValue: 'Reminders' })}</div>
+            <div className="settings-card-subtitle">{t('settings.breakReminder.listHint', { defaultValue: 'When enabled, a break reminder notification will appear at the set interval.' })}</div>
           </div>
 
           <div className="settings-card-inline-row">
             <button type="button" className="settings-lyrics-source-btn active" onClick={handleAdd}>
-              {t('settings.breakReminder.addBtn', { defaultValue: '新建提醒' })}
+              {t('settings.breakReminder.addBtn', { defaultValue: 'Add Reminder' })}
             </button>
             <button type="button" className="settings-lyrics-source-btn" onClick={handleResetDefaults}>
-              {t('settings.breakReminder.resetBtn', { defaultValue: '恢复默认' })}
+              {t('settings.breakReminder.resetBtn', { defaultValue: 'Reset Defaults' })}
             </button>
           </div>
 
           {items.length === 0 ? (
             <div className="settings-card-subtitle" style={{ textAlign: 'center', padding: '12px 0' }}>
-              {t('settings.breakReminder.emptyHint', { defaultValue: '暂无提醒事项，点击上方按钮新建。' })}
+              {t('settings.breakReminder.emptyHint', { defaultValue: 'No reminders yet. Click the button above to add one.' })}
             </div>
           ) : (
             <div className="break-reminder-list">
@@ -158,7 +135,7 @@ export function BreakReminderSettingsPage(): ReactElement {
                       className="break-reminder-name"
                       type="text"
                       value={item.name}
-                      placeholder={t('settings.breakReminder.nameLabel', { defaultValue: '提醒名称' })}
+                      placeholder={t('settings.breakReminder.nameLabel', { defaultValue: 'Name' })}
                       onChange={(e) => handleChange(item.id, 'name', e.target.value)}
                     />
                     <input
@@ -167,7 +144,7 @@ export function BreakReminderSettingsPage(): ReactElement {
                       min={1}
                       max={1440}
                       value={item.intervalMinutes}
-                      title={t('settings.breakReminder.intervalLabel', { defaultValue: '间隔（分钟）' })}
+                      title={t('settings.breakReminder.intervalLabel', { defaultValue: 'Interval (min)' })}
                       onChange={(e) => {
                         const v = Math.max(1, Math.min(1440, Math.round(Number(e.target.value) || 1)));
                         handleChange(item.id, 'intervalMinutes', v);
@@ -185,7 +162,7 @@ export function BreakReminderSettingsPage(): ReactElement {
                     <button
                       type="button"
                       className="break-reminder-delete"
-                      title={t('settings.breakReminder.deleteBtn', { defaultValue: '删除' })}
+                      title={t('settings.breakReminder.deleteBtn', { defaultValue: 'Delete' })}
                       onClick={() => handleDelete(item.id)}
                     >
                       <img src={SvgIcon.DELETE} alt="" width={14} height={14} className="break-reminder-icon-img" />

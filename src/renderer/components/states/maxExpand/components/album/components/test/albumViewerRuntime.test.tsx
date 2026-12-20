@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file albumViewerRuntime.test.tsx
  * @description 真实相册查看器组件结合真实 Hook 验证导航、缩放平移、媒体控件、内部图标和工具栏转发。
- * @author 鸡哥
+       
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -75,7 +57,7 @@ function commit() {
  * @param title - 标题翻译键
  */
 function click(title: string): void {
-  invoke(find(view(), (node) => node.type === 'button' && node.props.title === `albumTab.viewer.${  title}`), 'onClick');
+  invoke(find(view(), (node) => node.type === 'button' && node.props.title === `albumTab.viewer.${title}`), 'onClick');
 }
 /** 执行真实私有图标组件并断言其图片输出。
  * @param tree - 查看器树

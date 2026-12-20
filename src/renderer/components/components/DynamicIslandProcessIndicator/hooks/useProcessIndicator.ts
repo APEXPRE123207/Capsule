@@ -1,11 +1,11 @@
 /*
  * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
+  
  *
- * Copyright (C) 2026 JNTMTMTM
+      
  * Copyright (C) 2026 pyisland.com
  *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+   [](https://github.com/  APEX)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,18 +20,13 @@
 
 /**
  * @file useProcessIndicator.ts
- * @description 分段进度条状态管理 hook
- * @author 鸡哥
+       
  */
 
 import { useLayoutEffect, useRef } from 'react';
 import type { ProcessSegment, RenderedProgress } from '../types';
 import { createProcessSegments } from '../utils/processIndicatorSegments';
 
-/**
- * 分段进度条状态管理
- * @description 追踪进度变化，生成各分段状态，支持前进/后退动画
- */
 export function useProcessIndicator(total: number, current: number): ProcessSegment[] {
   const previousRef = useRef<RenderedProgress | null>(null);
   const previousProgress = previousRef.current?.total === total ? previousRef.current : null;

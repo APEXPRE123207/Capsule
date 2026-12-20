@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file NotificationContent.tsx
- * @description Notification 状态内容组件
- * @author 鸡哥
+       
  */
 
 import { useShallow } from 'zustand/react/shallow';
@@ -41,10 +22,6 @@ import { useUpdateDownloadProgress } from './hooks/useUpdateDownloadProgress';
 import { useResetOnTypeChange } from './hooks/useResetOnTypeChange';
 import '../../../styles/notification/notification.css';
 
-/**
- * Notification 状态内容组件
- * @description 通知状态，用于显示应用推送或系统通知
- */
 export function NotificationContent({
   title,
   body,
@@ -89,7 +66,7 @@ export function NotificationContent({
     if (type !== 'weather-alert-startup') return '';
     const raw = typeof weatherAlertTime === 'string' ? weatherAlertTime.trim() : '';
     if (!raw) {
-      return t('notification.weatherAlert.timeUnknown', { defaultValue: '未知' });
+      return t('notification.weatherAlert.timeUnknown', { defaultValue: 'Unknown' });
     }
     const parsed = new Date(raw);
     if (Number.isNaN(parsed.getTime())) {
@@ -118,18 +95,18 @@ export function NotificationContent({
   const updateDownloadBody = (() => {
     if (type !== 'update-downloading') return '';
     if (!updateDownloadProgress || updateDownloadProgress.total <= 0) {
-      return t('notification.update.downloadingPreparing', { defaultValue: '正在准备下载更新…' });
+      return t('notification.update.downloadingPreparing', { defaultValue: 'Preparing update download...' });
     }
     const percent = Math.max(0, Math.min(100, updateDownloadProgress.percent || (updateDownloadProgress.transferred / updateDownloadProgress.total) * 100));
     const speed = updateDownloadProgress.bytesPerSecond > 0
       ? `${formatBytes(updateDownloadProgress.bytesPerSecond)}/s`
-      : t('notification.update.downloadingSpeedUnknown', { defaultValue: '计算中' });
+      : t('notification.update.downloadingSpeedUnknown', { defaultValue: 'calculating' });
     const remainingBytes = Math.max(0, updateDownloadProgress.total - updateDownloadProgress.transferred);
     const eta = updateDownloadProgress.bytesPerSecond > 0
       ? formatEta(remainingBytes / updateDownloadProgress.bytesPerSecond)
-      : t('notification.update.downloadingEtaUnknown', { defaultValue: '计算中' });
+      : t('notification.update.downloadingEtaUnknown', { defaultValue: 'calculating' });
     return t('notification.update.downloadingBodyProgress', {
-      defaultValue: '已下载 {{percent}} · {{speed}} · 预计剩余 {{eta}}',
+      defaultValue: 'Downloaded {{percent}} · {{speed}} · ETA {{eta}}',
       percent: `${percent.toFixed(1)}%`,
       speed,
       eta,
@@ -152,7 +129,7 @@ export function NotificationContent({
   const dismiss = (): void => {
     window.dispatchEvent(new CustomEvent(ALARM_SOUND_STOP_EVENT));
     const store = useIslandStore.getState();
-    // 有歌词、歌词加载中或有歌名（以前奏样式展示）时都返回歌词状态。
+
     const hasMusicLine = Boolean(store.mediaInfo.title || store.syncedLyrics?.length || store.lyricsLoading);
     if (store.isMusicPlaying && hasMusicLine) {
       setLyrics();
@@ -246,12 +223,12 @@ export function NotificationContent({
   const handleIgnore = (): void => { dismiss(); };
   const handleAcceptSwitch = (): void => { window.api?.mediaAcceptSourceSwitch(); dismiss(); };
   const handleRejectSwitch = (): void => { window.api?.mediaRejectSourceSwitch(); dismiss(); };
-  const handleInstallUpdate = (): void => { void window.api?.updaterInstall().catch(() => {}); dismiss(); };
+  const handleInstallUpdate = (): void => { void window.api?.updaterInstall().catch(() => { }); dismiss(); };
 
   const handleGoToUpdate = (): void => {
     setNotification({
-      title: t('notification.update.downloadingTitle', { defaultValue: '正在下载更新' }),
-      body: t('notification.update.downloadingPreparing', { defaultValue: '正在准备下载更新…' }),
+      title: t('notification.update.downloadingTitle', { defaultValue: 'Downloading update' }),
+      body: t('notification.update.downloadingPreparing', { defaultValue: 'Preparing update download...' }),
       icon: SvgIcon.UPDATE,
       type: 'update-downloading',
       updateVersion,
@@ -263,8 +240,8 @@ export function NotificationContent({
         const token = readLocalToken();
         if (!token) {
           setNotification({
-            title: t('notification.update.availableTitle', { defaultValue: '发现新版本' }),
-            body: t('settings.update.proOnlyNeedLogin', { defaultValue: '请先登录 PRO 账号后再使用该更新源' }),
+            title: t('notification.update.availableTitle', { defaultValue: 'New version available' }),
+            body: t('settings.update.proOnlyNeedLogin', { defaultValue: 'Please sign in before using this source' }),
             icon: SvgIcon.UPDATE,
           });
           return;
@@ -272,8 +249,8 @@ export function NotificationContent({
         const resolved = await fetchUpdateSourceUrl(token, source);
         if (!resolved.ok || !resolved.data?.url) {
           setNotification({
-            title: t('notification.update.availableTitle', { defaultValue: '发现新版本' }),
-            body: resolved.message || t('settings.update.sourceResolveFailed', { defaultValue: '获取更新源地址失败' }),
+            title: t('notification.update.availableTitle', { defaultValue: 'New version available' }),
+            body: resolved.message || t('settings.update.sourceResolveFailed', { defaultValue: 'Failed to resolve update source URL' }),
             icon: SvgIcon.UPDATE,
             type: 'update-available',
             updateVersion,
@@ -284,8 +261,8 @@ export function NotificationContent({
         const ok = await window.api?.updaterDownload(source, resolved.data.url).catch(() => false);
         if (!ok) {
           setNotification({
-            title: t('notification.update.availableTitle', { defaultValue: '发现新版本' }),
-            body: t('settings.update.downloadFailed', { defaultValue: '下载失败，请稍后重试' }),
+            title: t('notification.update.availableTitle', { defaultValue: 'New version available' }),
+            body: t('settings.update.downloadFailed', { defaultValue: 'Download failed. Please try again later.' }),
             icon: SvgIcon.UPDATE,
             type: 'update-available',
             updateVersion,
@@ -297,8 +274,8 @@ export function NotificationContent({
       const ok = await window.api?.updaterDownload(source).catch(() => false);
       if (!ok) {
         setNotification({
-          title: t('notification.update.availableTitle', { defaultValue: '发现新版本' }),
-          body: t('settings.update.downloadFailed', { defaultValue: '下载失败，请稍后重试' }),
+          title: t('notification.update.availableTitle', { defaultValue: 'New version available' }),
+          body: t('settings.update.downloadFailed', { defaultValue: 'Download failed. Please try again later.' }),
           icon: SvgIcon.UPDATE,
           type: 'update-available',
           updateVersion,
@@ -309,7 +286,7 @@ export function NotificationContent({
   };
 
   const handleConfigureUpdateSource = (): void => {
-    window.api?.storeWrite(SETTINGS_OPEN_TAB_STORE_KEY, 'update').catch(() => {});
+    window.api?.storeWrite(SETTINGS_OPEN_TAB_STORE_KEY, 'update').catch(() => { });
     setMaxExpandTab('settings');
     setMaxExpand();
   };
@@ -317,12 +294,12 @@ export function NotificationContent({
   const handleDismissUpdate = (): void => { dismiss(); };
 
   const handleCloseWeatherAlertAndContinueUpdateCheck = (): void => {
-    // 显式按钮及天气通知离开都由启动 Hook 统一续行并去重。
+
     window.dispatchEvent(new Event(STARTUP_UPDATE_CONTINUE_EVENT));
     dismiss();
   };
 
-  const handleRestartNow = (): void => { void window.api?.restartApp?.().catch(() => {}); dismiss(); };  const handleRestartLater = (): void => { dismiss(); };
+  const handleRestartNow = (): void => { void window.api?.restartApp?.().catch(() => { }); dismiss(); }; const handleRestartLater = (): void => { dismiss(); };
   const handleSwitchToCli = (): void => {
     void window.api?.cliGlowHide?.();
     if (cliProvider) setCliProvider(cliProvider);
@@ -398,12 +375,12 @@ export function NotificationContent({
           </span>
           <div className="notification-body-row">
             <span className={type === 'clipboard-url' ? 'notification-body notification-body--single-line' : 'notification-body'}>{displayBody}</span>
-            {isOfficialSite && <span className="notification-official-badge">{t('notification.clipboard.officialBadge', { defaultValue: '官网' })}</span>}
+            {isOfficialSite && <span className="notification-official-badge">{t('notification.clipboard.officialBadge', { defaultValue: 'Official' })}</span>}
           </div>
         </div>
         {showWeatherAlertMeta && (
           <div className="notification-meta-right" title={weatherAlertTimeDisplay}>
-            <span className="notification-meta-label">{t('notification.weatherAlert.timeLabel', { defaultValue: '预警时间' })}</span>
+            <span className="notification-meta-label">{t('notification.weatherAlert.timeLabel', { defaultValue: 'Updata Time' })}</span>
             <span className="notification-meta-value">{weatherAlertTimeDisplay}</span>
           </div>
         )}
@@ -412,25 +389,25 @@ export function NotificationContent({
       {type === 'update-downloading' ? (
         <div className="notification-actions notification-actions--right">
           <div className="notification-decision-actions">
-            <button type="button" className="notification-action-btn notification-action-ignore" onClick={handleDismissUpdate}>{t('notification.actions.hide', { defaultValue: '隐藏' })}</button>
+            <button type="button" className="notification-action-btn notification-action-ignore" onClick={handleDismissUpdate}>{t('notification.actions.hide', { defaultValue: 'Hide' })}</button>
           </div>
         </div>
       ) : type === 'update-ready' ? (
         <div className="notification-actions notification-actions--right">
           <div className="notification-decision-actions">
-            <button type="button" className="notification-action-btn notification-action-complete" onClick={handleInstallUpdate}>{t('notification.actions.installRestart', { defaultValue: '安装并重启' })}</button>
-            <button type="button" className="notification-action-btn notification-action-ignore" onClick={handleDismissUpdate}>{t('notification.actions.later', { defaultValue: '稍后' })}</button>
+            <button type="button" className="notification-action-btn notification-action-complete" onClick={handleInstallUpdate}>{t('notification.actions.installRestart', { defaultValue: 'Install & Restart' })}</button>
+            <button type="button" className="notification-action-btn notification-action-ignore" onClick={handleDismissUpdate}>{t('notification.actions.later', { defaultValue: 'Later' })}</button>
           </div>
         </div>
       ) : type === 'update-available' ? (
         <div className="notification-actions notification-actions--update-available">
-          <div className="notification-update-source" title={updateSourceLabel ? t('notification.update.currentSource', { defaultValue: '当前更新源：{{source}}', source: updateSourceLabel }) : ''}>
-            {updateSourceLabel ? t('notification.update.currentSource', { defaultValue: '当前更新源：{{source}}', source: updateSourceLabel }) : ''}
+          <div className="notification-update-source" title={updateSourceLabel ? t('notification.update.currentSource', { defaultValue: 'Current OSS: {{source}}', source: updateSourceLabel }) : ''}>
+            {updateSourceLabel ? t('notification.update.currentSource', { defaultValue: 'Current OSS: {{source}}', source: updateSourceLabel }) : ''}
           </div>
           <div className="notification-decision-actions">
-            <button type="button" className="notification-action-btn notification-action-complete" onClick={handleGoToUpdate}>{t('notification.actions.downloadNow', { defaultValue: '立即下载' })}</button>
-            <button type="button" className="notification-action-btn notification-action-ignore" onClick={handleConfigureUpdateSource}>{t('notification.actions.configureUpdateSource', { defaultValue: '自行配置更新源' })}</button>
-            <button type="button" className="notification-action-btn notification-action-ignore" onClick={handleDismissUpdate}>{t('notification.actions.ignore', { defaultValue: '忽略' })}</button>
+            <button type="button" className="notification-action-btn notification-action-complete" onClick={handleGoToUpdate}>{t('notification.actions.downloadNow', { defaultValue: 'Download Now' })}</button>
+            <button type="button" className="notification-action-btn notification-action-ignore" onClick={handleConfigureUpdateSource}>{t('notification.actions.configureUpdateSource', { defaultValue: 'Configure Update Source' })}</button>
+            <button type="button" className="notification-action-btn notification-action-ignore" onClick={handleDismissUpdate}>{t('notification.actions.ignore', { defaultValue: 'Ignore' })}</button>
           </div>
         </div>
       ) : type === 'weather-alert-startup' ? (
@@ -441,15 +418,15 @@ export function NotificationContent({
               className="notification-action-btn notification-action-complete"
               onClick={handleCloseWeatherAlertAndContinueUpdateCheck}
             >
-              {t('notification.actions.closeAndContinueUpdateCheck', { defaultValue: '关闭并继续检查更新' })}
+              {t('notification.actions.closeAndContinueUpdateCheck', { defaultValue: 'Close and continue update check' })}
             </button>
           </div>
         </div>
       ) : type === 'restart-required' ? (
         <div className="notification-actions notification-actions--right">
           <div className="notification-decision-actions">
-            <button type="button" className="notification-action-btn notification-action-complete" onClick={handleRestartNow}>{t('notification.actions.restartNow', { defaultValue: '立即重启' })}</button>
-            <button type="button" className="notification-action-btn notification-action-ignore" onClick={handleRestartLater}>{t('notification.actions.later', { defaultValue: '稍后' })}</button>
+            <button type="button" className="notification-action-btn notification-action-complete" onClick={handleRestartNow}>{t('notification.actions.restartNow', { defaultValue: 'Restart Now' })}</button>
+            <button type="button" className="notification-action-btn notification-action-ignore" onClick={handleRestartLater}>{t('notification.actions.later', { defaultValue: 'Later' })}</button>
           </div>
         </div>
       ) : type === 'clipboard-url' && urls?.length ? (
@@ -460,7 +437,7 @@ export function NotificationContent({
                 type="button"
                 className="notification-action-btn notification-action-snooze notification-url-nav-btn"
                 onClick={handlePrevUrl}
-                aria-label={t('notification.clipboard.prevUrl', { defaultValue: '上一个链接' })}
+                aria-label={t('notification.clipboard.prevUrl', { defaultValue: 'Previous link' })}
               >
                 <img src={SvgIcon.PREVIOUS} alt="" className="notification-url-nav-btn-icon" />
               </button>
@@ -469,7 +446,7 @@ export function NotificationContent({
                 type="button"
                 className="notification-action-btn notification-action-snooze notification-url-nav-btn"
                 onClick={handleNextUrl}
-                aria-label={t('notification.clipboard.nextUrl', { defaultValue: '下一个链接' })}
+                aria-label={t('notification.clipboard.nextUrl', { defaultValue: 'Next link' })}
               >
                 <img src={SvgIcon.NEXT} alt="" className="notification-url-nav-btn-icon" />
               </button>
@@ -498,17 +475,17 @@ export function NotificationContent({
               onClick={hasMultipleClipboardUrls ? handleOpenAllUrls : () => handleOpenUrl(currentClipboardUrl)}
             >
               {hasMultipleClipboardUrls
-                ? t('notification.actions.openAllLinks', { defaultValue: '打开全部链接' })
-                : t('notification.actions.openLink', { defaultValue: '打开链接' })}
+                ? t('notification.actions.openAllLinks', { defaultValue: 'Open All Links' })
+                : t('notification.actions.openLink', { defaultValue: 'Open Link' })}
             </button>
             {isCurrentUrlFavorited ? (
               <button
                 type="button"
                 className="notification-favorited-badge"
                 onClick={handleJumpToFavorite}
-                title={t('notification.clipboard.jumpToFavorites', { defaultValue: '前往 URL 收藏' })}
+                title={t('notification.clipboard.jumpToFavorites', { defaultValue: 'Go to URL Favorites' })}
               >
-                {t('notification.actions.favorited', { defaultValue: '已收藏' })}
+                {t('notification.actions.favorited', { defaultValue: 'Favorited' })}
               </button>
             ) : (
               <button
@@ -516,7 +493,7 @@ export function NotificationContent({
                 className="notification-action-btn notification-action-favorite"
                 onClick={handleFavoriteCurrentUrl}
               >
-                {t('notification.actions.favorite', { defaultValue: '收藏' })}
+                {t('notification.actions.favorite', { defaultValue: 'Favorite' })}
               </button>
             )}
             {currentClipboardDomain && (
@@ -525,42 +502,42 @@ export function NotificationContent({
                 className="notification-action-btn notification-action-snooze"
                 onClick={handleAddDomainToBlacklist}
               >
-                {t('notification.actions.addBlacklist', { defaultValue: '加入黑名单' })}
+                {t('notification.actions.addBlacklist', { defaultValue: 'Add to Blacklist' })}
               </button>
             )}
-            <button type="button" className="notification-action-btn notification-action-ignore" onClick={handleDismissUrl}>{t('notification.actions.ignore', { defaultValue: '忽略' })}</button>
+            <button type="button" className="notification-action-btn notification-action-ignore" onClick={handleDismissUrl}>{t('notification.actions.ignore', { defaultValue: 'Ignore' })}</button>
           </div>
         </div>
-      ) : type === 'external-agent-active' || type === 'external-agent-stopped' ? (        <div className="notification-actions notification-actions--right">
-          <div className="notification-decision-actions">
-            <button type="button" className="notification-action-btn notification-action-ignore" onClick={dismiss}>{t('notification.actions.gotIt', { defaultValue: '知道了' })}</button>
-          </div>
+      ) : type === 'external-agent-active' || type === 'external-agent-stopped' ? (<div className="notification-actions notification-actions--right">
+        <div className="notification-decision-actions">
+          <button type="button" className="notification-action-btn notification-action-ignore" onClick={dismiss}>{t('notification.actions.gotIt', { defaultValue: 'Got it' })}</button>
         </div>
+      </div>
       ) : type === 'cli-session-detected' ? (
         <div className="notification-actions notification-actions--right notification-actions--cli-detected">
           <div className="notification-decision-actions">
-            <button type="button" className="notification-action-btn notification-action-complete" onClick={handleSwitchToCli}>{t('notification.actions.switch', { defaultValue: '切换' })}</button>
-            <button type="button" className="notification-action-btn notification-action-complete" onClick={handleSwitchToCliState}>{t('notification.actions.switchCliState', { defaultValue: '切换到灵动岛' })}</button>
-            <button type="button" className="notification-action-btn notification-action-ignore" onClick={handleCliIgnore}>{t('notification.actions.ignore', { defaultValue: '忽略' })}</button>
+            <button type="button" className="notification-action-btn notification-action-complete" onClick={handleSwitchToCli}>{t('notification.actions.switch', { defaultValue: 'Switch' })}</button>
+            <button type="button" className="notification-action-btn notification-action-complete" onClick={handleSwitchToCliState}>{t('notification.actions.switchCliState', { defaultValue: 'Switch to Island' })}</button>
+            <button type="button" className="notification-action-btn notification-action-ignore" onClick={handleCliIgnore}>{t('notification.actions.ignore', { defaultValue: 'Ignore' })}</button>
           </div>
         </div>
       ) : type === 'source-switch' ? (
         <div className="notification-actions">
           <div className="notification-decision-actions">
-            <button type="button" className="notification-action-btn notification-action-complete" onClick={handleAcceptSwitch}>{t('notification.actions.switch', { defaultValue: '切换' })}</button>
-            <button type="button" className="notification-action-btn notification-action-ignore" onClick={handleRejectSwitch}>{t('notification.actions.ignore', { defaultValue: '忽略' })}</button>
+            <button type="button" className="notification-action-btn notification-action-complete" onClick={handleAcceptSwitch}>{t('notification.actions.switch', { defaultValue: 'Switch' })}</button>
+            <button type="button" className="notification-action-btn notification-action-ignore" onClick={handleRejectSwitch}>{t('notification.actions.ignore', { defaultValue: 'Ignore' })}</button>
           </div>
         </div>
       ) : (
         <div className="notification-actions">
           <div className="notification-snooze-actions">
-            <button type="button" className="notification-action-btn notification-action-snooze" onClick={() => handleSnooze(5)}>{t('notification.actions.snooze5m', { defaultValue: '稍后 5m' })}</button>
-            <button type="button" className="notification-action-btn notification-action-snooze" onClick={() => handleSnooze(15)}>{t('notification.actions.snooze15m', { defaultValue: '稍后 15m' })}</button>
-            <button type="button" className="notification-action-btn notification-action-snooze" onClick={() => handleSnooze(60)}>{t('notification.actions.snooze1h', { defaultValue: '稍后 1h' })}</button>
+            <button type="button" className="notification-action-btn notification-action-snooze" onClick={() => handleSnooze(5)}>{t('notification.actions.snooze5m', { defaultValue: 'Later 5m' })}</button>
+            <button type="button" className="notification-action-btn notification-action-snooze" onClick={() => handleSnooze(15)}>{t('notification.actions.snooze15m', { defaultValue: 'Later 15m' })}</button>
+            <button type="button" className="notification-action-btn notification-action-snooze" onClick={() => handleSnooze(60)}>{t('notification.actions.snooze1h', { defaultValue: 'Later 1h' })}</button>
           </div>
           <div className="notification-decision-actions">
-            <button type="button" className="notification-action-btn notification-action-complete" onClick={handleComplete}>{t('notification.actions.complete', { defaultValue: '完成' })}</button>
-            <button type="button" className="notification-action-btn notification-action-ignore" onClick={handleIgnore}>{t('notification.actions.ignore', { defaultValue: '忽略' })}</button>
+            <button type="button" className="notification-action-btn notification-action-complete" onClick={handleComplete}>{t('notification.actions.complete', { defaultValue: 'Complete' })}</button>
+            <button type="button" className="notification-action-btn notification-action-ignore" onClick={handleIgnore}>{t('notification.actions.ignore', { defaultValue: 'Ignore' })}</button>
           </div>
         </div>
       )}

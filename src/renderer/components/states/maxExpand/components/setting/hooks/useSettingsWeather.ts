@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file useSettingsWeather.ts
- * @description 天气定位、提供商测试和预警配置操作
- * @author 鸡哥
+       
  */
 
 import { useState } from 'react';
@@ -47,11 +28,6 @@ interface SettingsWeatherOptions {
   networkTimeoutMs: ReturnType<typeof useSettingsNetwork>['networkTimeoutMs'];
 }
 
-/**
- * 天气定位、提供商测试和预警配置操作。
- * @param options - 当前设置上下文
- * @returns 供设置视图组合使用的状态与操作
- */
 export function useSettingsWeather(options: SettingsWeatherOptions) {
   const { t, fetchWeatherData, networkTimeoutMs } = options;
   const [weatherPrimaryProvider, setWeatherPrimaryProvider] = useState<WeatherProvider>(DEFAULT_WEATHER_PRIMARY_PROVIDER);
@@ -65,7 +41,7 @@ export function useSettingsWeather(options: SettingsWeatherOptions) {
   const applyWeatherLocationPriority = async (nextPriority: WeatherLocationPriority): Promise<void> => {
     setWeatherLocationPriority(nextPriority);
 
-    const unknownError = t('settings.common.unknownError', { defaultValue: '未知错误' });
+    const unknownError = t('settings.common.unknownError', { defaultValue: 'Unknown error' });
     try {
       const city = weatherCustomCityInput.trim();
       const existing = loadWeatherLocationConfig().customLocation;
@@ -89,10 +65,10 @@ export function useSettingsWeather(options: SettingsWeatherOptions) {
         type: nextPriority === 'custom' && !customLocation ? 'error' : 'success',
         text: nextPriority === 'custom' && !customLocation
           ? t('settings.weather.messages.customMissingFallback', {
-            defaultValue: '已切换为自定义位置优先，但未配置城市，将自动回退到 IP 定位',
+            defaultValue: 'Switched to Custom Location First, but no city is configured; falling back to IP location',
           })
           : t('settings.weather.messages.priorityApplied', {
-            defaultValue: '定位来源优先级已立即生效',
+            defaultValue: 'Location priority applied',
           }),
       });
       setWeatherCustomLocationTestMessage(null);
@@ -101,7 +77,7 @@ export function useSettingsWeather(options: SettingsWeatherOptions) {
       setWeatherLocationConfigMessage({
         type: 'error',
         text: t('settings.weather.messages.switchPriorityFailed', {
-          defaultValue: '切换优先级失败：{{error}}',
+          defaultValue: 'Failed to switch priority: {{error}}',
           error: error instanceof Error ? error.message : unknownError,
         }),
       });
@@ -110,11 +86,11 @@ export function useSettingsWeather(options: SettingsWeatherOptions) {
 
   const saveWeatherLocationSettings = async (): Promise<void> => {
     const city = weatherCustomCityInput.trim();
-    const unknownError = t('settings.common.unknownError', { defaultValue: '未知错误' });
+    const unknownError = t('settings.common.unknownError', { defaultValue: 'Unknown error' });
     if (weatherLocationPriority === 'custom' && !city) {
       setWeatherLocationConfigMessage({
         type: 'error',
-        text: t('settings.weather.messages.customNeedsCity', { defaultValue: '选择“自定义位置优先”时请先输入城市名称' }),
+        text: t('settings.weather.messages.customNeedsCity', { defaultValue: 'Please enter a city name before choosing \'Custom Location First\'' }),
       });
       return;
     }
@@ -138,12 +114,12 @@ export function useSettingsWeather(options: SettingsWeatherOptions) {
         type: 'success',
         text: customLocation
           ? t('settings.weather.messages.configSavedWithCity', {
-            defaultValue: '天气定位配置已保存（{{city}} {{lat}}, {{lng}}）',
+            defaultValue: 'Weather location saved ({{city}} {{lat}}, {{lng}})',
             city: customLocation.city,
             lat: customLocation.latitude.toFixed(4),
             lng: customLocation.longitude.toFixed(4),
           })
-          : t('settings.weather.messages.configSaved', { defaultValue: '天气定位配置已保存' }),
+          : t('settings.weather.messages.configSaved', { defaultValue: 'Weather location saved' }),
       });
       setWeatherCustomLocationTestMessage(null);
       fetchWeatherData(undefined, true).catch(() => { });
@@ -151,7 +127,7 @@ export function useSettingsWeather(options: SettingsWeatherOptions) {
       setWeatherLocationConfigMessage({
         type: 'error',
         text: t('settings.weather.messages.cityResolveFailed', {
-          defaultValue: '城市解析失败：{{error}}',
+          defaultValue: 'Failed to resolve city: {{error}}',
           error: error instanceof Error ? error.message : unknownError,
         }),
       });
@@ -160,11 +136,11 @@ export function useSettingsWeather(options: SettingsWeatherOptions) {
 
   const testWeatherCustomLocation = async (): Promise<void> => {
     const city = weatherCustomCityInput.trim();
-    const unknownError = t('settings.common.unknownError', { defaultValue: '未知错误' });
+    const unknownError = t('settings.common.unknownError', { defaultValue: 'Unknown error' });
     if (!city) {
       setWeatherCustomLocationTestMessage({
         type: 'error',
-        text: t('settings.weather.messages.cityRequired', { defaultValue: '请先输入城市名称后再测试' }),
+        text: t('settings.weather.messages.cityRequired', { defaultValue: 'Please enter a city name before testing' }),
       });
       return;
     }
@@ -180,7 +156,7 @@ export function useSettingsWeather(options: SettingsWeatherOptions) {
       setWeatherCustomLocationTestMessage({
         type: 'error',
         text: t('settings.weather.messages.cityResolveFailed', {
-          defaultValue: '城市解析失败：{{error}}',
+          defaultValue: 'Failed to resolve city: {{error}}',
           error: error instanceof Error ? error.message : unknownError,
         }),
       });
@@ -209,16 +185,16 @@ export function useSettingsWeather(options: SettingsWeatherOptions) {
         throw new Error(`${name} HTTP ${resp.status}`);
       }
       if (resp.body.trimStart().startsWith('<')) {
-        throw new Error(t('settings.weather.messages.providerNonJson', { defaultValue: '{{name}} 返回了非 JSON', name }));
+        throw new Error(t('settings.weather.messages.providerNonJson', { defaultValue: '{{name}} returned non-JSON', name }));
       }
       JSON.parse(resp.body);
-      return t('settings.weather.messages.providerAvailable', { defaultValue: '{{name}} 可用', name });
+      return t('settings.weather.messages.providerAvailable', { defaultValue: '{{name}} available', name });
     };
     const testQWeatherPro = async (): Promise<string> => {
       const token = readLocalToken();
       const name = 'QWeather Pro';
       if (!token) {
-        throw new Error(t('settings.weather.messages.proLoginRequired', { defaultValue: '请先登录 PRO 账号' }));
+        throw new Error(t('settings.weather.messages.proLoginRequired', { defaultValue: 'Please sign in first' }));
       }
       const qweatherParams = new URLSearchParams({
         location: `${custom.longitude},${custom.latitude}`,
@@ -233,7 +209,7 @@ export function useSettingsWeather(options: SettingsWeatherOptions) {
       if (!result.ok) {
         throw new Error(`${name} ${result.code}: ${result.message}`);
       }
-      return t('settings.weather.messages.providerAvailable', { defaultValue: '{{name}} 可用', name });
+      return t('settings.weather.messages.providerAvailable', { defaultValue: '{{name}} available', name });
     };
 
     try {
@@ -251,7 +227,7 @@ export function useSettingsWeather(options: SettingsWeatherOptions) {
       } else {
         hasFailure = true;
         messages.push(t('settings.weather.messages.providerUnavailable', {
-          defaultValue: '{{name}} 不可用：{{error}}',
+          defaultValue: '{{name}} unavailable: {{error}}',
           name: 'Open-Meteo',
           error: openMeteoResult.reason instanceof Error ? openMeteoResult.reason.message : unknownError,
         }));
@@ -262,7 +238,7 @@ export function useSettingsWeather(options: SettingsWeatherOptions) {
       } else {
         hasFailure = true;
         messages.push(t('settings.weather.messages.providerUnavailable', {
-          defaultValue: '{{name}} 不可用：{{error}}',
+          defaultValue: '{{name}} unavailable: {{error}}',
           name: 'UAPI',
           error: uapiResult.reason instanceof Error ? uapiResult.reason.message : unknownError,
         }));
@@ -273,7 +249,7 @@ export function useSettingsWeather(options: SettingsWeatherOptions) {
       } else {
         hasFailure = true;
         messages.push(t('settings.weather.messages.providerUnavailable', {
-          defaultValue: '{{name}} 不可用：{{error}}',
+          defaultValue: '{{name}} unavailable: {{error}}',
           name: 'QWeather Pro',
           error: qweatherResult.reason instanceof Error ? qweatherResult.reason.message : unknownError,
         }));

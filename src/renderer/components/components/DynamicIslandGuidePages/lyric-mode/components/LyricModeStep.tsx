@@ -1,11 +1,11 @@
 /*
  * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
+  
  *
- * Copyright (C) 2026 JNTMTMTM
+      
  * Copyright (C) 2026 pyisland.com
  *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+   [](https://github.com/  APEX)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,8 +20,7 @@
 
 /**
  * @file LyricModeStep.tsx
- * @description 引导配置 — 歌词模式设置步骤组件
- * @author 鸡哥
+       
  */
 
 import type { ReactElement } from 'react';
@@ -31,21 +30,15 @@ import { LYRIC_MODE_OPTIONS } from '../config/lyricModeOptions';
 import { useLyricModeSetting } from '../hooks/useLyricModeSetting';
 import type { LyricModeStepProps } from '../types';
 
-/**
- * 获取示例歌词数组
- * @param t - 国际化函数
- * @returns 四行示例歌词
- */
 function getSampleLyrics(t: TFunction): string[] {
   return [
-    t('guide.lyricMode.sampleLyrics.0', { defaultValue: '这是一句测试歌词' }),
-    t('guide.lyricMode.sampleLyrics.1', { defaultValue: '音乐在空中飘荡' }),
-    t('guide.lyricMode.sampleLyrics.2', { defaultValue: '旋律轻轻回响' }),
-    t('guide.lyricMode.sampleLyrics.3', { defaultValue: '每个音符都在歌唱' }),
+    t('guide.lyricMode.sampleLyrics.0', { defaultValue: 'This is a sample lyric line' }),
+    t('guide.lyricMode.sampleLyrics.1', { defaultValue: 'Music floating in the air' }),
+    t('guide.lyricMode.sampleLyrics.2', { defaultValue: 'Melody gently echoes' }),
+    t('guide.lyricMode.sampleLyrics.3', { defaultValue: 'Every note is singing along' }),
   ];
 }
 
-/** 普通模式预览 — 当前行整行纯白高亮 */
 function NormalPreview({ lyrics }: { lyrics: string[] }): ReactElement {
   return (
     <div className="guide-lyric-mode-preview-box">
@@ -57,7 +50,6 @@ function NormalPreview({ lyrics }: { lyrics: string[] }): ReactElement {
   );
 }
 
-/** 逐字模式预览 — 当前行带扫光动画渐变 */
 function KaraokePreview({ lyrics }: { lyrics: string[] }): ReactElement {
   return (
     <div className="guide-lyric-mode-preview-box">
@@ -69,10 +61,6 @@ function KaraokePreview({ lyrics }: { lyrics: string[] }): ReactElement {
   );
 }
 
-/**
- * 歌词模式设置步骤组件
- * @description 选择普通模式或逐字（卡拉 OK）模式，带可视化预览
- */
 export function LyricModeStep({ onNext, onPrev }: LyricModeStepProps): ReactElement {
   const { t } = useTranslation();
   const { karaoke, setKaraoke } = useLyricModeSetting();
@@ -81,8 +69,8 @@ export function LyricModeStep({ onNext, onPrev }: LyricModeStepProps): ReactElem
   return (
     <div className="guide-step">
       <div className="guide-step-header">
-        <h2>{t('guide.lyricMode.title', { defaultValue: '歌词显示模式' })}</h2>
-        <p>{t('guide.lyricMode.subtitle', { defaultValue: '选择歌词的高亮显示方式' })}</p>
+        <h2>{t('guide.lyricMode.title', { defaultValue: 'Lyric Display Mode' })}</h2>
+        <p>{t('guide.lyricMode.subtitle', { defaultValue: 'Choose how lyrics are highlighted' })}</p>
       </div>
       <div className="guide-lyric-mode-content">
         <div className="guide-lyric-mode-card-list">
@@ -111,10 +99,10 @@ export function LyricModeStep({ onNext, onPrev }: LyricModeStepProps): ReactElem
       </div>
       <div className="guide-step-footer">
         <button className="guide-prev-btn" onClick={onPrev}>
-          {t('guide.actions.prev', { defaultValue: '上一步' })}
+          {t('guide.actions.prev', { defaultValue: 'Previous' })}
         </button>
         <button className="guide-next-btn" onClick={onNext}>
-          {t('guide.actions.next', { defaultValue: '下一步' })}
+          {t('guide.actions.next', { defaultValue: 'Next' })}
         </button>
       </div>
     </div>

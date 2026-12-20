@@ -1,22 +1,4 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+ 
 
 use crate::shared::Result;
 use base64::{engine::general_purpose::STANDARD, Engine};
@@ -245,8 +227,7 @@ pub async fn handle(app: &AppHandle, channel: &str, args: &[Value]) -> Result<Va
         outcome
     }
 }
-/// 在发起调用的窗口上启动系统文件拖出，并返回原生拖拽的启动结果。
-/// OLE 拖放会在主线程阻塞至放下或取消，结果经通道异步等待，不占用主线程。
+
 pub async fn start_file_drag(window: &WebviewWindow, paths: &Value) -> Result<Value> {
     let files: Vec<PathBuf> = paths
         .as_array()
@@ -259,7 +240,7 @@ pub async fn start_file_drag(window: &WebviewWindow, paths: &Value) -> Result<Va
     if files.is_empty() {
         return Ok(json!(false));
     }
-    // macOS 要求有效的拖拽图像，使用 1x1 透明 PNG 让系统只显示光标与复制标记。
+    
     let mut image = std::io::Cursor::new(Vec::new());
     ::image::RgbaImage::new(1, 1)
         .write_to(&mut image, ::image::ImageFormat::Png)

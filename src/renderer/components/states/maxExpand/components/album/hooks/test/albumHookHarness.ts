@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file albumHookHarness.ts
- * @description 相册 Hook 私有生命周期工具，保留真实业务回调和媒体算法，仅模拟 React 与翻译环境。
- * @author 鸡哥
+       
  */
 
 import { vi } from 'vitest';
@@ -57,11 +38,7 @@ const runtime = vi.hoisted(() => ({
   values: [] as unknown[],
   effects: [] as EffectRecord[]
 }));
-/** 判断实际 Hook 的依赖是否一致。
- * @param previous - 上次依赖
- * @param next - 本次依赖
- * @returns 两组依赖均存在且逐项一致
- */
+
 function same(previous: readonly unknown[] | undefined, next: readonly unknown[] | undefined): boolean {
   return Boolean(previous && next && previous.length === next.length && previous.every((value, index) => Object.is(value, next[index])));
 }
@@ -113,24 +90,20 @@ vi.mock('react', async (original) => ({
     };
   }
 }));
-/** 清除一个 Hook 实例的状态。 */
+
 export function resetHook(): void {
   runtime.cursor = 0;
   runtime.effectCursor = 0;
   runtime.values = [];
   runtime.effects = [];
 }
-/** 执行真实 Hook 并保留实例。
- * @param hook - 被测真实 Hook
- * @param args - 参数
- * @returns Hook 的真实结果
- */
+
 export function renderHook<Args extends unknown[], Result>(hook: (...args: Args) => Result, ...args: Args): Result {
   runtime.cursor = 0;
   runtime.effectCursor = 0;
   return hook(...args);
 }
-/** 执行待提交 effect 及依赖变化清理。 */
+
 export function flushHookEffects(): void {
   runtime.effects.forEach((record, index) => {
     if (!record.pending) return;
@@ -143,20 +116,18 @@ export function flushHookEffects(): void {
     };
   });
 }
-/** 执行卸载清理。 */
+
 export function unmountHook(): void {
   runtime.effects.forEach((record) => record.cleanup?.());
   runtime.effects = [];
 }
-/** 等待真实 Promise 叶回调完成。 */
+
 export async function settleHook(): Promise<void> {
   await Array.from({
     length: 40
   }).reduce<Promise<void>>((previous) => previous.then(() => undefined), Promise.resolve());
 }
-/** 创建显式完成的异步叶请求。
- * @returns 请求和完成函数
- */
+
 export function deferred<T>(): {
   promise: Promise<T>;
   resolve: (value: T) => void;

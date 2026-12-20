@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file albumSettingsInteractions.test.ts
  * @description 相册设置真实配置规范化、外部更新、取消与全部控件持久化回归。
- * @author 鸡哥
+       
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { AlbumSettingsPage } from '../AlbumSettingsPage';
@@ -156,9 +138,11 @@ describe('相册真实配置规范化', () => {
     render();
     runEffects();
     unmountHooks();
-    if (failure) reject(new Error('offline'));else {resolve({
-      intervalMs: 3000
-    });}
+    if (failure) reject(new Error('offline')); else {
+      resolve({
+        intervalMs: 3000
+      });
+    }
     await settle();
     expect(checked('album-interval')).toEqual([false, true, false]);
     expect(unsubscribe).toHaveBeenCalledOnce();

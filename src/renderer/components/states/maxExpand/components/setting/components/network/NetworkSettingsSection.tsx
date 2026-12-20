@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file NetworkSettingsSection.tsx
- * @description 设置页面 - 网络配置区块
- * @author 鸡哥
+       
  */
 
 import { useState } from 'react';
@@ -59,11 +40,6 @@ interface NetworkSettingsSectionProps {
   onUpdateSourceChange: (value: string) => void;
 }
 
-/**
- * 渲染网络设置区块
- * @param props - 网络配置参数
- * @returns 网络设置区域
- */
 export function NetworkSettingsSection(props: NetworkSettingsSectionProps): ReactElement {
   const { t } = useTranslation();
   const [pageNavigationExpanded, setPageNavigationExpanded] = useState(false);
@@ -98,14 +74,12 @@ export function NetworkSettingsSection(props: NetworkSettingsSectionProps): Reac
 
   const isCustomTimeout = networkTimeoutOptions.every((o) => o.value !== networkTimeoutMs);
 
-  /** 静态资源节点对应的图标映射 */
   const staticAssetNodeIconMap: Record<string, string> = {
     'r2': SvgIcon.NETWORK,
     'cos': SvgIcon.NETWORK,
     'oss': SvgIcon.NETWORK,
   };
 
-  /** 更新源对应的图标映射 */
   const updateSourceIconMap: Record<string, string> = {
     'cloudflare-r2': SvgIcon.NETWORK,
     'esa-cdn': SvgIcon.NETWORK,
@@ -117,7 +91,7 @@ export function NetworkSettingsSection(props: NetworkSettingsSectionProps): Reac
   return (
     <div className="max-expand-settings-section">
       <div className="max-expand-settings-title settings-app-title-line">
-        <span>{t('settings.labels.network', { defaultValue: '网络配置' })}</span>
+        <span>{t('settings.labels.network', { defaultValue: 'Network' })}</span>
         <span className="settings-app-title-sub">- {currentNetworkSettingsPageLabel}</span>
         <SettingsPageNavigationToggle
           expanded={pageNavigationExpanded}

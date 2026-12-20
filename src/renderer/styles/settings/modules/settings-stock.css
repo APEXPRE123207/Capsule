@@ -1,11 +1,11 @@
 /*
  * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
+ *     /eIsland
  *
- * Copyright (C) 2026 JNTMTMTM
+      
  * Copyright (C) 2026 pyisland.com
  *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+   [](    )
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -15,8 +15,7 @@
 
 /**
  * @file settings-stock.css
- * @description 股票行情分页样式
- * @author 鸡哥
+       
  */
 
 .stock-tab-container {
@@ -388,6 +387,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .stock-favorites-delete-bar,
   .stock-favorite-checkbox,
   .stock-favorite-remove {
@@ -662,7 +662,6 @@
   padding: 0;
   border-bottom: 0;
 }
-
 
 .stock-price-row {
   display: flex;

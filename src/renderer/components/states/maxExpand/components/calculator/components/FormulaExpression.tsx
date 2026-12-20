@@ -1,11 +1,11 @@
 /*
  * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
+ *     /eIsland
  *
- * Copyright (C) 2026 JNTMTMTM
+      
  * Copyright (C) 2026 pyisland.com
  *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+   [](    )
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -15,8 +15,7 @@
 
 /**
  * @file FormulaExpression.tsx
- * @description 使用 KaTeX 排版结构化公式，并保留槽位光标交互。
- * @author 鸡哥
+       
  */
 
 import katex from 'katex';
@@ -49,16 +48,11 @@ function readAnchorId(element: Element): string | null {
   return element.closest<HTMLElement>('[data-formula-anchor]')?.dataset.formulaAnchor ?? null;
 }
 
-/**
- * 渲染 KaTeX 公式并把点击映射回结构化光标。
- * @param props - 公式文档、光标和光标更新回调
- * @returns 带 KaTeX 排版和活动光标覆盖层的公式
- */
 export function FormulaExpression({ document, cursor, onCursorChange }: FormulaExpressionProps): ReactElement {
   const rootRef = useRef<HTMLSpanElement>(null);
   const compilation = useMemo(() => compileFormulaToKatex(document), [document]);
   const html = useMemo(() => renderKatex(compilation.tex), [compilation.tex]);
-  // 光标更新时复用 HTML 属性，避免重建点击目标和 KaTeX 的锚点 DOM。
+
   const markup = useMemo(() => ({ __html: html }), [html]);
   const [measuredAnchors, setMeasuredAnchors] = useState<MeasuredAnchor[]>([]);
   const caretRef = useRef<HTMLSpanElement>(null);
@@ -71,7 +65,7 @@ export function FormulaExpression({ document, cursor, onCursorChange }: FormulaE
     const measure = (): void => {
       if (disposed) return;
       const rootRect = root.getBoundingClientRect();
-      // DOM 矩形包含父容器的缩放，覆盖层坐标需要还原为本地 CSS 像素。
+
       const scaleX = root.offsetWidth ? rootRect.width / root.offsetWidth : 1;
       const scaleY = root.offsetHeight ? rootRect.height / root.offsetHeight : 1;
       const nextMeasurements = compilation.anchors.flatMap((anchor) => {
@@ -104,7 +98,7 @@ export function FormulaExpression({ document, cursor, onCursorChange }: FormulaE
 
   const caret = getFormulaKatexCaret(cursor, measuredAnchors);
   useLayoutEffect(() => {
-    // 只滚动公式自己的视口，避免改变 MaxExpand 或独立窗口的外部滚动位置。
+
     const viewport = rootRef.current?.closest<HTMLElement>('.calc-expression');
     const caretElement = caretRef.current;
     if (!viewport || !caretElement) return;

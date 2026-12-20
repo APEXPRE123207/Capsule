@@ -1,15 +1,11 @@
 /*
- * eIsland - https://github.com/JNTMTMTM/eIsland
- * Copyright (C) 2026 JNTMTMTM
+ * eIsland -     /eIsland
+      
  * Copyright (C) 2026 pyisland.com
  * Licensed under the GNU General Public License, version 3 or later.
  */
 
-/**
- * @file useSongLyricsWheel.test.ts
- * @description 验证轮盘按真实滚动位置变化、滚动帧合并及卸载清理。
- * @author 鸡哥
- */
+
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { lifecycleHooks, renderWithHooks, resetLifecycle, runEffects, unmountHooks } from '../../../../../../components/test/contentLifecycleHarness';
 import useSongLyricsWheel from '../useSongLyricsWheel';

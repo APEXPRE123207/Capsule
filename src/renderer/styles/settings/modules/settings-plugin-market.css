@@ -1,6 +1,4 @@
-/*
- * 插件市场（壁纸）样式
- */
+
 
 .settings-plugin-market-wallpaper {
   display: flex;
@@ -417,7 +415,6 @@
 
 }
 
-/* 包裹层只承载 status 语义，骨架卡片仍直接作为列表网格项排布。 */
 .settings-plugin-market-skeleton-list {
   display: contents;
 
@@ -434,7 +431,6 @@
 
 }
 
-/* 弹性布局下相邻占位条的外边距不折叠，行高才能与真实卡片对齐。 */
 .settings-plugin-market-card-skeleton .settings-plugin-market-card-body {
   display: flex;
   flex-direction: column;
@@ -450,7 +446,6 @@
 
 }
 
-/* 块高加上下外边距等于真实文字行高，骨架切换为内容时卡片不跳动。 */
 .settings-plugin-market-skeleton-title {
   width: 72%;
   height: 12px;

@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file useIslandStartupAnnouncementsRuntime.test.ts
  * @description 启动更新与天气预警真实异步流程、公告去重、引导延后与订阅清理测试。
- * @author 鸡哥
+       
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -312,7 +294,7 @@ describe('useIslandStartupAnnouncements runtime', () => {
     vi.useFakeTimers();
     vi.spyOn(console, 'warn').mockImplementation(() => undefined);
     leaves.token.mockReturnValue(token('pro'));
-    let resolve: (value: never) => void = () => {};
+    let resolve: (value: never) => void = () => { };
     const pending = new Promise<never>((done) => { resolve = done; });
     if (stage === 'store') api.storeRead.mockReturnValueOnce(pending);
     if (stage === 'source') {
@@ -342,7 +324,7 @@ describe('useIslandStartupAnnouncements runtime', () => {
   });
 
   it('continues if UI locking prevents the weather notification from being displayed', async () => {
-    notification.mockImplementation(() => {});
+    notification.mockImplementation(() => { });
     leaves.token.mockReturnValue(token('pro'));
     leaves.weather.mockResolvedValue(payload());
     await triggerStartup();

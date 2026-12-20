@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file PositionSettingsPage.tsx
- * @description 设置页面 - 软件设置位置偏移子界面
- * @author 鸡哥
+       
  */
 
 import type { ReactElement } from 'react';
@@ -45,17 +26,6 @@ type PositionSettingsPageProps = Pick<
   | 'setIslandDisplaySelection'
 >;
 
-/**
- * 渲染灵动岛位置设置页面
- * @param islandPositionOffset - 当前灵动岛偏移量
- * @param applyIslandPositionOffset - 按偏移量立即应用位置
- * @param islandPositionInput - 输入框中的偏移量草稿
- * @param setIslandPositionInput - 更新偏移量草稿方法
- * @param applyIslandPositionInput - 应用输入框偏移量
- * @param islandPositionInputChanged - 输入是否有未保存变更
- * @param cancelIslandPositionInput - 取消输入变更
- * @returns 位置设置页面
- */
 export function PositionSettingsPage({
   islandPositionOffset,
   islandPositionLocked,
@@ -78,12 +48,12 @@ export function PositionSettingsPage({
         <IslandScaleSettingsCard />
         <div className="settings-card">
           <div className="settings-card-header">
-            <div className="settings-card-title">{t('settings.app.position.displayTitle', { defaultValue: '显示器选择' })}</div>
-            <div className="settings-card-subtitle">{t('settings.app.position.displayHint', { defaultValue: '多显示器环境可指定灵动岛显示器。' })}</div>
+            <div className="settings-card-title">{t('settings.app.position.displayTitle', { defaultValue: 'Display Selection' })}</div>
+            <div className="settings-card-subtitle">{t('settings.app.position.displayHint', { defaultValue: 'Choose which monitor shows Dynamic Island in multi-display setups. Takes effect after restart.' })}</div>
           </div>
           <div className="settings-hotkey-row">
             <label className="settings-field" style={{ flex: 1 }}>
-              <span className="settings-field-label">{t('settings.app.position.displayLabel', { defaultValue: '目标显示器' })}</span>
+              <span className="settings-field-label">{t('settings.app.position.displayLabel', { defaultValue: 'Target Display' })}</span>
               <select
                 className="settings-field-input"
                 value={islandDisplaySelection}
@@ -101,21 +71,21 @@ export function PositionSettingsPage({
 
         <div className="settings-card">
           <div className="settings-card-header">
-            <div className="settings-card-title">{t('settings.app.position.quickAdjustTitle', { defaultValue: '快速微调' })}</div>
-            <div className="settings-card-subtitle">{t('settings.app.position.quickAdjustHint', { defaultValue: '每次按钮点击以 10px 步进移动灵动岛位置，并自动保存。' })}</div>
+            <div className="settings-card-title">{t('settings.app.position.quickAdjustTitle', { defaultValue: 'Quick Nudge' })}</div>
+            <div className="settings-card-subtitle">{t('settings.app.position.quickAdjustHint', { defaultValue: 'Each click moves the island by 10px and saves automatically.' })}</div>
           </div>
           <div className="settings-hotkey-row">
-            <button className="settings-hotkey-btn" type="button" onClick={() => applyIslandPositionOffset(islandPositionOffset.x - 10, islandPositionOffset.y)}>{t('settings.app.position.moveLeft', { defaultValue: '左移 10' })}</button>
-            <button className="settings-hotkey-btn" type="button" onClick={() => applyIslandPositionOffset(islandPositionOffset.x + 10, islandPositionOffset.y)}>{t('settings.app.position.moveRight', { defaultValue: '右移 10' })}</button>
-            <button className="settings-hotkey-btn" type="button" onClick={() => applyIslandPositionOffset(islandPositionOffset.x, islandPositionOffset.y - 10)}>{t('settings.app.position.moveUp', { defaultValue: '上移 10' })}</button>
-            <button className="settings-hotkey-btn" type="button" onClick={() => applyIslandPositionOffset(islandPositionOffset.x, islandPositionOffset.y + 10)}>{t('settings.app.position.moveDown', { defaultValue: '下移 10' })}</button>
+            <button className="settings-hotkey-btn" type="button" onClick={() => applyIslandPositionOffset(islandPositionOffset.x - 10, islandPositionOffset.y)}>{t('settings.app.position.moveLeft', { defaultValue: 'Left 10' })}</button>
+            <button className="settings-hotkey-btn" type="button" onClick={() => applyIslandPositionOffset(islandPositionOffset.x + 10, islandPositionOffset.y)}>{t('settings.app.position.moveRight', { defaultValue: 'Right 10' })}</button>
+            <button className="settings-hotkey-btn" type="button" onClick={() => applyIslandPositionOffset(islandPositionOffset.x, islandPositionOffset.y - 10)}>{t('settings.app.position.moveUp', { defaultValue: 'Up 10' })}</button>
+            <button className="settings-hotkey-btn" type="button" onClick={() => applyIslandPositionOffset(islandPositionOffset.x, islandPositionOffset.y + 10)}>{t('settings.app.position.moveDown', { defaultValue: 'Down 10' })}</button>
           </div>
         </div>
 
         <div className="settings-card">
           <div className="settings-card-header">
-            <div className="settings-card-title">{t('settings.app.position.lockTitle', { defaultValue: '锁定灵动岛位置' })}</div>
-            <div className="settings-card-subtitle">{t('settings.app.position.lockHint', { defaultValue: '启用后仅在 pill 模式下禁止通过鼠标拖动灵动岛，位置校准仍可使用。' })}</div>
+            <div className="settings-card-title">{t('settings.app.position.lockTitle', { defaultValue: 'Lock Dynamic Island Position' })}</div>
+            <div className="settings-card-subtitle">{t('settings.app.position.lockHint', { defaultValue: 'When enabled, mouse dragging is disabled only in pill mode. Position calibration remains available.' })}</div>
           </div>
           <div className="settings-card-inline-row">
             <label className="settings-card-check">
@@ -124,19 +94,19 @@ export function PositionSettingsPage({
                 checked={islandPositionLocked}
                 onChange={(e) => onIslandPositionLockedChange(e.target.checked)}
               />
-              {t('settings.app.position.lockToggle', { defaultValue: '锁定 pill 模式下的灵动岛位置' })}
+              {t('settings.app.position.lockToggle', { defaultValue: 'Lock the Dynamic Island position in pill mode' })}
             </label>
           </div>
         </div>
 
         <div className="settings-card">
           <div className="settings-card-header">
-            <div className="settings-card-title">{t('settings.app.position.preciseTitle', { defaultValue: '精确偏移' })}</div>
-            <div className="settings-card-subtitle">{t('settings.app.position.preciseHint', { defaultValue: '手动输入水平 / 垂直偏移量（单位 px），回车或点击“应用”后生效。' })}</div>
+            <div className="settings-card-title">{t('settings.app.position.preciseTitle', { defaultValue: 'Precise Offset' })}</div>
+            <div className="settings-card-subtitle">{t('settings.app.position.preciseHint', { defaultValue: 'Enter horizontal / vertical offset (px). Press Enter or click Apply to commit.' })}</div>
           </div>
           <div className="settings-hotkey-row">
             <label className="settings-field" style={{ flex: 1 }}>
-              <span className="settings-field-label">{t('settings.app.position.xLabel', { defaultValue: '水平偏移 X（px）' })}</span>
+              <span className="settings-field-label">{t('settings.app.position.xLabel', { defaultValue: 'Horizontal X (px)' })}</span>
               <input
                 className="settings-field-input"
                 type="number"
@@ -155,7 +125,7 @@ export function PositionSettingsPage({
               />
             </label>
             <label className="settings-field" style={{ flex: 1 }}>
-              <span className="settings-field-label">{t('settings.app.position.yLabel', { defaultValue: '垂直偏移 Y（px）' })}</span>
+              <span className="settings-field-label">{t('settings.app.position.yLabel', { defaultValue: 'Vertical Y (px)' })}</span>
               <input
                 className="settings-field-input"
                 type="number"
@@ -175,9 +145,9 @@ export function PositionSettingsPage({
             </label>
           </div>
           <div className="settings-hotkey-row">
-            <button className="settings-hotkey-btn" type="button" onClick={applyIslandPositionInput} disabled={!islandPositionInputChanged}>{t('settings.app.position.apply', { defaultValue: '应用' })}</button>
-            <button className="settings-hotkey-btn" type="button" onClick={cancelIslandPositionInput} disabled={!islandPositionInputChanged}>{t('settings.app.position.cancel', { defaultValue: '取消' })}</button>
-            <button className="settings-hotkey-btn" type="button" onClick={() => applyIslandPositionOffset(0, 0)}>{t('settings.app.position.resetDefault', { defaultValue: '重置为默认位置' })}</button>
+            <button className="settings-hotkey-btn" type="button" onClick={applyIslandPositionInput} disabled={!islandPositionInputChanged}>{t('settings.app.position.apply', { defaultValue: 'Apply' })}</button>
+            <button className="settings-hotkey-btn" type="button" onClick={cancelIslandPositionInput} disabled={!islandPositionInputChanged}>{t('settings.app.position.cancel', { defaultValue: 'Cancel' })}</button>
+            <button className="settings-hotkey-btn" type="button" onClick={() => applyIslandPositionOffset(0, 0)}>{t('settings.app.position.resetDefault', { defaultValue: 'Reset default position' })}</button>
           </div>
         </div>
       </div>

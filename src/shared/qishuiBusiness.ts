@@ -1,8 +1,8 @@
 /*
  * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
+ *     /eIsland
  *
- * Copyright (C) 2026 JNTMTMTM
+      
  * Copyright (C) 2026 pyisland.com
  *
  * This program is free software: you can redistribute it and/or modify
@@ -11,11 +11,7 @@
  * (at your option) any later version.
  */
 
-/**
- * @file qishuiBusiness.ts
- * @description 汽水音乐非扫码业务 IPC 的跨进程类型。
- * @author 鸡哥
- */
+
 
 export interface QishuiBusinessRequestOptions {
   limit?: number;
@@ -66,7 +62,7 @@ export interface QishuiLyricsResult {
   auth: string;
   lyric: string;
   tlyric: string;
-  /** 汽水标记为纯音乐（无人声且无歌词） */
+
   instrumental?: boolean;
 }
 

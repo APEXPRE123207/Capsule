@@ -1,28 +1,3 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
-
-/**
- * @file ComplexCalculator.tsx
- * @description 复数表达式、代数形式、极坐标和共轭显示。
- * @author 鸡哥
- */
 
 
 import { useState, type ReactElement } from 'react';
@@ -32,10 +7,6 @@ import { formatDisplay } from '../utils/calculatorUtils';
 import { getCalculatorErrorCode } from '../utils/calculatorErrorUtils';
 import type { CalculatorHistoryFields, CalculatorHistoryInput } from '../utils/historyUtils';
 
-/** 渲染复数表达式输入、代数结果和极坐标信息。
- * @param props - 历史恢复输入和成功计算记录回调
- * @returns 复数计算面板
- */
 export function ComplexCalculator({ initial, onRecord }: {
   initial?: CalculatorHistoryFields<'complex'>; onRecord?: (entry: CalculatorHistoryInput) => void;
 } = {}): ReactElement {

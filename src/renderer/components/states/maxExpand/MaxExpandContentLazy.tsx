@@ -2,11 +2,6 @@
  * Capsule - A sleek, Apple Dynamic Island inspired floating widget for Windows.
  */
 
-/**
- * @file MaxExpandContentLazy.tsx
- * @description MaxExpand 性能模式懒加载内容实现。
- */
-
 import { Suspense, lazy } from 'react';
 import type { ReactElement } from 'react';
 import type { MaxExpandTab } from '../../../store/types';
@@ -35,9 +30,6 @@ function renderLazyActiveTab(activeTab: MaxExpandTab, loadingFallback: ReactElem
   return <Suspense fallback={loadingFallback}>{content}</Suspense>;
 }
 
-/**
- * 渲染 MaxExpand 的懒加载内容（性能模式）。
- */
 export function MaxExpandContentLazy(): ReactElement {
   return <MaxExpandContentShell renderActiveTab={renderLazyActiveTab} performanceModeEnabled />;
 }

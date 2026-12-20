@@ -1,28 +1,6 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
 
-/**
- * @file inflate.test.ts
- * @description inflateAuto 单元测试 — mock DecompressionStream / Blob / Response
- * @author 鸡哥
- */
+
+
 
 import { describe, expect, it, beforeEach, afterEach } from 'vitest';
 import { inflateAuto } from '../inflate';
@@ -32,7 +10,7 @@ describe('inflateAuto', () => {
   const origBlob = globalThis.Blob;
   const origResponse = globalThis.Response;
 
-  /** Return true for formats that should throw in the mock DecompressionStream. */
+
   let formatGuard: (format: string) => boolean = () => false;
 
   beforeEach(() => {
@@ -83,7 +61,7 @@ describe('inflateAuto', () => {
       async arrayBuffer(): Promise<ArrayBuffer> {
         const reader = this._stream.getReader();
         const chunks: Uint8Array[] = [];
-        for (;;) {
+        for (; ;) {
           const { done, value } = await reader.read();
           if (done) break;
           chunks.push(value);

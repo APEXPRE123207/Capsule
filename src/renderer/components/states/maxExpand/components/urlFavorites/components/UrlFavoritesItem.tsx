@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file UrlFavoritesItem.tsx
- * @description URL 收藏模块单条收藏项，包含摘要按钮与展开编辑器。
- * @author 鸡哥
+       
  */
 
 import type { ReactElement } from 'react';
@@ -30,11 +11,6 @@ import { SvgIcon } from '../../../../../../utils/SvgIcon';
 import { getWebsiteFaviconUrl } from '../../../../../../api/site/siteMetaApi';
 import type { UrlFavoritesItemProps } from '../types/urlFavoritesTypes';
 
-/**
- * 单条 URL 收藏项
- * @param props - 组件入参
- * @returns ReactElement
- */
 export function UrlFavoritesItem({
   item,
   isExpanded,
@@ -86,18 +62,18 @@ export function UrlFavoritesItem({
             e.stopPropagation();
             onOpen(item.url);
           }}
-          title={t('urlFavoritesTab.openWebsiteTitle', { defaultValue: '点击打开网站' })}
+          title={t('urlFavoritesTab.openWebsiteTitle', { defaultValue: 'Click to open website' })}
         >
-          {item.title && item.title !== item.url ? item.title : t('urlFavoritesTab.resolvingTitle', { defaultValue: '读取网页名称中…' })}
+          {item.title && item.title !== item.url ? item.title : t('urlFavoritesTab.resolvingTitle', { defaultValue: 'Resolving website title…' })}
         </span>
-        <span className="url-favorites-note" title={item.note || t('urlFavoritesTab.noNote', { defaultValue: '未备注' })}>{item.note || t('urlFavoritesTab.noNote', { defaultValue: '未备注' })}</span>
-        <span className="url-favorites-folder-label" title={item.folder || t('urlFavoritesTab.folders.uncategorized', { defaultValue: '未分类' })}>
-          {item.folder || t('urlFavoritesTab.folders.uncategorized', { defaultValue: '未分类' })}
+        <span className="url-favorites-note" title={item.note || t('urlFavoritesTab.noNote', { defaultValue: 'No note' })}>{item.note || t('urlFavoritesTab.noNote', { defaultValue: 'No note' })}</span>
+        <span className="url-favorites-folder-label" title={item.folder || t('urlFavoritesTab.folders.uncategorized', { defaultValue: 'Uncategorized' })}>
+          {item.folder || t('urlFavoritesTab.folders.uncategorized', { defaultValue: 'Uncategorized' })}
         </span>
         <span className="url-favorites-expand-indicator">
           {isExpanded
-            ? t('urlFavoritesTab.actions.collapse', { defaultValue: '收起' })
-            : t('urlFavoritesTab.actions.expand', { defaultValue: '展开' })}
+            ? t('urlFavoritesTab.actions.collapse', { defaultValue: 'Collapse' })
+            : t('urlFavoritesTab.actions.expand', { defaultValue: 'Expand' })}
         </span>
       </button>
 
@@ -111,11 +87,11 @@ export function UrlFavoritesItem({
                 type="text"
                 value={editUrlInput}
                 onChange={(e) => setEditUrlInput(e.target.value)}
-                placeholder={t('urlFavoritesTab.editor.urlPlaceholder', { defaultValue: '编辑 URL' })}
+                placeholder={t('urlFavoritesTab.editor.urlPlaceholder', { defaultValue: 'Edit URL' })}
               />
             </div>
             <div className="url-favorites-editor-row">
-              <span className="url-favorites-editor-label">{t('urlFavoritesTab.editor.noteLabel', { defaultValue: '备注' })}</span>
+              <span className="url-favorites-editor-label">{t('urlFavoritesTab.editor.noteLabel', { defaultValue: 'Note' })}</span>
               <input
                 className="url-favorites-note-input"
                 type="text"
@@ -127,11 +103,11 @@ export function UrlFavoritesItem({
                     onSaveEdit(item.id);
                   }
                 }}
-                placeholder={t('urlFavoritesTab.editor.notePlaceholder', { defaultValue: '输入备注' })}
+                placeholder={t('urlFavoritesTab.editor.notePlaceholder', { defaultValue: 'Enter note' })}
               />
             </div>
             <div className="url-favorites-editor-row">
-              <span className="url-favorites-editor-label">{t('urlFavoritesTab.editor.folderLabel', { defaultValue: '文件夹' })}</span>
+              <span className="url-favorites-editor-label">{t('urlFavoritesTab.editor.folderLabel', { defaultValue: 'Folder' })}</span>
               <input
                 className="url-favorites-folder-edit-input"
                 type="text"
@@ -143,19 +119,19 @@ export function UrlFavoritesItem({
                     onSaveEdit(item.id);
                   }
                 }}
-                placeholder={t('urlFavoritesTab.editor.folderPlaceholder', { defaultValue: '输入文件夹名称，留空为未分类' })}
+                placeholder={t('urlFavoritesTab.editor.folderPlaceholder', { defaultValue: 'Enter folder name, leave empty for uncategorized' })}
                 list="url-favorites-folder-options"
               />
             </div>
             <div className="url-favorites-editor-actions">
               <button className="url-favorites-save" type="button" onClick={() => onSaveEdit(item.id)}>
-                {t('urlFavoritesTab.actions.save', { defaultValue: '保存' })}
+                {t('urlFavoritesTab.actions.save', { defaultValue: 'Save' })}
               </button>
               <button
                 className="url-favorites-remove"
                 type="button"
                 onClick={() => onRemove(item.id)}
-                aria-label={t('urlFavoritesTab.actions.removeAria', { defaultValue: '删除 URL 收藏' })}
+                aria-label={t('urlFavoritesTab.actions.removeAria', { defaultValue: 'Remove URL favorite' })}
               >
                 ×
               </button>

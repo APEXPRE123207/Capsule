@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file indexSettingsSearch.tsx
- * @description 快速导航搜索与本地化索引，隔离输入期间的导航卡片更新。
- * @author 鸡哥
+       
  */
 
 import { memo, useCallback, useMemo, useState, type ChangeEvent, type ReactElement } from 'react';
@@ -54,17 +35,6 @@ function getSearchItemIcon(item: SearchableSettingItem): string | undefined {
   return SETTINGS_TAB_ICONS[item.tab as keyof typeof SETTINGS_TAB_ICONS];
 }
 
-/**
- * 搜索当前语言的配置项并跳转至对应页面。
- * @param props - 配置页面及快捷操作的导航回调。
- * @param props.setAppSettingsPage - 切换软件设置子页面。
- * @param props.setMusicSettingsPage - 切换歌曲设置子页面。
- * @param props.setAiSettingsPage - 切换 AI 设置子页面。
- * @param props.setNetworkSettingsPage - 切换网络设置子页面。
- * @param props.setActiveTab - 切换设置分类。
- * @param props.onAction - 执行快捷导航操作。
- * @returns 搜索输入框与匹配结果。
- */
 function IndexSettingsSearch({
   setAppSettingsPage,
   setMusicSettingsPage,
@@ -77,7 +47,6 @@ function IndexSettingsSearch({
   const [searchQuery, setSearchQuery] = useState('');
   const [hasSearched, setHasSearched] = useState(false);
 
-  // 首次搜索才建立索引；清空后保留，后续输入只做匹配，切换语言时重新翻译。
   const searchIndex = useMemo(() => {
     if (!hasSearched) return [];
     return SEARCHABLE_SETTINGS.map((item) => {
@@ -117,7 +86,7 @@ function IndexSettingsSearch({
         type="text"
         value={searchQuery}
         onChange={handleSearchChange}
-        placeholder={t('settings.index.searchPlaceholder', { defaultValue: '搜索配置项...' })}
+        placeholder={t('settings.index.searchPlaceholder', { defaultValue: 'Search settings items...' })}
       />
       {searchQuery && (
         <button className="settings-index-search-clear" type="button" onClick={clearSearch} aria-label={t('settings.index.searchClear', { defaultValue: 'Clear search' })}>
@@ -127,7 +96,7 @@ function IndexSettingsSearch({
       {searchResults && (
         <div className="settings-index-search-dropdown">
           {searchResults.length === 0 ? (
-            <div className="settings-index-search-dropdown-empty">{t('settings.index.searchEmpty', { defaultValue: '没有找到匹配的配置项' })}</div>
+            <div className="settings-index-search-dropdown-empty">{t('settings.index.searchEmpty', { defaultValue: 'No matching settings item found' })}</div>
           ) : (
             searchResults.map((item) => (
               <button key={`${item.tab}-${item.labelKey ?? item.label}`}

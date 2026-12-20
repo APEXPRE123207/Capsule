@@ -1,11 +1,11 @@
 /*
  * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
+  
  *
- * Copyright (C) 2026 JNTMTMTM
+      
  * Copyright (C) 2026 pyisland.com
  *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+   [](https://github.com/  APEX)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -25,7 +25,7 @@ import { dirname, resolve } from 'node:path';
 /**
  * @file generate-incremental-release-notes.ts
  * @description 生成从上一个 Tag 到目标引用的增量 Git 日志 Markdown，用于发布说明
- * @author 鸡哥
+       
  */
 
 type CliOptions = {

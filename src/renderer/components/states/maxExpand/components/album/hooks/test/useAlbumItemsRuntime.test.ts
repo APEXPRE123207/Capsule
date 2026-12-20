@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file useAlbumItemsRuntime.test.ts
  * @description 真实相册条目的初始化、媒体队列、原图/EXIF、文件导入、删除和浏览器资源清理测试。
- * @author 鸡哥
+       
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -60,7 +42,7 @@ const io = {
 };
 const cache = new Map<string, unknown>();
 const images: TestImage[] = [];
-/** 浏览器图像解码叶节点，显式触发真实 onload/onerror 回调。 */
+
 class TestImage {
   src = '';
 
@@ -70,7 +52,7 @@ class TestImage {
 
   onload: (() => void) | null = null;
 
-  onerror: (() => void) | null = null; /** 创建不会读取用户文件的图像探针。 */
+  onerror: (() => void) | null = null;
 
   constructor() {
     images.push(this);
@@ -87,8 +69,8 @@ function item(id: number, type: 'image' | 'video' = 'image'): AlbumItem {
     id,
     ext,
     mediaType: type,
-    path: `C:/album/${  id  }.${  ext}`,
-    name: `${id  }.${  ext}`,
+    path: `C:/album/${id}.${ext}`,
+    name: `${id}.${ext}`,
     addedAt: id
   };
 }
@@ -139,7 +121,7 @@ beforeEach(() => {
   io.write.mockResolvedValue(true);
   io.pick.mockResolvedValue([]);
   io.info.mockImplementation((path) => Promise.resolve({
-    url: `blob:${  path}`,
+    url: `blob:${path}`,
     sizeBytes: 100
   }));
   probe.mockResolvedValue({
@@ -213,9 +195,11 @@ describe('album initialization and file import', () => {
   it.each(['normal', 'invalid-json', 'read-error', 'local-error'])('uses local fallback %s after failed or empty store reads', async (mode) => {
     io.get.mockReturnValue(mode === 'invalid-json' ? 'broken' : JSON.stringify([item(2)]));
     if (mode === 'read-error') io.read.mockRejectedValue(new Error('store'));
-    if (mode === 'local-error') {io.get.mockImplementation(() => {
-      throw new Error('local');
-    });}
+    if (mode === 'local-error') {
+      io.get.mockImplementation(() => {
+        throw new Error('local');
+      });
+    }
     await commit();
     expect(view().loaded).toBe(true);
     expect(view().items).toEqual(mode === 'invalid-json' || mode === 'local-error' ? [] : [item(2)]);
@@ -274,7 +258,7 @@ describe('album initialization and file import', () => {
 });
 describe('album thumbnail and video requests', () => {
   it('pauses media demand while the document is hidden and resumes only the current viewport', async () => {
-    const page = Object.assign(new EventTarget(), {visibilityState: 'hidden'});
+    const page = Object.assign(new EventTarget(), { visibilityState: 'hidden' });
     vi.stubGlobal('document', page);
     await ready([item(1), item(2)], [item(1)]);
     expect(io.thumbnail).not.toHaveBeenCalled();
@@ -292,7 +276,7 @@ describe('album thumbnail and video requests', () => {
     expect(view().metaCache[1]?.thumbnailUrl).toBeUndefined();
   });
   it('keeps a 10,000 item album idle until visible items are requested and discards obsolete pending thumbnails', async () => {
-    const all = Array.from({length: 10000}, (_, index) => item(index + 1));
+    const all = Array.from({ length: 10000 }, (_, index) => item(index + 1));
     await ready(all, []);
     expect(io.thumbnail).not.toHaveBeenCalled();
     const pending = deferred<string | null>();
@@ -311,7 +295,7 @@ describe('album thumbnail and video requests', () => {
     expect(view().metaCache[9001]?.thumbnailUrl).toBeDefined();
   });
   it('keeps thumbnail memory bounded after repeatedly scrolling through new visible batches', async () => {
-    const all = Array.from({length: 300}, (_, index) => item(index + 1));
+    const all = Array.from({ length: 300 }, (_, index) => item(index + 1));
     io.thumbnail.mockResolvedValue(`data:image/jpeg;base64,${'a'.repeat(70000)}`);
     await ready(all, []);
     for (let offset = 0; offset < all.length; offset += 10) {
@@ -329,7 +313,7 @@ describe('album thumbnail and video requests', () => {
   });
   it('cancels offscreen probes and scans offscreen video metadata only for explicit duration sorting', async () => {
     const all = [item(1, 'video'), item(2, 'video'), item(3)];
-    const pending = deferred<{width: number; height: number; durationSec: number} | null>();
+    const pending = deferred<{ width: number; height: number; durationSec: number } | null>();
     probe.mockImplementationOnce((_, signal) => { signal.addEventListener('abort', () => pending.resolve(null)); return pending.promise; });
     await ready(all, [all[0]]);
     const signal = probe.mock.calls[0][1];
@@ -360,8 +344,8 @@ describe('album thumbnail and video requests', () => {
     const request = deferred<string | null>();
     io.thumbnail.mockReturnValue(request.promise);
     await ready([item(1)]);
-    if (mode === 'resolve') view().handleRemove(1);else unmountHook();
-    if (mode === 'resolve') request.resolve('data:image/png;base64,YQ==');else request.reject(new Error('late'));
+    if (mode === 'resolve') view().handleRemove(1); else unmountHook();
+    if (mode === 'resolve') request.resolve('data:image/png;base64,YQ=='); else request.reject(new Error('late'));
     await settleHook();
     expect(view().metaCache[1]?.thumbnailUrl).toBeUndefined();
   });
@@ -410,10 +394,12 @@ describe('album thumbnail and video requests', () => {
     io.info.mockReturnValue(request.promise);
     await ready([item(1, 'video')]);
     view().handleRemove(1);
-    if (mode === 'resolve') {request.resolve({
-      url: 'blob:late',
-      sizeBytes: 10
-    });} else request.reject(new Error('late'));
+    if (mode === 'resolve') {
+      request.resolve({
+        url: 'blob:late',
+        sizeBytes: 10
+      });
+    } else request.reject(new Error('late'));
     await settleHook();
     expect(probe).not.toHaveBeenCalled();
     expect(view().metaCache[1]).toBeUndefined();
@@ -577,13 +563,15 @@ describe('album full image and EXIF lifetime', () => {
     await commit();
     view().loadFullImage(item(1));
     if (mode.startsWith('stale')) view().releaseFullImage();
-    if (mode.endsWith('reject')) request.reject(new Error('read'));else request.resolve(mode === 'empty' ? null : 'data:image/png;base64,YQ==');
+    if (mode.endsWith('reject')) request.reject(new Error('read')); else request.resolve(mode === 'empty' ? null : 'data:image/png;base64,YQ==');
     await settleHook();
     expect(images).toHaveLength(0);
-    if (mode === 'reject') {expect(view().metaCache[1]).toMatchObject({
-      loadFailed: true,
-      loading: false
-    });}
+    if (mode === 'reject') {
+      expect(view().metaCache[1]).toMatchObject({
+        loadFailed: true,
+        loading: false
+      });
+    }
   });
   it('cleans a pending image probe on unmount and clears request selection on single and bulk removal', async () => {
     await commit();

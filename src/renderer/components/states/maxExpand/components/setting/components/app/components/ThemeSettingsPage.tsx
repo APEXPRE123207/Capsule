@@ -6,14 +6,8 @@ import { BUILTIN_WALLPAPERS } from '../../../../../../../../assets/wallpaper/bui
 import useIslandStore from '../../../../../../../../store/slices';
 import { SvgIcon } from '../../../../../../../../utils/SvgIcon';
 import { injectFontFace, releaseCustomFonts } from '../../../../../../../../utils/font';
-import {
-  MUSIC_LIGHT_COLOR_OPTIONS,
-  MUSIC_LIGHT_EFFECT_OPTIONS,
-  persistMusicLightColorMode,
-  persistMusicLightEffect,
-} from '../../../../../../../../utils/musicLights';
 import { useIslandCornerStyle } from '../../../../../../../hooks/useIslandCornerStyle';
-import { useMusicLightSettings } from '../../../../../../../hooks/useMusicLights';
+import { MusicLightsSettingsCard } from '../../shared/MusicLightsSettingsCard';
 import type { AppSettingsSectionProps } from './types';
 
 type ThemeSettingsPageProps = Pick<
@@ -76,13 +70,11 @@ type ThemeSettingsPageProps = Pick<
   | 'handleAutoDimDelayChange'
 >;
 
-const MUSIC_OUTER_GLOW_EFFECT_STORE_KEY = 'music-outer-glow-effect-enabled';
 const UI_FONT_STORE_KEY = 'ui-font-family';
 const LYRICS_FONT_STORE_KEY = 'lyrics-font-family';
 const UI_CUSTOM_FONTS_STORE_KEY = 'ui-custom-fonts';
 const LYRICS_CUSTOM_FONTS_STORE_KEY = 'lyrics-custom-fonts';
 
-/** 字体预设列表（label 为 i18n key） */
 const FONT_PRESETS = [
   { value: 'default', i18nKey: 'settings.app.theme.fontDefault', css: "'Microsoft YaHei', 'PingFang SC', -apple-system, sans-serif" },
   { value: 'microsoft-yahei', i18nKey: 'settings.app.theme.fontMicrosoftYahei', css: "'Microsoft YaHei', sans-serif" },
@@ -95,18 +87,11 @@ const FONT_PRESETS = [
   { value: 'consolas', i18nKey: 'settings.app.theme.fontConsolas', css: "Consolas, 'Courier New', monospace" },
 ] as const;
 
-/** 自定义字体条目 */
 interface CustomFont {
   name: string;
   path: string;
 }
 
-
-/**
- * 渲染软件主题与背景设置页面
- * @param props - 主题与背景设置所需状态与操作集合
- * @returns 主题与背景设置页面
- */
 export function ThemeSettingsPage({
   themeMode,
   setThemeModeState,
@@ -167,7 +152,6 @@ export function ThemeSettingsPage({
 }: ThemeSettingsPageProps): ReactElement {
   const { t } = useTranslation();
   const [cornerStyle, setCornerStyle, cornerStyleSaveFailed] = useIslandCornerStyle();
-  const musicLights = useMusicLightSettings();
   const setNotification = useIslandStore((s) => s.setNotification);
   const [uiFont, setUIFont] = useState<string>('default');
   const [lyricsFont, setLyricsFont] = useState<string>('default');
@@ -181,7 +165,6 @@ export function ThemeSettingsPage({
     bgPreviewVideoLoopRef.current = bgVideoLoop;
   }, [bgVideoLoop]);
 
-  /** 同步字体设置到 UI 状态（CSS 变量已在启动时由 initFonts 应用） */
   useEffect(() => {
     let cancelled = false;
     Promise.all([
@@ -286,14 +269,14 @@ export function ThemeSettingsPage({
 
         <div className="settings-card">
           <div className="settings-card-header">
-            <div className="settings-card-title">{t('settings.app.theme.title', { defaultValue: '主题模式' })}</div>
-            <div className="settings-card-subtitle">{t('settings.app.theme.hint', { defaultValue: '选择深色、浅色或跟随系统主题' })}</div>
+            <div className="settings-card-title">{t('settings.app.theme.title', { defaultValue: 'Theme Mode' })}</div>
+            <div className="settings-card-subtitle">{t('settings.app.theme.hint', { defaultValue: 'Switch dark/light/system themes' })}</div>
           </div>
           <div className="settings-lyrics-source-options">
             {([
-              { value: 'dark', label: t('settings.app.theme.dark', { defaultValue: '深色模式' }) },
-              { value: 'light', label: t('settings.app.theme.light', { defaultValue: '浅色模式' }) },
-              { value: 'system', label: t('settings.app.theme.system', { defaultValue: '跟随系统' }) },
+              { value: 'dark', label: t('settings.app.theme.dark', { defaultValue: 'Dark' }) },
+              { value: 'light', label: t('settings.app.theme.light', { defaultValue: 'Light' }) },
+              { value: 'system', label: t('settings.app.theme.system', { defaultValue: 'System' }) },
             ] as Array<{ value: 'dark' | 'light' | 'system'; label: string }>).map((opt) => (
               <button
                 key={opt.value}
@@ -308,66 +291,14 @@ export function ThemeSettingsPage({
               </button>
             ))}
           </div>
-
-          <div className="settings-card-subgroup" style={{ marginTop: 10 }}>
-            <div className="settings-card-subgroup-title">{t('settings.app.theme.musicOuterGlowTitle', { defaultValue: 'Music Light Effects' })}</div>
-            <div className="settings-music-hint">{t('settings.app.theme.musicOuterGlowHint', { defaultValue: 'Choose which light effects react to your music while playing.' })}</div>
-            <div className="settings-lyrics-source-options" style={{ marginTop: 6 }}>
-              {MUSIC_LIGHT_EFFECT_OPTIONS.map((opt) => (
-                <button
-                  key={opt.value}
-                  type="button"
-                  className={`settings-lyrics-source-btn ${musicLights.effectMode === opt.value ? 'active' : ''}`}
-                  onClick={() => {
-                    persistMusicLightEffect(opt.value);
-                    const enabled = opt.value !== 'off';
-                    window.api.storeWrite(MUSIC_OUTER_GLOW_EFFECT_STORE_KEY, enabled).catch(() => {});
-                    window.api.settingsPreview(`store:${MUSIC_OUTER_GLOW_EFFECT_STORE_KEY}`, enabled).catch(() => {});
-                    window.dispatchEvent(new CustomEvent('music-outer-glow-effect-changed', { detail: enabled }));
-                  }}
-                >
-                  {opt.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="settings-card-subgroup" style={{ marginTop: 10 }}>
-            <div className="settings-card-subgroup-title">{t('settings.app.theme.musicLightColorTitle', { defaultValue: 'Light Color Mode' })}</div>
-            <div className="settings-music-hint">{t('settings.app.theme.musicLightColorHint', { defaultValue: 'Pick the color palette for the orbit ring, bass glow, ambient wave, and equalizer.' })}</div>
-            <div className="settings-lyrics-source-options" style={{ marginTop: 6 }}>
-              {MUSIC_LIGHT_COLOR_OPTIONS.map((opt) => (
-                <button
-                  key={opt.value}
-                  type="button"
-                  className={`settings-lyrics-source-btn ${musicLights.colorMode === opt.value ? 'active' : ''}`}
-                  style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
-                  onClick={() => {
-                    persistMusicLightColorMode(opt.value);
-                  }}
-                >
-                  <span
-                    aria-hidden="true"
-                    style={{
-                      width: 10,
-                      height: 10,
-                      borderRadius: '50%',
-                      background: opt.swatch,
-                      border: '1px solid rgba(255, 255, 255, 0.35)',
-                      flexShrink: 0,
-                    }}
-                  />
-                  {opt.label}
-                </button>
-              ))}
-            </div>
-          </div>
         </div>
+
+        <MusicLightsSettingsCard />
 
         <div className="settings-card">
           <div className="settings-card-header">
-            <div className="settings-card-title">{t('settings.app.theme.uiFontTitle', { defaultValue: '界面字体' })}</div>
-            <div className="settings-card-subtitle">{t('settings.app.theme.uiFontHint', { defaultValue: '选择灵动岛界面使用的字体' })}</div>
+            <div className="settings-card-title">{t('settings.app.theme.uiFontTitle', { defaultValue: 'UI Font' })}</div>
+            <div className="settings-card-subtitle">{t('settings.app.theme.uiFontHint', { defaultValue: 'Choose the font for the island interface' })}</div>
           </div>
           <div className="settings-lyrics-source-options">
             {FONT_PRESETS.map((font) => (
@@ -443,15 +374,15 @@ export function ThemeSettingsPage({
                 }).catch(() => {});
               }}
             >
-              + {t('settings.app.theme.addCustomFont', { defaultValue: '添加字体' })}
+              + {t('settings.app.theme.addCustomFont', { defaultValue: 'Add Font' })}
             </button>
           </div>
         </div>
 
         <div className="settings-card">
           <div className="settings-card-header">
-            <div className="settings-card-title">{t('settings.app.theme.lyricsFontTitle', { defaultValue: '歌词字体' })}</div>
-            <div className="settings-card-subtitle">{t('settings.app.theme.lyricsFontHint', { defaultValue: '选择歌词显示使用的字体' })}</div>
+            <div className="settings-card-title">{t('settings.app.theme.lyricsFontTitle', { defaultValue: 'Lyrics Font' })}</div>
+            <div className="settings-card-subtitle">{t('settings.app.theme.lyricsFontHint', { defaultValue: 'Choose the font for lyrics display' })}</div>
           </div>
           <div className="settings-lyrics-source-options">
             {FONT_PRESETS.map((font) => (
@@ -527,15 +458,15 @@ export function ThemeSettingsPage({
                 }).catch(() => {});
               }}
             >
-              + {t('settings.app.theme.addCustomFont', { defaultValue: '添加字体' })}
+              + {t('settings.app.theme.addCustomFont', { defaultValue: 'Add Font' })}
             </button>
           </div>
         </div>
 
         <div className="settings-card">
           <div className="settings-card-header">
-            <div className="settings-card-title">{t('settings.app.theme.windowControlsTitle', { defaultValue: '独立窗口控制按钮样式' })}</div>
-            <div className="settings-card-subtitle">{t('settings.app.theme.windowControlsHint', { defaultValue: '启用后，独立窗口右上角将显示 macOS 风格三色圆点控制按钮' })}</div>
+            <div className="settings-card-title">{t('settings.app.theme.windowControlsTitle', { defaultValue: 'Standalone Window Controls Style' })}</div>
+            <div className="settings-card-subtitle">{t('settings.app.theme.windowControlsHint', { defaultValue: 'When enabled, the top-right controls in standalone window use macOS-style traffic-light dots' })}</div>
           </div>
           <div className="settings-card-inline-row">
             <label className="settings-card-check">
@@ -549,8 +480,8 @@ export function ThemeSettingsPage({
                   window.api.storeWrite('standalone-window-mac-controls', next).catch(() => {});
 
                   const restartRequiredNotification = {
-                    title: t('settings.app.notifications.configChanged.title', { defaultValue: '配置变更' }),
-                    body: t('settings.app.notifications.windowControlsChanged.body', { defaultValue: '独立窗口控制按钮样式已变更。' }),
+                    title: t('settings.app.notifications.configChanged.title', { defaultValue: 'Configuration Changed' }),
+                    body: t('settings.app.notifications.windowControlsChanged.body', { defaultValue: 'Standalone window controls style changed.' }),
                     icon: SvgIcon.SETTING,
                     type: 'restart-required',
                   } as const;
@@ -559,20 +490,20 @@ export function ThemeSettingsPage({
                   window.api.settingsPreview('notification:show', restartRequiredNotification).catch(() => {});
                 }}
               />
-              {t('settings.app.theme.windowControlsMacToggle', { defaultValue: '使用 Mac 风格窗口控制按钮' })}
+              {t('settings.app.theme.windowControlsMacToggle', { defaultValue: 'Use Mac-style window controls' })}
             </label>
           </div>
         </div>
 
         <div className="settings-card">
           <div className="settings-card-header">
-            <div className="settings-card-title">{t('settings.app.theme.bgCardTitle', { defaultValue: '壁纸背景' })}</div>
-            <div className="settings-card-subtitle">{t('settings.app.theme.bgCardSubtitle', { defaultValue: '选择内置壁纸，或从本地导入图片 / 视频作为灵动岛背景' })}</div>
+            <div className="settings-card-title">{t('settings.app.theme.bgCardTitle', { defaultValue: 'Wallpaper Background' })}</div>
+            <div className="settings-card-subtitle">{t('settings.app.theme.bgCardSubtitle', { defaultValue: 'Pick a built-in wallpaper, or import a local image / video as the island background' })}</div>
           </div>
 
           <div className="settings-card-subgroup">
-            <div className="settings-card-subgroup-title">{t('settings.app.theme.builtinWallpaper', { defaultValue: '内置壁纸' })}</div>
-            <div className="settings-music-hint">{t('settings.app.theme.builtinWallpaperHint', { defaultValue: '选择一张内置壁纸作为灵动岛背景' })}</div>
+            <div className="settings-card-subgroup-title">{t('settings.app.theme.builtinWallpaper', { defaultValue: 'Built-in Wallpapers' })}</div>
+            <div className="settings-music-hint">{t('settings.app.theme.builtinWallpaperHint', { defaultValue: 'Choose a built-in image as island background' })}</div>
             <div className="settings-bg-gallery">
               {BUILTIN_WALLPAPERS.map((wp) => (
                 <button
@@ -580,7 +511,7 @@ export function ThemeSettingsPage({
                   className={`settings-bg-gallery-item ${bgMediaType === 'image' && bgMediaPreviewUrl === wp.src ? 'active' : ''}`}
                   type="button"
                   onClick={() => handleSelectBuiltinBgImage(wp.src, wp.defaultOpacity)}
-                  title={`${wp.name}${t('settings.app.theme.defaultOpacitySuffix', { defaultValue: '（默认透明度 {{opacity}}%）', opacity: wp.defaultOpacity })}`}
+                  title={`${wp.name}${t('settings.app.theme.defaultOpacitySuffix', { defaultValue: ' (default opacity {{opacity}}%)', opacity: wp.defaultOpacity })}`}
                 >
                   <img src={wp.src} alt={wp.name} className="settings-bg-gallery-img" />
                   <span className="settings-bg-gallery-name">{wp.name}</span>
@@ -590,42 +521,42 @@ export function ThemeSettingsPage({
           </div>
 
           <div className="settings-card-subgroup">
-            <div className="settings-card-subgroup-title">{t('settings.app.theme.customImage', { defaultValue: '自定义图片' })}</div>
-            <div className="settings-music-hint">{t('settings.app.theme.customImageHint', { defaultValue: '从本地选择图片，支持 jpg / png / gif / webp' })}</div>
+            <div className="settings-card-subgroup-title">{t('settings.app.theme.customImage', { defaultValue: 'Custom Image' })}</div>
+            <div className="settings-music-hint">{t('settings.app.theme.customImageHint', { defaultValue: 'Select local image: jpg / png / gif / webp' })}</div>
             <div className="settings-hotkey-row" style={{ gap: 8, alignItems: 'center' }}>
               <button className="settings-hotkey-btn" type="button" onClick={() => { handleSelectBgImage().catch(() => {}); }}>
                 {bgMediaType === 'image' && bgMediaPreviewUrl
-                  ? t('settings.app.theme.changeImage', { defaultValue: '更换图片' })
-                  : t('settings.app.theme.selectImage', { defaultValue: '选择图片' })}
+                  ? t('settings.app.theme.changeImage', { defaultValue: 'Change image' })
+                  : t('settings.app.theme.selectImage', { defaultValue: 'Select image' })}
               </button>
               {(bgMediaType === 'image' || bgMediaType === 'video') && (
                 <button className="settings-hotkey-btn" type="button" onClick={handleClearBgImage}>
-                  {t('settings.app.theme.clearBackground', { defaultValue: '清除背景' })}
+                  {t('settings.app.theme.clearBackground', { defaultValue: 'Clear background' })}
                 </button>
               )}
             </div>
           </div>
 
           <div className="settings-card-subgroup">
-            <div className="settings-card-subgroup-title">{t('settings.app.theme.customVideo', { defaultValue: '自定义视频' })}</div>
-            <div className="settings-music-hint">{t('settings.app.theme.customVideoHint', { defaultValue: '从本地选择视频，支持 mp4 / webm / mov / m4v / avi / mkv' })}</div>
+            <div className="settings-card-subgroup-title">{t('settings.app.theme.customVideo', { defaultValue: 'Custom Video' })}</div>
+            <div className="settings-music-hint">{t('settings.app.theme.customVideoHint', { defaultValue: 'Select a local video. Only mp4 is supported.' })}</div>
             <div className="settings-hotkey-row" style={{ gap: 8, alignItems: 'center' }}>
               <button className="settings-hotkey-btn" type="button" onClick={() => { handleSelectBgVideo().catch(() => {}); }}>
                 {bgMediaType === 'video' && bgMediaPreviewUrl
-                  ? t('settings.app.theme.changeVideo', { defaultValue: '更换视频' })
-                  : t('settings.app.theme.selectVideo', { defaultValue: '选择视频' })}
+                  ? t('settings.app.theme.changeVideo', { defaultValue: 'Change video' })
+                  : t('settings.app.theme.selectVideo', { defaultValue: 'Select video' })}
               </button>
               {(bgMediaType === 'image' || bgMediaType === 'video') && (
                 <button className="settings-hotkey-btn" type="button" onClick={handleClearBgImage}>
-                  {t('settings.app.theme.clearBackground', { defaultValue: '清除背景' })}
+                  {t('settings.app.theme.clearBackground', { defaultValue: 'Clear background' })}
                 </button>
               )}
             </div>
           </div>
 
           <div className="settings-card-subgroup">
-            <div className="settings-card-subgroup-title">{t('settings.app.theme.syncDesktopWallpaperTitle', { defaultValue: '同步系统桌面壁纸' })}</div>
-            <div className="settings-music-hint">{t('settings.app.theme.syncDesktopWallpaperHint', { defaultValue: '背景图片/视频变化时，同步更新 Windows 系统桌面壁纸（视频将使用封面图）' })}</div>
+            <div className="settings-card-subgroup-title">{t('settings.app.theme.syncDesktopWallpaperTitle', { defaultValue: 'Sync System Desktop Wallpaper' })}</div>
+            <div className="settings-music-hint">{t('settings.app.theme.syncDesktopWallpaperHint', { defaultValue: 'When background image/video changes, sync it to Windows desktop wallpaper (videos use extracted cover image)' })}</div>
             <div className="settings-card-inline-row">
               <label className="settings-card-check">
                 <input
@@ -637,14 +568,14 @@ export function ThemeSettingsPage({
                     window.api.storeWrite('island-bg-sync-system-wallpaper', next).catch(() => {});
                   }}
                 />
-                {t('settings.app.theme.syncDesktopWallpaperToggle', { defaultValue: '背景变化时同步到系统桌面' })}
+                {t('settings.app.theme.syncDesktopWallpaperToggle', { defaultValue: 'Sync background changes to system desktop' })}
               </label>
             </div>
           </div>
 
           {bgMediaType && bgMediaPreviewUrl && (
             <div className="settings-card-subgroup">
-              <div className="settings-card-subgroup-title">{t('settings.app.theme.previewLabel', { defaultValue: '实时预览' })}</div>
+              <div className="settings-card-subgroup-title">{t('settings.app.theme.previewLabel', { defaultValue: 'Live Preview' })}</div>
               <div className="settings-bg-preview">
                 {bgMediaType === 'video' ? (
                   <video
@@ -670,7 +601,7 @@ export function ThemeSettingsPage({
                     }}
                   />
                 ) : (
-                  <img src={bgMediaPreviewUrl} alt={t('settings.app.theme.previewAlt', { defaultValue: '背景预览' })} className="settings-bg-preview-img" />
+                  <img src={bgMediaPreviewUrl} alt={t('settings.app.theme.previewAlt', { defaultValue: 'Background preview' })} className="settings-bg-preview-img" />
                 )}
               </div>
             </div>
@@ -680,13 +611,13 @@ export function ThemeSettingsPage({
         {bgMediaType && bgMediaPreviewUrl && (
           <div className="settings-card">
             <div className="settings-card-header">
-              <div className="settings-card-title">{t('settings.app.theme.effectCardTitle', { defaultValue: '背景显示效果' })}</div>
-              <div className="settings-card-subtitle">{t('settings.app.theme.effectCardSubtitle', { defaultValue: '调整背景的透明度与模糊度' })}</div>
+              <div className="settings-card-title">{t('settings.app.theme.effectCardTitle', { defaultValue: 'Background Display Effect' })}</div>
+              <div className="settings-card-subtitle">{t('settings.app.theme.effectCardSubtitle', { defaultValue: 'Tune the background opacity and blur' })}</div>
             </div>
 
             <div className="settings-card-subgroup">
-              <div className="settings-card-subgroup-title">{t('settings.app.theme.opacityTitle', { defaultValue: '背景透明度' })}</div>
-              <div className="settings-music-hint">{t('settings.app.theme.imageOpacityHint', { defaultValue: '背景图片透明度（0% - 100%），数值越高图片越明显' })}</div>
+              <div className="settings-card-subgroup-title">{t('settings.app.theme.opacityTitle', { defaultValue: 'Background Opacity' })}</div>
+              <div className="settings-music-hint">{t('settings.app.theme.imageOpacityHint', { defaultValue: 'Background opacity (0% - 100%)' })}</div>
               <div className="settings-opacity-slider-row">
                 <input
                   className="settings-opacity-slider"
@@ -722,8 +653,8 @@ export function ThemeSettingsPage({
             </div>
 
             <div className="settings-card-subgroup">
-              <div className="settings-card-subgroup-title">{t('settings.app.theme.blurTitle', { defaultValue: '背景模糊度' })}</div>
-              <div className="settings-music-hint">{t('settings.app.theme.imageBlurHint', { defaultValue: '背景图片模糊度（0px - 20px），数值越高越模糊' })}</div>
+              <div className="settings-card-subgroup-title">{t('settings.app.theme.blurTitle', { defaultValue: 'Background Blur' })}</div>
+              <div className="settings-music-hint">{t('settings.app.theme.imageBlurHint', { defaultValue: 'Background blur (0px - 20px)' })}</div>
               <div className="settings-opacity-slider-row">
                 <input
                   className="settings-opacity-slider"
@@ -763,16 +694,16 @@ export function ThemeSettingsPage({
         {bgMediaType === 'video' && bgMediaPreviewUrl && (
           <div className="settings-card">
             <div className="settings-card-header">
-              <div className="settings-card-title">{t('settings.app.theme.videoCardTitle', { defaultValue: '视频播放' })}</div>
-              <div className="settings-card-subtitle">{t('settings.app.theme.videoCardSubtitle', { defaultValue: '背景视频的填充、声音与播放控制' })}</div>
+              <div className="settings-card-title">{t('settings.app.theme.videoCardTitle', { defaultValue: 'Video Playback' })}</div>
+              <div className="settings-card-subtitle">{t('settings.app.theme.videoCardSubtitle', { defaultValue: 'Fit mode, audio and playback control for the background video' })}</div>
             </div>
 
             <div className="settings-card-subgroup">
-              <div className="settings-card-subgroup-title">{t('settings.app.theme.videoFitHint', { defaultValue: '视频填充模式' })}</div>
+              <div className="settings-card-subgroup-title">{t('settings.app.theme.videoFitHint', { defaultValue: 'Video Fit Mode' })}</div>
               <div className="settings-lyrics-source-options">
                 {([
-                  { value: 'cover', label: t('settings.app.theme.videoFitCover', { defaultValue: '覆盖（裁切）' }) },
-                  { value: 'contain', label: t('settings.app.theme.videoFitContain', { defaultValue: '完整（留边）' }) },
+                  { value: 'cover', label: t('settings.app.theme.videoFitCover', { defaultValue: 'Cover (Crop)' }) },
+                  { value: 'contain', label: t('settings.app.theme.videoFitContain', { defaultValue: 'Contain (Letterbox)' }) },
                 ] as Array<{ value: 'cover' | 'contain'; label: string }>).map((opt) => (
                   <button
                     key={opt.value}
@@ -792,7 +723,7 @@ export function ThemeSettingsPage({
             </div>
 
             <div className="settings-card-subgroup">
-              <div className="settings-card-subgroup-title">{t('settings.app.theme.videoAudioTitle', { defaultValue: '声音与循环' })}</div>
+              <div className="settings-card-subgroup-title">{t('settings.app.theme.videoAudioTitle', { defaultValue: 'Audio & Loop' })}</div>
               <div className="settings-card-inline-row">
                 <label className="settings-card-check">
                   <input
@@ -806,7 +737,7 @@ export function ThemeSettingsPage({
                       window.api.settingsPreview('store:island-bg-video-muted', next).catch(() => {});
                     }}
                   />
-                  {t('settings.app.theme.videoMutedToggle', { defaultValue: '静音播放视频' })}
+                  {t('settings.app.theme.videoMutedToggle', { defaultValue: 'Mute video playback' })}
                 </label>
                 <label className="settings-card-check">
                   <input
@@ -820,11 +751,11 @@ export function ThemeSettingsPage({
                       window.api.settingsPreview('store:island-bg-video-loop', next).catch(() => {});
                     }}
                   />
-                  {t('settings.app.theme.videoLoopToggle', { defaultValue: '循环播放视频' })}
+                  {t('settings.app.theme.videoLoopToggle', { defaultValue: 'Loop video playback' })}
                 </label>
               </div>
               <div className="settings-music-hint" style={{ marginTop: 4 }}>
-                {t('settings.app.theme.videoVolumeHint', { defaultValue: '背景视频音量（0 - 100%），取消静音后生效' })}
+                {t('settings.app.theme.videoVolumeHint', { defaultValue: 'Background video volume (0 - 100%). Requires unmute to take effect.' })}
               </div>
               <div className="settings-opacity-slider-row">
                 <input
@@ -848,7 +779,7 @@ export function ThemeSettingsPage({
             </div>
 
             <div className="settings-card-subgroup">
-              <div className="settings-card-subgroup-title">{t('settings.app.theme.videoRateHint', { defaultValue: '播放速度' })}</div>
+              <div className="settings-card-subgroup-title">{t('settings.app.theme.videoRateHint', { defaultValue: 'Playback speed' })}</div>
               <div className="settings-lyrics-source-options">
                 {([
                   { value: 0.5, label: '0.5x' },
@@ -877,7 +808,7 @@ export function ThemeSettingsPage({
             </div>
 
             <div className="settings-card-subgroup">
-              <div className="settings-card-subgroup-title">{t('settings.app.theme.videoPerfTitle', { defaultValue: '性能' })}</div>
+              <div className="settings-card-subgroup-title">{t('settings.app.theme.videoPerfTitle', { defaultValue: 'Performance' })}</div>
               <div className="settings-card-inline-row">
                 <label className="settings-card-check">
                   <input
@@ -891,7 +822,7 @@ export function ThemeSettingsPage({
                       window.api.settingsPreview('store:island-bg-video-hw-decode', next).catch(() => {});
                     }}
                   />
-                  {t('settings.app.theme.videoHwDecodeToggle', { defaultValue: '启用硬件解码' })}
+                  {t('settings.app.theme.videoHwDecodeToggle', { defaultValue: 'Enable hardware decoding' })}
                 </label>
               </div>
             </div>
@@ -900,8 +831,8 @@ export function ThemeSettingsPage({
 
         <div className="settings-card">
           <div className="settings-card-header">
-            <div className="settings-card-title">{t('settings.app.theme.islandOpacityTitle', { defaultValue: '灵动岛透明度' })}</div>
-            <div className="settings-card-subtitle">{t('settings.app.theme.islandOpacityHint', { defaultValue: '数值越低越透明（10% - 100%）' })}</div>
+            <div className="settings-card-title">{t('settings.app.theme.islandOpacityTitle', { defaultValue: 'Island Opacity' })}</div>
+            <div className="settings-card-subtitle">{t('settings.app.theme.islandOpacityHint', { defaultValue: 'Lower value = more transparent (10% - 100%)' })}</div>
           </div>
           <div className="settings-opacity-slider-row">
             <input
@@ -937,8 +868,8 @@ export function ThemeSettingsPage({
           </div>
 
           <div className="settings-card-subgroup" style={{ marginTop: 10 }}>
-            <div className="settings-card-subgroup-title">{t('settings.app.theme.autoDimTitle', { defaultValue: '闲置自动降低不透明度' })}</div>
-            <div className="settings-music-hint">{t('settings.app.theme.autoDimHint', { defaultValue: '开启后，灵动岛在指定时间内无鼠标操作时将自动降低不透明度，鼠标移入后恢复' })}</div>
+            <div className="settings-card-subgroup-title">{t('settings.app.theme.autoDimTitle', { defaultValue: 'Auto-dim when idle' })}</div>
+            <div className="settings-music-hint">{t('settings.app.theme.autoDimHint', { defaultValue: 'When enabled, the island opacity is reduced after no mouse interaction for the configured duration, and restores when the cursor enters' })}</div>
             <div className="settings-card-inline-row">
               <label className="settings-card-check">
                 <input
@@ -948,13 +879,13 @@ export function ThemeSettingsPage({
                     handleAutoDimEnabledChange(event.target.checked);
                   }}
                 />
-                {t('settings.app.theme.autoDimToggle', { defaultValue: '启用闲置自动降低不透明度' })}
+                {t('settings.app.theme.autoDimToggle', { defaultValue: 'Enable idle auto-dim' })}
               </label>
             </div>
             {autoDimEnabled && (
               <>
                 <div className="settings-music-hint" style={{ marginTop: 6 }}>
-                  {t('settings.app.theme.autoDimDelayHint', { defaultValue: '无操作多少秒后自动降低（1 - 120 秒）' })}
+                  {t('settings.app.theme.autoDimDelayHint', { defaultValue: 'Seconds before dimming on inactivity (1 - 120s)' })}
                 </div>
                 <div className="settings-opacity-slider-row">
                   <input

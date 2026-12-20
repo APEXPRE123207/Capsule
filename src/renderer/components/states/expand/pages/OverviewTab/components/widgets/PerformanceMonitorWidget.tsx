@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file PerformanceMonitorWidget.tsx
- * @description Overview 性能监控小组件，展开时自动轮询 CPU/GPU/内存/磁盘占用与温度。
- * @author 鸡哥
+       
  */
 
 import { useCallback, useEffect, useState, type KeyboardEvent, type ReactElement } from 'react';
@@ -40,15 +21,12 @@ import {
 } from '../../../../../../../utils/performanceMonitorColors';
 import { PerformanceMetricGrid, PerformanceMetricSkeleton, type PerformanceWidgetMetrics } from '../PerformanceMetricGrid';
 
-/* eslint @typescript-eslint/no-floating-promises: ["error", { "ignoreVoid": true }] -- effect 和计时器显式启动内部已处理失败的异步采集。 */
-
 type PerformanceSnapshot = Awaited<ReturnType<Window['api']['getPerformanceSnapshot']>>;
 
-/** 与性能监控 Tab 保持相同节奏，对齐主进程 CPU 增量与温度缓存的刷新周期。 */
 const REFRESH_INTERVAL_MS = 2000;
-/** 首次采集推迟到展开动画之后，避免与窗口过渡争抢主线程。 */
+
 const START_FETCH_DELAY_MS = 200;
-/** 跨挂载保留最近一次指标，重新展开时直接显示而不是加载态。 */
+
 let cachedMetrics: PerformanceWidgetMetrics | null = null;
 
 function roundPercent(value: number | null | undefined): number | null {
@@ -76,11 +54,6 @@ function isSameMetrics(previous: PerformanceWidgetMetrics, next: PerformanceWidg
   ));
 }
 
-/**
- * 渲染 Overview 性能监控小组件。
- * @description 复用主进程原生性能插件快照，仅在小组件挂载且窗口可见时轮询；点击标题切换到 Expand 性能监控页。
- * @returns 性能监控小组件
- */
 export function PerformanceMonitorWidget(): ReactElement {
   const { t } = useTranslation();
   const setExpandTab = useIslandStore((store) => store.setExpandTab);
@@ -97,7 +70,7 @@ export function PerformanceMonitorWidget(): ReactElement {
         const value = await window.api.storeRead(key);
         if (!cancelled && !updatedSettings.has(key)) apply(value);
       } catch {
-        // 读取失败时保留默认配置。
+
       }
     };
     void readSetting(PERFORMANCE_MONITOR_CHART_COLORS_STORE_KEY, (value) => {
@@ -128,7 +101,7 @@ export function PerformanceMonitorWidget(): ReactElement {
     let intervalTimer: number | undefined;
     let inFlight = false;
     const loadSnapshot = async (): Promise<void> => {
-      // 上一次采集未返回时跳过本轮，避免主进程慢查询时请求堆积。
+
       if (cancelled || inFlight) return;
       inFlight = true;
       try {
@@ -136,7 +109,7 @@ export function PerformanceMonitorWidget(): ReactElement {
         if (cancelled) return;
         const next = summarizeSnapshot(snapshot);
         cachedMetrics = next;
-        // 取整后无变化时沿用旧对象，React 会跳过本次渲染。
+
         setMetrics((previous) => (previous && isSameMetrics(previous, next) ? previous : next));
         setFailed(false);
       } catch {

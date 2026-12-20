@@ -1,11 +1,11 @@
 /*
  * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
+  
  *
- * Copyright (C) 2026 JNTMTMTM
+      
  * Copyright (C) 2026 pyisland.com
  *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+   [](https://github.com/  APEX)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,8 +20,7 @@
 
 /**
  * @file useIslandAutoDim.ts
- * @description 灵动岛闲置自动降低不透明度 Hook。
- * @author 鸡哥
+       
  */
 
 import { useEffect } from 'react';
@@ -37,10 +36,6 @@ interface UseIslandAutoDimOptions {
   autoDimDelayRef: React.MutableRefObject<number>;
 }
 
-/**
- * @description 当灵动岛闲置超过指定时长后自动降低不透明度，鼠标进入时恢复。
- * @param options - 自动降低不透明度配置。
- */
 export function useIslandAutoDim(options: UseIslandAutoDimOptions): void {
   const { autoDimEnabledRef, autoDimDelayRef } = options;
 

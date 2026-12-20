@@ -1,28 +1,6 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
 
-/**
- * @file qrcGolden.test.ts
- * @description QQ QRC 独立密文固定向量及真实 TripleDES、inflate 联合边界测试。
- * @author 鸡哥
- */
+
+
 
 import { describe, expect, it } from 'vitest';
 import { decryptQRC } from '../qrc';
@@ -46,7 +24,7 @@ describe('QRC independent ciphertext golden vectors', () => {
     expect(compressed).toHaveLength(32);
   });
   it('accepts whitespace in the public hexadecimal decoder', () => {
-    expect(qrcTripleDesDecrypt(` \n${  cipher.match(/.{8}/g)!.join(' \t')  }\n`)).toEqual(qrcTripleDesDecrypt(cipher));
+    expect(qrcTripleDesDecrypt(` \n${cipher.match(/.{8}/g)!.join(' \t')}\n`)).toEqual(qrcTripleDesDecrypt(cipher));
   });
   it.each(['A', 'GG', '00'])('rejects malformed cipher %s before inflate', async (input) => {
     await expect(decryptQRC(input)).rejects.toThrow('QRC:');
@@ -54,6 +32,6 @@ describe('QRC independent ciphertext golden vectors', () => {
   it.each([0, 8, 128, 136])('includes the appropriate diagnosis for %s invalid compressed bytes', async (length) => {
     const promise = decryptQRC('00'.repeat(length));
     await expect(promise).rejects.toThrow(length <= 128 ? '可能是此曲无 QRC' : '更可能是解压兼容差异或密文不匹配');
-    await expect(promise).rejects.toThrow(`ciphertext 长度=${  length  }B`);
+    await expect(promise).rejects.toThrow(`ciphertext 长度=${length}B`);
   });
 });

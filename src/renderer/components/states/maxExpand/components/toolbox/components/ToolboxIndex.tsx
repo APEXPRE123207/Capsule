@@ -1,40 +1,14 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file ToolboxIndex.tsx
- * @description 工具箱首页搜索、卡片展示与导航编辑界面。
- * @author 鸡哥
+       
  */
 
 import { useCallback } from 'react';
 import type { ReactElement } from 'react';
 import type { ToolboxNavigationProps } from '../types';
 
-/**
- * 渲染导航首页，所有状态变更交由导航 Hook 提供的操作处理。
- * @param props - 首页展示输入。
- * @param props.t - 当前语言翻译函数。
- * @param props.navigation - 页面状态及导航编辑操作。
- * @returns 工具箱首页。
- */
 export function ToolboxIndex({ t, navigation }: ToolboxNavigationProps): ReactElement {
   const {
     navEditMode, navSaving, navSaveError, searchQuery, setSearchQuery, searchResults, resetToolboxNavConfig,
@@ -42,8 +16,8 @@ export function ToolboxIndex({ t, navigation }: ToolboxNavigationProps): ReactEl
     handleDragStart, handleDragOver, handleDragLeave, handleDrop, handleDragEnd, removeCard, addCard,
   } = navigation;
   const handleToggleNavEditMode = useCallback(() => {
-    // React 点击回调须同步返回，异步保存失败已由导航 Hook 提示。
-    // eslint-disable-next-line promise/prefer-await-to-then -- React 点击事件需要同步回调。
+
+    // eslint-disable-next-line promise/prefer-await-to-then
     toggleNavEditMode().catch(() => undefined);
   }, [toggleNavEditMode]);
   return (
@@ -64,7 +38,7 @@ export function ToolboxIndex({ t, navigation }: ToolboxNavigationProps): ReactEl
           </button>
           <div className="settings-index-search-wrap">
             <span className="settings-index-search-icon" aria-hidden="true">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
             </span>
             <input
               className="settings-index-search-input"
@@ -80,7 +54,7 @@ export function ToolboxIndex({ t, navigation }: ToolboxNavigationProps): ReactEl
                 onClick={() => setSearchQuery('')}
                 aria-label={t('maxExpand.toolbox.index.searchClear')}
               >
-                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
               </button>
             )}
             {searchResults && (

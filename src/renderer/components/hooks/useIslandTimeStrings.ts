@@ -1,11 +1,11 @@
 /*
  * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
+  
  *
- * Copyright (C) 2026 JNTMTMTM
+      
  * Copyright (C) 2026 pyisland.com
  *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+   [](https://github.com/  APEX)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,8 +20,7 @@
 
 /**
  * @file useIslandTimeStrings.ts
- * @description 灵动岛时间字符串计算 Hook。
- * @author 鸡哥
+       
  */
 
 import { useEffect, useMemo, useState } from 'react';
@@ -41,11 +40,6 @@ interface IslandTimeStrings {
   lunarStr: string;
 }
 
-/**
- * @description 提供灵动岛展示所需的时间与日期文本。
- * @param options - 时间文本格式化配置。
- * @returns 灵动岛时间字符串集合。
- */
 export function useIslandTimeStrings(options: UseIslandTimeStringsOptions): IslandTimeStrings {
   const { t, language, precision = 'second', enabled = true } = options;
 

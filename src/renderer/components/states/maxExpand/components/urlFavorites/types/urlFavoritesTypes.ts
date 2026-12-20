@@ -1,32 +1,10 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
 
-/**
- * @file urlFavoritesTypes.ts
- * @description URL 收藏模块类型定义。
- * @author 鸡哥
- */
+
+
 
 import type { Dispatch, SetStateAction, RefObject, DragEvent } from 'react';
 
-/** 单条 URL 收藏 */
+
 export interface UrlFavoriteItem {
   id: number;
   url: string;
@@ -36,10 +14,10 @@ export interface UrlFavoriteItem {
   createdAt: number;
 }
 
-/** 导入导出格式 */
+
 export type UrlFavoritesFormat = 'json' | 'html';
 
-/** useUrlFavorites hook 返回值类型 */
+
 export interface UseUrlFavoritesReturn {
   favorites: UrlFavoriteItem[];
   urlInput: string;
@@ -90,14 +68,14 @@ export interface UseUrlFavoritesReturn {
   resetDragState: () => void;
 }
 
-/** UrlFavoritesHeader 组件入参 */
+
 export interface UrlFavoritesHeaderProps {
   activeFolder: string;
   visibleCount: number;
   totalCount: number;
 }
 
-/** UrlFavoritesInputBar 组件入参 */
+
 export interface UrlFavoritesInputBarProps {
   urlInput: string;
   setUrlInput: Dispatch<SetStateAction<string>>;
@@ -109,7 +87,7 @@ export interface UrlFavoritesInputBarProps {
   onToggleImportExport: () => void;
 }
 
-/** UrlFavoritesFolderPanel 组件入参 */
+
 export interface UrlFavoritesFolderPanelProps {
   folderToolsOpen: boolean;
   folders: string[];
@@ -121,7 +99,7 @@ export interface UrlFavoritesFolderPanelProps {
   onClearFolder: (folder: string) => void;
 }
 
-/** UrlFavoritesImportExportPanel 组件入参 */
+
 export interface UrlFavoritesImportExportPanelProps {
   importExportOpen: boolean;
   importInputRef: RefObject<HTMLInputElement | null>;
@@ -135,12 +113,12 @@ export interface UrlFavoritesImportExportPanelProps {
   hasFavorites: boolean;
 }
 
-/** UrlFavoritesStatus 组件入参 */
+
 export interface UrlFavoritesStatusProps {
   message: string;
 }
 
-/** UrlFavoritesItem 组件入参 */
+
 export interface UrlFavoritesItemProps {
   item: UrlFavoriteItem;
   isExpanded: boolean;

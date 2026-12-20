@@ -1,11 +1,11 @@
 /*
  * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
+  
  *
- * Copyright (C) 2026 JNTMTMTM
+      
  * Copyright (C) 2026 pyisland.com
  *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+   [](https://github.com/  APEX)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,16 +20,11 @@
 
 /**
  * @file standaloneWindowAuth.ts
- * @description 独立窗口认证意图处理工具。
- * @author 鸡哥
+       
  */
 
 import useIslandStore from '../../store/slices';
 
-/**
- * @description 根据认证意图切换独立窗口状态。
- * @param intent - 认证意图值（login/register/none）。
- */
 export function applyAuthIntent(intent: unknown): void {
   if (intent === 'login') {
     useIslandStore.setState({ state: 'login' });

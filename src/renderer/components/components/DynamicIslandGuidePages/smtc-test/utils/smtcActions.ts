@@ -1,28 +1,6 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
 
-/**
- * @file smtcActions.ts
- * @description 引导 SMTC — SMTC 订阅与数据处理
- * @author 鸡哥
- */
+
+
 
 import type { NowPlayingInfo } from '../../../../../../tauri/types/media';
 import type { SmtcMediaMeta } from '../types';
@@ -31,7 +9,7 @@ import { runtime, dominantColorCache, notify } from './smtcStore';
 
 let requestVersion = 0;
 
-/** 构建 meta 快照 */
+
 function buildMeta(
   info: NowPlayingInfo,
   coverImage: string | null,
@@ -49,7 +27,7 @@ function buildMeta(
   };
 }
 
-/** 处理封面更新 */
+
 async function resolveCover(thumbnail: string | null | undefined, hasThumbnail: boolean): Promise<[number, number, number]> {
   const newCover = hasThumbnail ? thumbnail ?? null : runtime.coverImage;
   runtime.coverImage = newCover;
@@ -66,7 +44,7 @@ async function resolveCover(thumbnail: string | null | undefined, hasThumbnail: 
   return [0, 0, 0];
 }
 
-/** 获取播放源（仅查询一次） */
+
 async function resolveSourceAppId(): Promise<string> {
   if (runtime.sourceAppId) return runtime.sourceAppId;
   try {
@@ -78,7 +56,7 @@ async function resolveSourceAppId(): Promise<string> {
   return '';
 }
 
-/** 处理 SMTC 推送 */
+
 export async function handleNowPlaying(info: NowPlayingInfo | null): Promise<void> {
   if (!runtime.initialized) return;
   const version = ++requestVersion;
@@ -105,7 +83,7 @@ export async function handleNowPlaying(info: NowPlayingInfo | null): Promise<voi
   notify();
 }
 
-/** 初始化 SMTC 订阅（仅执行一次） */
+
 export function ensureInitialized(): void {
   if (runtime.initialized) return;
   runtime.initialized = true;
@@ -114,11 +92,11 @@ export function ensureInitialized(): void {
   window.api.mediaCurrentInfoGet().then((info) => {
     if (!runtime.initialized || requestVersion !== version) return;
     return handleNowPlaying(info);
-  }).catch(() => {});
+  }).catch(() => { });
   runtime.unsubscribe = window.api.onNowPlayingInfo(handleNowPlaying);
 }
 
-/** 释放 SMTC 订阅与状态，允许下次 ensureInitialized 重新创建 */
+
 export function dispose(): void {
   if (!runtime.initialized) return;
   requestVersion += 1;

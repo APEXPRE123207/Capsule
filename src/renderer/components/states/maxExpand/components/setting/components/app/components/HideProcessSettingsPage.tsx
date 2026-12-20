@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file HideProcessSettingsPage.tsx
- * @description 设置页面 - 软件设置隐藏窗口管理子界面
- * @author 鸡哥
+       
  */
 
 import type { ReactElement } from 'react';
@@ -42,18 +23,6 @@ type HideProcessSettingsPageProps = Pick<
   | 'setAutoHideFullscreenWindows'
 >;
 
-/**
- * 渲染隐藏窗口管理页面
- * @param hideProcessFilter - 进程名搜索关键字
- * @param setHideProcessFilter - 更新搜索关键字方法
- * @param refreshRunningProcesses - 刷新运行中窗口列表
- * @param hideProcessLoading - 运行窗口刷新状态
- * @param hideProcessList - 已加入隐藏名单的进程
- * @param toggleHideProcess - 切换进程隐藏状态
- * @param runningProcesses - 当前运行窗口列表
- * @param hideProcessKeyword - 处理后的匹配关键字
- * @returns 隐藏窗口管理页面
- */
 export function HideProcessSettingsPage({
   hideProcessFilter,
   setHideProcessFilter,
@@ -73,8 +42,8 @@ export function HideProcessSettingsPage({
       <div className="settings-cards">
         <div className="settings-card">
           <div className="settings-card-header">
-            <div className="settings-card-title">{t('settings.app.hideProcess.fullscreenTitle', { defaultValue: '全屏时自动隐藏' })}</div>
-            <div className="settings-card-subtitle">{t('settings.app.hideProcess.fullscreenHint', { defaultValue: '检测到任意窗口进入全屏后自动隐藏灵动岛，退出全屏后自动显示。' })}</div>
+            <div className="settings-card-title">{t('settings.app.hideProcess.fullscreenTitle', { defaultValue: 'Auto Hide in Fullscreen' })}</div>
+            <div className="settings-card-subtitle">{t('settings.app.hideProcess.fullscreenHint', { defaultValue: 'Automatically hide Dynamic Island when any window enters fullscreen, then show it again after fullscreen exits.' })}</div>
           </div>
           <div className="settings-card-inline-row">
             <label className="settings-card-check">
@@ -83,26 +52,26 @@ export function HideProcessSettingsPage({
                 checked={autoHideFullscreenWindows}
                 onChange={(event) => setAutoHideFullscreenWindows(event.target.checked)}
               />
-              <span>{t('settings.app.hideProcess.fullscreenToggle', { defaultValue: '启用全屏窗口自动隐藏' })}</span>
+              <span>{t('settings.app.hideProcess.fullscreenToggle', { defaultValue: 'Enable fullscreen window auto hide' })}</span>
             </label>
           </div>
         </div>
 
         <div className="settings-card">
           <div className="settings-card-header">
-            <div className="settings-card-title">{t('settings.app.hideProcess.title', { defaultValue: '隐藏窗口管理' })}</div>
-            <div className="settings-card-subtitle">{t('settings.app.hideProcess.hint', { defaultValue: '当下方黑名单进程对应窗口处于焦点状态时，将立即隐藏灵动岛；失去焦点后自动显示。' })}</div>
+            <div className="settings-card-title">{t('settings.app.hideProcess.title', { defaultValue: 'Hidden Window Management' })}</div>
+            <div className="settings-card-subtitle">{t('settings.app.hideProcess.hint', { defaultValue: 'When blacklisted process windows are focused, Dynamic Island hides automatically.' })}</div>
           </div>
           <div className="settings-hide-selected">
             {hideProcessList.length === 0 ? (
-              <span className="settings-hide-selected-empty">{t('settings.app.hideProcess.empty', { defaultValue: '暂无隐藏窗口' })}</span>
+              <span className="settings-hide-selected-empty">{t('settings.app.hideProcess.empty', { defaultValue: 'No hidden windows' })}</span>
             ) : hideProcessList.map((name) => (
               <button
                 key={name}
                 className="settings-hide-selected-item"
                 type="button"
                 onClick={() => toggleHideProcess(name)}
-                title={t('settings.app.hideProcess.removeWindow', { defaultValue: '移除该窗口' })}
+                title={t('settings.app.hideProcess.removeWindow', { defaultValue: 'Remove this window' })}
               >
                 {name} ×
               </button>
@@ -112,14 +81,14 @@ export function HideProcessSettingsPage({
 
         <div className="settings-card">
           <div className="settings-card-header">
-            <div className="settings-card-title">{t('settings.app.hideProcess.runningTitle', { defaultValue: '当前运行的窗口' })}</div>
-            <div className="settings-card-subtitle">{t('settings.app.hideProcess.runningHint', { defaultValue: '在列表中点击可将窗口加入 / 移出黑名单，支持按进程名搜索。' })}</div>
+            <div className="settings-card-title">{t('settings.app.hideProcess.runningTitle', { defaultValue: 'Currently Running Windows' })}</div>
+            <div className="settings-card-subtitle">{t('settings.app.hideProcess.runningHint', { defaultValue: 'Click a row to add/remove from the blacklist. Search by process name is supported.' })}</div>
           </div>
           <div className="settings-hide-process-toolbar">
             <input
               className="settings-whitelist-input"
               type="text"
-              placeholder={t('settings.app.hideProcess.searchPlaceholder', { defaultValue: '搜索进程名' })}
+              placeholder={t('settings.app.hideProcess.searchPlaceholder', { defaultValue: 'Search process name' })}
               value={hideProcessFilter}
               onChange={(e) => setHideProcessFilter(e.target.value)}
             />
@@ -127,13 +96,13 @@ export function HideProcessSettingsPage({
               className="settings-whitelist-add-btn"
               type="button"
               onClick={() => {
-                refreshRunningProcesses().catch(() => {});
+                refreshRunningProcesses().catch(() => { });
               }}
               disabled={hideProcessLoading}
             >
               {hideProcessLoading
-                ? t('settings.app.hideProcess.refreshing', { defaultValue: '刷新中…' })
-                : t('settings.app.hideProcess.refresh', { defaultValue: '刷新窗口' })}
+                ? t('settings.app.hideProcess.refreshing', { defaultValue: 'Refreshing...' })
+                : t('settings.app.hideProcess.refresh', { defaultValue: 'Refresh windows' })}
             </button>
           </div>
           <div className="settings-hide-process-list">

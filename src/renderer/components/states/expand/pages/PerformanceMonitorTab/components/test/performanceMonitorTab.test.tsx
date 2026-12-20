@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file performanceMonitorTab.test.tsx
  * @description 性能监控启动、延迟轮询、异常、硬件数据边界、隐藏导航和清理测试。
- * @author 鸡哥
+       
  */
 
 import { Children, type ReactElement, type ReactNode } from 'react';
@@ -44,11 +26,13 @@ vi.mock('../../../../../../../store/slices', () => ({ default: () => ({ setMaxEx
  * @returns 系统性能快照。
  */
 function snapshot() {
-  return { timestamp: 1, host: { hostname: 'host', platform: 'win32', release: '11', arch: 'x64', uptimeSeconds: 90061 },
+  return {
+    timestamp: 1, host: { hostname: 'host', platform: 'win32', release: '11', arch: 'x64', uptimeSeconds: 90061 },
     cpu: { manufacturer: 'Vendor', brand: 'CPU', cores: 8, physicalCores: 4, speedGhz: 3.1, speedMaxGhz: 4.2, loadPercent: 123, temperatureCelsius: 36.8 },
     memory: { totalBytes: 1024 ** 3, usedBytes: 1024 ** 2, availableBytes: 1024 ** 3 - 1024 ** 2, usagePercent: -5 },
     gpu: null, disk: { totalBytes: 0, usedBytes: 0, usagePercent: Number.NaN, temperatureCelsius: null },
-    hardwareOptions: { gpus: [], disks: [] } };
+    hardwareOptions: { gpus: [], disks: [] }
+  };
 }
 
 /**
@@ -81,9 +65,13 @@ describe('PerformanceMonitorTab', () => {
     mocks.snapshot.mockResolvedValue(snapshot()); mocks.read.mockResolvedValue(null); mocks.write.mockResolvedValue(true);
     mocks.subscribe.mockReturnValue(mocks.unsubscribe); mocks.preview.mockResolvedValue(true); mocks.open.mockResolvedValue(true);
     vi.stubGlobal('document', Object.assign(new EventTarget(), { hidden: false }));
-    vi.stubGlobal('window', Object.assign(new EventTarget(), { api: { getPerformanceSnapshot: mocks.snapshot, storeRead: mocks.read,
-      storeWrite: mocks.write, onSettingsChanged: mocks.subscribe, settingsPreview: mocks.preview, openStandaloneWindow: mocks.open },
-    setTimeout: globalThis.setTimeout, clearTimeout: globalThis.clearTimeout, setInterval: globalThis.setInterval, clearInterval: globalThis.clearInterval }));
+    vi.stubGlobal('window', Object.assign(new EventTarget(), {
+      api: {
+        getPerformanceSnapshot: mocks.snapshot, storeRead: mocks.read,
+        storeWrite: mocks.write, onSettingsChanged: mocks.subscribe, settingsPreview: mocks.preview, openStandaloneWindow: mocks.open
+      },
+      setTimeout: globalThis.setTimeout, clearTimeout: globalThis.clearTimeout, setInterval: globalThis.setInterval, clearInterval: globalThis.clearInterval
+    }));
     component = (await import('../PerformanceMonitorTab')).PerformanceMonitorTab;
   });
   afterEach(() => { vi.clearAllTimers(); vi.useRealTimers(); vi.unstubAllGlobals(); });
@@ -155,9 +143,11 @@ describe('PerformanceMonitorTab', () => {
       expect(mocks.open).toHaveBeenCalledOnce();
       expect(mocks.write).toHaveBeenCalledWith('standalone-window-active-tab', 'settings');
     } else { expect(mocks.select).toHaveBeenCalledWith('settings'); expect(mocks.max).toHaveBeenCalledOnce(); }
-    if (mode !== 'failed') {expect(mocks.write).toHaveBeenCalledWith('expand-nav-layout', expect.arrayContaining([
-      { id: 'overview', visible: true }, { id: 'performanceMonitor', visible: false }, { id: 'song', visible: false },
-    ]));}
+    if (mode !== 'failed') {
+      expect(mocks.write).toHaveBeenCalledWith('expand-nav-layout', expect.arrayContaining([
+        { id: 'overview', visible: true }, { id: 'performanceMonitor', visible: false }, { id: 'song', visible: false },
+      ]));
+    }
   });
 
   it('有数据时硬件设置链接进入已存在的设置子页', async () => {

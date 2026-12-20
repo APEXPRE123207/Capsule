@@ -66,8 +66,6 @@
   user-select: none;
 }
 
-/* ── 图标选择器：当前图标 + 向下展开 ── */
-
 .break-reminder-item {
   display: flex;
   flex-direction: column;
@@ -149,8 +147,6 @@
   border-color: rgba(255, 255, 255, 0.35);
   background: rgba(255, 255, 255, 0.1);
 }
-
-/* ── 图标深色/浅色自适应 ── */
 
 .break-reminder-icon-img {
   filter: brightness(0) invert(1);
@@ -241,8 +237,6 @@
   color: #ff6b6b;
   background: rgba(255, 107, 107, 0.1);
 }
-
-/* ══════ 浅色主题覆盖 ══════ */
 
 [data-theme='light'] .break-reminder-row {
   background: rgba(0, 0, 0, 0.03);

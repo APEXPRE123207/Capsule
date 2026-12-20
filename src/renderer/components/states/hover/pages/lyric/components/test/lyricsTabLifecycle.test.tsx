@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file lyricsTabLifecycle.test.tsx
  * @description 歌词页使用真实Zustand、设置effect、文本截断及背景子组件的异步状态、媒体事件和Canvas集成测试。
- * @author 鸡哥
+       
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -63,15 +45,19 @@ const cancelFrame = vi.fn((id: number) => { frames.delete(id); });
 beforeEach(() => {
   resetLifecycle(); vi.clearAllMocks(); frames.clear(); frameId = 0;
   api.storeRead.mockReset().mockResolvedValue('silky');
-  vi.stubGlobal('window', Object.assign(new EventTarget(), { api, devicePixelRatio: 1, location: { hostname: 'localhost' },
+  vi.stubGlobal('window', Object.assign(new EventTarget(), {
+    api, devicePixelRatio: 1, location: { hostname: 'localhost' },
     setTimeout: (callback: () => void, ms: number) => setTimeout(callback, ms),
-    clearTimeout: (id: ReturnType<typeof setTimeout>) => clearTimeout(id) }));
+    clearTimeout: (id: ReturnType<typeof setTimeout>) => clearTimeout(id)
+  }));
   vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) => {
     const id = ++frameId; frames.set(id, callback); return id;
   });
   vi.stubGlobal('cancelAnimationFrame', cancelFrame);
-  useIslandStore.setState({ isMusicPlaying: true, isPlaying: true, coverImage: 'cover://track',
-    dominantColor: [10, 20, 30], mediaInfo: { title: 'Track', artist: 'Artist', album: '', duration_ms: 1000 }, currentDurationMs: 0 });
+  useIslandStore.setState({
+    isMusicPlaying: true, isPlaying: true, coverImage: 'cover://track',
+    dominantColor: [10, 20, 30], mediaInfo: { title: 'Track', artist: 'Artist', album: '', duration_ms: 1000 }, currentDurationMs: 0
+  });
 });
 afterEach(() => { unmountHooks(); vi.unstubAllGlobals(); vi.useRealTimers(); });
 
@@ -99,8 +85,10 @@ function frame(): void {
 function commitBackground(element: ReactElement<BackgroundProps>) {
   // 页面与其子组件各有独立 Hook 状态；该私有工具逐个提交组件，不冒充完整DOM协调器。
   unmountHooks(); resetLifecycle();
-  const context = { setTransform: vi.fn(), clearRect: vi.fn(), beginPath: vi.fn(), moveTo: vi.fn(),
-    lineTo: vi.fn(), closePath: vi.fn(), fill: vi.fn(), stroke: vi.fn(), fillStyle: '', strokeStyle: '', lineWidth: 0 };
+  const context = {
+    setTransform: vi.fn(), clearRect: vi.fn(), beginPath: vi.fn(), moveTo: vi.fn(),
+    lineTo: vi.fn(), closePath: vi.fn(), fill: vi.fn(), stroke: vi.fn(), fillStyle: '', strokeStyle: '', lineWidth: 0
+  };
   const canvas = { width: 0, height: 0, getContext: () => context, getBoundingClientRect: () => ({ width: 10, height: 20 }) };
   const output = renderWithHooks(() => element.type === SilkyWave ? SilkyWave(element.props) : MusicBgWavePreview(element.props));
   const { ref } = output.props as { ref: RefObject<HTMLCanvasElement | null> };
@@ -135,11 +123,11 @@ function seekState(): { seeking: boolean; mounted: boolean } {
     mounted: elements(section).some((element) => element.type === LyricsProgress),
   };
 }
-/** 点击最新渲染的歌曲信息按钮。 */
+
 function clickInfo(): void {
   invoke(infoToggle(renderWithHooks(LyricsTab)), 'onClick');
 }
-/** 点击最新渲染的进度条时间行，由进度条回调切换回歌曲信息。 */
+
 function clickTimes(): void {
   invoke(findElement(renderWithHooks(LyricsTab), (element) => element.type === LyricsProgress), 'onShowInfo');
 }
@@ -218,8 +206,8 @@ describe('歌词页真实状态与背景生命周期', () => {
     expect(api.storeRead).toHaveBeenCalledExactlyOnceWith(HOVER_MUSIC_BG_STYLE_STORE_KEY);
   });
   it.each([{ stored: 'wave', expected: MusicBgWavePreview }, { stored: 'silky', expected: SilkyWave },
-    { stored: '', expected: SilkyWave }, { stored: 'unknown', expected: SilkyWave },
-    { stored: null, expected: SilkyWave }, { stored: undefined, expected: SilkyWave }])('设置读取$stored按真实异步结果选择背景', async ({ stored, expected }) => {
+  { stored: '', expected: SilkyWave }, { stored: 'unknown', expected: SilkyWave },
+  { stored: null, expected: SilkyWave }, { stored: undefined, expected: SilkyWave }])('设置读取$stored按真实异步结果选择背景', async ({ stored, expected }) => {
     api.storeRead.mockResolvedValueOnce(stored);
     renderWithHooks(LyricsTab); runEffects(); await settleBackground();
     const selected = background(renderWithHooks(LyricsTab));
@@ -240,8 +228,10 @@ describe('歌词页真实状态与背景生命周期', () => {
   });
   it('真实媒体状态更新切换暂停图标、禁用按钮、无封面及未知标题艺术家', () => {
     renderWithHooks(LyricsTab);
-    useIslandStore.setState({ isMusicPlaying: false, isPlaying: false, coverImage: null,
-      mediaInfo: { title: '', artist: '', album: '', duration_ms: 0 } });
+    useIslandStore.setState({
+      isMusicPlaying: false, isPlaying: false, coverImage: null,
+      mediaInfo: { title: '', artist: '', album: '', duration_ms: 0 }
+    });
     const root = renderWithHooks(LyricsTab);
     expect(root.props).toHaveProperty('className', 'lrc-tab-wrapper ');
     expect(textContent(root)).toContain('未知歌曲未知艺术家');
@@ -260,8 +250,8 @@ describe('歌词页真实状态与背景生命周期', () => {
   it('标题与艺术家调用真实视觉宽度算法，中日韩标题和ASCII艺术家按各自上限截断', () => {
     useIslandStore.setState({ mediaInfo: { title: '歌'.repeat(30), artist: 'A'.repeat(60), album: '', duration_ms: 1 } });
     const root = renderWithHooks(LyricsTab);
-    expect(textContent(findElement(root, (element) => element.props.className === 'lrc-title '))).toBe(`${'歌'.repeat(22)  }…`);
-    expect(textContent(findElement(root, (element) => element.props.className === 'lrc-artist'))).toBe(`${'A'.repeat(49)  }…`);
+    expect(textContent(findElement(root, (element) => element.props.className === 'lrc-title '))).toBe(`${'歌'.repeat(22)}…`);
+    expect(textContent(findElement(root, (element) => element.props.className === 'lrc-artist'))).toBe(`${'A'.repeat(49)}…`);
   });
   it.each([true, false])('播放状态%s的可用按钮阻止冒泡并分别发送原生媒体指令', (isPlaying) => {
     useIslandStore.setState({ isPlaying });

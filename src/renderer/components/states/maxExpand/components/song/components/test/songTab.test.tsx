@@ -1,6 +1,6 @@
 /*
- * eIsland - https://github.com/JNTMTMTM/eIsland
- * Copyright (C) 2026 JNTMTMTM
+ * eIsland -     /eIsland
+      
  * Copyright (C) 2026 pyisland.com
  * Licensed under the GNU General Public License, version 3 or later.
  */
@@ -8,7 +8,7 @@
 /**
  * @file songTab.test.tsx
  * @description 验证最大展开歌曲页完整双语歌词、跳转与播放反馈、滚动跟随及空状态。
- * @author 鸡哥
+       
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cloneElement, isValidElement, type ReactNode } from 'react';
@@ -118,7 +118,7 @@ beforeEach(() => {
 
     disconnect = vi.fn();
   });
-  vi.stubGlobal('window', { setTimeout, clearTimeout, api: { mediaSeek: model.mediaSeek, onNowPlayingInfo: () => () => {} }, matchMedia: () => ({ matches: false }) });
+  vi.stubGlobal('window', { setTimeout, clearTimeout, api: { mediaSeek: model.mediaSeek, onNowPlayingInfo: () => () => { } }, matchMedia: () => ({ matches: false }) });
 });
 afterEach(() => { unmountHooks(); vi.useRealTimers(); vi.unstubAllGlobals(); });
 

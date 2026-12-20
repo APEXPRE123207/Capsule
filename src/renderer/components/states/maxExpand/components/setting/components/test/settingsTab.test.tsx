@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file settingsTab.test.tsx
  * @description SettingsTab 的真实渲染分支、用户交互与边界状态测试。
- * @author 鸡哥
+       
  */
 
 import { describe, expect, it, vi, afterEach, beforeEach } from 'vitest';
@@ -85,9 +67,11 @@ describe('SettingsTab', () => {
     state.tab = 'app';
     const storeWrite = vi.fn().mockResolvedValue(undefined); const settingsPreview = vi.fn().mockResolvedValue(undefined);
     vi.stubGlobal('window', { api: { storeWrite, settingsPreview }, dispatchEvent: vi.fn() });
-    vi.stubGlobal('CustomEvent', class { type: string;
+    vi.stubGlobal('CustomEvent', class {
+      type: string;
 
-      constructor(type: string) { this.type = type; } });
+      constructor(type: string) { this.type = type; }
+    });
     const tree = render(Component);
     expect(value(tree, AppSettingsSection, 'appSettingsPage')).toBe('layout-preview');
     trigger(tree, AppSettingsSection, 'setAppSettingsPage', 'theme');

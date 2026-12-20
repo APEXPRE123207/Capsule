@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file useAlbumViewerActionsRuntime.test.ts
  * @description 真实相册查看器系统动作的成功、取消、失败、背景同步与持久化测试。
- * @author 鸡哥
+       
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -118,7 +100,7 @@ describe('album viewer external actions', () => {
     view().handleSaveAs(image);
     await settleHook();
     expect(io.save).toHaveBeenCalledWith(image.path);
-    expect(io.status).toHaveBeenCalledWith(`albumTab.status.${  key}`);
+    expect(io.status).toHaveBeenCalledWith(`albumTab.status.${key}`);
   });
   it('catches save-as rejection and resets original zoom', async () => {
     io.save.mockRejectedValue(new Error('write'));
@@ -135,9 +117,11 @@ describe('album viewer external actions', () => {
       path: 'C:/album/video.mp4',
       mediaType: 'video' as const
     } : image;
-    if (mode === 'cached') {meta = {
-      dataUrl: 'data:image/png;base64,YQ=='
-    };}
+    if (mode === 'cached') {
+      meta = {
+        dataUrl: 'data:image/png;base64,YQ=='
+      };
+    }
     view().handleSetAsIslandBackground(item);
     await settleHook();
     const media = {

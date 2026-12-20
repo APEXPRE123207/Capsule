@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file ExpandLayoutSettingsPage.tsx
- * @description 设置页面 - 展开界面布局配置子界面（拖拽排序 + 可见性开关）
- * @author 鸡哥
+       
  */
 
 import { useCallback, useRef, useState, type ReactElement } from 'react';
@@ -35,12 +16,6 @@ interface ExpandLayoutSettingsPageProps {
   updateExpandNavLayout: (layout: ExpandNavLayoutConfig) => void;
 }
 
-/**
- * 渲染展开布局配置页面
- * @param expandNavLayout - 当前展开导航布局配置
- * @param updateExpandNavLayout - 更新布局配置方法
- * @returns 展开布局设置页面
- */
 export function ExpandLayoutSettingsPage({
   expandNavLayout,
   updateExpandNavLayout,
@@ -109,8 +84,8 @@ export function ExpandLayoutSettingsPage({
       <div className="settings-cards">
         <div className="settings-card">
           <div className="settings-card-header">
-            <div className="settings-card-title">{t('settings.app.expandLayout.previewTitle', { defaultValue: '展开导航预览' })}</div>
-            <div className="settings-card-subtitle">{t('settings.app.expandLayout.previewHint', { defaultValue: '预览展开态底部导航点顺序，灰色表示已隐藏页面。' })}</div>
+            <div className="settings-card-title">{t('settings.app.expandLayout.previewTitle', { defaultValue: 'Expand Navigation Preview' })}</div>
+            <div className="settings-card-subtitle">{t('settings.app.expandLayout.previewHint', { defaultValue: 'Preview bottom navigation order in Expand state. Dimmed items are hidden.' })}</div>
           </div>
           <div className="maxexpand-layout-preview-wrap">
             <div className="maxexpand-layout-preview-dots">
@@ -130,73 +105,73 @@ export function ExpandLayoutSettingsPage({
         <div className="settings-card">
           <div className="settings-card-header">
             <div className="settings-card-title-row">
-              <div className="settings-card-title">{t('settings.app.expandLayout.orderTitle', { defaultValue: '页面排序与可见性（展开）' })}</div>
+              <div className="settings-card-title">{t('settings.app.expandLayout.orderTitle', { defaultValue: 'Page Order & Visibility (Expand)' })}</div>
               <button
                 className="maxexpand-layout-reset-btn"
                 type="button"
                 onClick={() => updateExpandNavLayout([...DEFAULT_EXPAND_NAV_LAYOUT])}
-                title={t('settings.app.expandLayout.resetDefault', { defaultValue: '恢复默认' })}
+                title={t('settings.app.expandLayout.resetDefault', { defaultValue: 'Restore Defaults' })}
               >
                 <img src={SvgIcon.REVERT} alt="" className="maxexpand-layout-reset-btn-icon" />
-                {t('settings.app.expandLayout.resetDefault', { defaultValue: '恢复默认' })}
+                {t('settings.app.expandLayout.resetDefault', { defaultValue: 'Restore Defaults' })}
               </button>
             </div>
             <div className="settings-card-subtitle">
-              {t('settings.app.expandLayout.orderHint', { defaultValue: '拖拽调整展开态页面顺序，点击开关切换是否显示。当前显示 {{count}} / {{total}} 个页面。', count: visibleCount, total: expandNavLayout.length })}
+              {t('settings.app.expandLayout.orderHint', { defaultValue: 'Drag to reorder Expand pages and use the toggle to show/hide them. Currently visible: {{count}} / {{total}}.', count: visibleCount, total: expandNavLayout.length })}
             </div>
           </div>
           <div className="maxexpand-layout-list">
             {expandNavLayout.map((item, idx) => {
               const isAlwaysVisible = EXPAND_ALWAYS_VISIBLE_TABS.has(item.id);
               return (
-              <div
-                key={item.id}
-                className={`maxexpand-layout-item${dragOverIdx === idx ? ' maxexpand-layout-item--drag-over' : ''}${!item.visible ? ' maxexpand-layout-item--disabled' : ''}`}
-                draggable
-                onDragStart={() => handleDragStart(idx)}
-                onDragOver={(e) => handleDragOver(e, idx)}
-                onDragLeave={handleDragLeave}
-                onDrop={() => handleDrop(idx)}
-                onDragEnd={handleDragEnd}
-              >
-                <img src={SvgIcon.DRAG} alt="" className="maxexpand-layout-item-handle-icon" />
-                <span className="maxexpand-layout-item-index">{idx + 1}</span>
-                <span className="maxexpand-layout-item-label">{getTabLabel(item.id)}</span>
-                <div className="maxexpand-layout-item-actions">
-                  <button
-                    className="maxexpand-layout-item-move-btn"
-                    type="button"
-                    disabled={idx === 0}
-                    onClick={() => moveItem(idx, 'up')}
-                    title={t('settings.app.expandLayout.moveUp', { defaultValue: '上移' })}
-                  >
-                    <img src={SvgIcon.MOVE_UP} alt="" className="maxexpand-layout-item-btn-icon" />
-                  </button>
-                  <button
-                    className="maxexpand-layout-item-move-btn"
-                    type="button"
-                    disabled={idx === expandNavLayout.length - 1}
-                    onClick={() => moveItem(idx, 'down')}
-                    title={t('settings.app.expandLayout.moveDown', { defaultValue: '下移' })}
-                  >
-                    <img src={SvgIcon.MOVE_DOWN} alt="" className="maxexpand-layout-item-btn-icon" />
-                  </button>
-                  <button
-                    className={`maxexpand-layout-item-toggle${item.visible ? ' maxexpand-layout-item-toggle--on' : ''}`}
-                    type="button"
-                    disabled={isAlwaysVisible}
-                    onClick={() => toggleVisible(idx)}
-                    title={isAlwaysVisible
-                      ? getTabLabel(item.id)
-                      : item.visible
-                        ? t('settings.app.expandLayout.hideTab', { defaultValue: '隐藏此页面' })
-                        : t('settings.app.expandLayout.showTab', { defaultValue: '显示此页面' })
-                    }
-                  >
-                    <img src={item.visible ? SvgIcon.VISIBLE : SvgIcon.INVISIBLE} alt="" className="maxexpand-layout-item-btn-icon" />
-                  </button>
+                <div
+                  key={item.id}
+                  className={`maxexpand-layout-item${dragOverIdx === idx ? ' maxexpand-layout-item--drag-over' : ''}${!item.visible ? ' maxexpand-layout-item--disabled' : ''}`}
+                  draggable
+                  onDragStart={() => handleDragStart(idx)}
+                  onDragOver={(e) => handleDragOver(e, idx)}
+                  onDragLeave={handleDragLeave}
+                  onDrop={() => handleDrop(idx)}
+                  onDragEnd={handleDragEnd}
+                >
+                  <img src={SvgIcon.DRAG} alt="" className="maxexpand-layout-item-handle-icon" />
+                  <span className="maxexpand-layout-item-index">{idx + 1}</span>
+                  <span className="maxexpand-layout-item-label">{getTabLabel(item.id)}</span>
+                  <div className="maxexpand-layout-item-actions">
+                    <button
+                      className="maxexpand-layout-item-move-btn"
+                      type="button"
+                      disabled={idx === 0}
+                      onClick={() => moveItem(idx, 'up')}
+                      title={t('settings.app.expandLayout.moveUp', { defaultValue: 'Move Up' })}
+                    >
+                      <img src={SvgIcon.MOVE_UP} alt="" className="maxexpand-layout-item-btn-icon" />
+                    </button>
+                    <button
+                      className="maxexpand-layout-item-move-btn"
+                      type="button"
+                      disabled={idx === expandNavLayout.length - 1}
+                      onClick={() => moveItem(idx, 'down')}
+                      title={t('settings.app.expandLayout.moveDown', { defaultValue: 'Move Down' })}
+                    >
+                      <img src={SvgIcon.MOVE_DOWN} alt="" className="maxexpand-layout-item-btn-icon" />
+                    </button>
+                    <button
+                      className={`maxexpand-layout-item-toggle${item.visible ? ' maxexpand-layout-item-toggle--on' : ''}`}
+                      type="button"
+                      disabled={isAlwaysVisible}
+                      onClick={() => toggleVisible(idx)}
+                      title={isAlwaysVisible
+                        ? getTabLabel(item.id)
+                        : item.visible
+                          ? t('settings.app.expandLayout.hideTab', { defaultValue: 'Hide this page' })
+                          : t('settings.app.expandLayout.showTab', { defaultValue: 'Show this page' })
+                      }
+                    >
+                      <img src={item.visible ? SvgIcon.VISIBLE : SvgIcon.INVISIBLE} alt="" className="maxexpand-layout-item-btn-icon" />
+                    </button>
+                  </div>
                 </div>
-              </div>
               );
             })}
           </div>

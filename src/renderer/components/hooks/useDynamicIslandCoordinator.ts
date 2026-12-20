@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file useDynamicIslandCoordinator.ts
- * @description 灵动岛主协调 Hook，整合状态、订阅与渲染数据。
- * @author 鸡哥
+       
  */
 
 import { useFileTransferDrop } from '../states/fileTransfer/hooks/useFileTransferDrop';
@@ -67,11 +48,6 @@ interface DynamicIslandCoordinatorState {
   handleVideoCanPlay: (event: React.SyntheticEvent<HTMLVideoElement>) => void;
 }
 
-/**
- * 协调灵动岛运行时逻辑并返回渲染所需状态。
- * @param options - 协调器初始化参数。
- * @returns 灵动岛渲染所需的聚合状态。
- */
 export function useDynamicIslandCoordinator(options: UseDynamicIslandCoordinatorOptions): DynamicIslandCoordinatorState {
   usePageActivity();
   const { store, t, language } = options;
@@ -189,8 +165,6 @@ export function useDynamicIslandCoordinator(options: UseDynamicIslandCoordinator
     coverImage,
     setDominantColor,
   });
-
-
 
   useIslandTimerAndAlarm({
     language,

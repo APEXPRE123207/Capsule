@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file adcodeApi.test.ts
  * @description adcodeApi 单元测试
- * @author 鸡哥
+       
  */
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -33,7 +15,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 const { mockNetFetch, mockLoadNetworkConfig, mockI18nT, mockLogger } = vi.hoisted(() => ({
   mockNetFetch: vi.fn(),
   mockLoadNetworkConfig: vi.fn(() => ({ timeoutMs: 10000 })),
-  mockI18nT: vi.fn((_key: string, opts?: { defaultValue?: string; [k: string]: unknown }) => {
+  mockI18nT: vi.fn((_key: string, opts?: { defaultValue?: string;[k: string]: unknown }) => {
     if (!opts?.defaultValue) return '';
     let result = opts.defaultValue;
     Object.entries(opts).forEach(([k, v]) => {
@@ -97,9 +79,11 @@ const makeDataResultsBody = (items: Array<Record<string, unknown>>): string =>
 describe('adcodeApi', () => {
   describe('resolveDistrictLocationByCoordinates', () => {
     it('queries coordinates and preserves them instead of the returned district centroid', async () => {
-      mockNetFetch.mockResolvedValue({ ok: true, status: 200, body: makeSuccessBody([
-        { name: 'Tokyo', country: 'Japan', country_code: 'jp', province: 'Tokyo', center: { lat: 35.7, lng: 139.8 } },
-      ]) });
+      mockNetFetch.mockResolvedValue({
+        ok: true, status: 200, body: makeSuccessBody([
+          { name: 'Tokyo', country: 'Japan', country_code: 'jp', province: 'Tokyo', center: { lat: 35.7, lng: 139.8 } },
+        ])
+      });
       const { resolveDistrictLocationByCoordinates } = await import('../adcodeApi');
       expect(await resolveDistrictLocationByCoordinates(35.6, 139.7)).toEqual({
         latitude: 35.6, longitude: 139.7, city: 'Tokyo', country: 'Japan', countryCode: 'JP', regionName: 'Tokyo',
@@ -111,9 +95,11 @@ describe('adcodeApi', () => {
     });
 
     it('supports zero and negative coordinates with the existing response envelopes', async () => {
-      mockNetFetch.mockResolvedValue({ ok: true, status: 200, body: makeDataListBody([
-        { name: 'Test', country_code: 'EC', country: 'Ecuador' },
-      ]) });
+      mockNetFetch.mockResolvedValue({
+        ok: true, status: 200, body: makeDataListBody([
+          { name: 'Test', country_code: 'EC', country: 'Ecuador' },
+        ])
+      });
       const { resolveDistrictLocationByCoordinates } = await import('../adcodeApi');
       expect(await resolveDistrictLocationByCoordinates(0, -78)).toMatchObject({ latitude: 0, longitude: -78, countryCode: 'EC' });
       expect(new URL(mockNetFetch.mock.calls[0][0]).searchParams.get('lat')).toBe('0');

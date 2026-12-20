@@ -1,11 +1,11 @@
 /*
  * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
+  
  *
- * Copyright (C) 2026 JNTMTMTM
+      
  * Copyright (C) 2026 pyisland.com
  *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+   [](https://github.com/  APEX)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,26 +20,21 @@
 
 /**
  * @file WelcomeStep.tsx
- * @description 引导配置 — 欢迎完成步骤组件
- * @author 鸡哥
+       
  */
 
 import type { ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { WelcomeStepProps } from '../types';
 
-/**
- * 欢迎完成步骤组件
- * @description 引导完成，欢迎用户使用 eIsland
- */
 export function WelcomeStep({ onComplete, onPrev }: WelcomeStepProps): ReactElement {
   const { t } = useTranslation();
 
   return (
     <div className="guide-step">
       <div className="guide-step-header">
-        <h2>{t('guide.welcome.title', { defaultValue: '欢迎使用 Capsule' })}</h2>
-        <p>{t('guide.welcome.subtitle', { defaultValue: '配置完成，开始体验灵动岛吧' })}</p>
+        <h2>{t('guide.welcome.title', { defaultValue: 'Welcome to Capsule' })}</h2>
+        <p>{t('guide.welcome.subtitle', { defaultValue: 'Setup complete, start your Dynamic Island experience' })}</p>
       </div>
       <div className="guide-welcome-video">
         <video
@@ -51,10 +46,10 @@ export function WelcomeStep({ onComplete, onPrev }: WelcomeStepProps): ReactElem
       </div>
       <div className="guide-step-footer">
         <button className="guide-prev-btn" onClick={onPrev}>
-          {t('guide.actions.prev', { defaultValue: '上一步' })}
+          {t('guide.actions.prev', { defaultValue: 'Previous' })}
         </button>
         <button className="guide-next-btn" onClick={onComplete}>
-          {t('guide.actions.start', { defaultValue: '开始使用' })}
+          {t('guide.actions.start', { defaultValue: 'Get Started' })}
         </button>
       </div>
     </div>

@@ -1,7 +1,7 @@
 /*
  * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- * Copyright (C) 2026 JNTMTMTM
+ *     /eIsland
+      
  * Copyright (C) 2026 pyisland.com
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -9,24 +9,13 @@
  * (at your option) any later version.
  */
 
-/**
- * @file islandScaleSettingsCard.tsx
- * @description 位置校准中的整体缩放滑条与恢复默认操作。
- * @author 鸡哥
- */
-
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ISLAND_SCALE_DEFAULT, ISLAND_SCALE_MIN, ISLAND_SCALE_MAX, normalizeIslandScale } from '../../../../../../../../../shared/islandScale';
 import type { ChangeEvent, ReactElement } from 'react';
 
-/* eslint-disable better-tailwindcss/no-unknown-classes -- 复用设置页已有的共享 CSS 控件样式。 */
-/* eslint @typescript-eslint/no-floating-promises: ["error", { "ignoreVoid": true }] -- effect 和事件入口显式启动内部已处理失败的异步任务。 */
+/* eslint-disable better-tailwindcss/no-unknown-classes */
 
-/**
- * 渲染即时生效并保存的灵动岛缩放设置。
- * @returns 缩放设置卡片。
- */
 export default function IslandScaleSettingsCard(): ReactElement {
   const { t } = useTranslation();
   const [scale, setScale] = useState(ISLAND_SCALE_DEFAULT);
@@ -61,10 +50,10 @@ export default function IslandScaleSettingsCard(): ReactElement {
     setScale(next);
     setFailed(false);
     let saved = false;
-    try { saved = await window.api.islandScaleSet(next); } catch { /* IPC 失败时恢复已保存的比例。 */ }
+    try { saved = await window.api.islandScaleSet(next); } catch { }
     if (version !== versionRef.current || saved) return;
     let actual = previous;
-    try { actual = normalizeIslandScale(await window.api.islandScaleGet()); } catch { /* 主进程不可用时保留上次显示值。 */ }
+    try { actual = normalizeIslandScale(await window.api.islandScaleGet()); } catch { }
     if (version !== versionRef.current) return;
     setScale(actual);
     setFailed(true);
@@ -104,4 +93,4 @@ export default function IslandScaleSettingsCard(): ReactElement {
   );
 }
 
-/* eslint-enable better-tailwindcss/no-unknown-classes -- 共享设置控件样式的例外范围到此结束。 */
+/* eslint-enable better-tailwindcss/no-unknown-classes */

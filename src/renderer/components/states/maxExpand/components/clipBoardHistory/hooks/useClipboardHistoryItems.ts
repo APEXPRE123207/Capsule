@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file useClipboardHistoryItems.ts
- * @description 剪贴板历史条目管理 hook — 初始化加载、轮询采集、持久化、展开/编辑、复制。
- * @author 鸡哥
+       
  */
 
 import { useShallow } from 'zustand/react/shallow';
@@ -32,10 +13,6 @@ import { DEFAULT_HISTORY_LIMIT, EXIT_MAX_EXPAND_ON_COPY_STORE_KEY, HISTORY_ENABL
 import type { ClipboardHistoryItem, UseClipboardHistoryItemsReturn } from '../types/clipboardHistoryTypes';
 import { isRecordableClipboardText, normalizeClipboardText, persistHistory, sanitizeHistory } from '../utils/clipboardHistoryUtils';
 
-/**
- * 管理剪贴板历史条目的完整生命周期：加载、轮询、持久化、展开/编辑、复制
- * @param showCopyFeedback - 复制结果反馈回调
- */
 export function useClipboardHistoryItems(
   showCopyFeedback: (type: 'success' | 'error', text: string) => void,
 ): UseClipboardHistoryItemsReturn {
@@ -59,11 +36,9 @@ export function useClipboardHistoryItems(
     el.style.height = `${el.scrollHeight}px`;
   }, []);
 
-  /* ── 初始化加载设置与历史数据 ── */
   useEffect(() => {
     let cancelled = false;
 
-    /* 先读取设置，再用解析后的 historyLimit 加载历史数据 */
     Promise.all([
       window.api.storeRead(HISTORY_ENABLED_STORE_KEY),
       window.api.storeRead(HISTORY_LIMIT_STORE_KEY),
@@ -92,7 +67,7 @@ export function useClipboardHistoryItems(
             if (raw) {
               const parsed = sanitizeHistory(JSON.parse(raw) as unknown[], limit);
               setItems(parsed);
-              window.api.storeWrite(STORE_KEY, parsed).catch(() => {});
+              window.api.storeWrite(STORE_KEY, parsed).catch(() => { });
             }
           } catch {
             // noop
@@ -119,18 +94,15 @@ export function useClipboardHistoryItems(
     };
   }, []);
 
-  /* ── 条数上限变化时截断 ── */
   useEffect(() => {
     setItems((prev) => prev.slice(0, historyLimit));
   }, [historyLimit]);
 
-  /* ── 持久化 ── */
   useEffect(() => {
     if (!loaded) return;
     persistHistory(items);
   }, [items, loaded]);
 
-  /* ── 剪贴板轮询采集 ── */
   useEffect(() => {
     if (!historyEnabled) return;
     let timerId: number | null = null;
@@ -172,13 +144,11 @@ export function useClipboardHistoryItems(
     };
   }, [historyEnabled, historyLimit]);
 
-  /* ── 展开/编辑 textarea 自适应高度 ── */
   useEffect(() => {
     if (expandedId === null) return;
     adjustTextareaHeight(editTextareaRef.current);
   }, [editText, expandedId, adjustTextareaHeight]);
 
-  /* ── 展开/折叠切换 ── */
   const handleToggleExpand = useCallback((item: ClipboardHistoryItem): void => {
     if (expandedId === item.id) {
       setExpandedId(null);
@@ -189,7 +159,6 @@ export function useClipboardHistoryItems(
     setEditText(item.text);
   }, [expandedId]);
 
-  /* ── 保存编辑 ── */
   const handleSaveEdit = useCallback((id: number): void => {
     const nextText = editText.replace(/\r\n/g, '\n');
     if (!nextText.trim()) return;
@@ -200,12 +169,11 @@ export function useClipboardHistoryItems(
     )));
   }, [editText]);
 
-  /* ── 复制到剪贴板 ── */
   const handleCopy = useCallback((item: ClipboardHistoryItem): void => {
     const text = expandedId === item.id ? editText : item.text;
     window.api.clipboardWriteText(text)
       .then(() => {
-        showCopyFeedback('success', t('clipboardHistoryTab.messages.copySuccess', { defaultValue: '已复制到剪贴板' }));
+        showCopyFeedback('success', t('clipboardHistoryTab.messages.copySuccess', { defaultValue: 'Copied to clipboard' }));
         if (exitMaxExpandOnCopy) {
           const store = useIslandStore.getState();
           if (store.isMusicPlaying) {
@@ -216,7 +184,7 @@ export function useClipboardHistoryItems(
         }
       })
       .catch(() => {
-        showCopyFeedback('error', t('clipboardHistoryTab.messages.copyFailed', { defaultValue: '复制失败，请稍后重试' }));
+        showCopyFeedback('error', t('clipboardHistoryTab.messages.copyFailed', { defaultValue: 'Copy failed, please try again' }));
       });
   }, [expandedId, editText, exitMaxExpandOnCopy, showCopyFeedback, t, setIdle, setLyrics]);
 

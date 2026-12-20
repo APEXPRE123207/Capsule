@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file AlbumTab.tsx
- * @description 最大展开模式相册页主组件：仅负责 hook 调用与组件组合。
- * @author 鸡哥
+       
  */
 
 import { useEffect, type ReactElement } from 'react';
@@ -38,13 +19,9 @@ import { AlbumOverview } from './AlbumOverview';
 import { AlbumViewer } from './AlbumViewer';
 import { AlbumSelectionBar } from './AlbumSelectionBar';
 
-/**
- * 相册页主组件：hook 调用 → 组件组合。
- */
 export function AlbumTab(): ReactElement {
   const { t } = useTranslation();
 
-  /* ── Hook: 条目管理 ── */
   const {
     items, loaded, metaCache, statusMessage, setStatusMessage,
     fileInputRef, gridVideoRefs, initColumns, initSortMode, initGroupMode,
@@ -53,13 +30,11 @@ export function AlbumTab(): ReactElement {
     handleFileInputChange, handlePickFiles, setVisibleItems, setDurationScanEnabled,
   } = useAlbumItems();
 
-  /* ── Hook: 网格配置 ── */
   const {
     columns, sortMode, filterMode, groupMode, filteredItems, groupedItems,
     handleColumnsChange, handleSortChange, handleFilterModeChange, handleGroupModeChange,
   } = useAlbumGridConfig(items, metaCache, loaded, initColumns, initSortMode, initGroupMode);
 
-  /* ── Hook: 查看器 ── */
   const viewer = useAlbumViewer(items, filteredItems, metaCache, loadExifIfNeeded, loadFullImage);
   const { activeId, setActiveId } = viewer;
 
@@ -67,18 +42,15 @@ export function AlbumTab(): ReactElement {
   useEffect(() => { if (viewer.activeItem) setVisibleItems([viewer.activeItem]); }, [viewer.activeItem, setVisibleItems]);
   useEffect(() => { setDurationScanEnabled(sortMode === 'durationAsc' || sortMode === 'durationDesc'); }, [sortMode, setDurationScanEnabled]);
 
-  /* ── Hook: 查看器动作 ── */
   const { handleOpenInExplorer, handleSaveAs, handleSetAsIslandBackground, handleOriginalZoom } =
     useAlbumViewerActions(viewer.activeMeta, setStatusMessage, viewer.handleResetZoom);
 
-  /* ── Hook: 多选 ── */
   const {
     selectedIds, selectMode, selectedCount, allVisibleSelected,
     handleToggleItemSelection, handleSelectAllVisible, handleClearSelection, handleToggleSelectMode,
     handleRemoveSelectedItems,
   } = useAlbumSelection(items, filteredItems, activeId, setActiveId, handleRemoveSelected);
 
-  /* ── Hook: 拖拽导入 ── */
   const { dragOverPage, handleDragOver, handleDragLeave, handleDrop } = useAlbumDrag(handleAddFiles);
 
   return (

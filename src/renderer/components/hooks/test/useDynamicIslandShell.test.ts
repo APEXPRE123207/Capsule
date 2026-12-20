@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file useDynamicIslandShell.test.ts
  * @description 灵动岛壳层 Hook 的真实状态点击、外光设置、动画限时保护和监听清理测试。
- * @author 鸡哥
+       
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -84,7 +66,7 @@ function commit(input: Options): ReturnType<typeof useDynamicIslandShell> {
 async function mount(input: Options): Promise<ReturnType<typeof useDynamicIslandShell>> {
   commit(input); await settleBackground(); return commit(input);
 }
-/** 绘制已提交的最终动画帧，保留 requestAnimationFrame 的一次性语义。 */
+
 function paint(): void {
   const pending = [...frames.values()];
   frames.clear();

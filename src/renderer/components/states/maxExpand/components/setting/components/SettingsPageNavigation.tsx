@@ -1,28 +1,4 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
 
-/**
- * @file SettingsPageNavigation.tsx
- * @description 设置页面 - 右侧可展开分页导航
- * @author 鸡哥
- */
 
 import { type ReactElement } from 'react';
 import { SvgIcon } from '../../../../../../utils/SvgIcon';
@@ -42,13 +18,6 @@ interface SettingsPageNavigationToggleProps {
   onToggle: () => void;
 }
 
-/**
- * 渲染设置分页导航的展开或收起按钮。
- * @param expanded - 导航是否展开
- * @param label - 按钮无障碍标签
- * @param onToggle - 展开状态切换回调
- * @returns 标题栏导航开关
- */
 export function SettingsPageNavigationToggle({
   expanded,
   label,
@@ -73,15 +42,6 @@ export function SettingsPageNavigationToggle({
   );
 }
 
-/**
- * 渲染位于页面内容右侧的可展开分页导航。
- * @param activePage - 当前激活分页
- * @param pages - 可用分页列表
- * @param pageLabels - 分页与展示文案映射
- * @param navigationLabel - 导航区域无障碍标签
- * @param onSelectPage - 分页切换回调
- * @returns 挤压主内容区域的右侧分页导航
- */
 export function SettingsPageNavigation<PageKey extends string>({
   activePage,
   expanded,

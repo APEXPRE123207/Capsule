@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file qqTransport.test.ts
  * @description QQ 音乐真实分页搜索、备用搜索、JSONP 与 Base64 歌词解析边界测试。
- * @author 鸡哥
+       
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -30,7 +12,7 @@ import { fetchLyricsFromQQMusic, fetchLyricsWithTranslationFromQQMusic } from '.
 const encode = (text: string): string => Buffer.from(text).toString('base64');
 const song = { id: 1, mid: 'mid', title: 'Song', singer: [{ title: 'Artist' }] };
 const payload = (list: unknown[]) => ({ req_1: { data: { body: { song: { list } } } } });
-const jsonp = (value: unknown, closing = true): string => `MusicJsonCallback_lrc(${  JSON.stringify(value)  }${closing ? ')' : ''}`;
+const jsonp = (value: unknown, closing = true): string => `MusicJsonCallback_lrc(${JSON.stringify(value)}${closing ? ')' : ''}`;
 const expected = [{ time_ms: 1000, text: '你好' }];
 let primary: unknown;
 let secondary: unknown;
@@ -57,9 +39,9 @@ beforeEach(() => {
   });
   vi.stubGlobal('window', { api: { netFetch } });
   vi.stubGlobal('localStorage', { getItem: vi.fn().mockReturnValue(null) });
-  vi.spyOn(console, 'log').mockImplementation(() => {});
-  vi.spyOn(console, 'warn').mockImplementation(() => {});
-  vi.spyOn(console, 'error').mockImplementation(() => {});
+  vi.spyOn(console, 'log').mockImplementation(() => { });
+  vi.spyOn(console, 'warn').mockImplementation(() => { });
+  vi.spyOn(console, 'error').mockImplementation(() => { });
 });
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 
@@ -96,7 +78,7 @@ describe('real QQ Music search transport', () => {
 
   it('normalizes optional primary fields and ignores incomplete candidates', async () => {
     primary = payload([{}, { name: 'Other', singer: [{}, { name: 'Nobody' }], album: { name: 'Fallback' }, interval: 1 },
-      { ...song, title: undefined, name: 'Song', singer: [{ name: 'Artist' }], album: { title: 'Album' }, interval: 2 }]);
+    { ...song, title: undefined, name: 'Song', singer: [{ name: 'Artist' }], album: { title: 'Album' }, interval: 2 }]);
     expect(await fetchLyricsFromQQMusic('Song', 'Artist')).toEqual(expected);
   });
 

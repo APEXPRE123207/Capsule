@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file agentQuotaWidget.test.tsx
  * @description AgentQuotaWidget 骨架加载、额度行与提示渲染、失败态、标题跳转与可见性轮询测试。
- * @author 鸡哥
+       
  */
 
 import { isValidElement, type ReactElement, type ReactNode } from 'react';
@@ -102,7 +84,7 @@ afterEach(() => {
 
 describe('AgentQuotaWidget', () => {
   it('首次挂载显示带来源图标的骨架，延迟后才请求快照', async () => {
-    leaves.snapshot.mockReturnValue(new Promise(() => {}));
+    leaves.snapshot.mockReturnValue(new Promise(() => { }));
     run();
     flushHookEffects();
     const skeleton = byClass(run(), 'ov-dash-agent-quota-skeleton');
@@ -155,7 +137,7 @@ describe('AgentQuotaWidget', () => {
   });
 
   it('点击或键盘激活标题切换到 Agent 用量页', async () => {
-    leaves.snapshot.mockReturnValue(new Promise(() => {}));
+    leaves.snapshot.mockReturnValue(new Promise(() => { }));
     await mount();
     const title = byClass(run(), 'ov-dash-widget-title--link');
     expect(title.props).toMatchObject({ role: 'button', tabIndex: 0 });
@@ -188,7 +170,7 @@ describe('AgentQuotaWidget', () => {
   });
 
   it('上一次扫描未返回时跳过本轮轮询', async () => {
-    leaves.snapshot.mockReturnValue(new Promise(() => {}));
+    leaves.snapshot.mockReturnValue(new Promise(() => { }));
     await mount();
     await vi.advanceTimersByTimeAsync(120_000);
     expect(leaves.snapshot).toHaveBeenCalledOnce();

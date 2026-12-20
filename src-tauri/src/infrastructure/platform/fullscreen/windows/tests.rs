@@ -1,24 +1,4 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
-
-//! 用临时 Win32 窗口验证真实边界和窗口状态，不操作用户窗口。
+ 
 
 use super::*;
 use windows_sys::Win32::{
@@ -60,7 +40,7 @@ fn detects_untitled_fullscreen_and_filters_non_application_windows() {
         assert!(!is_fullscreen(window.0, 0), "hidden window");
         ShowWindow(window.0, SW_SHOWNOACTIVATE);
         assert!(is_fullscreen(window.0, 0), "untitled borderless fullscreen");
-        // 不排除本进程时，真实枚举必须找到测试窗口。
+        
         assert_eq!(
             any_except(0),
             Ok(true),

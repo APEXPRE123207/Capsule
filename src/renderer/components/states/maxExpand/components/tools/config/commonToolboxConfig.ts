@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file commonToolboxConfig.ts
- * @description 工具箱公共配置常量与类型
- * @author 鸡哥
+       
  */
 
 import { SvgIcon } from '../../../../../../utils/SvgIcon';
@@ -31,10 +12,11 @@ export const TOOLBOX_NAV_ORDER_STORE_KEY = 'toolbox-nav-order';
 export const TOOLBOX_HIDDEN_NAV_ORDER_STORE_KEY = 'toolbox-hidden-nav-order';
 export const TOOLBOX_NAV_CONFIG_STORE_KEY = 'toolbox-nav-config';
 
-export const TOOLBOX_SIDEBAR_KEYS = ['index', 'download', 'software', 'translate', 'fileService', 'encodingService', 'networkService', 'fileCompression', 'formatFactory'] as const;
+export const TOOLBOX_SIDEBAR_KEYS = ['index', 'qrCode', 'download', 'software', 'translate', 'fileService', 'encodingService', 'networkService', 'fileCompression', 'formatFactory'] as const;
 export type ToolboxSidebarKey = (typeof TOOLBOX_SIDEBAR_KEYS)[number];
 
 export type ToolboxIndexCardId =
+  | 'qrCode'
   | 'download-create'
   | 'download-history'
   | 'software'
@@ -60,6 +42,13 @@ export interface ToolboxNavCardDef {
 }
 
 export const TOOLBOX_NAV_CARDS: ToolboxNavCardDef[] = [
+  {
+    id: 'qrCode',
+    labelKey: 'maxExpand.toolbox.nav.qrCode.label',
+    descKey: 'maxExpand.toolbox.nav.qrCode.desc',
+    icon: SvgIcon.CODING,
+    sidebar: 'qrCode',
+  },
   {
     id: 'download-create',
     labelKey: 'maxExpand.toolbox.nav.download-create.label',

@@ -1,11 +1,11 @@
 /*
  * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
+  
  *
- * Copyright (C) 2026 JNTMTMTM
+      
  * Copyright (C) 2026 pyisland.com
  *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+   [](https://github.com/  APEX)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,8 +20,7 @@
 
 /**
  * @file useIslandBackgroundMediaController.ts
- * @description 灵动岛背景媒体控制 Hook。
- * @author 鸡哥
+       
  */
 
 import { useCallback, useRef, useState } from 'react';
@@ -50,10 +49,6 @@ interface IslandBackgroundMediaControllerState {
   handleVideoCanPlay: (event: React.SyntheticEvent<HTMLVideoElement>) => void;
 }
 
-/**
- * @description 管理灵动岛背景媒体状态与视频行为。
- * @returns 背景媒体控制状态与操作方法。
- */
 export function useIslandBackgroundMediaController(): IslandBackgroundMediaControllerState {
   const bgOpacityRef = useRef<number>(30);
   const bgBlurRef = useRef<number>(0);
@@ -105,7 +100,7 @@ export function useIslandBackgroundMediaController(): IslandBackgroundMediaContr
     event.currentTarget.loop = false;
     event.currentTarget.volume = Math.max(0, Math.min(1, bgVideoVolume));
     event.currentTarget.playbackRate = Math.max(0.25, Math.min(3, bgVideoRate));
-    if (bgOpacityRef.current > 0 && canPlayBackgroundVideo(event.currentTarget)) event.currentTarget.play().catch(() => {});
+    if (bgOpacityRef.current > 0 && canPlayBackgroundVideo(event.currentTarget)) event.currentTarget.play().catch(() => { });
   }, [bgVideoVolume, bgVideoRate]);
 
   return {

@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file aiChatPersistence.test.ts
  * @description 聊天索引迁移、按需正文、异步切换与失败重试回归。
- * @author 鸡哥
+       
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createStore } from 'zustand/vanilla';
@@ -95,8 +77,10 @@ describe('asynchronous chat persistence', () => {
     let resolveB!: (value: AiChatMessage[]) => void;
     database.read.mockImplementationOnce(() => new Promise((resolve) => { resolveB = resolve; }));
     const b = api.getState().switchAiChatSession('b');
-    expect(api.getState()).toMatchObject({ activeAiChatSessionId: 'b', aiChatMessages: [], aiChatLoading: true,
-      aiChatSwitchingView: { sessionId: 'a', messages: messages('a') } });
+    expect(api.getState()).toMatchObject({
+      activeAiChatSessionId: 'b', aiChatMessages: [], aiChatLoading: true,
+      aiChatSwitchingView: { sessionId: 'a', messages: messages('a') }
+    });
     const c = api.getState().switchAiChatSession('c');
     expect(api.getState().aiChatSwitchingView).toEqual({ sessionId: 'a', messages: messages('a') });
     resolveB(messages('b'));
@@ -159,7 +143,7 @@ describe('asynchronous chat persistence', () => {
     expect(database.records.get('b')?.messages).toEqual(messages('b'));
   });
   it('pins running bodies while switching and preserves failed writes for retry', async () => {
-    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    vi.spyOn(console, 'warn').mockImplementation(() => { });
     const api = makeStore();
     await api.getState().ensureAiChatReady();
     api.getState().retainAiChatSession('a', true);
@@ -253,14 +237,14 @@ describe('asynchronous chat persistence', () => {
     expect(vi.getTimerCount()).toBe(0);
   });
   it('recovers the final dirty body when the exit transaction was interrupted', async () => {
-    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    vi.spyOn(console, 'warn').mockImplementation(() => { });
     const api = makeStore();
     await api.getState().ensureAiChatReady();
     api.getState().retainAiChatSession('a', true);
     api.getState().setAiChatMessages(messages('exit tail'));
     database.save.mockRejectedValueOnce(new Error('exit interrupted'));
-    storage.listen.mock.calls.find(([name]) => name === 'beforeunload')?.[1]({key: null});
-    expect(JSON.parse(storage.values.get('eIsland_aiChatRecovery')!)).toMatchObject([{id: 'a', messages: messages('exit tail')}]);
+    storage.listen.mock.calls.find(([name]) => name === 'beforeunload')?.[1]({ key: null });
+    expect(JSON.parse(storage.values.get('eIsland_aiChatRecovery')!)).toMatchObject([{ id: 'a', messages: messages('exit tail') }]);
     await Promise.resolve();
     await Promise.resolve();
     const restarted = makeStore();
@@ -280,7 +264,7 @@ describe('asynchronous chat persistence', () => {
     api.getState().setAiChatMessages(messages('old'));
     await vi.advanceTimersByTimeAsync(1000);
     api.getState().setAiChatMessages(messages('new'));
-    storage.listen.mock.calls.find(([name]) => name === 'pagehide')?.[1]({key: null});
+    storage.listen.mock.calls.find(([name]) => name === 'pagehide')?.[1]({ key: null });
     first();
     await vi.advanceTimersByTimeAsync(0);
     expect(storage.values.has('eIsland_aiChatRecovery')).toBe(true);

@@ -1,28 +1,4 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
 
-/**
- * @file ClipboardHistoryItemRow.tsx
- * @description 剪贴板历史单条记录行：摘要行 + 展开编辑区。
- * @author 鸡哥
- */
 
 import type { ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -30,9 +6,6 @@ import { SvgIcon } from '../../../../../../utils/SvgIcon';
 import type { ClipboardHistoryItemRowProps } from '../types/clipboardHistoryTypes';
 import { getPreviewText } from '../utils/clipboardHistoryUtils';
 
-/**
- * 剪贴板历史单条记录行
- */
 export function ClipboardHistoryItemRow({
   item,
   expanded,
@@ -60,7 +33,7 @@ export function ClipboardHistoryItemRow({
               type="checkbox"
               checked={selected}
               onChange={() => onToggleSelect(item.id)}
-              aria-label={t('clipboardHistoryTab.actions.selectItemAria', { defaultValue: '选择该剪贴板记录' })}
+              aria-label={t('clipboardHistoryTab.actions.selectItemAria', { defaultValue: 'Select this clipboard record' })}
             />
           </label>
         ) : null}
@@ -68,8 +41,8 @@ export function ClipboardHistoryItemRow({
           className="clipboard-history-copy"
           type="button"
           onClick={() => onCopy(item)}
-          aria-label={t('clipboardHistoryTab.actions.copyAria', { defaultValue: '复制该记录到剪贴板' })}
-          title={t('clipboardHistoryTab.actions.copyTitle', { defaultValue: '复制到剪贴板' })}
+          aria-label={t('clipboardHistoryTab.actions.copyAria', { defaultValue: 'Copy this record to clipboard' })}
+          title={t('clipboardHistoryTab.actions.copyTitle', { defaultValue: 'Copy to clipboard' })}
         >
           <img src={SvgIcon.COPY} alt="" aria-hidden="true" />
         </button>
@@ -83,8 +56,8 @@ export function ClipboardHistoryItemRow({
           <span className="clipboard-history-time">{new Date(item.createdAt).toLocaleString()}</span>
           <span className="clipboard-history-expand-indicator">
             {expanded
-              ? t('clipboardHistoryTab.actions.collapse', { defaultValue: '收起' })
-              : t('clipboardHistoryTab.actions.expand', { defaultValue: '展开' })}
+              ? t('clipboardHistoryTab.actions.collapse', { defaultValue: 'Collapse' })
+              : t('clipboardHistoryTab.actions.expand', { defaultValue: 'Expand' })}
           </span>
         </button>
       </div>
@@ -114,13 +87,13 @@ export function ClipboardHistoryItemRow({
                 onClick={() => onSaveEdit(item.id)}
                 disabled={!editText.trim()}
               >
-                {t('clipboardHistoryTab.actions.save', { defaultValue: '保存' })}
+                {t('clipboardHistoryTab.actions.save', { defaultValue: 'Save' })}
               </button>
               <button
                 className="clipboard-history-remove"
                 type="button"
                 onClick={() => onRemove(item.id)}
-                aria-label={t('clipboardHistoryTab.actions.removeAria', { defaultValue: '删除该剪贴板记录' })}
+                aria-label={t('clipboardHistoryTab.actions.removeAria', { defaultValue: 'Remove this clipboard record' })}
               >
                 ×
               </button>

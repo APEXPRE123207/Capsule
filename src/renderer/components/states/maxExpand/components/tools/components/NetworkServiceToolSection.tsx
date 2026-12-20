@@ -1,11 +1,11 @@
 /*
  * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows,
- * https://github.com/JNTMTMTM/eIsland
+ *     /eIsland
  *
- * Copyright (C) 2026 JNTMTMTM
+      
  * Copyright (C) 2026 pyisland.com
  *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+   [](    )
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,8 +20,7 @@
 
 /**
  * @file NetworkServiceToolSection.tsx
- * @description 工具箱网络服务模块（IP 信息查询）
- * @author 鸡哥
+       
  */
 
 import { useCallback, useState, type ReactElement } from 'react';
@@ -51,9 +50,6 @@ interface IpInfoResponse {
 
 const IPINFO_ENDPOINT = 'https://uapis.cn/api/v1/network/ipinfo';
 
-/**
- * 网络服务模块主视图。
- */
 export function NetworkServiceToolSection(): ReactElement {
   const { t } = useTranslation();
   const [ipInput, setIpInput] = useState('');

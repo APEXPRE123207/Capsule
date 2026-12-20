@@ -1,33 +1,11 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
 
-/**
- * @file useAlbumSelection.ts
- * @description 相册多选管理 hook — 选中态、全选/取消、批量删除联动。
- * @author 鸡哥
- */
+
+
 
 import { useEffect, useState } from 'react';
 import type { AlbumItem, UseAlbumSelectionReturn } from '../types/albumTypes';
 
-/** 相册多选管理 hook */
+
 export function useAlbumSelection(
   items: AlbumItem[],
   filteredItems: AlbumItem[],
@@ -38,7 +16,7 @@ export function useAlbumSelection(
   const [selectedIds, setSelectedIds] = useState<Set<number>>(() => new Set());
   const [selectMode, setSelectMode] = useState(false);
 
-  /** items 变更时清理已不存在的选中 ID */
+
   useEffect(() => {
     setSelectedIds((prev) => {
       if (prev.size === 0) return prev;
@@ -90,7 +68,7 @@ export function useAlbumSelection(
     });
   };
 
-  /** 批量删除选中条目（联动清除查看器 activeId） */
+
   const handleRemoveSelectedItems = (): void => {
     if (selectedIds.size === 0) return;
     if (activeId !== null && selectedIds.has(activeId)) setActiveId(null);

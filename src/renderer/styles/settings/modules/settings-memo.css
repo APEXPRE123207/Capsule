@@ -1,16 +1,10 @@
 /*
  * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
  *
- * Copyright (C) 2026 JNTMTMTM
+      
  * Copyright (C) 2026 pyisland.com
  */
 
-/**
- * @file settings-memo.css
- * @description 备忘录 Tab 样式
- */
-
-/* ── 容器：左右分栏 ── */
 .memo-tab-container {
   display: flex;
   width: 100%;
@@ -20,7 +14,6 @@
   color: rgba(var(--color-text-rgb), 0.88);
 }
 
-/* ── 左侧列表 ── */
 .memo-tab-sidebar {
   display: flex;
   flex-direction: column;
@@ -257,7 +250,6 @@
   color: rgba(var(--color-text-rgb), 0.95);
 }
 
-/* ── 列表 ── */
 .memo-tab-list {
   flex: 1;
   overflow-y: auto;
@@ -282,7 +274,6 @@
   color: rgba(var(--color-text-rgb), 0.35);
 }
 
-/* ── 列表项 ── */
 .memo-tab-item {
   position: relative;
   display: flex;
@@ -405,7 +396,6 @@
   margin-top: 1px;
 }
 
-/* ── 右侧编辑区 ── */
 .memo-tab-editor {
   flex: 1;
   display: flex;
@@ -740,7 +730,6 @@
   border-right: 1px solid rgba(var(--color-text-rgb), 0.06);
 }
 
-/* ── 编辑器内容区 ── */
 .memo-tab-editor-content {
   position: absolute;
   inset: 0;
@@ -779,11 +768,11 @@
   overflow-y: auto;
 }
 
-.memo-tab-markdown-preview-pane > :first-child {
+.memo-tab-markdown-preview-pane> :first-child {
   margin-top: 0;
 }
 
-.memo-tab-markdown-preview-pane > :last-child {
+.memo-tab-markdown-preview-pane> :last-child {
   margin-bottom: 0;
 }
 
@@ -899,7 +888,6 @@
   border-radius: 2px;
 }
 
-/* ── 底部时间信息 ── */
 .memo-tab-editor-footer {
   display: flex;
   justify-content: space-between;
@@ -909,7 +897,6 @@
   border-top: 1px solid rgba(var(--color-text-rgb), 0.05);
 }
 
-/* ── 空状态 ── */
 .memo-tab-editor-empty {
   display: flex;
   flex-direction: column;
@@ -936,7 +923,6 @@
   font-size: 13px;
 }
 
-/* ══════ 浅色主题覆盖 ══════ */
 [data-theme='light'] .memo-tab-markdown-editor-mirror {
   color: rgba(var(--color-text-rgb), 0.76);
 }

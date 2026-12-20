@@ -1,11 +1,11 @@
 /*
  * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
+  
  *
- * Copyright (C) 2026 JNTMTMTM
+      
  * Copyright (C) 2026 pyisland.com
  *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+   [](https://github.com/  APEX)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,18 +20,13 @@
 
 /**
  * @file LocalFileSearchQueryRow.tsx
- * @description 搜索关键词输入行组件。
- * @author 鸡哥
+       
  */
 
 import type { ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { LocalFileSearchQueryRowProps } from '../types/localFileSearchTypes';
 
-/**
- * 搜索关键词输入行
- * @description 输入关键词、搜索按钮、配置切换按钮
- */
 export function LocalFileSearchQueryRow({
   keyword, setKeyword, loading, showConfig, setShowConfig, onSearch,
 }: LocalFileSearchQueryRowProps): ReactElement {
@@ -48,19 +43,19 @@ export function LocalFileSearchQueryRow({
             onSearch();
           }
         }}
-        placeholder={t('maxExpand.localFileSearch.keywordPlaceholder', { defaultValue: '输入文件名关键词，例如 report、.pdf' })}
+        placeholder={t('maxExpand.localFileSearch.keywordPlaceholder', { defaultValue: 'Enter filename keyword, e.g. report, .pdf' })}
       />
       <button type="button" className="local-file-search-btn" onClick={onSearch}>
         {loading
-          ? t('maxExpand.localFileSearch.searching', { defaultValue: '搜索中…' })
-          : t('maxExpand.localFileSearch.search', { defaultValue: '搜索' })}
+          ? t('maxExpand.localFileSearch.searching', { defaultValue: 'Searching...' })
+          : t('maxExpand.localFileSearch.search', { defaultValue: 'Search' })}
       </button>
       <button
         type="button"
         className={`local-file-search-btn local-file-search-config-toggle${showConfig ? ' active' : ''}`}
         onClick={() => setShowConfig((prev) => !prev)}
       >
-        {t('maxExpand.localFileSearch.config', { defaultValue: '配置' })}
+        {t('maxExpand.localFileSearch.config', { defaultValue: 'Config' })}
       </button>
     </div>
   );

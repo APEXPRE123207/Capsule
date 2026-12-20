@@ -1,11 +1,11 @@
 /*
  * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
+  
  *
- * Copyright (C) 2026 JNTMTMTM
+      
  * Copyright (C) 2026 pyisland.com
  *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+   [](https://github.com/  APEX)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,8 +20,7 @@
 
 /**
  * @file useDynamicIslandShell.ts
- * @description 灵动岛外壳状态与交互控制 Hook。
- * @author 鸡哥
+       
  */
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
@@ -48,7 +47,7 @@ interface UseDynamicIslandShellOptions {
   hasActiveCliSessionRef: React.MutableRefObject<boolean>;
   idleClickExpandRef: React.MutableRefObject<boolean>;
   isHoveringRef: React.MutableRefObject<boolean>;
-  /** pill 模式下强制 click-to-hover */
+
   forceClickToHover?: boolean;
 }
 
@@ -59,11 +58,6 @@ interface DynamicIslandShellState {
   handleIslandClick: () => void;
 }
 
-/**
- * @description 管理灵动岛壳层形变状态与点击行为。
- * @param options - 壳层交互配置。
- * @returns 壳层状态与点击处理函数。
- */
 export function useDynamicIslandShell(options: UseDynamicIslandShellOptions): DynamicIslandShellState {
   const {
     state,
@@ -94,7 +88,7 @@ export function useDynamicIslandShell(options: UseDynamicIslandShellOptions): Dy
     window.api.storeRead(MUSIC_OUTER_GLOW_EFFECT_STORE_KEY).then((value) => {
       if (cancelled) return;
       if (typeof value === 'boolean') setGlowEffectEnabled(value);
-    }).catch(() => {});
+    }).catch(() => { });
 
     const handler = (e: Event): void => {
       if (cancelled) return;
@@ -109,7 +103,6 @@ export function useDynamicIslandShell(options: UseDynamicIslandShellOptions): Dy
     };
   }, []);
 
-  // 目标状态与来源动画必须在同一次绘制前提交，避免先显示新尺寸再补上一帧旧动画。
   useLayoutEffect(() => {
     let completionFrame = 0;
     const completeOnNextFrame = (): void => {
@@ -139,7 +132,7 @@ export function useDynamicIslandShell(options: UseDynamicIslandShellOptions): Dy
   }, [state, animationSpeed, springAnimation, transitionId]);
 
   const handleIslandClick = useCallback(() => {
-    /** pill 模式下 idle/lyrics/lyricsTranslation/agentVoiceInput 点击均进入 hover */
+
     const clickToHoverStates = state === 'idle' || state === 'lyrics' || state === 'lyricsTranslation' || (state as string) === 'agentVoiceInput';
     if (clickToHoverStates && (forceClickToHover || idleClickExpandRef.current)) {
       isHoveringRef.current = true;
@@ -158,7 +151,7 @@ export function useDynamicIslandShell(options: UseDynamicIslandShellOptions): Dy
     if (state === 'expanded' || state === 'maxExpand' || state === 'announcement') {
       const store = useIslandStore.getState();
       const launcherVisible = store.maxExpandAppModeEnabled && store.maxExpandLauncherVisible;
-      // 退出 maxExpand 时，仅当当前在 CLI 子标签且存在活跃的 Claude 会话才进入 cli 态
+
       if (state === 'maxExpand' && !launcherVisible && hasActiveCliSessionRef.current && store.maxExpandTab === 'cli') {
         setCli();
         return;

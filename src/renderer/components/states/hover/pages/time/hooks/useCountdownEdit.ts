@@ -1,11 +1,11 @@
 /*
  * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
+  
  *
- * Copyright (C) 2026 JNTMTMTM
+      
  * Copyright (C) 2026 pyisland.com
  *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+   [](https://github.com/  APEX)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,8 +20,7 @@
 
 /**
  * @file useCountdownEdit.ts
- * @description 可编辑计时器逻辑 Hook（状态管理、输入处理、倒计时控制）
- * @author 鸡哥
+       
  */
 
 import { useShallow } from 'zustand/react/shallow';
@@ -30,11 +29,6 @@ import useIslandStore from '../../../../../../store/slices';
 import type { TimerState } from '../types/timeTabTypes';
 import { padZero, getTimeParts } from '../utils/timerUtils';
 
-/**
- * 可编辑计时器逻辑 Hook
- * @description 管理倒计时状态、输入框交互和开始/暂停/重置控制
- * @returns 计时器状态与操作回调
- */
 export function useCountdownEdit(): {
   timerState: TimerState;
   isEditing: boolean;

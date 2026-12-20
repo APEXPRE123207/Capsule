@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file aiSliceRuntime.test.ts
  * @description 真实 Zustand AI 切片的持久化归一化、会话切换、流式更新、工具/待办记录及授权边界测试。
- * @author 鸡哥
+       
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -185,26 +167,26 @@ describe('AI slice configuration and hydration', () => {
   it.each([{}, null, [], [null, 4, {}, {
     id: 3
   }, {
-    id: ' '
-  }]])('recovers invalid session list %j from legacy messages', async (payload) => {
-    persist(keys.sessions, payload);
-    persist(keys.messages, [{
-      role: 'assistant',
-      content: 'Reply'
-    }, {
-      role: 'user',
-      content: ''
-    }, {
-      role: 'user',
-      content: '<attachment name="x.txt">\nignored\n</attachment>\n hello world '
-    }]);
-    const state = (await store()).getState();
-    expect(state.aiChatSessions).toHaveLength(1);
-    expect(state.aiChatMessages).toHaveLength(3);
-    expect(state.aiChatSessions[0].title).toBe('hello world');
-  });
+      id: ' '
+    }]])('recovers invalid session list %j from legacy messages', async (payload) => {
+      persist(keys.sessions, payload);
+      persist(keys.messages, [{
+        role: 'assistant',
+        content: 'Reply'
+      }, {
+        role: 'user',
+        content: ''
+      }, {
+        role: 'user',
+        content: '<attachment name="x.txt">\nignored\n</attachment>\n hello world '
+      }]);
+      const state = (await store()).getState();
+      expect(state.aiChatSessions).toHaveLength(1);
+      expect(state.aiChatMessages).toHaveLength(3);
+      expect(state.aiChatSessions[0].title).toBe('hello world');
+    });
   it.each([{}, null, false, '{'])('drops invalid legacy messages %j', async (payload) => {
-    if (payload === '{') storage.values.set(keys.messages, payload);else persist(keys.messages, payload);
+    if (payload === '{') storage.values.set(keys.messages, payload); else persist(keys.messages, payload);
     expect((await store()).getState().aiChatMessages).toEqual([]);
   });
   it('normalizes cached sessions, active selection, explicit title length and fallback title/time', async () => {
@@ -215,9 +197,9 @@ describe('AI slice configuration and hydration', () => {
       messages: [null, {
         role: 'system'
       }, {
-        role: 'user',
-        content: ' hello '
-      }]
+          role: 'user',
+          content: ' hello '
+        }]
     }, {
       id: 'b',
       title: '',
@@ -246,95 +228,95 @@ describe('AI slice configuration and hydration', () => {
     persist(keys.messages, [null, false, 5, {}, {
       role: 'system'
     }, {
-      role: 'user',
-      content: '',
-      thinkBlocks: null,
-      thinkDurations: {},
-      toolCalls: {},
-      todoSnapshots: {},
-      attachments: {}
-    }, {
-      role: 'assistant',
-      content: 5,
-      thinkBlocks: ['Think', 5],
-      thinkDurations: [1, 0, -1, 'bad'],
-      toolCalls: [null, 4, {}, {
-        tool: 3
+        role: 'user',
+        content: '',
+        thinkBlocks: null,
+        thinkDurations: {},
+        toolCalls: {},
+        todoSnapshots: {},
+        attachments: {}
       }, {
-        tool: 'Read',
-        turn: 2,
-        requestId: 'request',
-        purpose: 'reason',
-        riskLevel: 'low',
-        durationMs: 3,
-        pending: true,
-        arguments: {
-          path: '/tmp'
-        },
-        success: true,
-        error: 'reason',
-        result: {
-          value: 1
-        },
-        authorizationRequired: true,
-        webAccessRequestId: 'web',
-        webAccessUrl: 'https://site',
-        webAccessResolved: true,
-        webAccessAllowed: false,
-        webAccessResolveError: 'denied'
-      }, {
-        tool: 'Bare',
-        arguments: null
-      }],
-      todoSnapshots: [null, 3, {}, {
-        turn: 2,
-        items: [null, 3, {}, {
-          id: '',
-          content: 'invalid'
+        role: 'assistant',
+        content: 5,
+        thinkBlocks: ['Think', 5],
+        thinkDurations: [1, 0, -1, 'bad'],
+        toolCalls: [null, 4, {}, {
+          tool: 3
         }, {
-          id: 'invalid'
+            tool: 'Read',
+            turn: 2,
+            requestId: 'request',
+            purpose: 'reason',
+            riskLevel: 'low',
+            durationMs: 3,
+            pending: true,
+            arguments: {
+              path: '/tmp'
+            },
+            success: true,
+            error: 'reason',
+            result: {
+              value: 1
+            },
+            authorizationRequired: true,
+            webAccessRequestId: 'web',
+            webAccessUrl: 'https://site',
+            webAccessResolved: true,
+            webAccessAllowed: false,
+            webAccessResolveError: 'denied'
+          }, {
+            tool: 'Bare',
+            arguments: null
+          }],
+        todoSnapshots: [null, 3, {}, {
+          turn: 2,
+          items: [null, 3, {}, {
+            id: '',
+            content: 'invalid'
+          }, {
+              id: 'invalid'
+            }, {
+              id: 'one',
+              content: 'Done',
+              status: 'completed'
+            }, {
+              id: 'two',
+              content: 'Working',
+              status: 'in_progress'
+            }, {
+              id: 'three',
+              content: 'Next',
+              status: 'other'
+            }]
         }, {
-          id: 'one',
-          content: 'Done',
-          status: 'completed'
+            turn: 'bad',
+            items: [{
+              id: 'four',
+              content: 'Another'
+            }]
+          }],
+        attachments: [null, 3, {}, {
+          name: 5,
+          size: 1
         }, {
-          id: 'two',
-          content: 'Working',
-          status: 'in_progress'
-        }, {
-          id: 'three',
-          content: 'Next',
-          status: 'other'
-        }]
-      }, {
-        turn: 'bad',
-        items: [{
-          id: 'four',
-          content: 'Another'
-        }]
-      }],
-      attachments: [null, 3, {}, {
-        name: 5,
-        size: 1
-      }, {
-        name: 'bad',
-        size: 'bad'
-      }, {
-        name: 'file',
-        size: 42
-      }],
-      model: ' model ',
-      traceId: ' trace ',
-      quote: ' quote ',
-      finalized: true,
-      tokenUsage: {
-        inputTokens: 1,
-        outputTokens: 2,
-        reasoningTokens: 3,
-        totalTokens: 6,
-        source: 'remote'
-      }
-    }]);
+            name: 'bad',
+            size: 'bad'
+          }, {
+            name: 'file',
+            size: 42
+          }],
+        model: ' model ',
+        traceId: ' trace ',
+        quote: ' quote ',
+        finalized: true,
+        tokenUsage: {
+          inputTokens: 1,
+          outputTokens: 2,
+          reasoningTokens: 3,
+          totalTokens: 6,
+          source: 'remote'
+        }
+      }]);
     const [, message] = (await store()).getState().aiChatMessages;
     expect(message).toMatchObject({
       role: 'assistant',

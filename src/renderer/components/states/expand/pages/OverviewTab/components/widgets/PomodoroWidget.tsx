@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file PomodoroWidget.tsx
- * @description Overview 番茄钟小组件，支持工作/休息计时、轮次进度与控制操作。
- * @author 鸡哥
+       
  */
 
 import { useShallow } from 'zustand/react/shallow';
@@ -45,11 +26,11 @@ import {
 let pomodoroInitialized = false;
 let pomodoroIntervalId: ReturnType<typeof setInterval> | null = null;
 let prevPomodoroRunning = false;
-let cancelPomodoroDeadline = (): void => {};
+let cancelPomodoroDeadline = (): void => { };
 
 function persistPomodoro(phase: PomodoroPhase, remaining: number, count: number): void {
   const payload: PomodoroData = { phase, remaining, running: false, completedCount: count };
-  window.api.storeWrite(POMODORO_STORE_KEY, payload).catch(() => {});
+  window.api.storeWrite(POMODORO_STORE_KEY, payload).catch(() => { });
 }
 
 function startPomodoroInterval(): void {
@@ -69,10 +50,10 @@ function startPomodoroInterval(): void {
       store.setPomodoroRemaining(nextRemaining);
       store.setPomodoroCompletedCount(nextCount);
       store.setNotification({
-        title: i18n.t('notification.pomodoro.title', { defaultValue: '番茄钟' }),
+        title: i18n.t('notification.pomodoro.title', { defaultValue: 'Pomodoro' }),
         body: finishedPhase === 'work'
-          ? i18n.t('notification.pomodoro.workFinished', { defaultValue: '专注时间结束，开始休息吧' })
-          : i18n.t('notification.pomodoro.breakFinished', { defaultValue: '休息时间结束，开始专注吧' }),
+          ? i18n.t('notification.pomodoro.workFinished', { defaultValue: 'Focus session finished, take a break' })
+          : i18n.t('notification.pomodoro.breakFinished', { defaultValue: 'Break finished, back to focus' }),
         icon: SvgIcon.POMODORO,
       });
       persistPomodoro(nextPhase, nextRemaining, nextCount);
@@ -86,7 +67,7 @@ function startPomodoroInterval(): void {
 
 function stopPomodoroInterval(): void {
   cancelPomodoroDeadline();
-  cancelPomodoroDeadline = () => {};
+  cancelPomodoroDeadline = () => { };
   if (pomodoroIntervalId !== null) {
     clearInterval(pomodoroIntervalId);
     pomodoroIntervalId = null;
@@ -104,7 +85,6 @@ useIslandStore.subscribe((state) => {
   }
 });
 
-/** 番茄钟小组件，支持工作/休息计时、轮次进度与控制操作。 */
 export function PomodoroWidget(): React.ReactElement {
   const { t } = useTranslation();
   const {
@@ -136,7 +116,7 @@ export function PomodoroWidget(): React.ReactElement {
       if (d.phase) setPhase(d.phase);
       if (typeof d.remaining === 'number') setRemaining(d.remaining);
       if (typeof d.completedCount === 'number') setCompletedCount(d.completedCount);
-    }).catch(() => {});
+    }).catch(() => { });
   }, [setPhase, setRemaining, setCompletedCount]);
 
   const totalDuration = POMODORO_DURATIONS[phase];
@@ -183,13 +163,13 @@ export function PomodoroWidget(): React.ReactElement {
   return (
     <div className="ov-dash-widget ov-dash-pomodoro-widget">
       <div className="ov-dash-widget-header">
-        <span className="ov-dash-widget-title">{t('overview.pomodoro.title', { defaultValue: '番茄钟' })}</span>
-        <span className="ov-dash-pomodoro-count" title={t('overview.pomodoro.completedTitle', { defaultValue: '已完成番茄数' })}>
-          <img src={SvgIcon.POMODORO} alt={t('overview.pomodoro.tomato', { defaultValue: '番茄' })} className="ov-dash-pomodoro-icon" />
+        <span className="ov-dash-widget-title">{t('overview.pomodoro.title', { defaultValue: 'Pomodoro' })}</span>
+        <span className="ov-dash-pomodoro-count" title={t('overview.pomodoro.completedTitle', { defaultValue: 'Completed pomodoros' })}>
+          <img src={SvgIcon.POMODORO} alt={t('overview.pomodoro.tomato', { defaultValue: 'Tomato' })} className="ov-dash-pomodoro-icon" />
           {completedCount}
           {completedCount > 0 && (
-            <button className="ov-dash-pomodoro-count-reset" onClick={handleResetCount} type="button" title={t('overview.pomodoro.resetCount', { defaultValue: '重置计数' })}>
-              <img src={SvgIcon.REVERT} alt={t('overview.pomodoro.reset', { defaultValue: '重置' })} className="ov-dash-pomodoro-count-reset-icon" />
+            <button className="ov-dash-pomodoro-count-reset" onClick={handleResetCount} type="button" title={t('overview.pomodoro.resetCount', { defaultValue: 'Reset count' })}>
+              <img src={SvgIcon.REVERT} alt={t('overview.pomodoro.reset', { defaultValue: 'Reset' })} className="ov-dash-pomodoro-count-reset-icon" />
             </button>
           )}
         </span>
@@ -241,14 +221,14 @@ export function PomodoroWidget(): React.ReactElement {
         </div>
 
         <div className="ov-dash-pomodoro-controls">
-          <button className="ov-dash-pomodoro-btn" onClick={handleStartPause} type="button" title={running ? t('overview.pomodoro.pause', { defaultValue: '暂停' }) : t('overview.pomodoro.start', { defaultValue: '开始' })}>
-            <img src={running ? SvgIcon.PAUSE : SvgIcon.CONTINUE} alt={running ? t('overview.pomodoro.pause', { defaultValue: '暂停' }) : t('overview.pomodoro.start', { defaultValue: '开始' })} className="ov-dash-pomodoro-btn-icon" />
+          <button className="ov-dash-pomodoro-btn" onClick={handleStartPause} type="button" title={running ? t('overview.pomodoro.pause', { defaultValue: 'Pause' }) : t('overview.pomodoro.start', { defaultValue: 'Start' })}>
+            <img src={running ? SvgIcon.PAUSE : SvgIcon.CONTINUE} alt={running ? t('overview.pomodoro.pause', { defaultValue: 'Pause' }) : t('overview.pomodoro.start', { defaultValue: 'Start' })} className="ov-dash-pomodoro-btn-icon" />
           </button>
-          <button className="ov-dash-pomodoro-btn" onClick={handleReset} type="button" title={t('overview.pomodoro.reset', { defaultValue: '重置' })}>
-            <img src={SvgIcon.REVERT} alt={t('overview.pomodoro.reset', { defaultValue: '重置' })} className="ov-dash-pomodoro-btn-icon" />
+          <button className="ov-dash-pomodoro-btn" onClick={handleReset} type="button" title={t('overview.pomodoro.reset', { defaultValue: 'Reset' })}>
+            <img src={SvgIcon.REVERT} alt={t('overview.pomodoro.reset', { defaultValue: 'Reset' })} className="ov-dash-pomodoro-btn-icon" />
           </button>
-          <button className="ov-dash-pomodoro-btn" onClick={handleSkip} type="button" title={t('overview.pomodoro.skip', { defaultValue: '跳过' })}>
-            <img src={SvgIcon.NEXT_SONG} alt={t('overview.pomodoro.skip', { defaultValue: '跳过' })} className="ov-dash-pomodoro-btn-icon" />
+          <button className="ov-dash-pomodoro-btn" onClick={handleSkip} type="button" title={t('overview.pomodoro.skip', { defaultValue: 'Skip' })}>
+            <img src={SvgIcon.NEXT_SONG} alt={t('overview.pomodoro.skip', { defaultValue: 'Skip' })} className="ov-dash-pomodoro-btn-icon" />
           </button>
         </div>
       </div>

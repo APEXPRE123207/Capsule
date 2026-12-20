@@ -1,24 +1,4 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
-
-//! 使用 Win32 GDI 截取主屏或整个虚拟桌面。
+ 
 
 use crate::shared::Result;
 use image::RgbaImage;
@@ -45,7 +25,7 @@ struct CaptureHandles {
 impl Drop for CaptureHandles {
     fn drop(&mut self) {
         unsafe {
-            // 销毁内存 DC 后，位图已不再被任何 DC 选中。
+            
             if !self.memory.is_null() {
                 DeleteDC(self.memory);
             }
@@ -59,7 +39,6 @@ impl Drop for CaptureHandles {
     }
 }
 
-/// 读取屏幕物理像素，虚拟桌面可以有负坐标。
 pub(crate) fn capture(all: bool) -> Result<(i32, i32, RgbaImage)> {
     let (x, y, width, height) = unsafe {
         if all {
@@ -144,7 +123,6 @@ pub(crate) fn capture(all: bool) -> Result<(i32, i32, RgbaImage)> {
         return Err("BitBlt failed for screen capture".into());
     }
 
-    // GdiFlush 完成后才能读取 DIB。保留缓冲区期间 DC 和位图仍然有效。
     let bgra = unsafe { std::slice::from_raw_parts(bits.cast::<u8>(), pixels as usize * 4) };
     let mut rgba = bgra.to_vec();
     for pixel in rgba.as_chunks_mut::<4>().0 {

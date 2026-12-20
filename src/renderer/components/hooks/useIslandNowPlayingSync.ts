@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file useIslandNowPlayingSync.ts
- * @description 音乐播放信息与歌词同步 Hook。
- * @author 鸡哥
+       
  */
 
 import i18n from 'i18next';
@@ -48,14 +29,8 @@ function notFetchedTranslationLyrics(): TranslationLyricsResult {
   return { status: 'not-fetched', lines: null };
 }
 
-/** 逐字源按顺序逐个尝试，单源卡住会拖住整条链路；超过该时长即改走常规歌词。 */
 const KARAOKE_FETCH_TIMEOUT_MS = 3500;
 
-/**
- * 为逐字歌词请求设置等待上限，超时按“无逐字歌词”处理。
- * @param request - 逐字歌词请求
- * @returns 逐字歌词，超时或无结果时为 null
- */
 async function withKaraokeTimeout(request: Promise<KaraokeLine[] | null>): Promise<KaraokeLine[] | null> {
   let timer: ReturnType<typeof setTimeout> | undefined;
   const timeout = new Promise<null>((resolve) => { timer = setTimeout(() => resolve(null), KARAOKE_FETCH_TIMEOUT_MS); });
@@ -68,10 +43,10 @@ async function withKaraokeTimeout(request: Promise<KaraokeLine[] | null>): Promi
 }
 
 const TRANSLATION_STATUS_LABELS: Record<TranslationLyricsResult['status'], string> = {
-  available: '已获取翻译歌词',
-  'not-provided': '播放器未提供翻译歌词',
-  'not-fetched': '未获取到翻译歌词',
-  unsupported: '当前歌词源不支持翻译歌词',
+  available: 'Translation lyrics loaded',
+  'not-provided': 'Player did not provide translation lyrics',
+  'not-fetched': 'Translation lyrics not fetched',
+  unsupported: 'Current lyrics provider does not support translation',
 };
 
 function logTranslationLyricsStatus(translation: TranslationLyricsResult): void {
@@ -80,23 +55,12 @@ function logTranslationLyricsStatus(translation: TranslationLyricsResult): void 
   );
 }
 
-/**
- * 记录校准状态变化，避免随播放进度刷新重复输出。
- * @param status - 可用于控制台过滤的状态标识。
- * @param message - 状态说明。
- * @param details - 时间偏差或跳过原因等诊断信息。
- */
 function logCalibrationStatus(status: string, message: string, details: Record<string, unknown> = {}): void {
   console.log(`[LyricsCalibrate] status=${status} ${message}`, details);
 }
 
-/** 歌词加载所需的曲目信息 */
 type LyricsTrack = { title: string; artist: string; deviceId?: string };
 
-/**
- * @description 同步系统播放信息、进度与歌词数据。
- * @param options - 播放信息同步配置。
- */
 export function useIslandNowPlayingSync(options: UseIslandNowPlayingSyncOptions): void {
   const {
     handleNowPlayingUpdate,
@@ -112,7 +76,7 @@ export function useIslandNowPlayingSync(options: UseIslandNowPlayingSyncOptions)
   const setTranslationLyricsRef = useRef(setTranslationLyrics);
   const setLyricsLoadingRef = useRef(setLyricsLoading);
   const progressEnabledRef = useRef(options.progressEnabled !== false);
-  const reconcileProgressRef = useRef<() => void>(() => {});
+  const reconcileProgressRef = useRef<() => void>(() => { });
   useEffect(() => {
     progressEnabledRef.current = options.progressEnabled !== false;
     reconcileProgressRef.current();
@@ -121,7 +85,6 @@ export function useIslandNowPlayingSync(options: UseIslandNowPlayingSyncOptions)
   const progressBaseRef = useRef({ positionMs: 0, durationMs: 0, timestamp: 0, playbackRate: 1 });
   const progressTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
-  /** 校准计时器状态，用于暂停/恢复时正确处理剩余时间 */
   const calTimerRef = useRef<{
     timerId: ReturnType<typeof setTimeout> | null;
     remainingMs: number;
@@ -153,12 +116,12 @@ export function useIslandNowPlayingSync(options: UseIslandNowPlayingSyncOptions)
     let calibrationEnabled = true;
     let calibrationDelayMs = 20000;
     let hasLyrics = false;
-    /** 当前显示的纯音乐提示行；切换界面语言时据此重新翻译 */
+
     let instrumentalLyrics: SyncedLyricLine[] | null = null;
     let currentSource = '';
     let playing = false;
     let hasPosition = false;
-    /** 当前曲目，歌词功能开关变化时据此重新加载或取消歌词 */
+
     let currentTrack: LyricsTrack | null = null;
 
     const stopProgress = () => {
@@ -196,7 +159,6 @@ export function useIslandNowPlayingSync(options: UseIslandNowPlayingSyncOptions)
       calTimerRef.current = { timerId: null, remainingMs: 0, startedAt: 0, pending: false };
     };
 
-    // 校准播放时钟，不把一句歌词内已经播放的时长误当成歌词源的时间偏移。
     const calibrateProgress = async (version: number): Promise<void> => {
       const capturedTimelineVersion = timelineVersion;
       const capturedSettingsVersion = calibrationSettingsVersion;
@@ -262,7 +224,6 @@ export function useIslandNowPlayingSync(options: UseIslandNowPlayingSyncOptions)
       }
     };
 
-    // 仅累计实际播放时间；歌词在暂停期间返回时，不启动校准计时器。
     const scheduleCalibration = (delayMs: number): void => {
       clearCalibration();
       const version = requestVersion;
@@ -293,10 +254,6 @@ export function useIslandNowPlayingSync(options: UseIslandNowPlayingSyncOptions)
       else logCalibrationStatus(calibrationEnabled ? 'waiting-lyrics' : 'disabled', calibrationEnabled ? '校准已启用，等待歌词加载' : '校准已关闭，已取消待执行校准');
     });
 
-    /**
-     * 为指定曲目重新开始歌词加载：取消旧请求并清空歌词；歌词功能关闭时不发起请求。
-     * @param track - 当前曲目。
-     */
     const startLyricsLoad = (track: LyricsTrack): void => {
       requestVersion += 1;
       hasLyrics = false;
@@ -315,7 +272,7 @@ export function useIslandNowPlayingSync(options: UseIslandNowPlayingSyncOptions)
       const { title, artist, deviceId } = track;
 
       const loadLyrics = async (): Promise<void> => {
-        // 尚未读取到开关时等待读取；读取失败按关闭处理，不发起歌词请求。
+
         const lyricsEnabled = await resolveLyricsEnabled();
         if (!isCurrent()) return;
         if (!lyricsEnabled) {
@@ -371,7 +328,7 @@ export function useIslandNowPlayingSync(options: UseIslandNowPlayingSyncOptions)
               }));
               setSyncedLyricsRef.current(mapped);
               setLyricsLoadingRef.current(false);
-              // 纯音乐提示行不是真实歌词，不启动校准。
+
               const instrumental = isInstrumentalLyrics(mapped);
               instrumentalLyrics = instrumental ? mapped : null;
               hasLyrics = !instrumental;
@@ -381,7 +338,6 @@ export function useIslandNowPlayingSync(options: UseIslandNowPlayingSyncOptions)
                 scheduleCalibration(calibrationDelayMs);
               }
 
-              // 逐字成功且未开启翻译时，不再启动常规歌词链路。
               if (!translationEnabled) return;
               const normalResult = await fetchLyricsWithTranslation(title, artist, deviceId)
                 .catch(() => null);
@@ -397,7 +353,6 @@ export function useIslandNowPlayingSync(options: UseIslandNowPlayingSyncOptions)
           if (!isCurrent()) return;
         }
 
-        // 未开启逐字或逐字已失败时，才请求常规歌词。
         const result = await fetchLyricsWithTranslation(title, artist, deviceId)
           .catch(() => null);
         if (!isCurrent()) return;
@@ -420,9 +375,8 @@ export function useIslandNowPlayingSync(options: UseIslandNowPlayingSyncOptions)
       void loadLyrics();
     };
 
-    // 开关变化时当前曲目随之同步：关闭时取消进行中的请求并清空歌词，开启时补加载被跳过的歌词。
     const unsubscribeLyricsEnabled = useLyricsDisplayStore.subscribe((next, previous) => {
-      // 首次读取（null → 已知值）由进行中的加载自行等待，只处理已知值之间的切换。
+
       if (disposed || previous.lyricsEnabled === null || next.lyricsEnabled === null || next.lyricsEnabled === previous.lyricsEnabled) return;
       if (currentTrack) startLyricsLoad(currentTrack);
     });
@@ -492,13 +446,12 @@ export function useIslandNowPlayingSync(options: UseIslandNowPlayingSyncOptions)
           playbackRate: typeof rate === 'number' && Number.isFinite(rate) && rate >= 0 ? rate : 1,
         };
         hasPosition = true;
-        // 即使插值定时器已经运行，seek 与校准事件也必须立即发布最新进度。
+
       }
       if (hasPosition && (!playing || progressTimerRef.current !== null || progressBaseRef.current.playbackRate === 0)) tick();
       reconcileProgress();
     };
 
-    // 纯音乐提示在获取时按当时语言生成，切换界面语言后重新翻译。
     const retranslateInstrumental = (): void => {
       if (!instrumentalLyrics) return;
       instrumentalLyrics = [{ ...instrumentalLyrics[0], text: instrumentalLyricText() }];
@@ -512,20 +465,19 @@ export function useIslandNowPlayingSync(options: UseIslandNowPlayingSyncOptions)
       applyNowPlaying(info);
     });
 
-    // 启动时主进程常在本窗口订阅前就推送了当前会话，订阅后主动拉取一次；拉取期间已收到推送则以推送为准。
     const pullCurrentInfo = async (): Promise<void> => {
       try {
         const info = await window.api?.mediaCurrentInfoGet?.();
         if (info && !receivedBroadcast) applyNowPlaying(info);
       } catch {
-        // 拉取失败时等待后续推送
+
       }
     };
     void pullCurrentInfo();
 
     return () => {
       disposed = true;
-      reconcileProgressRef.current = () => {};
+      reconcileProgressRef.current = () => { };
       if (typeof document !== 'undefined') document.removeEventListener?.('visibilitychange', reconcileProgress);
       requestVersion += 1;
       songKeyRef.current = '';

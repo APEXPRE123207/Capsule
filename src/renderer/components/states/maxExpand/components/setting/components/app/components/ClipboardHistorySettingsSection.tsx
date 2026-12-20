@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file ClipboardHistorySettingsSection.tsx
- * @description 设置页面 - 软件设置/剪贴板历史区块
- * @author 鸡哥
+       
  */
 
 import { useEffect, useState } from 'react';
@@ -37,10 +18,6 @@ const DEFAULT_HISTORY_LIMIT = 10;
 
 const HISTORY_LIMIT_OPTIONS: number[] = [10, 20, 30, 50];
 
-/**
- * 渲染软件设置中的剪贴板历史设置区块
- * @returns 剪贴板历史设置区块
- */
 export function ClipboardHistorySettingsSection(): ReactElement {
   const { t } = useTranslation();
   const [historyEnabled, setHistoryEnabled] = useState<boolean>(true);
@@ -55,7 +32,7 @@ export function ClipboardHistorySettingsSection(): ReactElement {
       if (typeof value === 'boolean') {
         setHistoryEnabled(value);
       }
-    }).catch(() => {});
+    }).catch(() => { });
 
     window.api.storeRead(CLIPBOARD_HISTORY_LIMIT_STORE_KEY).then((value) => {
       if (cancelled) return;
@@ -63,14 +40,14 @@ export function ClipboardHistorySettingsSection(): ReactElement {
         const safe = Math.max(1, Math.min(50, Math.round(value)));
         setHistoryLimit(safe);
       }
-    }).catch(() => {});
+    }).catch(() => { });
 
     window.api.storeRead(CLIPBOARD_HISTORY_EXIT_MAX_EXPAND_ON_COPY_STORE_KEY).then((value) => {
       if (cancelled) return;
       if (typeof value === 'boolean') {
         setExitMaxExpandOnCopy(value);
       }
-    }).catch(() => {});
+    }).catch(() => { });
 
     return () => {
       cancelled = true;
@@ -109,9 +86,9 @@ export function ClipboardHistorySettingsSection(): ReactElement {
       // noop
     }
     window.api.storeWrite(CLIPBOARD_HISTORY_STORE_KEY, []).then(() => {
-      setClearStatus(t('settings.clipboardHistory.messages.clearSuccess', { defaultValue: '剪贴板历史已清空' }));
+      setClearStatus(t('settings.clipboardHistory.messages.clearSuccess', { defaultValue: 'Clipboard history cleared' }));
     }).catch(() => {
-      setClearStatus(t('settings.clipboardHistory.messages.clearFailed', { defaultValue: '清空失败，请稍后重试' }));
+      setClearStatus(t('settings.clipboardHistory.messages.clearFailed', { defaultValue: 'Clear failed, please try again' }));
     });
   };
 
@@ -120,8 +97,8 @@ export function ClipboardHistorySettingsSection(): ReactElement {
       <div className="settings-cards">
         <div className="settings-card">
           <div className="settings-card-header">
-            <div className="settings-card-title">{t('settings.clipboardHistory.enabled.title', { defaultValue: '历史记录开关' })}</div>
-            <div className="settings-card-subtitle">{t('settings.clipboardHistory.enabled.hint', { defaultValue: '关闭后不再追加新的剪贴板记录，已有记录会保留。' })}</div>
+            <div className="settings-card-title">{t('settings.clipboardHistory.enabled.title', { defaultValue: 'History Recording' })}</div>
+            <div className="settings-card-subtitle">{t('settings.clipboardHistory.enabled.hint', { defaultValue: 'When disabled, no new clipboard records are added, while existing records are kept.' })}</div>
           </div>
           <div className="settings-card-inline-row">
             <label className="settings-card-check">
@@ -130,15 +107,15 @@ export function ClipboardHistorySettingsSection(): ReactElement {
                 checked={historyEnabled}
                 onChange={(e) => handleChangeEnabled(e.target.checked)}
               />
-              {t('settings.clipboardHistory.enabled.toggle', { defaultValue: '启用剪贴板历史记录' })}
+              {t('settings.clipboardHistory.enabled.toggle', { defaultValue: 'Enable clipboard history' })}
             </label>
           </div>
         </div>
 
         <div className="settings-card">
           <div className="settings-card-header">
-            <div className="settings-card-title">{t('settings.clipboardHistory.limit.title', { defaultValue: '最大保留条数' })}</div>
-            <div className="settings-card-subtitle">{t('settings.clipboardHistory.limit.hint', { defaultValue: '新记录会在前端按该条数滚动保存。' })}</div>
+            <div className="settings-card-title">{t('settings.clipboardHistory.limit.title', { defaultValue: 'Max Records' })}</div>
+            <div className="settings-card-subtitle">{t('settings.clipboardHistory.limit.hint', { defaultValue: 'New records are stored using this rolling limit.' })}</div>
           </div>
           <div className="settings-lyrics-source-options">
             {HISTORY_LIMIT_OPTIONS.map((value) => (
@@ -156,8 +133,8 @@ export function ClipboardHistorySettingsSection(): ReactElement {
 
         <div className="settings-card">
           <div className="settings-card-header">
-            <div className="settings-card-title">{t('settings.clipboardHistory.exitMaxExpandOnCopy.title', { defaultValue: '复制后自动退出' })}</div>
-            <div className="settings-card-subtitle">{t('settings.clipboardHistory.exitMaxExpandOnCopy.hint', { defaultValue: '复制历史项后自动退出最大展开；有歌曲时回到歌曲态，无歌曲时回到 idle。' })}</div>
+            <div className="settings-card-title">{t('settings.clipboardHistory.exitMaxExpandOnCopy.title', { defaultValue: 'Auto Exit After Copy' })}</div>
+            <div className="settings-card-subtitle">{t('settings.clipboardHistory.exitMaxExpandOnCopy.hint', { defaultValue: 'Automatically exits max expand after copying a history item; returns to lyrics view when music is playing, otherwise to idle.' })}</div>
           </div>
           <div className="settings-card-inline-row">
             <label className="settings-card-check">
@@ -166,19 +143,19 @@ export function ClipboardHistorySettingsSection(): ReactElement {
                 checked={exitMaxExpandOnCopy}
                 onChange={(e) => handleChangeExitMaxExpandOnCopy(e.target.checked)}
               />
-              {t('settings.clipboardHistory.exitMaxExpandOnCopy.toggle', { defaultValue: '启用复制后退出最大展开' })}
+              {t('settings.clipboardHistory.exitMaxExpandOnCopy.toggle', { defaultValue: 'Enable exit max expand after copy' })}
             </label>
           </div>
         </div>
 
         <div className="settings-card">
           <div className="settings-card-header">
-            <div className="settings-card-title">{t('settings.clipboardHistory.actions.title', { defaultValue: '数据管理' })}</div>
-            <div className="settings-card-subtitle">{t('settings.clipboardHistory.actions.hint', { defaultValue: '可一键清空已保存的剪贴板历史记录。' })}</div>
+            <div className="settings-card-title">{t('settings.clipboardHistory.actions.title', { defaultValue: 'Data Management' })}</div>
+            <div className="settings-card-subtitle">{t('settings.clipboardHistory.actions.hint', { defaultValue: 'You can clear all saved clipboard history at once.' })}</div>
           </div>
           <div className="settings-hotkey-row" style={{ gap: 8 }}>
             <button className="settings-hotkey-btn" type="button" onClick={handleClearHistory}>
-              {t('settings.clipboardHistory.actions.clear', { defaultValue: '清空历史记录' })}
+              {t('settings.clipboardHistory.actions.clear', { defaultValue: 'Clear history' })}
             </button>
           </div>
           {clearStatus ? <div className="settings-music-hint">{clearStatus}</div> : null}

@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file imageConverter.test.ts
  * @description 图片格式转换执行真实编码控制流，验证 Canvas 参数、ICO 二进制、下载清理和失败边界。
- * @author 鸡哥
+       
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -118,10 +100,12 @@ describe('renderer image conversion', () => {
   it('encodes actual BMP bytes with dimensions, color masks and top-down BGRA pixels', async () => {
     imageWidth = 2;
     imageHeight = 2;
-    getImageData.mockReturnValue({ data: new Uint8ClampedArray([
-      255, 0, 0, 255, 0, 255, 0, 128,
-      0, 0, 255, 64, 1, 2, 3, 0,
-    ]) });
+    getImageData.mockReturnValue({
+      data: new Uint8ClampedArray([
+        255, 0, 0, 255, 0, 255, 0, 128,
+        0, 0, 255, 64, 1, 2, 3, 0,
+      ])
+    });
     const result = await convertImageInRenderer({ filePath: 'colors.png', targetFormat: 'bmp', icoSize: 32 });
     const blob = createUrl.mock.calls[0][0] as Blob;
     expect(result).toEqual({ success: true, outputPath: 'colors.bmp', fileSize: 138 });

@@ -1,28 +1,6 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
 
-/**
- * @file dev-icon.ts
- * @description devicon 图标映射与解析工具
- * @author 鸡哥
- */
+
+
 
 const javascriptOriginalIcon = '../svg/devicons/javascript-original.svg';
 const typescriptOriginalIcon = '../svg/devicons/typescript-original.svg';
@@ -119,20 +97,20 @@ export const DevIcon = {
 
 export type DevIconKey = keyof typeof DevIcon;
 
-/** 将原始语言名称解析为标准化的 DevIcon 语言标识。 */
+
 export function resolveDevIconLanguage(rawLanguage: string): string {
   const raw = (rawLanguage ?? '').toLowerCase();
   if (!raw) return 'plaintext';
   return DEVICON_LANGUAGE_ALIASES[raw] ?? raw;
 }
 
-/** 根据语言名称解析对应的 DevIcon SVG 资源路径。 */
+
 export function resolveDevIconByLanguage(rawLanguage: string): string | undefined {
   const language = resolveDevIconLanguage(rawLanguage);
   return DevIcon[language as DevIconKey];
 }
 
-/** 根据文件名解析对应的 DevIcon SVG 资源路径。 */
+
 export function resolveDevIconByFileName(fileName: string): string | undefined {
   const extMatch = /\.([a-zA-Z0-9#+-]+)$/.exec(fileName ?? '');
   const raw = extMatch?.[1] ?? '';

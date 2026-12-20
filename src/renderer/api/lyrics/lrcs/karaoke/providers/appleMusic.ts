@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file appleMusic.ts
- * @description Apple Music 逐字歌词拉取 — 搜索 iTunes → 匹配歌曲 → 取 TTML 歌词 → 逐字解析
- * @author 鸡哥
+       
  * @docs https://github.com/cXp1r/lyricify-lyrics-provider-rs
  */
 
@@ -35,7 +16,6 @@ const LOG_TAG = '[KaraokeAppleMusic]';
 
 const SEARCH_URL = 'https://itunes.apple.com/search';
 
-// 从 Lyrix 移植的 Bearer JWT（需定期更新）
 const BEARER_TOKEN = 'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6IldlYlBsYXlLaWQifQ.eyJpc3MiOiJBTVBXZWJQbGF5IiwiaWF0IjoxNzc3MjQwMjk4LCJleHAiOjE3ODQ0OTc4OTgsInJvb3RfaHR0cHNfb3JpZ2luIjpbImFwcGxlLmNvbSJdfQ.VYQzXEvKE1lE7AUim5cnBwge3aOWDOi1Y5E0gf6cUQeF3qLOS8clnzOkmiHySfr0wgGcDKM49l4YQe-K5GiuZg';
 
 interface AppleMusicTrack {
@@ -134,7 +114,7 @@ async function searchKaraokeAppleMusic(queryTitle: string, queryArtist: string):
     }
 
     const lines = parseTTML(ttml);
-    // 只用音节判断来源是否可用，混合内容中的普通行与纯符号行仍需显示。
+
     if (!lines.some((line) => line.syllables.length > 0)) {
       logger.warn(`${LOG_TAG} TTML 解析出 0 行逐字, trackId=${matched.trackId}`);
       return null;
@@ -147,9 +127,6 @@ async function searchKaraokeAppleMusic(queryTitle: string, queryArtist: string):
   }
 }
 
-/**
- * Apple Music 逐字歌词对外入口 — 原词失败则用 cleanTitle/cleanArtist 重试
- */
 export async function fetchKaraokeFromAppleMusic(title: string, artist: string): Promise<KaraokeLine[] | null> {
   const raw = await searchKaraokeAppleMusic(title, artist);
   if (raw) return raw;

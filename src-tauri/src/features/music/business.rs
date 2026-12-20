@@ -1,22 +1,4 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+ 
 
 use super::{data_directory, required, text, Music};
 use crate::shared::Result;
@@ -529,7 +511,7 @@ async fn lyrics(music: &Music, app: &AppHandle, id: &str) -> Result<Value> {
         json!({"provider":"qishui","id":id,"auth":auth,"lyric":content,"tlyric":translation,"instrumental":instrumental}),
     )
 }
-/// 从汽水详情响应中取出歌词、翻译与纯音乐标记。
+
 fn lyric_fields(payload: &Value) -> (String, String, bool) {
     let data = data(payload);
     let track = object_or(&data["track"], data);
@@ -567,7 +549,7 @@ fn lyric_fields(payload: &Value) -> (String, String, bool) {
     } else {
         content
     };
-    // 汽水对纯音乐不返回歌词内容，仅以 vocal=2 标记；前端据此显示纯音乐提示，不再回退其他歌词源。
+    
     let vocal = [&track["vocal"], &data["seo_track"]["track"]["vocal"]]
         .into_iter()
         .find(|value| !value.is_null())
@@ -852,7 +834,7 @@ mod tests {
     }
     #[test]
     fn instrumental_requires_vocal_flag_and_empty_lyrics() {
-        // seo_track 响应：歌词对象无 content，纯音乐以 seo_track.track.vocal=2 标记。
+        
         let seo = |vocal: Value, content: Value| json!({"lyric":{"type":"lrc","content":content},"seo_track":{"track":{"vocal":vocal}}});
         assert_eq!(
             lyric_fields(&seo(json!(2), Value::Null)),
@@ -864,7 +846,7 @@ mod tests {
         let (content, _, instrumental) = lyric_fields(&seo(json!(2), json!("[0,1]<0,1,0>a")));
         assert_eq!(content, "[0,1]<0,1,0>a");
         assert!(!instrumental);
-        // 登录接口响应：vocal 位于 data.track。
+        
         let pc = json!({"data":{"track":{"vocal":2,"lyric":{}}}});
         assert!(lyric_fields(&pc).2);
     }

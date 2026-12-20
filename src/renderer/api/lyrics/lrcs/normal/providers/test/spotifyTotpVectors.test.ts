@@ -1,28 +1,6 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
 
-/**
- * @file spotifyTotpVectors.test.ts
- * @description Spotify TOTP 的 RFC 6238 SHA-1 固定向量、预置配置与长密钥 HMAC 边界回归测试。
- * @author 鸡哥
- */
+
+
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { buildTotp, totpGenerateNow } from '../spotifyTotp';
@@ -39,7 +17,7 @@ describe('Spotify TOTP public contracts', () => {
     expect(buildTotp(index).secret).toHaveLength(length);
   });
   it.each([-1, 3, 0.5, NaN, Infinity, -Infinity])('rejects an unavailable preset index %s', (index) => {
-    expect(() => buildTotp(index)).toThrow(`Invalid TOTP index: ${  String(index)}`);
+    expect(() => buildTotp(index)).toThrow(`Invalid TOTP index: ${String(index)}`);
   });
   it.each([
     [59, '94287082'], [1111111109, '07081804'], [1111111111, '14050471'],

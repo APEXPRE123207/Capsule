@@ -1,11 +1,11 @@
 /*
  * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
+  
  *
- * Copyright (C) 2026 JNTMTMTM
+      
  * Copyright (C) 2026 pyisland.com
  *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+   [](https://github.com/  APEX)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,8 +20,7 @@
 
 /**
  * @file WhitelistStep.tsx
- * @description 引导配置 — SMTC 白名单选择步骤组件
- * @author 鸡哥
+       
  */
 
 import type { ReactElement } from 'react';
@@ -30,10 +29,6 @@ import { WHITELIST_OPTIONS } from '../config/whitelistOptions';
 import { useWhitelistSelect } from '../hooks/useWhitelistSelect';
 import type { WhitelistStepProps } from '../types';
 
-/**
- * SMTC 白名单选择步骤组件
- * @description 展示可选播放器列表，用户多选后实时同步到配置
- */
 export function WhitelistStep({ onNext, onPrev }: WhitelistStepProps): ReactElement {
   const { t } = useTranslation();
   const { selected, toggle } = useWhitelistSelect();
@@ -41,8 +36,8 @@ export function WhitelistStep({ onNext, onPrev }: WhitelistStepProps): ReactElem
   return (
     <div className="guide-step">
       <div className="guide-step-header">
-        <h2>{t('guide.whitelist.title', { defaultValue: '选择播放器' })}</h2>
-        <p>{t('guide.whitelist.subtitle', { defaultValue: '选择需要监听的播放器' })}</p>
+        <h2>{t('guide.whitelist.title', { defaultValue: 'Select Players' })}</h2>
+        <p>{t('guide.whitelist.subtitle', { defaultValue: 'Choose players to monitor' })}</p>
       </div>
       <div className="guide-whitelist-list">
         {WHITELIST_OPTIONS.map((opt) => (
@@ -58,10 +53,10 @@ export function WhitelistStep({ onNext, onPrev }: WhitelistStepProps): ReactElem
       </div>
       <div className="guide-step-footer">
         <button className="guide-prev-btn" onClick={onPrev}>
-          {t('guide.actions.prev', { defaultValue: '上一步' })}
+          {t('guide.actions.prev', { defaultValue: 'Previous' })}
         </button>
         <button className="guide-next-btn" onClick={onNext}>
-          {t('guide.actions.next', { defaultValue: '下一步' })}
+          {t('guide.actions.next', { defaultValue: 'Next' })}
         </button>
       </div>
     </div>

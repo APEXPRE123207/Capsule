@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file useClaudeCliSessionStatus.ts
- * @description 订阅 Claude Code 与 Codex CLI 状态，检测新会话并追踪活跃状态。
- * @author 鸡哥
+       
  */
 
 import { useEffect, useRef } from 'react';
@@ -51,10 +32,6 @@ const createProviderTracker = (): ProviderTracker => ({
   permissionIds: new Set(),
 });
 
-/**
- * @description 以 ref 形式追踪 Claude Code 与 Codex 是否存在活跃会话，不触发组件重渲染。
- * @returns 包含 hasActiveSessionRef 的对象，可在事件回调中同步读取。
- */
 export function useClaudeCliSessionStatus(): {
   hasActiveSessionRef: React.MutableRefObject<boolean>;
 } {
@@ -113,7 +90,7 @@ export function useClaudeCliSessionStatus(): {
               void triggerSound.play().catch(() => {
                 triggerSound.src = './public/audio/AGENT.wav';
                 triggerSound.volume = targetVolume;
-                void triggerSound.play().catch(() => {});
+                void triggerSound.play().catch(() => { });
               });
             })();
             void window.api?.cliGlowShow?.();
@@ -139,8 +116,8 @@ export function useClaudeCliSessionStatus(): {
     const applyClaudeSnapshot = (snapshot: CliStatusSnapshot | null | undefined): void => applySnapshot('claude', snapshot);
     const applyCodexSnapshot = (snapshot: CliStatusSnapshot | null | undefined): void => applySnapshot('codex', snapshot);
 
-    window.api?.claudeCodeStatusGet?.().then(applyClaudeSnapshot).catch(() => {});
-    window.api?.codexStatusGet?.().then(applyCodexSnapshot).catch(() => {});
+    window.api?.claudeCodeStatusGet?.().then(applyClaudeSnapshot).catch(() => { });
+    window.api?.codexStatusGet?.().then(applyCodexSnapshot).catch(() => { });
     const unsubscribeClaude = window.api?.onClaudeCodeStatusUpdated?.(applyClaudeSnapshot);
     const unsubscribeCodex = window.api?.onCodexStatusUpdated?.(applyCodexSnapshot);
 

@@ -1,33 +1,11 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
 
-/**
- * @file calculatorTypes.ts
- * @description 计算器模块类型定义。
- * @author 鸡哥
- */
+
+
 
 import type { CalculatorErrorCode } from '../utils/calculatorErrorUtils';
 
 export type CalcOperator = '+' | '-' | '×' | '÷';
-/** 三角函数输入与反三角函数输出使用的角度单位。 */
+
 export type CalcAngleUnit = 'degree' | 'radian';
 export type CalcButtonAction =
   | 'digit'
@@ -92,7 +70,7 @@ export interface UseCalculatorReturn {
   document: FormulaDocument;
   formula: string;
   result: string | null;
-  /** 每次按等号递增，用于区分相同输入的重新计算。 */
+
   calculationSequence: number;
   cursor: FormulaCursor;
   angleUnit: CalcAngleUnit;
@@ -119,11 +97,11 @@ export interface UseCalculatorReturn {
 
 export interface CalcButtonDef {
   label?: string;
-  /** 按键上的数学排版，仅接受内置 TeX。 */
+
   tex?: string;
   icon?: string;
   alt: string;
-  /** i18n 可访问名称键 */
+
   labelKey?: string;
   action: CalcButtonAction;
   value?: string;

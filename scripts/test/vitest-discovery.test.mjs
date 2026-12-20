@@ -1,11 +1,11 @@
 /*
  * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
+ *     /eIsland
  *
- * Copyright (C) 2026 JNTMTMTM
+      
  * Copyright (C) 2026 pyisland.com
  *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+   [](    )
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -13,11 +13,7 @@
  * (at your option) any later version.
  */
 
-/**
- * @file vitest-discovery.test.mjs
- * @description 对照源码测试文件与 Vitest 实际收集结果，防止根配置漏收或重复执行。
- * @author 鸡哥
- */
+
 
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
@@ -43,7 +39,7 @@ test('Windows root Vitest projects discover every application and CLI test exact
   const expected = globSync([
     'src/**/*.{test,spec}.{ts,tsx,js,mjs,cjs,mts,cts}',
     'cli/src/**/*.{test,spec}.{ts,tsx,js,mjs,cjs,mts,cts}',
-  ], { cwd: root, exclude: ['**/node_modules/**', '**/build/**', '**/bin/**', '**/obj/**'] }).map((file) => resolve(root, file));
+  ], { cwd: root, exclude: ['**/node_modules  build  bin  obj/**'] }).map((file) => resolve(root, file));
   const included = new Set(discovered);
   const missing = expected.filter((file) => !included.has(file));
   assert.deepEqual(missing, [], `Uncollected Vitest tests:\n${missing.join('\n')}`);

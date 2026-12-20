@@ -1,28 +1,4 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
 
-/**
- * @file dynamicIslandStateConfig.ts
- * @description 灵动岛状态面积与状态行为配置。
- * @author 鸡哥
- */
 
 import type { IslandState } from '../hooks/useDynamicIslandShell';
 import { ISLAND_STATE_AREA } from '../../store/constants/islandTransition';
@@ -70,13 +46,6 @@ export const STATE_CONFIGS: Record<IslandState, StateConfig> = {
     name: 'maxExpand',
     mousePassthrough: false,
     expanded: true,
-    enterDelay: 0,
-    leaveDelay: 0,
-  },
-  minimal: {
-    name: 'minimal',
-    mousePassthrough: true,
-    expanded: false,
     enterDelay: 0,
     leaveDelay: 0,
   },
@@ -208,11 +177,6 @@ export const STATE_CONFIGS: Record<IslandState, StateConfig> = {
   },
 };
 
-/**
- * @description 获取状态对应的 CSS 类名。
- * @param state - 灵动岛状态标识。
- * @returns 状态对应的 CSS 类名。
- */
 export function getStateClassName(state: IslandState): string {
   return state === 'idle' ? '' : state;
 }

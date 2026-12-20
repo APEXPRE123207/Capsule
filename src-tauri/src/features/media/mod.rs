@@ -1,22 +1,4 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+ 
 
 mod state;
 use self::state::Sessions;
@@ -67,7 +49,7 @@ impl Media {
     pub fn set_unsubscribe_ms(&self, milliseconds: u64) {
         self.unsubscribe_ms.store(milliseconds, Ordering::Release);
     }
-    /// 状态变更与事件发布共用会话锁，避免旧快照在新的暂停事件之后发出。
+    
     fn publish_update<T>(
         &self,
         update: impl FnOnce(&mut Sessions) -> (T, Option<Value>),
@@ -81,7 +63,7 @@ impl Media {
         Ok(result)
     }
     fn update(&self, app: &AppHandle, changes: &[Value], full: bool) -> Result<()> {
-        // 恢复被业务 TTL 清理的会话，读取原生监控线程已合并的元数据和封面。
+        
         #[cfg(windows)]
         let incoming = {
             let sessions = self.sessions.lock().unwrap();
@@ -304,7 +286,7 @@ fn publish(app: &AppHandle, payload: Value) -> Result<()> {
     )
     .map_err(|e| e.to_string())
 }
-/// 供开发 CLI 读取 Windows 会话，跳过桌面窗口及单实例注册。
+
 #[cfg(windows)]
 pub(crate) fn run_smtc_cli() -> bool {
     use crate::infrastructure::platform::smtc;
@@ -315,7 +297,7 @@ pub(crate) fn run_smtc_cli() -> bool {
         .and_then(std::ffi::OsStr::to_str)
     {
         Some("--smtc-sessions") => false,
-        // 开发 CLI 持续读取时复用同一进程，每秒输出一行快照。
+        
         Some("--smtc-sessions-watch") => true,
         _ => return false,
     };
@@ -484,7 +466,7 @@ mod tests {
             })
         };
         publishing_rx.recv_timeout(Duration::from_secs(5)).unwrap();
-        // 模拟设置/切源事件发送较慢，暂停必须等待这次发布结束。
+        
         assert!(media.sessions.try_lock().is_err());
         let paused = {
             let media = media.clone();

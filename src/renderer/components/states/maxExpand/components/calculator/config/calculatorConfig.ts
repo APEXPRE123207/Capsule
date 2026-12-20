@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file calculatorConfig.ts
- * @description 计算器模块常量与按钮布局配置
- * @author 鸡哥
+       
  */
 
 import { CalculatorIcon, SvgIcon } from '../../../../../../utils/SvgIcon';
@@ -30,7 +11,6 @@ import type { CalcState, CalcButtonDef, CalcSidebarNavItem } from '../types/calc
 
 const INITIAL_FORMULA = createInitialFormula();
 
-/** 计算器初始状态 */
 export const INITIAL_STATE: CalcState = {
   answer: null,
   document: INITIAL_FORMULA.document,
@@ -38,7 +18,6 @@ export const INITIAL_STATE: CalcState = {
   cursor: INITIAL_FORMULA.cursor,
 };
 
-/** 侧边栏导航项 */
 export const CALC_SIDEBAR_NAV_ITEMS: CalcSidebarNavItem[] = [
   { mode: 'arithmetic', icon: CalculatorIcon.ARITHMETIC, labelKey: 'calculator.modes.arithmetic', defaultLabel: '四则运算' },
   { mode: 'scientific', icon: CalculatorIcon.SCIENTIFIC, labelKey: 'calculator.modes.scientific', defaultLabel: '科学计算' },
@@ -50,7 +29,6 @@ export const CALC_SIDEBAR_NAV_ITEMS: CalcSidebarNavItem[] = [
   { mode: 'history', icon: CalculatorIcon.HISTORY, labelKey: 'calculator.history.title', defaultLabel: '历史记录' },
 ];
 
-/** 四则运算按钮布局（5×4 网格） */
 export const BUTTON_LAYOUT: CalcButtonDef[][] = [
   [
     { label: 'C', alt: 'C', action: 'clear', className: 'calc-btn-func' },
@@ -84,7 +62,6 @@ export const BUTTON_LAYOUT: CalcButtonDef[][] = [
   ],
 ];
 
-/** 科学函数按钮布局（5×4 网格，仅科学函数，与四则运算左右并排） */
 export const SCIENTIFIC_FN_LAYOUT: CalcButtonDef[][] = [
   [
     { label: 'sin', tex: '\\sin', alt: 'sin', action: 'scientific', value: 'sin', className: 'calc-btn-sci' },

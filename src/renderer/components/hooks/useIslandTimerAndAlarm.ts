@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file useIslandTimerAndAlarm.ts
- * @description 计时器与闹钟触发处理 Hook。
- * @author 鸡哥
+       
  */
 
 import { useEffect, useRef } from 'react';
@@ -59,10 +40,6 @@ interface UseIslandTimerAndAlarmOptions {
   t: (key: string, options?: Record<string, unknown>) => string;
 }
 
-/**
- * @description 处理倒计时与闹钟提醒通知。
- * @param options - 计时器与闹钟配置。
- */
 export function useIslandTimerAndAlarm(options: UseIslandTimerAndAlarmOptions): void {
   const {
     language,
@@ -72,7 +49,7 @@ export function useIslandTimerAndAlarm(options: UseIslandTimerAndAlarmOptions): 
     t,
   } = options;
 
-  const timerWorkRef = useRef({ deadline: 0, published: 0, interval: null as ReturnType<typeof setInterval> | null, cancel: () => {} });
+  const timerWorkRef = useRef({ deadline: 0, published: 0, interval: null as ReturnType<typeof setInterval> | null, cancel: () => { } });
   const alarmFiredSetRef = useRef<Set<string>>(new Set());
 
   useEffect(() => {
@@ -93,7 +70,7 @@ export function useIslandTimerAndAlarm(options: UseIslandTimerAndAlarmOptions): 
       if (work.interval !== null) clearInterval(work.interval);
       work.interval = null;
       work.cancel();
-      work.cancel = () => {};
+      work.cancel = () => { };
       work.deadline = 0;
     };
     if (timerData?.state !== 'running' || timerData.remainingSeconds <= 0) { clear(); return; }
@@ -109,8 +86,8 @@ export function useIslandTimerAndAlarm(options: UseIslandTimerAndAlarmOptions): 
         clear();
         setTimerData({ state: 'idle', remainingSeconds: 0, inputHours: '00', inputMinutes: '00', inputSeconds: '00' });
         setNotificationRef.current({
-          title: t('notification.timer.title', { defaultValue: '计时器' }),
-          body: t('notification.timer.finished', { defaultValue: '倒计时已结束' }),
+          title: t('notification.timer.title', { defaultValue: 'Timer' }),
+          body: t('notification.timer.finished', { defaultValue: 'Countdown finished' }),
           icon: SvgIcon.TIMER,
         });
       } else setTimerData({ remainingSeconds: next });
@@ -131,7 +108,7 @@ export function useIslandTimerAndAlarm(options: UseIslandTimerAndAlarmOptions): 
     let alarms: AlarmItemSnapshot[] = [];
     let soundEnabled = true;
     let notificationEnabled = true;
-    let cancelDeadline = (): void => {};
+    let cancelDeadline = (): void => { };
     const modified = new Set<string>();
     const nextTime = (alarm: AlarmItemSnapshot, after: number): number => {
       if (!alarm?.enabled || ![alarm.hour, alarm.minute, alarm.second].every(Number.isInteger)
@@ -159,7 +136,7 @@ export function useIslandTimerAndAlarm(options: UseIslandTimerAndAlarmOptions): 
           alarmFiredSetRef.current.add(firedKey);
           const timeStr = [alarm.hour, alarm.minute, alarm.second].map((part) => String(part).padStart(2, '0')).join(':');
           if (notificationEnabled) setNotificationRef.current({
-            title: t('notification.alarm.title', { defaultValue: '闹钟提醒' }),
+            title: t('notification.alarm.title', { defaultValue: 'Alarm' }),
             body: alarm.label
               ? t('notification.alarm.bodyWithLabel', { defaultValue: '{{time}} — {{label}}', time: timeStr, label: alarm.label })
               : t('notification.alarm.body', { defaultValue: '{{time}}', time: timeStr }),
@@ -168,7 +145,7 @@ export function useIslandTimerAndAlarm(options: UseIslandTimerAndAlarmOptions): 
           if (soundEnabled) playAlarmSound({ ringtone: normalizeSystemAlarmRingtone(alarm.ringtone), loop: alarm.loop !== false });
           if (!alarm.repeat?.length) {
             alarms = alarms.map((item) => item.id === alarm.id ? { ...item, enabled: false } : item);
-            void window.api?.setAlarmEnabled(alarm.id, false).catch(() => {});
+            void window.api?.setAlarmEnabled(alarm.id, false).catch(() => { });
           }
         });
         if (alarmFiredSetRef.current.size > 200) alarmFiredSetRef.current.clear();

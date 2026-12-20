@@ -1,24 +1,4 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
-
-//! 窗口可见性、叠放层级与启动显示状态。
+ 
 
 use super::{create, emit, main_window, reposition};
 use crate::infrastructure::platform::window as native;
@@ -40,7 +20,6 @@ pub fn show_main(app: &AppHandle) -> Result<()> {
     present_main(app, &window, existed)
 }
 
-/// 清除隐藏标记并使延迟中的隐藏任务失效。调用方需持有状态锁。
 fn clear_hidden(s: &mut WindowState) {
     s.manually_hidden = false;
     s.auto_hidden = false;
@@ -107,7 +86,7 @@ pub fn show_standalone(app: &AppHandle) -> Result<()> {
 
 pub fn restore_after_capture(app: &AppHandle) -> Result<()> {
     let state = app.state::<Desktop>();
-    // 判断与清除隐藏标记在同一把锁内完成，避免并发的隐藏请求被覆盖。
+    
     let (show, restart) = {
         let mut s = state.inner.lock().unwrap();
         s.capture_payload = None;
@@ -129,7 +108,7 @@ pub fn restore_after_capture(app: &AppHandle) -> Result<()> {
     };
     state.inner.lock().unwrap().capture_active = false;
     if restart {
-        // 旧选区窗口销毁期间收到的截图请求，在状态释放后重新执行，主窗口保持隐藏。
+        
         let app = app.clone();
         tauri::async_runtime::spawn(async move {
             if let Err(error) = crate::features::capture::start(&app).await {

@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file lyricsTranslationContentLifecycle.test.tsx
  * @description 双语歌词内容保留真实设置、索引、翻译匹配和回退Hooks，验证换行一致性、缺失翻译及子视图组合。
- * @author 鸡哥
+       
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -112,8 +94,10 @@ describe('真实双语歌词内容组合与状态回退', () => {
     useIslandStore.setState({ syncedLyrics: [{ time_ms: 1000, text: 'original' }, { time_ms: 2000, text: '' }] });
     await commit(); useIslandStore.setState({ currentPositionMs: 2000 }); renderContent(); runEffects();
     expect(contentApi.expandWindowLyrics).not.toHaveBeenCalled();
-    useIslandStore.setState({ currentPositionMs: 1500, syncedLyrics: [{ time_ms: 1000, text: 'original' }, { time_ms: 2000, text: 'second' }],
-      translationLyrics: { status: 'available', lines: [{ time_ms: 5000, text: '后到翻译' }] } });
+    useIslandStore.setState({
+      currentPositionMs: 1500, syncedLyrics: [{ time_ms: 1000, text: 'original' }, { time_ms: 2000, text: 'second' }],
+      translationLyrics: { status: 'available', lines: [{ time_ms: 5000, text: '后到翻译' }] }
+    });
     renderContent(); runEffects();
     useIslandStore.setState({ currentPositionMs: 2000 }); const root = renderContent(); runEffects();
     expect(root.props.translationText).toBe(''); expect(contentApi.expandWindowLyrics).not.toHaveBeenCalled();

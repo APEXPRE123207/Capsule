@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file SongTab.tsx
- * @description Expanded 歌曲 Tab — 三栏布局：左(封面+信息+控制) | 中(歌词) | 右(待办/时间/天气/倒计时)
- * @author 鸡哥
+       
  */
 
 import { useTranslation } from 'react-i18next';
@@ -35,11 +16,6 @@ import { MarqueeLyricText } from './MarqueeLyricText';
 import { WaveCanvas } from './WaveCanvas';
 import type { CSSProperties, ReactElement } from 'react';
 
-/**
- * 歌曲 Tab
- * @description 展开状态下三栏布局歌曲面板
- * @returns 歌曲面板
- */
 export function SongTab(): ReactElement {
   const { t } = useTranslation();
   const {
@@ -72,7 +48,7 @@ export function SongTab(): ReactElement {
   return (
     <div className="expand-tab-panel ov-panel">
       <WaveCanvas color={dominantColor} playing={isPlaying} />
-      {/* ========== 左栏：封面 + 信息 + 控制 ========== */}
+
       <div className="ov-left">
         <div
           className={`ov-disc ${isPlaying ? 'spinning' : ''}`}
@@ -84,43 +60,42 @@ export function SongTab(): ReactElement {
           />
         </div>
         <div className="ov-meta">
-          <span className="ov-meta-title">{mediaInfo.title || t('songTab.meta.notPlaying', { defaultValue: '未在播放' })}</span>
+          <span className="ov-meta-title">{mediaInfo.title || t('songTab.meta.notPlaying', { defaultValue: 'Not playing' })}</span>
           <span className="ov-meta-artist">{mediaInfo.artist || ''}</span>
           {mediaInfo.album && <span className="ov-meta-album">{mediaInfo.album}</span>}
           <div className="ov-controls">
-            <button className="ov-ctrl-btn" onClick={(e) => { e.stopPropagation(); handlePrev(); }} disabled={!isMusicPlaying} title={t('songTab.controls.prev', { defaultValue: '上一曲' })}>
-              <img src={SvgIcon.PREVIOUS_SONG} alt={t('songTab.controls.prev', { defaultValue: '上一曲' })} className="ov-ctrl-icon ov-ctrl-icon--sm" />
+            <button className="ov-ctrl-btn" onClick={(e) => { e.stopPropagation(); handlePrev(); }} disabled={!isMusicPlaying} title={t('songTab.controls.prev', { defaultValue: 'Previous' })}>
+              <img src={SvgIcon.PREVIOUS_SONG} alt={t('songTab.controls.prev', { defaultValue: 'Previous' })} className="ov-ctrl-icon ov-ctrl-icon--sm" />
             </button>
-            <button className="ov-ctrl-btn ov-ctrl-play" onClick={(e) => { e.stopPropagation(); handlePlayPause(); }} disabled={!isMusicPlaying} title={isPlaying ? t('songTab.controls.pause', { defaultValue: '暂停' }) : t('songTab.controls.play', { defaultValue: '播放' })}>
-              <img src={isPlaying ? SvgIcon.PAUSE : SvgIcon.CONTINUE} alt={isPlaying ? t('songTab.controls.pause', { defaultValue: '暂停' }) : t('songTab.controls.play', { defaultValue: '播放' })} className="ov-ctrl-icon" />
+            <button className="ov-ctrl-btn ov-ctrl-play" onClick={(e) => { e.stopPropagation(); handlePlayPause(); }} disabled={!isMusicPlaying} title={isPlaying ? t('songTab.controls.pause', { defaultValue: 'Pause' }) : t('songTab.controls.play', { defaultValue: 'Play' })}>
+              <img src={isPlaying ? SvgIcon.PAUSE : SvgIcon.CONTINUE} alt={isPlaying ? t('songTab.controls.pause', { defaultValue: 'Pause' }) : t('songTab.controls.play', { defaultValue: 'Play' })} className="ov-ctrl-icon" />
             </button>
-            <button className="ov-ctrl-btn" onClick={(e) => { e.stopPropagation(); handleNext(); }} disabled={!isMusicPlaying} title={t('songTab.controls.next', { defaultValue: '下一曲' })}>
-              <img src={SvgIcon.NEXT_SONG} alt={t('songTab.controls.next', { defaultValue: '下一曲' })} className="ov-ctrl-icon ov-ctrl-icon--sm" />
+            <button className="ov-ctrl-btn" onClick={(e) => { e.stopPropagation(); handleNext(); }} disabled={!isMusicPlaying} title={t('songTab.controls.next', { defaultValue: 'Next' })}>
+              <img src={SvgIcon.NEXT_SONG} alt={t('songTab.controls.next', { defaultValue: 'Next' })} className="ov-ctrl-icon ov-ctrl-icon--sm" />
             </button>
           </div>
         </div>
       </div>
 
-      {/* ========== 中栏：歌词 ========== */}
       <div className="ov-center">
         {lyricsLoading && (
           <div className="ov-lrc-loading">
             <span className="ov-lrc-loading-dot" />
             <span className="ov-lrc-loading-dot" />
             <span className="ov-lrc-loading-dot" />
-            <span className="ov-lrc-loading-label">{t('songTab.lyrics.loading', { defaultValue: '正在加载歌词' })}</span>
+            <span className="ov-lrc-loading-label">{t('songTab.lyrics.loading', { defaultValue: 'Loading lyrics' })}</span>
           </div>
         )}
-        {!lyricsLoading && !hasLyrics && isMusicPlaying && <span className="ov-lrc-hint">{t('songTab.lyrics.empty', { defaultValue: '暂无歌词' })}</span>}
+        {!lyricsLoading && !hasLyrics && isMusicPlaying && <span className="ov-lrc-hint">{t('songTab.lyrics.empty', { defaultValue: 'No lyrics' })}</span>}
         {!isMusicPlaying && (
           <div className="ov-onboarding">
-            <div className="ov-onboarding-title">{t('songTab.onboarding.title', { defaultValue: '音乐总览' })}</div>
-            <div className="ov-onboarding-desc">{t('songTab.onboarding.desc', { defaultValue: '播放音乐后，这里将展示实时信息' })}</div>
+            <div className="ov-onboarding-title">{t('songTab.onboarding.title', { defaultValue: 'Music Overview' })}</div>
+            <div className="ov-onboarding-desc">{t('songTab.onboarding.desc', { defaultValue: 'Once music starts, real-time info appears here' })}</div>
             <div className="ov-onboarding-features">
-              <div className="ov-onboarding-feat"><span className="ov-onboarding-dot" /><span>{t('songTab.onboarding.feature1', { defaultValue: '封面碟片、实时歌词与频谱动画' })}</span></div>
-              <div className="ov-onboarding-feat"><span className="ov-onboarding-dot" /><span>{t('songTab.onboarding.feature2', { defaultValue: '时间、天气与倒计时一览' })}</span></div>
+              <div className="ov-onboarding-feat"><span className="ov-onboarding-dot" /><span>{t('songTab.onboarding.feature1', { defaultValue: 'Cover disc, live lyrics, and waveform animation' })}</span></div>
+              <div className="ov-onboarding-feat"><span className="ov-onboarding-dot" /><span>{t('songTab.onboarding.feature2', { defaultValue: 'Time, weather, and countdown at a glance' })}</span></div>
             </div>
-            <div className="ov-onboarding-hint">{t('songTab.onboarding.hint', { defaultValue: '播放任意歌曲即可开始' })}</div>
+            <div className="ov-onboarding-hint">{t('songTab.onboarding.hint', { defaultValue: 'Play any song to begin' })}</div>
           </div>
         )}
         {isIntro && (
@@ -157,7 +132,6 @@ export function SongTab(): ReactElement {
         )}
       </div>
 
-      {/* ========== 右栏：时间/天气/倒计时/待办 ========== */}
       <div className="ov-right">
         <div className="ov-time">
           <span className="ov-time-clock">{formatTime(now)}</span>

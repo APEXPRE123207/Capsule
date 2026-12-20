@@ -1,21 +1,16 @@
 /*
  * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
+ *     /eIsland
  *
- * Copyright (C) 2026 JNTMTMTM
+      
  * Copyright (C) 2026 pyisland.com
  *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+   [](    )
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
- */
-
-/**
- * @file settings-album.css
- * @description 最大展开相册 Tab 样式：总览网格、单图查看、元数据侧栏
  */
 
 .album-tab {
@@ -317,6 +312,7 @@
     opacity: 0;
     transform: translateY(-2px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -458,7 +454,6 @@
   overflow: hidden;
   transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
 }
-
 
 .album-grid-item--selected {
   border-color: rgba(82, 168, 255, 0.55);

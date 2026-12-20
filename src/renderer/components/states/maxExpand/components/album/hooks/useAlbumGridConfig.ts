@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file useAlbumGridConfig.ts
- * @description 相册网格配置 hook — 列数、排序、筛选、分组及持久化。
- * @author 鸡哥
+       
  */
 
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -30,7 +11,6 @@ import type { AlbumFilterMode, AlbumGroupMode, AlbumItem, AlbumMeta, AlbumSortMo
 import { COLUMNS_STORE_KEY, GROUP_MODE_STORE_KEY, SORT_STORE_KEY } from '../config/albumConfig';
 import { clampColumns, formatDateGroup, getFolderName, getParentFolder, sortAlbumItems } from '../utils/albumUtils';
 
-/** 相册网格配置 hook */
 export function useAlbumGridConfig(
   items: AlbumItem[],
   metaCache: Record<number, AlbumMeta>,
@@ -46,7 +26,6 @@ export function useAlbumGridConfig(
   const [groupMode, setGroupMode] = useState<AlbumGroupMode>(initGroupMode);
   const [configInited, setConfigInited] = useState(false);
 
-  /** 用 init 值同步一次（仅首次 loaded 后） */
   useEffect(() => {
     if (!loaded || configInited) return;
     setColumns(initColumns);
@@ -55,25 +34,21 @@ export function useAlbumGridConfig(
     setConfigInited(true);
   }, [loaded, initColumns, initSortMode, initGroupMode, configInited]);
 
-  /** 持久化列数 */
   useEffect(() => {
     if (!loaded) return;
     window.api.storeWrite(COLUMNS_STORE_KEY, columns).catch(() => { });
   }, [columns, loaded]);
 
-  /** 持久化排序模式 */
   useEffect(() => {
     if (!loaded) return;
     window.api.storeWrite(SORT_STORE_KEY, sortMode).catch(() => { });
   }, [sortMode, loaded]);
 
-  /** 持久化浏览模式 */
   useEffect(() => {
     if (!loaded) return;
     window.api.storeWrite(GROUP_MODE_STORE_KEY, groupMode).catch(() => { });
   }, [groupMode, loaded]);
 
-  /** 已排序的条目列表 */
   const durationRef = useRef<Record<number, AlbumMeta>>({});
   const durationMeta = useMemo(() => {
     if (sortMode !== 'durationAsc' && sortMode !== 'durationDesc') return undefined;
@@ -86,14 +61,12 @@ export function useAlbumGridConfig(
   }, [sortMode, metaCache]);
   const sortedItems = useMemo(() => sortAlbumItems(items, sortMode, durationMeta ?? {}), [items, sortMode, durationMeta]);
 
-  /** 已筛选的条目列表 */
   const filteredItems = useMemo(() => {
     if (filterMode === 'image') return sortedItems.filter((item) => item.mediaType === 'image');
     if (filterMode === 'video') return sortedItems.filter((item) => item.mediaType === 'video');
     return sortedItems;
   }, [sortedItems, filterMode]);
 
-  /** 已分组的条目列表 */
   const groupedItems = useMemo(() => {
     if (groupMode === 'none') {
       return [{ key: 'all', title: t('albumTab.group.all'), subtitle: '', items: filteredItems }];

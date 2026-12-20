@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file smtcNativeBoundaries.test.ts
  * @description 真实 SMTC 订阅与封面提色的异步叶边界、状态通知和播放器别名测试
- * @author 鸡哥
+       
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -42,18 +24,18 @@ class ImageLeaf {
 
   onerror: (() => void) | null = null;
 
-  /** 记录原生图片叶，允许测试控制加载或失败。 */
+
   constructor() { images.push(this); }
 }
 const song: NowPlayingInfo = { title: 'Song', artist: 'Singer', album: '', isPlaying: true, position_ms: 0, duration_ms: 100, canFastForward: false, canSkip: false, canLike: false, canChangeVolume: false, canSetOutput: false };
-/** 等待封面及源检测的真实异步链。 */
+
 async function settle(): Promise<void> {
   await Array.from({ length: 20 }).reduce<Promise<void>>((previous) => previous.then(() => undefined), Promise.resolve());
 }
 beforeEach(() => {
   vi.resetModules();
   color.mockReset().mockResolvedValue({ rgb: () => ({ r: 10, g: 20, b: 30 }) });
-  current.mockReset().mockReturnValue(new Promise(() => {}));
+  current.mockReset().mockReturnValue(new Promise(() => { }));
   source.mockReset().mockResolvedValue({ sources: [] });
   subscribe.mockReset().mockReturnValue(unsubscribe);
   unsubscribe.mockReset();

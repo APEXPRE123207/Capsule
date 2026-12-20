@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file announcementApi.ts
- * @description 公告接口访问模块
- * @author 鸡哥
+       
  */
 
 import { getLanguage } from '../../i18n';
@@ -77,11 +58,6 @@ export async function writeAnnouncementLastShownAppVersion(version: string): Pro
 
 const DEFAULT_BVID = 'BV1QEE36eEWJ';
 
-/**
- * 将服务端公告字段收敛为客户端可渲染的数据。
- * @param value - 服务端返回的未知公告值。
- * @returns 有效公告，内容为空时返回 null。
- */
 function normalizeAnnouncement(value: unknown, useLegacyDefaultVideo = false): AnnouncementData | null {
   if (!value || typeof value !== 'object') return null;
   const data = value as Record<string, unknown>;
@@ -106,10 +82,6 @@ function normalizeAnnouncement(value: unknown, useLegacyDefaultVideo = false): A
   };
 }
 
-/**
- * 获取当前生效的单条 v1 公告。
- * @returns 当前公告；请求失败或没有有效公告时返回 null。
- */
 export async function fetchCurrentAnnouncement(): Promise<AnnouncementData | null> {
   try {
     const language = getLanguage();
@@ -130,10 +102,6 @@ export async function fetchCurrentAnnouncement(): Promise<AnnouncementData | nul
   }
 }
 
-/**
- * 获取当前生效的 v2 公告列表。
- * @returns 已规范化的公告数组；请求失败或响应无效时返回空数组。
- */
 export async function fetchAnnouncements(): Promise<AnnouncementData[]> {
   try {
     const language = getLanguage();
@@ -156,10 +124,6 @@ export async function fetchAnnouncements(): Promise<AnnouncementData[]> {
   }
 }
 
-/**
- * 获取公告状态机外链配置。
- * @returns 服务端下发的外链配置；请求失败或响应无效时返回空配置。
- */
 export async function fetchAnnouncementSocialConfig(): Promise<AnnouncementSocialConfig> {
   const emptyConfig: AnnouncementSocialConfig = {
     githubUrl: '',
@@ -191,7 +155,6 @@ export async function fetchAnnouncementSocialConfig(): Promise<AnnouncementSocia
   }
 }
 
-/** 广告轮播图数据 */
 export interface AdSlideData {
   id: number;
   title: string;
@@ -200,10 +163,6 @@ export interface AdSlideData {
   sortOrder: number;
 }
 
-/**
- * 获取当前生效的广告轮播图列表。
- * @returns 已规范化的广告数组；请求失败或响应无效时返回空数组。
- */
 export async function fetchAdSlides(): Promise<AdSlideData[]> {
   try {
     const response = await window.api.netFetch(

@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file formatFactoryToolSection.test.tsx
  * @description 验证图片格式转换、元数据、进度及音视频轨道提取分支。
- * @author 鸡哥
+       
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -51,12 +33,16 @@ describe('FormatFactoryToolSection', () => {
     mocks.convert.mockResolvedValue({ success: true, outputPath: '/output/photo.jpg', fileSize: 1024 });
     mocks.pickVideo.mockResolvedValue({ filePath: '/input/movie.MP4', fileSize: 4096 });
     mocks.extract.mockResolvedValue({ success: true, outputPath: '/output/track.mp3' });
-    vi.stubGlobal('window', { api: { pickFileForHash: mocks.pick, loadWallpaperFile: mocks.preview,
-      getAlbumMediaInfo: async (path: string) => {
-        const info = await mocks.stat(path);
-        return info ? { url: 'http://127.0.0.1/image', sizeBytes: info.size } : null;
-      }, pickVideoForExtract: mocks.pickVideo, extractVideoTrack: mocks.extract },
-    setInterval: globalThis.setInterval, clearInterval: globalThis.clearInterval, setTimeout: globalThis.setTimeout });
+    vi.stubGlobal('window', {
+      api: {
+        pickFileForHash: mocks.pick, loadWallpaperFile: mocks.preview,
+        getAlbumMediaInfo: async (path: string) => {
+          const info = await mocks.stat(path);
+          return info ? { url: 'http://127.0.0.1/image', sizeBytes: info.size } : null;
+        }, pickVideoForExtract: mocks.pickVideo, extractVideoTrack: mocks.extract
+      },
+      setInterval: globalThis.setInterval, clearInterval: globalThis.clearInterval, setTimeout: globalThis.setTimeout
+    });
   });
   afterEach(() => { vi.clearAllTimers(); vi.useRealTimers(); vi.unstubAllGlobals(); });
 

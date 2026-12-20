@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file graphSetUtils.ts
- * @description 常见实函数的完整定义域和值域，以及当前视图的采样估计。
- * @author 鸡哥
+       
  */
 
 import { EvalBuiltIn } from 'function-plot';
@@ -93,7 +74,6 @@ function constant(node: Node): number | null {
   return coefficients?.length === 1 ? coefficients[0] : null;
 }
 
-/** 多项式限制保留零点的开闭性，不通过稀疏采样猜测完整定义域。 */
 function polynomialRestriction(formula: string, condition: 'positive' | 'nonnegative' | 'nonzero'): Intervals | null {
   const coefficients = getPolynomialCoefficients(formula, 'radian');
   if (!coefficients?.every(Number.isFinite)) return null;
@@ -105,7 +85,7 @@ function polynomialRestriction(formula: string, condition: 'positive' | 'nonnega
   for (let index = 0; index < edges.length - 1; index += 1) {
     const lower = edges[index]; const upper = edges[index + 1];
     const sample = !Number.isFinite(lower) ? upper - Math.max(1, Math.abs(upper)) : !Number.isFinite(upper) ? lower + Math.max(1, Math.abs(lower)) : lower / 2 + upper / 2;
-    // 无实根时用原点判断整个实轴的符号。
+
     const x = roots.length ? sample : 0;
     const value = coefficients.reduceRight((sum, coefficient) => sum * x + coefficient, 0);
     if (accepts(value)) result.push(interval(lower, upper, condition === 'nonnegative', condition === 'nonnegative'));
@@ -134,9 +114,11 @@ function exactRange(node: Node): Intervals | null {
     const right = a === null ? null : exactRange(node.right); const left = b === null ? null : exactRange(node.left);
     if (node.operator === '^') {
       if (right && a !== null && a > 0) return a === 1 ? (right.length ? [interval(1, 1, true, true)] : []) : mapIntervals(right, (v) => a ** v, a < 1);
-      if (b !== null && Number.isInteger(b) && b < 0) return exactRange({ type: 'binary', operator: '÷', left: { type: 'number', value: 1 }, right: {
-        type: 'binary', operator: '^', left: node.left, right: { type: 'number', value: -b },
-      } });
+      if (b !== null && Number.isInteger(b) && b < 0) return exactRange({
+        type: 'binary', operator: '÷', left: { type: 'number', value: 1 }, right: {
+          type: 'binary', operator: '^', left: node.left, right: { type: 'number', value: -b },
+        }
+      });
       if (left && b !== null && Number.isInteger(b) && b >= 0) {
         if (b === 0) return left.length ? [interval(1, 1, true, true)] : [];
         const base = b % 2 ? left : union([...intersect(left, NONNEGATIVE), ...mapIntervals(intersect(left, [interval(-Infinity, 0, false, true)]), (v) => -v, true)]);
@@ -253,12 +235,6 @@ function exactDomain(node: Node): Intervals | null {
   return ['sin', 'cos', 'arctan', 'exp', 'abs'].includes(node.name) ? domain : null;
 }
 
-/** 分析完整区间；无法进行可靠解析时，只返回当前横坐标范围的采样估计。
- * @param formula - 计算器函数表达式
- * @param lower - 当前视图横坐标下限
- * @param upper - 当前视图横坐标上限
- * @returns 定义域和值域的区间、解析标记以及数值搜索范围
- */
 export function analyzeFunctionSets(formula: string, lower: number, upper: number): FunctionSets {
   if (![lower, upper].every(Number.isFinite) || lower >= upper) throw new Error('Invalid analysis range');
   const node = parseCalculatorFormula(formula);
@@ -279,7 +255,7 @@ export function analyzeFunctionSets(formula: string, lower: number, upper: numbe
     }
     return a / 2 + b / 2;
   };
-  // 已知定义域的各分支分别取样，不能把极点两侧的值域直接连接起来。
+
   const views = domain === null ? [interval(lower, upper, true, true)] : intersect(domain, [interval(lower, upper, true, true)]);
   views.forEach((view) => {
     let start: number | null = null; let minimum = Infinity; let maximum = -Infinity; let previous = view.lower;
@@ -299,7 +275,7 @@ export function analyzeFunctionSets(formula: string, lower: number, upper: numbe
       previous = x;
     }
   });
-  // 仅求值失败与整个视图无实数值要区分；后者是合法的空采样结果。
+
   if (!evaluated && sampleError) throw sampleError;
   return {
     domain: { intervals: domain ?? union(sampledDomain), exact: domain !== null, scope },
@@ -307,10 +283,6 @@ export function analyzeFunctionSets(formula: string, lower: number, upper: numbe
   };
 }
 
-/** 将区间集合格式化为数学记号，保留无穷端点和开闭边界。
- * @param result - 定义域或值域分析结果
- * @returns 可展示的数学区间集合
- */
 export function formatFunctionSet(result: FunctionSetResult): string {
   const value = (v: number): string => v === -Infinity ? '−∞' : v === Infinity ? '+∞' : formatDisplay(v);
   if (!result.intervals.length) return '∅';

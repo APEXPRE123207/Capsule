@@ -1,28 +1,6 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
 
-/**
- * @file useIdle.ts
- * @description Idle 状态交互逻辑 Hook
- * @author 鸡哥
- */
+
+
 
 import { useShallow } from 'zustand/react/shallow';
 import { useEffect, useState, useCallback } from 'react';
@@ -35,7 +13,7 @@ import { padZero } from '../utils/padZero';
 const TODOS_UPDATED_EVENT = 'todos-updated';
 const STORE_KEY = 'capsule-todos';
 
-/** Idle 状态交互逻辑 Hook */
+
 export function useIdle(props: IdleContentProps) {
   const { t } = useTranslation();
   const { isMusicPlaying, coverImage, isPlaying, handleNowPlayingUpdate, dominantColor } = useIslandStore(useShallow((store) => ({
@@ -78,7 +56,7 @@ export function useIdle(props: IdleContentProps) {
       if (typeof value === 'boolean') {
         setMusicOuterGlowEffectEnabled(value);
       }
-    }).catch(() => {});
+    }).catch(() => { });
 
     const handler = (e: Event): void => {
       if (cancelled) return;

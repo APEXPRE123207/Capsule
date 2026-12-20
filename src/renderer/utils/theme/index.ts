@@ -1,66 +1,30 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
 
-/**
- * @file index.ts
- * @description 主题管理工具：初始化、切换、监听系统主题变更
- * @author 鸡哥
- */
 
 export type ThemeMode = 'dark' | 'light' | 'system';
 
-/** 主题切换动画的圆心坐标（相对于当前视口） */
 export interface ThemeTransitionOrigin {
   x: number;
   y: number;
 }
 
-/** 系统偏好媒体查询 */
 const darkMq = window.matchMedia('(prefers-color-scheme: dark)');
 
-/** 当前生效的模式（存储用户选择，非最终视觉主题） */
 let currentMode: ThemeMode = 'dark';
 
-/** 幂等标记：防止 initTheme 重复注册监听器 */
 let initialized = false;
 
-/** 根据用户模式解析最终视觉主题 */
 function getVisualTheme(mode: ThemeMode): 'dark' | 'light' {
   return mode === 'system' ? (darkMq.matches ? 'dark' : 'light') : mode;
 }
 
-/**
- * 根据模式解析最终视觉主题并设置 data-theme
- */
 function applyVisualTheme(mode: ThemeMode): void {
   document.documentElement.setAttribute('data-theme', getVisualTheme(mode));
 }
 
-/** 用户要求减少动态效果时跳过主题切换动画 */
 function prefersReducedMotion(): boolean {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-/**
- * 从指定位置以圆形扩散方式应用主题；不支持 View Transitions 时直接切换。
- */
 function applyVisualThemeWithTransition(
   mode: ThemeMode,
   origin: ThemeTransitionOrigin | undefined,
@@ -98,22 +62,15 @@ function applyVisualThemeWithTransition(
       },
       animationOptions,
     );
-  }).catch(() => {});
+  }).catch(() => { });
 }
 
-/**
- * 系统主题变化回调（仅 system 模式下生效）
- */
 function onSystemThemeChange(): void {
   if (currentMode === 'system') {
     applyVisualTheme('system');
   }
 }
 
-/**
- * 初始化主题：从持久化读取模式并应用
- * 应在 React 挂载前调用，避免白屏闪烁
- */
 export async function initTheme(): Promise<void> {
   try {
     const mode = (await window.api.themeModeGet()) as ThemeMode;
@@ -123,7 +80,6 @@ export async function initTheme(): Promise<void> {
   }
   applyVisualTheme(currentMode);
 
-  // 幂等保护：防止重复注册监听器
   if (initialized) return;
   initialized = true;
 
@@ -139,10 +95,6 @@ export async function initTheme(): Promise<void> {
   });
 }
 
-/**
- * 切换主题模式并持久化
- * @param mode - 目标模式
- */
 export async function setThemeMode(mode: ThemeMode, origin?: ThemeTransitionOrigin): Promise<void> {
   const previousVisualTheme = getVisualTheme(currentMode);
   currentMode = mode;
@@ -150,9 +102,6 @@ export async function setThemeMode(mode: ThemeMode, origin?: ThemeTransitionOrig
   await window.api.themeModeSet(mode);
 }
 
-/**
- * 获取当前主题模式
- */
 export function getThemeMode(): ThemeMode {
   return currentMode;
 }

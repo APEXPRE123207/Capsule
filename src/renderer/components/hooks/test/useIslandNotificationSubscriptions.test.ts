@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file useIslandNotificationSubscriptions.test.ts
  * @description 通知订阅 Hook 的真实更新 API、剪贴板元信息、开关状态与订阅清理测试。
- * @author 鸡哥
+       
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -144,7 +126,7 @@ describe('useIslandNotificationSubscriptions 实际订阅与通知', () => {
     await mount(); const previous = [...cleanups.values()];
     renderWithHooks(() => useIslandNotificationSubscriptions({ ...input, language: 'en-US' })); runEffects();
     previous.forEach((cleanup) => { expect(cleanup).toHaveBeenCalledOnce(); });
-    unmountHooks(); expect(listeners.size).toBe(0); [...cleanups.values()].forEach((cleanup) => { expect(cleanup).toHaveBeenCalledOnce(); });
+    unmountHooks(); expect(listeners.size).toBe(0);[...cleanups.values()].forEach((cleanup) => { expect(cleanup).toHaveBeenCalledOnce(); });
   });
   it('可选原生订阅 API 缺失仍可初始化和清理', async () => {
     vi.stubGlobal('window', { api: { storeRead, onSourceSwitchRequest: subscriptionApi.onSourceSwitchRequest } });

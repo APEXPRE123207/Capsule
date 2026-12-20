@@ -1,11 +1,11 @@
 /*
  * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
+  
  *
- * Copyright (C) 2026 JNTMTMTM
+      
  * Copyright (C) 2026 pyisland.com
  *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+   [](https://github.com/  APEX)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,8 +20,7 @@
 
 /**
  * @file useStandaloneWindowBackgroundVideoSync.ts
- * @description 独立窗口背景视频同步 Hook。
- * @author 鸡哥
+       
  */
 
 import { useEffect, useRef } from 'react';
@@ -42,11 +41,6 @@ interface StandaloneWindowBackgroundVideoSyncState {
   handleVideoCanPlay: React.ReactEventHandler<HTMLVideoElement>;
 }
 
-/**
- * @description 管理独立窗口背景视频循环与播放参数。
- * @param options - 独立窗口背景视频同步配置。
- * @returns 视频事件处理函数集合。
- */
 export function useStandaloneWindowBackgroundVideoSync(options: UseStandaloneWindowBackgroundVideoSyncOptions): StandaloneWindowBackgroundVideoSyncState {
   const {
     bgMedia,
@@ -69,7 +63,7 @@ export function useStandaloneWindowBackgroundVideoSync(options: UseStandaloneWin
     const restart = (): void => {
       if (!bgVideoLoopRef.current || !canPlayBackgroundVideo(el)) return;
       try { el.currentTime = 0; } catch { /* ignore */ }
-      el.play().catch(() => {});
+      el.play().catch(() => { });
     };
     const onEnded = (): void => { restart(); };
     const onTimeUpdate = (): void => {
@@ -93,7 +87,7 @@ export function useStandaloneWindowBackgroundVideoSync(options: UseStandaloneWin
     if (!el) return;
     if (el.ended && canPlayBackgroundVideo(el)) {
       try { el.currentTime = 0; } catch { /* ignore */ }
-      el.play().catch(() => {});
+      el.play().catch(() => { });
     }
   }, [bgVideoLoop, bgVideoElementRef]);
 
@@ -114,7 +108,7 @@ export function useStandaloneWindowBackgroundVideoSync(options: UseStandaloneWin
     event.currentTarget.loop = false;
     event.currentTarget.volume = Math.max(0, Math.min(1, bgVideoVolume));
     event.currentTarget.playbackRate = Math.max(0.25, Math.min(3, bgVideoRate));
-    if (canPlayBackgroundVideo(event.currentTarget)) event.currentTarget.play().catch(() => {});
+    if (canPlayBackgroundVideo(event.currentTarget)) event.currentTarget.play().catch(() => { });
   };
 
   return {

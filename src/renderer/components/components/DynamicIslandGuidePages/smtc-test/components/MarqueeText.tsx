@@ -1,11 +1,11 @@
 /*
  * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
+  
  *
- * Copyright (C) 2026 JNTMTMTM
+      
  * Copyright (C) 2026 pyisland.com
  *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+   [](https://github.com/  APEX)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,18 +20,13 @@
 
 /**
  * @file MarqueeText.tsx
- * @description 溢出时自动滚动的文本组件
- * @author 鸡哥
+       
  */
 
 import type { CSSProperties, ReactElement } from 'react';
 import type { MarqueeTextProps } from '../types';
 import { useMarqueeOverflow } from '../hooks/useMarqueeOverflow';
 
-/**
- * 溢出滚动文本
- * @description 文本超出容器宽度时自动播放滚动动画
- */
 export function MarqueeText({ children, className }: MarqueeTextProps): ReactElement {
   const { containerRef, textRef, distance } = useMarqueeOverflow(children);
 

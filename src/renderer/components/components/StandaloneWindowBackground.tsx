@@ -1,11 +1,11 @@
 /*
  * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
+  
  *
- * Copyright (C) 2026 JNTMTMTM
+      
  * Copyright (C) 2026 pyisland.com
  *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+   [](https://github.com/  APEX)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,8 +20,7 @@
 
 /**
  * @file StandaloneWindowBackground.tsx
- * @description 独立窗口背景渲染组件（图片/视频）。
- * @author 鸡哥
+       
  */
 
 import type { JSX, MutableRefObject, ReactEventHandler } from 'react';
@@ -40,11 +39,6 @@ interface StandaloneWindowBackgroundProps {
   onVideoCanPlay: ReactEventHandler<HTMLVideoElement>;
 }
 
-/**
- * @description 渲染独立窗口背景层。
- * @param props - 独立窗口背景渲染参数。
- * @returns 独立窗口背景层节点。
- */
 export function StandaloneWindowBackground(props: StandaloneWindowBackgroundProps): JSX.Element {
   const {
     bgMedia,

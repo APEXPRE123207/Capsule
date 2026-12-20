@@ -1,30 +1,4 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
 
-/**
- * @file sodaMusic.ts
- * @description 汽水音乐逐字歌词拉取 — 多策略搜索 + 评分匹配 → 详情接口 → 明文 KRC 前缀式音节解析
- *              移植自 Lyrix fetchers/soda_music.rs + searchers/soda_music.rs
- * @author 鸡哥
- * @docs https://github.com/cXp1r/lyricify-lyrics-provider-rs
- */
 
 import { logger } from '../../../../../utils/logger';
 import { parseSyncedLines } from '../parsers';
@@ -53,13 +27,11 @@ async function searchSodaMusicApi(query: string): Promise<SearchCandidate[]> {
   }).filter((song) => song.id && song.title);
 }
 
-/* ── 详情 + 逐字歌词获取 ───────────────────────────────────────────── */
-
 async function fetchKaraokeByTrackId(trackId: string): Promise<KaraokeLine[] | null> {
   const detailJson = await window.api.qishuiLyrics(trackId);
   const auth = detailJson && typeof detailJson.auth === 'string' ? detailJson.auth : 'unknown';
   const content = detailJson && typeof detailJson.lyric === 'string' ? detailJson.lyric : null;
-  // 纯音乐返回无音节的提示行作为确定结果，避免继续向其他逐字源回退。
+  
   if (!content && detailJson?.instrumental) {
     logger.info(`${LOG_TAG} 纯音乐, trackId=${trackId}, auth=${auth}`);
     return [{ time_ms: 0, duration_ms: 0, text: instrumentalLyricText(), syllables: [], instrumental: true }];
@@ -69,9 +41,8 @@ async function fetchKaraokeByTrackId(trackId: string): Promise<KaraokeLine[] | n
     return null;
   }
 
-  // 汽水音乐 KRC 为前缀式 `<s,d>text` 或 `(s,d)text`，偏移已是相对值
   const lines = parseSyncedLines(content, 'prefix', 'relative');
-  // 只用音节判断来源是否可用，混合内容中的普通行与纯符号行仍需显示。
+  
   if (!lines.some((line) => line.syllables.length > 0)) {
     logger.warn(`${LOG_TAG} 解析出 0 行逐字, trackId=${trackId}, auth=${auth}`);
     return null;
@@ -79,8 +50,6 @@ async function fetchKaraokeByTrackId(trackId: string): Promise<KaraokeLine[] | n
   logger.info(`${LOG_TAG} 获取成功, trackId=${trackId}, auth=${auth}, 行数=${lines.length}`);
   return lines;
 }
-
-/* ── 对外入口 ──────────────────────────────────────────────────────── */
 
 export async function fetchKaraokeFromSodaMusic(title: string, artist: string): Promise<KaraokeLine[] | null> {
   logger.info(`${LOG_TAG} 开始获取逐字, title="${title}", artist="${artist}"`);

@@ -1,11 +1,11 @@
 /*
  * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
+  
  *
- * Copyright (C) 2026 JNTMTMTM
+      
  * Copyright (C) 2026 pyisland.com
  *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+   [](https://github.com/  APEX)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,8 +20,7 @@
 
 /**
  * @file OverviewTab.tsx
- * @description Expanded 总览 Tab — 仪表盘式概览：时间、天气、音乐状态、倒计时、待办
- * @author 鸡哥
+       
  */
 
 import { useTranslation } from 'react-i18next';
@@ -41,11 +40,6 @@ import {
 import type { ReactElement, ReactNode } from 'react';
 import type { OverviewWidgetType } from '../types/overviewTypes';
 
-/**
- * 总览 Tab
- * @description 展开状态下仪表盘式概览面板
- * @returns 总览面板
- */
 export function OverviewTab(): ReactElement {
   const { t } = useTranslation();
   const {
@@ -72,11 +66,6 @@ export function OverviewTab(): ReactElement {
   const gradientClockVars = buildGradientClockVars(layoutConfig);
   const dayName = t(`overview.time.weekdays.${now.getDay()}`, { defaultValue: getDayName(now) });
 
-  /**
-   * 渲染控件
-   * @param type - 控件类型
-   * @returns 控件元素
-   */
   const renderWidget = (type: OverviewWidgetType): ReactNode => {
     switch (type) {
       case 'shortcuts':
@@ -125,31 +114,29 @@ export function OverviewTab(): ReactElement {
 
   return (
     <div className="expand-tab-panel overview-dashboard">
-      {/* ========== 左区 ========== */}
+
       <div className="ov-dash-slot ov-dash-slot-left">
         {renderWidget(layoutConfig.left)}
       </div>
 
-      {/* ========== 中区：时间（始终居中） ========== */}
       <div className={`ov-dash-time ov-dash-time--${layoutConfig.clockStyle}`} style={gradientClockVars}>
-        <span className="ov-dash-date">{t('overview.time.date', { defaultValue: '{{yyyy}}年{{month}}月{{day}}日 {{dayName}}', yyyy, month, day, dayName })}</span>
+        <span className="ov-dash-date">{t('overview.time.date', { defaultValue: '{{yyyy}}-{{month}}-{{day}} {{dayName}}', yyyy, month, day, dayName })}</span>
         <span className="ov-dash-clock">{layoutConfig.clockStyle === 'minimal' ? `${hh}:${mm}` : `${hh}:${mm}:${ss}`}</span>
         <span className="ov-dash-lunar">{getLunarDate(now)}</span>
         {layoutConfig.clockStyle !== 'minimal' && (
           <div className="ov-dash-yiji">
             <div className="ov-dash-yiji-row">
-              <span className="ov-dash-yiji-label yi">{t('overview.time.yi', { defaultValue: '宜' })}</span>
+              <span className="ov-dash-yiji-label yi">{t('overview.time.yi', { defaultValue: 'P' })}</span>
               <span className="ov-dash-yiji-items">{getDayYi(now).slice(0, 3).join(' · ')}</span>
             </div>
             <div className="ov-dash-yiji-row">
-              <span className="ov-dash-yiji-label ji">{t('overview.time.ji', { defaultValue: '忌' })}</span>
+              <span className="ov-dash-yiji-label ji">{t('overview.time.ji', { defaultValue: 'C' })}</span>
               <span className="ov-dash-yiji-items">{getDayJi(now).slice(0, 3).join(' · ')}</span>
             </div>
           </div>
         )}
       </div>
 
-      {/* ========== 右区 ========== */}
       <div className="ov-dash-slot ov-dash-slot-right">
         {renderWidget(layoutConfig.right)}
       </div>

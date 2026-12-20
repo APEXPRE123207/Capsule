@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file userAccountApi.wallpaper.ts
- * @description 壁纸市场相关接口（列表、详情、上传、编辑、删除、应用、评分、举报）。
- * @author 鸡哥
+       
  */
 
 import {
@@ -39,11 +20,6 @@ import type {
   WallpaperTagItem,
 } from './userAccountApi.types';
 
-/**
- * 统一壁纸市场列表返回结构。
- * @param data - 接口返回的列表数据。
- * @returns 规范化后的列表项与总数。
- */
 export function normalizeWallpaperMarketListData(
   data: WallpaperMarketListData | WallpaperMarketItem[] | undefined,
 ): { items: WallpaperMarketItem[]; total: number | null } {
@@ -61,12 +37,6 @@ export function normalizeWallpaperMarketListData(
   return { items: [], total: null };
 }
 
-/**
- * 查询壁纸市场列表。
- * @param token - 用户 token。
- * @param params - 查询参数。
- * @returns 壁纸列表结果。
- */
 export function listUserWallpapers(
   token: string,
   params: { keyword?: string; type?: 'image' | 'video'; sort?: 'newest' | 'rating' | 'apply'; page?: number; pageSize?: number } = {},
@@ -84,12 +54,6 @@ export function listUserWallpapers(
   });
 }
 
-/**
- * 查询当前用户上传的壁纸列表。
- * @param token - 用户 token。
- * @param params - 查询参数。
- * @returns 壁纸列表结果。
- */
 export function listMyUserWallpapers(
   token: string,
   params: { keyword?: string; type?: 'image' | 'video'; sort?: 'newest' | 'rating' | 'apply'; page?: number; pageSize?: number } = {},
@@ -107,13 +71,6 @@ export function listMyUserWallpapers(
   });
 }
 
-/**
- * 搜索壁纸标签。
- * @param token - 用户 token。
- * @param keyword - 标签关键词。
- * @param limit - 返回条数。
- * @returns 标签列表结果。
- */
 export function searchUserTags(
   token: string,
   keyword: string,
@@ -128,12 +85,6 @@ export function searchUserTags(
   });
 }
 
-/**
- * 查询壁纸详情。
- * @param token - 用户 token。
- * @param id - 壁纸 ID。
- * @returns 壁纸详情结果。
- */
 export function getUserWallpaperDetail(token: string, id: number): Promise<UserAccountResult<WallpaperMarketItem>> {
   return request<WallpaperMarketItem>(`/v1/user/wallpapers/detail?id=${encodeURIComponent(String(id))}`, {
     method: 'GET',
@@ -141,13 +92,6 @@ export function getUserWallpaperDetail(token: string, id: number): Promise<UserA
   });
 }
 
-/**
- * 上传壁纸。
- * @param token - 用户 token。
- * @param payload - 上传参数。
- * @param options - 上传选项。
- * @returns 上传结果。
- */
 export async function uploadUserWallpaper(
   token: string,
   payload: UploadWallpaperPayload,
@@ -209,12 +153,6 @@ export async function uploadUserWallpaper(
   });
 }
 
-/**
- * 修改壁纸元数据。
- * @param token - 用户 token。
- * @param payload - 修改参数。
- * @returns 修改结果。
- */
 export function updateUserWallpaperMetadata(
   token: string,
   payload: { id: number; title: string; description?: string; type?: 'image' | 'video'; tags?: string; copyrightInfo?: string },
@@ -233,12 +171,6 @@ export function updateUserWallpaperMetadata(
   });
 }
 
-/**
- * 删除用户壁纸。
- * @param token - 用户 token。
- * @param id - 壁纸 ID。
- * @returns 删除结果。
- */
 export function deleteUserWallpaper(token: string, id: number): Promise<UserAccountResult<unknown>> {
   return request(`/v1/user/wallpapers/delete?id=${encodeURIComponent(String(id))}`, {
     method: 'DELETE',
@@ -246,12 +178,6 @@ export function deleteUserWallpaper(token: string, id: number): Promise<UserAcco
   });
 }
 
-/**
- * 应用壁纸并计数。
- * @param token - 用户 token。
- * @param id - 壁纸 ID。
- * @returns 应用结果。
- */
 export function applyUserWallpaper(token: string, id: number): Promise<UserAccountResult<unknown>> {
   return request('/v1/user/wallpapers/apply', {
     method: 'POST',
@@ -260,13 +186,6 @@ export function applyUserWallpaper(token: string, id: number): Promise<UserAccou
   });
 }
 
-/**
- * 评分壁纸。
- * @param token - 用户 token。
- * @param id - 壁纸 ID。
- * @param score - 分数（1-5）。
- * @returns 评分结果。
- */
 export function rateUserWallpaper(token: string, id: number, score: number): Promise<UserAccountResult<unknown>> {
   return request('/v1/user/wallpapers/rate', {
     method: 'POST',
@@ -275,12 +194,6 @@ export function rateUserWallpaper(token: string, id: number, score: number): Pro
   });
 }
 
-/**
- * 举报壁纸。
- * @param token - 用户 token。
- * @param payload - 举报参数。
- * @returns 举报结果。
- */
 export function reportUserWallpaper(
   token: string,
   payload: { id: number; reasonType: string; reasonDetail?: string },

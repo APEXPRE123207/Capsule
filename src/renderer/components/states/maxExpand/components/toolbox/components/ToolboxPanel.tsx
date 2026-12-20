@@ -1,34 +1,11 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
 
-/**
- * @file ToolboxPanel.tsx
- * @description 工具箱首页和各工具页面的组合展示。
- * @author 鸡哥
- */
 
 import { DownloadToolSection } from '../../tools/components/DownloadToolSection';
 import { EncodingServiceToolSection } from '../../tools/components/EncodingServiceToolSection';
 import { FileCompressionToolSection } from '../../tools/components/FileCompressionToolSection';
 import { FileServiceToolSection } from '../../tools/components/FileServiceToolSection';
 import { NetworkServiceToolSection } from '../../tools/components/NetworkServiceToolSection';
+import { QrCodeToolSection } from '../../tools/components/QrCodeToolSection';
 import { SoftwareToolSection } from '../../tools/components/SoftwareToolSection';
 import { FormatFactoryToolSection } from '../../tools/components/FormatFactoryToolSection';
 import { TranslateToolSection } from '../../tools/components/TranslateToolSection';
@@ -37,14 +14,6 @@ import { ToolboxIndex } from './ToolboxIndex';
 import type { ReactElement } from 'react';
 import type { ToolboxPanelProps } from '../types';
 
-/**
- * 渲染当前工具页面及对应子页标题。
- * @param props - 面板展示输入。
- * @param props.t - 当前语言翻译函数。
- * @param props.navigation - 页面选择状态及导航操作。
- * @param props.onSoftwareFeedbackNavigate - 软件反馈页面跳转操作。
- * @returns 当前工具面板。
- */
 export function ToolboxPanel({ t, navigation, onSoftwareFeedbackNavigate }: ToolboxPanelProps): ReactElement {
   const {
     activeSidebar, downloadPage, setDownloadPage, fileCompressionPage, setFileCompressionPage,
@@ -81,6 +50,7 @@ export function ToolboxPanel({ t, navigation, onSoftwareFeedbackNavigate }: Tool
         </div>
       )}
       {activeSidebar === 'index' && <ToolboxIndex t={t} navigation={navigation} />}
+      {activeSidebar === 'qrCode' && <QrCodeToolSection />}
       {activeSidebar === 'download' && (
         <DownloadToolSection
           downloadPage={downloadPage}

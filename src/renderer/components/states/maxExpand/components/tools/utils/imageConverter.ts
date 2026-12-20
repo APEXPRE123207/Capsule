@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file imageConverter.ts
- * @description 格式工厂图片格式转换工具函数（前端实现）
- * @author 鸡哥
+       
  */
 import type {
   FormatFactoryIcoOutputSize,
@@ -52,7 +33,7 @@ function getFileBaseName(filePath: string): string {
 function loadImage(dataUrl: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
     const img = new Image();
-    // 本地资源协议与页面不同源，启用 CORS 才能继续导出画布。
+
     img.crossOrigin = 'anonymous';
     img.onload = () => resolve(img);
     img.onerror = () => reject(new Error('image load failed'));
@@ -94,12 +75,6 @@ async function buildIcoBlobFromPng(pngBlob: Blob, iconSize: number): Promise<Blo
   return new Blob([header, pngBytes], { type: 'image/x-icon' });
 }
 
-/**
- * 编码带透明通道的 BMP V4，避免浏览器不支持 image/bmp 时静默生成 PNG。
- * @param canvas - 已绘制原图的画布。
- * @param ctx - 原图画布上下文。
- * @returns 包含标准 BMP 文件头、颜色掩码与 BGRA 像素的图片。
- */
 function canvasToBmp(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D): Blob {
   const { width, height } = canvas;
   const rgba = ctx.getImageData(0, 0, width, height).data;
@@ -111,7 +86,7 @@ function canvasToBmp(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D): 
   view.setUint32(10, pixelOffset, true);
   view.setUint32(14, 108, true);
   view.setInt32(18, width, true);
-  // 负高度按从上到下的行顺序保存，与 Canvas 像素顺序一致。
+
   view.setInt32(22, -height, true);
   view.setUint16(26, 1, true);
   view.setUint16(28, 32, true);
@@ -145,11 +120,6 @@ function triggerBlobDownload(blob: Blob, fileName: string): void {
   }, 1000);
 }
 
-/**
- * 在渲染进程执行图片格式转换并触发保存。
- * @param params - 本机源文件、目标格式、图标尺寸与图片质量。
- * @returns 实际保存格式的转换结果，或加载、解码及保存失败原因。
- */
 export async function convertImageInRenderer(params: ConvertImageInRendererParams): Promise<ConvertImageInRendererResult> {
   const { filePath, targetFormat, icoSize, quality = 1 } = params;
 

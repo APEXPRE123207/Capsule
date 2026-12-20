@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file downloadToolLifecycleRuntime.test.tsx
  * @description 真实下载页面与任务 Hook、IPC更新、滚轮导航和失败反馈联合测试。
- * @author 鸡哥
+       
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -237,7 +219,7 @@ describe('DownloadToolSection real hook and native updates', () => {
   });
   it.each(['false', 'fallback', 'rejected-empty'] as const)('native start %s yields actual error without history', async (kind) => {
     await mount();
-    if (kind === 'rejected-empty') leaves.start.mockRejectedValue(new Error(''));else {
+    if (kind === 'rejected-empty') leaves.start.mockRejectedValue(new Error('')); else {
       leaves.start.mockResolvedValue({
         ok: false,
         message: kind === 'false' ? 'denied' : ''
@@ -252,7 +234,7 @@ describe('DownloadToolSection real hook and native updates', () => {
     leaves.list.mockResolvedValue([task()]);
     page = 'history';
     await mount();
-    if (kind === 'rejected') leaves.pause.mockRejectedValue(new Error('bridge'));else leaves.pause.mockResolvedValue(kind === 'success');
+    if (kind === 'rejected') leaves.pause.mockRejectedValue(new Error('bridge')); else leaves.pause.mockResolvedValue(kind === 'success');
     invoke(button('tasks.pause'), 'onClick');
     await settleHook();
     expect(leaves.pause).toHaveBeenCalledWith('task');
@@ -265,7 +247,7 @@ describe('DownloadToolSection real hook and native updates', () => {
     })]);
     page = 'history';
     await mount();
-    if (kind === 'rejected') leaves.resume.mockRejectedValue(new Error('bridge'));else {
+    if (kind === 'rejected') leaves.resume.mockRejectedValue(new Error('bridge')); else {
       leaves.resume.mockResolvedValue({
         ok: kind === 'success',
         message: kind === 'message' ? 'resume denied' : ''
@@ -316,7 +298,7 @@ describe('DownloadToolSection real hook and native updates', () => {
   it.each(['false', 'rejected', 'success'] as const)('native cancel %s uses actual active request and history cancellation', async (kind) => {
     leaves.list.mockResolvedValue([task()]);
     await mount();
-    if (kind === 'rejected') leaves.cancel.mockRejectedValue(new Error('cancel'));else leaves.cancel.mockResolvedValue(kind === 'success');
+    if (kind === 'rejected') leaves.cancel.mockRejectedValue(new Error('cancel')); else leaves.cancel.mockResolvedValue(kind === 'success');
     invoke(button('form.cancelCurrent'), 'onClick');
     await settleHook();
     expect(leaves.cancel).toHaveBeenCalledWith('task');

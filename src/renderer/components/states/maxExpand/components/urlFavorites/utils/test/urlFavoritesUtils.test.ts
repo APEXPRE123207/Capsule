@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file urlFavoritesUtils.test.ts
  * @description 收藏工具真实解析、格式正规化、导出和持久化边界测试。
- * @author 鸡哥
+       
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -77,12 +59,14 @@ describe('收藏真实工具边界', () => {
   });
   it('HTML 原生叶锚点的有效添加日期、缺失日期与目录都进入真实解析', () => {
     const anchors = [
-      { getAttribute: (key: string) => {
-        if (key.toLowerCase() === 'href') {
-          return 'https://one.com';
-        }
-        return key.toLowerCase() === 'add_date' ? '2' : null;
-      }, textContent: ' First ', closest: () => ({ previousElementSibling: { textContent: ' Work ' } }) },
+      {
+        getAttribute: (key: string) => {
+          if (key.toLowerCase() === 'href') {
+            return 'https://one.com';
+          }
+          return key.toLowerCase() === 'add_date' ? '2' : null;
+        }, textContent: ' First ', closest: () => ({ previousElementSibling: { textContent: ' Work ' } })
+      },
       { getAttribute: (key: string) => key.toLowerCase() === 'href' ? 'https://two.com' : null, textContent: '', closest: () => null },
     ];
     class ParserLeaf {

@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file alarmSound.ts
- * @description 闹钟系统铃声枚举与播放控制工具。
- * @author 鸡哥
+       
  */
 
 import { readEffectiveAudioVolume } from './volume';
@@ -148,11 +129,6 @@ function fadeVolume(from: number, to: number, durationMs: number, onDone?: () =>
   fadeAnimationFrameId = window.requestAnimationFrame(step);
 }
 
-/**
- * 标准化系统闹钟铃声值。
- * @param value - 任意来源的铃声值。
- * @returns 合法的系统闹钟铃声枚举。
- */
 export function normalizeSystemAlarmRingtone(value: unknown): SystemAlarmRingtone {
   if (value === SystemAlarmRingtone.ALARM_1 || value === SystemAlarmRingtone.ALARM_2 || value === SystemAlarmRingtone.ALARM_3) {
     return value;
@@ -160,10 +136,6 @@ export function normalizeSystemAlarmRingtone(value: unknown): SystemAlarmRington
   return DEFAULT_SYSTEM_ALARM_RINGTONE;
 }
 
-/**
- * 播放闹钟铃声。
- * @param options - 闹钟播放配置。
- */
 export function playAlarmSound(options: { ringtone: SystemAlarmRingtone; loop: boolean }): void {
   const requestId = ++playbackRequestId;
   const audio = ensureAudio(options.ringtone);
@@ -180,13 +152,9 @@ export function playAlarmSound(options: { ringtone: SystemAlarmRingtone; loop: b
     const targetVolume = await readEffectiveAudioVolume('alarm').catch(() => 1);
     if (requestId !== playbackRequestId) return;
     fadeVolume(0, targetVolume, FADE_IN_DURATION_MS);
-  }).catch(() => {});
+  }).catch(() => { });
 }
 
-/**
- * 预览指定铃声，再次触发同一铃声可暂停预览。
- * @param ringtone - 需要预览的铃声。
- */
 export function previewAlarmSound(ringtone: SystemAlarmRingtone): void {
   const requestId = ++playbackRequestId;
   const normalizedRingtone = normalizeSystemAlarmRingtone(ringtone);
@@ -240,9 +208,6 @@ export function previewAlarmSound(ringtone: SystemAlarmRingtone): void {
   });
 }
 
-/**
- * 停止铃声预览播放。
- */
 export function stopPreviewAlarmSound(): void {
   if (!activeAudio || playbackMode !== 'preview') return;
   playbackRequestId += 1;
@@ -256,9 +221,6 @@ export function stopPreviewAlarmSound(): void {
   setPlaybackMode('idle');
 }
 
-/**
- * 停止闹钟铃声播放。
- */
 export function stopAlarmSound(): void {
   playbackRequestId += 1;
   if (!activeAudio) return;
@@ -276,11 +238,6 @@ export function stopAlarmSound(): void {
   });
 }
 
-/**
- * 订阅铃声预览状态变化。
- * @param listener - 预览状态监听器。
- * @returns 取消订阅函数。
- */
 export function subscribePreviewAlarmSoundState(
   listener: (state: { playing: boolean; ringtone: SystemAlarmRingtone | null }) => void,
 ): () => void {

@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file hoverTimeControlsRuntime.test.ts
  * @description 真实亮度音量防抖、工具截图与隐藏退出按钮的原生边界测试。
- * @author 鸡哥
+       
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useBrightness } from '../useBrightness';
@@ -142,7 +124,7 @@ describe.each(['brightness', 'volume'] as const)('true %s device controls', (kin
     expect(set).toHaveBeenCalledExactlyOnceWith(0);
   });
   it.each(['null', 'rejected'] as const)('native %s read leaves control unavailable', async (failure) => {
-    if (failure === 'null') get.mockResolvedValue(null);else get.mockRejectedValue(new Error('device'));
+    if (failure === 'null') get.mockResolvedValue(null); else get.mockRejectedValue(new Error('device'));
     control(kind);
     flushHookEffects();
     await settleHook();
@@ -157,7 +139,7 @@ describe.each(['brightness', 'volume'] as const)('true %s device controls', (kin
     control(kind);
     flushHookEffects();
     unmountHook();
-    if (result === 'resolve') pending.resolve(90);else pending.reject(new Error('late'));
+    if (result === 'resolve') pending.resolve(90); else pending.reject(new Error('late'));
     await settleHook();
     expect(control(kind)).toMatchObject({
       value: 50,
@@ -229,7 +211,7 @@ describe('true screenshot and native action buttons', () => {
     renderHook(useToolButtons);
     flushHookEffects();
     unmountHook();
-    if (kind === 'resolve') pending.resolve('display');else pending.reject(new Error('late'));
+    if (kind === 'resolve') pending.resolve('display'); else pending.reject(new Error('late'));
     await settleHook();
     await renderHook(useToolButtons).handleScreenshot();
     expect(region).toHaveBeenCalledOnce();

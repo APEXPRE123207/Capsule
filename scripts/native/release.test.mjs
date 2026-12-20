@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file release.test.mjs
  * @description 使用真实临时安装包与隔离 AWS、ESA 边界验证原生发布顺序、失败与配置契约。
- * @author 鸡哥
+       
  */
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
@@ -587,17 +569,19 @@ test('paired dry-run performs no remote writes and packaging isolates signing se
   assert.equal(boundary.purges.length, 0);
   const env = { ...f.env, npm_execpath: 'fixture-npm.cjs', TAURI_SIGNING_PRIVATE_KEY: 'fixture-private', TAURI_SIGNING_PRIVATE_KEY_PASSWORD: 'fixture-password' };
   let built = false;
-  await packagePaired({ env, root: f.root, packageNative: async (input) => {
-    assert.equal(input.env.TAURI_SIGNING_PRIVATE_KEY, env.TAURI_SIGNING_PRIVATE_KEY);
-    return { installer: f.file };
-  }, run: (_binary, args, options) => {
-    built = true;
-    assert.deepEqual(args, ['fixture-npm.cjs', 'run', 'package']);
-    assert.equal(options.env.TAURI_SIGNING_PRIVATE_KEY, undefined);
-    assert.equal(options.env.TAURI_SIGNING_PRIVATE_KEY_PASSWORD, undefined);
-    assert.equal(options.env.TAURI_UPDATER_PUBLIC_KEY, f.env.TAURI_UPDATER_PUBLIC_KEY);
-    return { status: 0 };
-  } });
+  await packagePaired({
+    env, root: f.root, packageNative: async (input) => {
+      assert.equal(input.env.TAURI_SIGNING_PRIVATE_KEY, env.TAURI_SIGNING_PRIVATE_KEY);
+      return { installer: f.file };
+    }, run: (_binary, args, options) => {
+      built = true;
+      assert.deepEqual(args, ['fixture-npm.cjs', 'run', 'package']);
+      assert.equal(options.env.TAURI_SIGNING_PRIVATE_KEY, undefined);
+      assert.equal(options.env.TAURI_SIGNING_PRIVATE_KEY_PASSWORD, undefined);
+      assert.equal(options.env.TAURI_UPDATER_PUBLIC_KEY, f.env.TAURI_UPDATER_PUBLIC_KEY);
+      return { status: 0 };
+    }
+  });
   assert(built);
 });
 

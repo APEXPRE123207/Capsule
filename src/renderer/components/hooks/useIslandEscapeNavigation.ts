@@ -1,11 +1,11 @@
 /*
  * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
+  
  *
- * Copyright (C) 2026 JNTMTMTM
+      
  * Copyright (C) 2026 pyisland.com
  *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+   [](https://github.com/  APEX)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,8 +20,7 @@
 
 /**
  * @file useIslandEscapeNavigation.ts
- * @description 灵动岛 Escape 键层级返回控制 Hook。
- * @author 鸡哥
+       
  */
 
 import { useEffect } from 'react';
@@ -35,15 +34,10 @@ interface UseIslandEscapeNavigationOptions {
   setExpanded: () => void;
   setLyrics: () => void;
   setLyricsTranslation: () => void;
-  /** 从 hover 返回时的目标状态判定，与鼠标移出共用 */
+
   resolveLeaveTarget: () => HoverLeaveTarget;
 }
 
-/**
- * @description 获取 Escape 键对应的上一级岛屿状态。
- * @param state - 当前岛屿状态。
- * @returns 上一级岛屿状态；不支持键盘返回时返回 null。
- */
 export function getEscapeNavigationTarget(state: IslandState): IslandState | null {
   if (state === 'maxExpand') return 'expanded';
   if (state === 'expanded') return 'hover';
@@ -62,11 +56,6 @@ function hasLocalEscapeOwner(): boolean {
   return document.querySelector('.album-viewer, .slider-captcha-overlay') !== null;
 }
 
-/**
- * @description 监听 Escape 键，并按 maxExpand → expanded → hover → idle 逐级返回。
- * @param options - 层级返回所需的当前状态与状态切换入口。
- * @returns 无返回值。
- */
 export function useIslandEscapeNavigation(options: UseIslandEscapeNavigationOptions): void {
   const {
     state,
@@ -97,7 +86,6 @@ export function useIslandEscapeNavigation(options: UseIslandEscapeNavigationOpti
         return;
       }
 
-      // 与鼠标移出共用判定：暂停前停留在歌词页时回到原歌词状态。
       const leaveTarget = resolveLeaveTarget();
       if (leaveTarget === 'lyrics') setLyrics();
       else if (leaveTarget === 'lyricsTranslation') setLyricsTranslation();

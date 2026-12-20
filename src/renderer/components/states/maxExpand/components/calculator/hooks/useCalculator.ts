@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file useCalculator.ts
- * @description 结构化计算器公式编辑状态，所有输入仅修改公式，等号触发求值。
- * @author 鸡哥
+       
  */
 
 import { useCallback, useMemo, useState } from 'react';
@@ -67,10 +48,6 @@ function evaluateResult(document: FormulaDocument, angleUnit: CalcAngleUnit): Pa
   }
 }
 
-/**
- * 管理结构化公式、槽位光标和最终求值。
- * @returns 计算器编辑状态与操作方法
- */
 export function useCalculator(): UseCalculatorReturn {
   const [state, setState] = useState<CalcState>(INITIAL_STATE);
   const [angleUnit, setAngleUnitState] = useState<CalcAngleUnit>('degree');
@@ -79,7 +56,7 @@ export function useCalculator(): UseCalculatorReturn {
   const setAngleUnit = useCallback((unit: CalcAngleUnit): void => {
     if (unit === angleUnit) return;
     setAngleUnitState(unit);
-    // 切换单位时同步已有结果，避免新单位旁仍显示旧单位的计算值。
+
     setState((previous) => previous.result === null ? previous : {
       ...previous,
       ...evaluateResult(previous.document, unit),
@@ -171,7 +148,7 @@ export function useCalculator(): UseCalculatorReturn {
     if (structureKind) {
       setState((previous) => ({
         ...previous,
-      ...insertFormulaStructure(previous.document, previous.cursor, structureKind),
+        ...insertFormulaStructure(previous.document, previous.cursor, structureKind),
         result: null,
       }));
       return;

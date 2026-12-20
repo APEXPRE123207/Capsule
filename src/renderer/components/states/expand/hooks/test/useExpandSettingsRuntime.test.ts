@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file useExpandSettingsRuntime.test.ts
  * @description 真实导航配置规范化、预加载、性能缓存、动画及设置监听生命周期测试。
- * @author 鸡哥
+       
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createElement } from 'react';
@@ -126,13 +108,13 @@ describe('expand actual layout cache and settings lifecycle', () => {
     if (origin === 'cache') storage.set(MAXEXPAND_PERFORMANCE_MODE_CACHE_KEY, 'false');
     if (origin === 'read') read.mockImplementation((key) => Promise.resolve(key === MAXEXPAND_PERFORMANCE_MODE_STORE_KEY ? false : undefined));
     const state = await mountNav();
-    if (origin === 'broadcast') broadcast(`store:${  MAXEXPAND_PERFORMANCE_MODE_STORE_KEY}`, false);
+    if (origin === 'broadcast') broadcast(`store:${MAXEXPAND_PERFORMANCE_MODE_STORE_KEY}`, false);
     renderHook(nav.useExpandNavLayout).preloadEagerWhenPerformanceModeDisabled();
     await loader.loadMaxExpandContentEager();
     expect(loader.getLoadedMaxExpandContentEager()).toBeTypeOf('function');
     expect((await loader.loadMaxExpandContentEager()).default).toBe(loader.getLoadedMaxExpandContentEager());
     expect(state.navLayoutConfig).toEqual(DEFAULT_EXPAND_NAV_LAYOUT);
-    broadcast(`store:${  MAXEXPAND_PERFORMANCE_MODE_STORE_KEY}`, true);
+    broadcast(`store:${MAXEXPAND_PERFORMANCE_MODE_STORE_KEY}`, true);
     expect(renderHook(nav.useExpandNavLayout).maxExpandPerformanceModeEnabled).toBe(true);
   });
   it('native read, IPC broadcasts and local events normalize actual known layout IDs', async () => {
@@ -153,11 +135,11 @@ describe('expand actual layout cache and settings lifecycle', () => {
       visible: false
     });
     broadcast('unrelated', false);
-    broadcast(`store:${  EXPAND_NAV_LAYOUT_STORE_KEY}`, [{
+    broadcast(`store:${EXPAND_NAV_LAYOUT_STORE_KEY}`, [{
       id: 'tools',
       visible: false
     }]);
-    broadcast(`store:${  MAXEXPAND_NAV_LAYOUT_STORE_KEY}`, [{
+    broadcast(`store:${MAXEXPAND_NAV_LAYOUT_STORE_KEY}`, [{
       id: 'album',
       visible: false
     }]);
@@ -201,13 +183,13 @@ describe('expand actual layout cache and settings lifecycle', () => {
     flushHookEffects();
     unmountHook();
     pending.resolve(false);
-    broadcast(`store:${  EXPAND_NAV_LAYOUT_STORE_KEY}`, [{
+    broadcast(`store:${EXPAND_NAV_LAYOUT_STORE_KEY}`, [{
       id: 'song'
     }]);
-    broadcast(`store:${  MAXEXPAND_NAV_LAYOUT_STORE_KEY}`, [{
+    broadcast(`store:${MAXEXPAND_NAV_LAYOUT_STORE_KEY}`, [{
       id: 'memo'
     }]);
-    broadcast(`store:${  MAXEXPAND_PERFORMANCE_MODE_STORE_KEY}`, false);
+    broadcast(`store:${MAXEXPAND_PERFORMANCE_MODE_STORE_KEY}`, false);
     await settleHook();
     expect(renderHook(nav.useExpandNavLayout)).toMatchObject({
       navLayoutConfig: DEFAULT_EXPAND_NAV_LAYOUT,

@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file sourceSelection.test.ts
  * @description 使用真实歌词 Provider 与解析器验证设置选源、SMTC 会话识别和回退，仅替换网络及客户端桥接边界。
- * @author 鸡哥
+       
  */
 
 import i18n from 'i18next';
@@ -52,7 +34,7 @@ class LyricsSocket {
 
   onclose: (() => void) | null = null;
 
-  /** 模拟本地客户端在连接成功后推送歌词，不接触 Provider 的私有状态。 */
+
   constructor() {
     queueMicrotask(() => {
       if (!socketHasLyrics) {
@@ -64,7 +46,7 @@ class LyricsSocket {
     });
   }
 
-  /** 模拟连接关闭事件。 */
+
   close(): void {
     this.onclose?.();
   }
@@ -85,7 +67,7 @@ beforeEach(() => {
     if (url.includes('/api/search/get/web')) return response({ result: { songs: [{ id: 1 }] } });
     if (url.includes('/api/song/lyric/v1')) return response({ lrc: { lyric: LRC } });
     if (url.includes('musicu.fcg')) return response({ req_1: { data: { body: { song: { list: [{ id: 1, mid: 'mid', title: 'Song', singer: [{ name: 'Artist' }] }] } } } } });
-    if (url.includes('fcg_query_lyric_new')) return { ok: true, status: 200, body: `MusicJsonCallback_lrc(${  JSON.stringify({ lyric: b64(LRC) })  })` };
+    if (url.includes('fcg_query_lyric_new')) return { ok: true, status: 200, body: `MusicJsonCallback_lrc(${JSON.stringify({ lyric: b64(LRC) })})` };
     if (url.includes('mobilecdn.kugou.com')) return response({ data: { info: [{ hash: 'hash', duration: 1 }] } });
     if (url.includes('lyrics.kugou.com/search')) return response({ candidates: [{ id: '1', accesskey: 'key' }] });
     if (url.includes('lyrics.kugou.com/download')) return response({ content: b64(LRC) });
@@ -109,7 +91,7 @@ afterEach(() => {
 
 describe('real provider source selection', () => {
   it.each(['netease', 'qqmusic', 'kugou', 'sodamusic', 'applemusic', 'spotify', 'moekoe', 'lrclib'])('loads the %s-only source through real parsing', async (provider) => {
-    setting.mockResolvedValue(`${provider  }-only`);
+    setting.mockResolvedValue(`${provider}-only`);
     const result = await fetchLyricsWithTranslation('Song', 'Artist');
     expect(result?.lyrics).toEqual(expected);
     const expectedStatus = new Map([['netease', 'not-provided'], ['qqmusic', 'not-provided'], ['sodamusic', 'available']]).get(provider) ?? 'unsupported';
@@ -123,11 +105,13 @@ describe('real provider source selection', () => {
   });
 
   it('retains the playing titled source ahead of an inactive or untitled source', async () => {
-    detect.mockResolvedValue({ ok: true, sources: [
-      { isPlaying: false, hasTitle: true, sourceAppId: 'cloudmusic.exe' },
-      { isPlaying: true, hasTitle: false, sourceAppId: 'kugou.exe' },
-      { isPlaying: true, hasTitle: true, sourceAppId: 'qishui.exe' },
-    ] });
+    detect.mockResolvedValue({
+      ok: true, sources: [
+        { isPlaying: false, hasTitle: true, sourceAppId: 'cloudmusic.exe' },
+        { isPlaying: true, hasTitle: false, sourceAppId: 'kugou.exe' },
+        { isPlaying: true, hasTitle: true, sourceAppId: 'qishui.exe' },
+      ]
+    });
     expect(await fetchLyrics('Song', 'Artist')).toEqual(expected);
     expect(qishuiSearch).toHaveBeenCalled();
     expect(netFetch).not.toHaveBeenCalled();

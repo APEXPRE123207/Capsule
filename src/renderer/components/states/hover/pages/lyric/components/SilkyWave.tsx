@@ -1,11 +1,11 @@
 /*
  * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
+  
  *
- * Copyright (C) 2026 JNTMTMTM
+      
  * Copyright (C) 2026 pyisland.com
  *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+   [](https://github.com/  APEX)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,20 +20,13 @@
 
 /**
  * @file SilkyWave.tsx
- * @description Canvas 丝滑波浪组件，使用 requestAnimationFrame 绘制多层正弦波
- * @author 鸡哥
+       
  */
 
 import type { ReactElement } from 'react';
 import type { SilkyWaveProps } from '../types/silkyWaveTypes';
 import { useSilkyWave } from '../hooks/useSilkyWave';
 
-/**
- * Canvas 丝滑波浪组件
- * @description 使用 requestAnimationFrame 绘制多层正弦波，实现 60fps 流畅动画
- * @param props - 组件入参
- * @returns Canvas 元素
- */
 export function SilkyWave({
   color,
   playing,

@@ -1,22 +1,4 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+ 
 
 use crate::infrastructure::platform::{
     brightness,
@@ -39,7 +21,7 @@ enum Kind {
     Volume,
     Brightness,
 }
-/// 待写入的目标值及其请求方；新请求会取代尚未开始写入的旧请求。
+
 type Pending = Option<(u8, oneshot::Sender<bool>)>;
 struct Control {
     kind: Kind,
@@ -82,12 +64,10 @@ impl Control {
         *self.cache.lock().unwrap() = Some((Instant::now(), result.clone()));
         Ok(result)
     }
-    /// 提交写入请求并等待其真实结果
-    /// @description 尚未开始写入就被新值取代或因停止服务而丢弃的请求返回 `false`；
-    /// 已开始的原生写入无法取消，即使期间停止服务也返回其实际结果。
-    /// @param value - 目标百分比（0~100）
-    /// @param shutdown - 停止服务信号
-    /// @returns 该值是否已成功写入
+
+    
+
+    
     async fn set(&self, value: u8, shutdown: watch::Receiver<bool>) -> bool {
         let (sender, receiver) = oneshot::channel();
         {
@@ -100,7 +80,7 @@ impl Control {
             }
         }
         self.notify.notify_one();
-        // 停止服务时工作线程会答复或丢弃全部请求，接收端不会永久挂起。
+        
         receiver.await.unwrap_or(false)
     }
 }
@@ -126,7 +106,7 @@ fn setter(control: Arc<Control>, mut shutdown: watch::Receiver<bool>) {
                 };
                 let guard = control.gate.lock().await;
                 if *shutdown.borrow() {
-                    // 尚未开始写入，丢弃 waiter 即向请求方返回 false。
+                    
                     break 'worker;
                 }
                 *control.cache.lock().unwrap() = None;

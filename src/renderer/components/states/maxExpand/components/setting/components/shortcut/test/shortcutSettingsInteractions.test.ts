@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file shortcutSettingsInteractions.test.ts
  * @description 快捷键组件真实表单与设置 Hook 联动、录入焦点、清除分支和服务失败回归。
- * @author 鸡哥
+       
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ShortcutSettingsSection } from '../ShortcutSettingsSection';
@@ -247,7 +229,7 @@ afterEach(() => {
 describe.each(bindings)('$api真实字段', (binding) => {
   it.each([true, false])('录入焦点、清除原错误和失焦恢复，ref存在=%s', async (hasInput) => {
     navigate(binding.page);
-    const {state} = render();
+    const { state } = render();
     state[binding.setError]('previous error');
     const focus = vi.fn();
     const blur = vi.fn();
@@ -274,7 +256,7 @@ describe.each(bindings)('$api真实字段', (binding) => {
   });
   it.each(['success', 'false', 'rejected'])('清除组合%s保留正确状态', async (mode) => {
     navigate(binding.page);
-    const {state} = render();
+    const { state } = render();
     state[binding.setValue]('Alt+B');
     state[binding.setError]('previous error');
     const blur = vi.fn();
@@ -298,7 +280,7 @@ describe.each(bindings)('$api真实字段', (binding) => {
   });
   it('实际KeyDown接线调用当前注册器并更新组合', async () => {
     navigate(binding.page);
-    const {state} = render();
+    const { state } = render();
     invoke(findElement(row(state[binding.ref]), (node) => node.type === 'input'), 'onKeyDown', {
       key: 'z',
       altKey: true,

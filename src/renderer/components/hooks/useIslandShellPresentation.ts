@@ -1,11 +1,11 @@
 /*
  * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
+  
  *
- * Copyright (C) 2026 JNTMTMTM
+      
  * Copyright (C) 2026 pyisland.com
  *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+   [](https://github.com/  APEX)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,8 +20,7 @@
 
 /**
  * @file useIslandShellPresentation.ts
- * @description 灵动岛壳层 className 与样式计算 Hook。
- * @author 鸡哥
+       
  */
 
 import { useMemo } from 'react';
@@ -46,11 +45,6 @@ interface IslandShellPresentationState {
   shellStyle: React.CSSProperties | undefined;
 }
 
-/**
- * @description 计算灵动岛壳层展示所需类名与样式。
- * @param options - 壳层展示计算参数。
- * @returns 壳层 className 与 style。
- */
 export function useIslandShellPresentation(options: UseIslandShellPresentationOptions): IslandShellPresentationState {
   const [cornerStyle] = useIslandCornerStyle();
   const lights = useMusicLightSettings();
@@ -68,12 +62,13 @@ export function useIslandShellPresentation(options: UseIslandShellPresentationOp
   const activeGlow = Boolean(showGlow) && lights.effectMode !== 'off';
   const showOrbitClass = activeGlow && lights.showOrbit ? ' light-orbit' : '';
   const showBassClass = activeGlow && lights.showBassGlow ? ' light-bass-glow' : '';
+  const showBorderBarsClass = activeGlow && lights.showBorderBars ? ' light-border-bars' : '';
   const showWaveClass = activeGlow && lights.showAmbientWave ? ' light-ambient-wave' : '';
   const colorClass = activeGlow ? ` light-color-${lights.colorMode}` : '';
 
   const shellClassName = useMemo(() => {
-    return `island-shell shape-${shapeMode} corners-${cornerStyle} ${getStateClassName(state as Parameters<typeof getStateClassName>[0]) || 'idle'}${morphing ? ' morphing' : ''}${fromState ? ` from-${fromState}` : ''}${activeGlow ? ' music-glow' : ''}${activeGlow && showGlow === 'paused' ? ' music-paused' : ''}${showOrbitClass}${showBassClass}${showWaveClass}${colorClass}${springAnimation ? ' spring-animation' : ''} speed-${animationSpeed}`;
-  }, [state, morphing, fromState, activeGlow, showGlow, showOrbitClass, showBassClass, showWaveClass, colorClass, springAnimation, animationSpeed, shapeMode, cornerStyle]);
+    return `island-shell shape-${shapeMode} corners-${cornerStyle} ${getStateClassName(state as Parameters<typeof getStateClassName>[0]) || 'idle'}${morphing ? ' morphing' : ''}${fromState ? ` from-${fromState}` : ''}${activeGlow ? ' music-glow' : ''}${activeGlow && showGlow === 'paused' ? ' music-paused' : ''}${showOrbitClass}${showBassClass}${showBorderBarsClass}${showWaveClass}${colorClass}${springAnimation ? ' spring-animation' : ''} speed-${animationSpeed}`;
+  }, [state, morphing, fromState, activeGlow, showGlow, showOrbitClass, showBassClass, showBorderBarsClass, showWaveClass, colorClass, springAnimation, animationSpeed, shapeMode, cornerStyle]);
 
   const shellStyle = useMemo<React.CSSProperties | undefined>(() => {
     if (!activeGlow) return undefined;

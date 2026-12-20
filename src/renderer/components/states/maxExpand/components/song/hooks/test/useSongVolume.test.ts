@@ -1,14 +1,10 @@
 /*
- * eIsland - https://github.com/JNTMTMTM/eIsland
- * Copyright (C) 2026 JNTMTMTM / pyisland.com
+ * eIsland -     /eIsland
+       / pyisland.com
  * Licensed under the GNU General Public License, version 3 or later.
  */
 
-/**
- * @file useSongVolume.test.ts
- * @description 验证插件音量读写、串行合并、外部同步及卸载边界。
- * @author 鸡哥
- */
+
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { deferred, flushHookEffects, renderHook, resetHook, settleHook, unmountHook } from '../../../../../../hooks/test/startupHookHarness';
 import useSongVolume from '../useSongVolume';
@@ -74,7 +70,7 @@ it('串行写入期间仅保留最后一次输入，过期读数不会覆盖新�
 });
 
 it('读取挂起超时后禁用控件，后续轮询照常恢复', async () => {
-  get.mockReturnValueOnce(new Promise(() => {}));
+  get.mockReturnValueOnce(new Promise(() => { }));
   renderHook(useSongVolume); flushHookEffects();
   await vi.advanceTimersByTimeAsync(1500);
   expect(renderHook(useSongVolume).isAvailable).toBe(false);
@@ -84,7 +80,7 @@ it('读取挂起超时后禁用控件，后续轮询照常恢复', async () => {
 
 it('写入挂起超时后释放写入状态，提交排队中的最新输入', async () => {
   renderHook(useSongVolume); flushHookEffects(); await settleHook();
-  set.mockReturnValueOnce(new Promise(() => {}));
+  set.mockReturnValueOnce(new Promise(() => { }));
   change(30); await vi.advanceTimersByTimeAsync(80);
   change(60); await vi.advanceTimersByTimeAsync(80);
   await vi.advanceTimersByTimeAsync(1419);

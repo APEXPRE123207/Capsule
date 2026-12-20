@@ -1,28 +1,4 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
- */
 
-/**
- * @file MatrixEditor.tsx
- * @description 括号矩阵网格、行列选择以及整矩阵文本粘贴。
- * @author 鸡哥
- */
 
 import type { CSSProperties, ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -31,10 +7,6 @@ import { MatrixCell } from './MatrixCell';
 
 const DIMENSIONS = [1, 2, 3, 4, 5, 6];
 
-/** 显示可直接编辑的矩阵，并为历史文本和批量粘贴保留兼容入口。
- * @param props - 矩阵名称、内容、更新及导入错误回调
- * @returns 矩阵操作数卡片
- */
 export function MatrixEditor({ name, value, onChange, onImportError }: {
   name: 'A' | 'B'; value: MatrixDraft; onChange: (value: MatrixDraft) => void; onImportError: () => void;
 }): ReactElement {

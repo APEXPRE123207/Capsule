@@ -1,28 +1,6 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
 
-/**
- * @file useNavLayoutReadFailure.test.ts
- * @description 导航配置原生读取失败及真实本地监听器卸载测试。
- * @author 鸡哥
- */
+
+
 
 import { afterEach, expect, it, vi } from 'vitest';
 import { useNavLayout } from '../useNavLayout';
@@ -44,10 +22,14 @@ it('读取拒绝保留未加载状态，本地真实事件可恢复且卸载后�
   const off = vi.fn<() => void>();
   const storeRead = vi.fn<(key: string) => Promise<unknown>>().mockRejectedValue(new Error('native store blocked'));
   let receive: (channel: string, value: unknown) => void = () => undefined;
-  const browser = Object.assign(new EventTarget(), { api: { storeRead, onSettingsChanged: (callback: typeof receive) => {
-    receive = callback;
-    return off;
-  } } });
+  const browser = Object.assign(new EventTarget(), {
+    api: {
+      storeRead, onSettingsChanged: (callback: typeof receive) => {
+        receive = callback;
+        return off;
+      }
+    }
+  });
   vi.stubGlobal('window', browser);
   expect(renderHook(useNavLayout)).toEqual({ navLayoutConfig: [], navLayoutLoaded: false });
   flushHookEffects();

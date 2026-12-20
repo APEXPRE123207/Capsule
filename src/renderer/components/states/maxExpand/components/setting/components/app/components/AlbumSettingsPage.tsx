@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file AlbumSettingsPage.tsx
- * @description 设置页面 - 软件设置相册配置子页面（占位）
- * @author 鸡哥
+       
  */
 
 import { useEffect, useState } from 'react';
@@ -74,9 +55,6 @@ function normalizeOverviewAlbumCardConfig(value: unknown): OverviewAlbumCardConf
   };
 }
 
-/**
- * 渲染相册配置子页面（占位）
- */
 export function AlbumSettingsPage(): ReactElement {
   const { t } = useTranslation();
   const [config, setConfig] = useState<OverviewAlbumCardConfig>(DEFAULT_OVERVIEW_ALBUM_CARD_CONFIG);
@@ -107,7 +85,7 @@ export function AlbumSettingsPage(): ReactElement {
   const updateConfig = (patch: Partial<OverviewAlbumCardConfig>): void => {
     setConfig((prev) => {
       const next = { ...prev, ...patch };
-      window.api.storeWrite(OVERVIEW_ALBUM_CONFIG_STORE_KEY, next).catch(() => {});
+      window.api.storeWrite(OVERVIEW_ALBUM_CONFIG_STORE_KEY, next).catch(() => { });
       return next;
     });
   };
@@ -117,12 +95,12 @@ export function AlbumSettingsPage(): ReactElement {
       <div className="settings-cards">
         <div className="settings-card">
           <div className="settings-card-header">
-            <div className="settings-card-title">{t('settings.app.album.carouselTitle', { defaultValue: '相册轮播方式' })}</div>
-            <div className="settings-card-subtitle">{t('settings.app.album.carouselHint', { defaultValue: '配置总览相册卡片的轮播顺序、频率、展示内容与点击行为' })}</div>
+            <div className="settings-card-title">{t('settings.app.album.carouselTitle', { defaultValue: 'Album Carousel Mode' })}</div>
+            <div className="settings-card-subtitle">{t('settings.app.album.carouselHint', { defaultValue: 'Configure overview album card order, interval, media filter, and click behavior' })}</div>
           </div>
 
           <div className="settings-card-inline-row">
-            <span className="settings-layout-control-label">{t('settings.app.album.intervalLabel', { defaultValue: '轮播间隔' })}</span>
+            <span className="settings-layout-control-label">{t('settings.app.album.intervalLabel', { defaultValue: 'Carousel interval' })}</span>
             <label className="settings-card-check">
               <input
                 type="radio"
@@ -132,7 +110,7 @@ export function AlbumSettingsPage(): ReactElement {
                   updateConfig({ intervalMs: 3000 });
                 }}
               />
-              {t('settings.app.album.interval3s', { defaultValue: '3 秒' })}
+              {t('settings.app.album.interval3s', { defaultValue: '3s' })}
             </label>
             <label className="settings-card-check">
               <input
@@ -143,7 +121,7 @@ export function AlbumSettingsPage(): ReactElement {
                   updateConfig({ intervalMs: 5000 });
                 }}
               />
-              {t('settings.app.album.interval5s', { defaultValue: '5 秒' })}
+              {t('settings.app.album.interval5s', { defaultValue: '5s' })}
             </label>
             <label className="settings-card-check">
               <input
@@ -154,12 +132,12 @@ export function AlbumSettingsPage(): ReactElement {
                   updateConfig({ intervalMs: 8000 });
                 }}
               />
-              {t('settings.app.album.interval8s', { defaultValue: '8 秒' })}
+              {t('settings.app.album.interval8s', { defaultValue: '8s' })}
             </label>
           </div>
 
           <div className="settings-card-inline-row">
-            <span className="settings-layout-control-label">{t('settings.app.album.orderLabel', { defaultValue: '轮播顺序' })}</span>
+            <span className="settings-layout-control-label">{t('settings.app.album.orderLabel', { defaultValue: 'Carousel order' })}</span>
             <label className="settings-card-check">
               <input
                 type="radio"
@@ -169,7 +147,7 @@ export function AlbumSettingsPage(): ReactElement {
                   updateConfig({ orderMode: 'sequential' });
                 }}
               />
-              {t('settings.app.album.orderSequential', { defaultValue: '顺序轮播' })}
+              {t('settings.app.album.orderSequential', { defaultValue: 'Sequential' })}
             </label>
             <label className="settings-card-check">
               <input
@@ -180,15 +158,15 @@ export function AlbumSettingsPage(): ReactElement {
                   updateConfig({ orderMode: 'random' });
                 }}
               />
-              {t('settings.app.album.orderRandom', { defaultValue: '随机轮播' })}
+              {t('settings.app.album.orderRandom', { defaultValue: 'Random' })}
             </label>
           </div>
         </div>
 
         <div className="settings-card">
           <div className="settings-card-header">
-            <div className="settings-card-title">{t('settings.app.album.filterLabel', { defaultValue: '展示资源' })}</div>
-            <div className="settings-card-subtitle">{t('settings.app.album.filterHint', { defaultValue: '选择总览相册卡片参与轮播的资源类型' })}</div>
+            <div className="settings-card-title">{t('settings.app.album.filterLabel', { defaultValue: 'Media filter' })}</div>
+            <div className="settings-card-subtitle">{t('settings.app.album.filterHint', { defaultValue: 'Choose which media types are included in overview album card rotation' })}</div>
           </div>
           <div className="settings-card-inline-row">
             <label className="settings-card-check">
@@ -200,7 +178,7 @@ export function AlbumSettingsPage(): ReactElement {
                   updateConfig({ mediaFilter: 'all' });
                 }}
               />
-              {t('settings.app.album.filterAll', { defaultValue: '全部' })}
+              {t('settings.app.album.filterAll', { defaultValue: 'All' })}
             </label>
             <label className="settings-card-check">
               <input
@@ -211,7 +189,7 @@ export function AlbumSettingsPage(): ReactElement {
                   updateConfig({ mediaFilter: 'image' });
                 }}
               />
-              {t('settings.app.album.filterImage', { defaultValue: '仅图片' })}
+              {t('settings.app.album.filterImage', { defaultValue: 'Images only' })}
             </label>
             <label className="settings-card-check">
               <input
@@ -222,15 +200,15 @@ export function AlbumSettingsPage(): ReactElement {
                   updateConfig({ mediaFilter: 'video' });
                 }}
               />
-              {t('settings.app.album.filterVideo', { defaultValue: '仅视频' })}
+              {t('settings.app.album.filterVideo', { defaultValue: 'Videos only' })}
             </label>
           </div>
         </div>
 
         <div className="settings-card">
           <div className="settings-card-header">
-            <div className="settings-card-title">{t('settings.app.album.clickBehaviorLabel', { defaultValue: '点击卡片行为' })}</div>
-            <div className="settings-card-subtitle">{t('settings.app.album.clickBehaviorHint', { defaultValue: '配置点击总览相册卡片后的行为' })}</div>
+            <div className="settings-card-title">{t('settings.app.album.clickBehaviorLabel', { defaultValue: 'Card click behavior' })}</div>
+            <div className="settings-card-subtitle">{t('settings.app.album.clickBehaviorHint', { defaultValue: 'Configure what happens when clicking the overview album card' })}</div>
           </div>
           <div className="settings-card-inline-row">
             <label className="settings-card-check">
@@ -242,7 +220,7 @@ export function AlbumSettingsPage(): ReactElement {
                   updateConfig({ clickBehavior: 'open-album' });
                 }}
               />
-              {t('settings.app.album.clickBehaviorOpen', { defaultValue: '打开相册页' })}
+              {t('settings.app.album.clickBehaviorOpen', { defaultValue: 'Open album page' })}
             </label>
             <label className="settings-card-check">
               <input
@@ -253,15 +231,15 @@ export function AlbumSettingsPage(): ReactElement {
                   updateConfig({ clickBehavior: 'none' });
                 }}
               />
-              {t('settings.app.album.clickBehaviorNone', { defaultValue: '无动作' })}
+              {t('settings.app.album.clickBehaviorNone', { defaultValue: 'No action' })}
             </label>
           </div>
         </div>
 
         <div className="settings-card">
           <div className="settings-card-header">
-            <div className="settings-card-title">{t('settings.app.album.playbackTitle', { defaultValue: '自动播放与视频行为' })}</div>
-            <div className="settings-card-subtitle">{t('settings.app.album.playbackHint', { defaultValue: '仅影响总览相册轮播卡片，不影响相册主页面。' })}</div>
+            <div className="settings-card-title">{t('settings.app.album.playbackTitle', { defaultValue: 'Autoplay & Video Behavior' })}</div>
+            <div className="settings-card-subtitle">{t('settings.app.album.playbackHint', { defaultValue: 'Only affects the overview album carousel card, not the album main page.' })}</div>
           </div>
           <div className="settings-card-inline-row">
             <label className="settings-card-check">
@@ -272,7 +250,7 @@ export function AlbumSettingsPage(): ReactElement {
                   updateConfig({ autoRotate: e.target.checked });
                 }}
               />
-              {t('settings.app.album.autoRotateToggle', { defaultValue: '启用自动轮播' })}
+              {t('settings.app.album.autoRotateToggle', { defaultValue: 'Enable auto carousel' })}
             </label>
             <label className="settings-card-check">
               <input
@@ -282,7 +260,7 @@ export function AlbumSettingsPage(): ReactElement {
                   updateConfig({ videoAutoPlay: e.target.checked });
                 }}
               />
-              {t('settings.app.album.videoAutoPlayToggle', { defaultValue: '视频自动播放' })}
+              {t('settings.app.album.videoAutoPlayToggle', { defaultValue: 'Autoplay videos' })}
             </label>
             <label className="settings-card-check">
               <input
@@ -292,7 +270,7 @@ export function AlbumSettingsPage(): ReactElement {
                   updateConfig({ videoMuted: e.target.checked });
                 }}
               />
-              {t('settings.app.album.videoMutedToggle', { defaultValue: '视频静音播放' })}
+              {t('settings.app.album.videoMutedToggle', { defaultValue: 'Mute video playback' })}
             </label>
           </div>
         </div>

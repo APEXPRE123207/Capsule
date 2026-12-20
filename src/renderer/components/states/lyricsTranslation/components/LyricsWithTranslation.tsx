@@ -1,11 +1,11 @@
 /*
  * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
+  
  *
- * Copyright (C) 2026 JNTMTMTM
+      
  * Copyright (C) 2026 pyisland.com
  *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+   [](https://github.com/  APEX)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,8 +20,7 @@
 
 /**
  * @file LyricsWithTranslation.tsx
- * @description 原文歌词 + 翻译歌词双行展示组件
- * @author 鸡哥
+       
  */
 
 import type { ReactElement } from 'react';
@@ -45,11 +44,6 @@ interface LyricsWithTranslationProps {
   translationText: string;
 }
 
-/**
- * @description 渲染右侧歌词区域：加载中 / 前奏 / 原文+翻译 / 空状态。
- * @param props - 歌词参数。
- * @returns 歌词区域节点。
- */
 export function LyricsWithTranslation(props: LyricsWithTranslationProps): ReactElement {
   const { t } = useTranslation();
   const {
@@ -105,7 +99,7 @@ export function LyricsWithTranslation(props: LyricsWithTranslationProps): ReactE
           )}
         </div>
       ) : (
-        <span className="lyrics-empty">{t('songTab.lyrics.empty')} {t('songTab.lyrics.enjoyMusic', { defaultValue: '享受音乐' })}</span>
+        <span className="lyrics-empty">{t('songTab.lyrics.empty')} {t('songTab.lyrics.enjoyMusic', { defaultValue: 'Enjoy the music' })}</span>
       )}
     </div>
   );

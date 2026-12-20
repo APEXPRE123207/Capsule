@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file performanceMonitorTabRuntime.test.tsx
  * @description 性能监控真实配置监听、仪表盘内部渲染、可见性轮询与设置导航失败边界测试。
- * @author 鸡哥
+       
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { deferred, flushHookEffects, renderHook, resetHook, settleHook, unmountHook } from '../../../../../maxExpand/components/calendar/hooks/test/calendarHookHarness';
@@ -203,7 +185,7 @@ describe('PerformanceMonitorTab runtime', () => {
     await vi.advanceTimersByTimeAsync(2000);
     invoke(byClass(run(), 'pm-monitor-toggle-btn'), 'onClick');
     expect(text(run())).toContain('performanceMonitor.startHint');
-    if (outcome === 'resolve') pending.resolve(snapshot());else pending.reject(new Error('late stop'));
+    if (outcome === 'resolve') pending.resolve(snapshot()); else pending.reject(new Error('late stop'));
     await settleHook();
     expect(text(run())).toContain('performanceMonitor.startHint');
     expect(text(run())).not.toContain('performanceMonitor.error');
@@ -361,20 +343,20 @@ describe('PerformanceMonitorTab runtime', () => {
     leaves.read.mockImplementation((key) => Promise.resolve(key === 'expand-nav-layout' ? [null, 1, {
       id: 3
     }, {
-      id: 'unknown'
-    }, {
-      id: 'overview',
-      visible: false
-    }, {
-      id: 'song',
-      visible: false
-    }, {
-      id: 'tools',
-      visible: true
-    }, {
-      id: 'performanceMonitor',
-      visible: true
-    }] : 'integrated'));
+        id: 'unknown'
+      }, {
+        id: 'overview',
+        visible: false
+      }, {
+        id: 'song',
+        visible: false
+      }, {
+        id: 'tools',
+        visible: true
+      }, {
+        id: 'performanceMonitor',
+        visible: true
+      }] : 'integrated'));
     await mount();
     invoke(elements(run()).filter((node) => node.type === 'button')[1], 'onClick');
     await settleHook();

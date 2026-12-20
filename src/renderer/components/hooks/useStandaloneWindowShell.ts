@@ -1,11 +1,11 @@
 /*
  * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
+  
  *
- * Copyright (C) 2026 JNTMTMTM
+      
  * Copyright (C) 2026 pyisland.com
  *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+   [](https://github.com/  APEX)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,8 +20,7 @@
 
 /**
  * @file useStandaloneWindowShell.ts
- * @description 独立窗口壳层状态管理 Hook。
- * @author 鸡哥
+       
  */
 
 import { useCallback, useRef, useState } from 'react';
@@ -53,10 +52,6 @@ interface StandaloneWindowShellState {
   handleVideoCanPlay: React.ReactEventHandler<HTMLVideoElement>;
 }
 
-/**
- * @description 管理独立窗口标签、背景与控制区状态。
- * @returns 独立窗口壳层状态与操作函数。
- */
 export function useStandaloneWindowShell(): StandaloneWindowShellState {
   usePageActivity();
   const [activeTab, setActiveTab] = useState<WindowTab>('todo');
@@ -125,7 +120,7 @@ export function useStandaloneWindowShell(): StandaloneWindowShellState {
 
   const switchTab = (tab: WindowTab): void => {
     setActiveTab(tab);
-    window.api.storeWrite(ACTIVE_TAB_STORE_KEY, tab).catch(() => {});
+    window.api.storeWrite(ACTIVE_TAB_STORE_KEY, tab).catch(() => { });
   };
 
   return {

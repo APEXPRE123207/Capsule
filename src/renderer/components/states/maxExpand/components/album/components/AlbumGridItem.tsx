@@ -1,28 +1,4 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
 
-/**
- * @file AlbumGridItem.tsx
- * @description 相册网格中的单个缩略图项：图片/视频预览、选中态、删除按钮。
- * @author 鸡哥
- */
 
 import { useCallback, useEffect, useRef, useState, type ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -30,16 +6,10 @@ import { SvgIcon } from '../../../../../../utils/SvgIcon';
 import type { AlbumGridItemProps } from '../types/albumTypes';
 import { formatDuration } from '../utils/albumUtils';
 
-/**
- * 控制按钮内部图标。
- */
 function AlbumControlIcon({ src }: { src: string }): ReactElement {
   return <img className="album-svg-icon-img" src={src} alt="" aria-hidden="true" draggable={false} />;
 }
 
-/**
- * 相册网格中的单个缩略图项。
- */
 export function AlbumGridItem({
   item, meta, selected, selectMode,
   onToggleSelection, onOpen, onRemove,

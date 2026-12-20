@@ -1,28 +1,6 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
 
-/**
- * @file formulaExpression.legacy.test.ts
- * @description 高级公式结构静态渲染测试。
- * @author 鸡哥
- */
+
+
 
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -31,19 +9,23 @@ import { FormulaExpression } from '../FormulaExpression';
 import type { FormulaDocument, FormulaSlotName, FormulaStructure, FormulaStructureKind } from '../../types/calculatorTypes';
 
 function text(value: string): FormulaDocument {
-  return { segments: [{
-    value,
-    type: 'text'
-  }] };
+  return {
+    segments: [{
+      value,
+      type: 'text'
+    }]
+  };
 }
 
 function renderStructure(kind: FormulaStructureKind, slots: FormulaStructure['slots']): string {
   const document: FormulaDocument = {
-    segments: [{ type: 'structure', value: {
-      kind,
-      slots,
-      id: `test-${kind}`
-    } }],
+    segments: [{
+      type: 'structure', value: {
+        kind,
+        slots,
+        id: `test-${kind}`
+      }
+    }],
   };
   return renderToStaticMarkup(createElement(FormulaExpression, {
     document,

@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file FormatFactoryToolSection.tsx
- * @description 工具箱格式工厂模块
- * @author 鸡哥
+       
  */
 
 import { useCallback, useEffect, useRef, useState, type ReactElement } from 'react';
@@ -88,9 +69,6 @@ function formatAspectRatio(width: number, height: number): string {
   return `${Math.round(width / d)}:${Math.round(height / d)}`;
 }
 
-/**
- * 格式工厂模块主视图。
- */
 export function FormatFactoryToolSection({ formatFactoryPage, setFormatFactoryPage }: FormatFactoryToolSectionProps): ReactElement {
   const { t } = useTranslation();
   const pageRef = useRef<FormatFactoryPageKey>(formatFactoryPage);
@@ -191,7 +169,7 @@ export function FormatFactoryToolSection({ formatFactoryPage, setFormatFactoryPa
         outputFormat: outputFmt,
       });
       if (result?.error === 'canceled') {
-        // 用户取消保存对话框，静默退出
+
         return;
       }
       setExtractProgress(100);
@@ -535,25 +513,25 @@ export function FormatFactoryToolSection({ formatFactoryPage, setFormatFactoryPa
             <div className="file-hash-algo-group">
               {extractTrack === 'audio'
                 ? FORMAT_FACTORY_AUDIO_OUTPUT_FORMATS.map((fmt) => (
-                    <button
-                      key={fmt}
-                      type="button"
-                      className={`file-hash-algo-btn ${audioOutputFormat === fmt ? 'active' : ''}`}
-                      onClick={() => setAudioOutputFormat(fmt)}
-                    >
-                      {fmt.toUpperCase()}
-                    </button>
-                  ))
+                  <button
+                    key={fmt}
+                    type="button"
+                    className={`file-hash-algo-btn ${audioOutputFormat === fmt ? 'active' : ''}`}
+                    onClick={() => setAudioOutputFormat(fmt)}
+                  >
+                    {fmt.toUpperCase()}
+                  </button>
+                ))
                 : FORMAT_FACTORY_VIDEO_OUTPUT_FORMATS.map((fmt) => (
-                    <button
-                      key={fmt}
-                      type="button"
-                      className={`file-hash-algo-btn ${videoOutputFormat === fmt ? 'active' : ''}`}
-                      onClick={() => setVideoOutputFormat(fmt)}
-                    >
-                      {fmt.toUpperCase()}
-                    </button>
-                  ))}
+                  <button
+                    key={fmt}
+                    type="button"
+                    className={`file-hash-algo-btn ${videoOutputFormat === fmt ? 'active' : ''}`}
+                    onClick={() => setVideoOutputFormat(fmt)}
+                  >
+                    {fmt.toUpperCase()}
+                  </button>
+                ))}
             </div>
           </div>
 

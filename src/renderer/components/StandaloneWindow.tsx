@@ -1,11 +1,11 @@
 /*
  * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
+  
  *
- * Copyright (C) 2026 JNTMTMTM
+      
  * Copyright (C) 2026 pyisland.com
  *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+   [](https://github.com/  APEX)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,8 +20,7 @@
 
 /**
  * @file StandaloneWindow.tsx
- * @description 倒数日/TODOs/设置 独立窗口根组件 — 浏览器风格顶部 Tab 切换
- * @author 鸡哥
+       
  */
 
 import type { ReactElement } from 'react';
@@ -34,10 +33,6 @@ import { TAB_LIST } from './config/standaloneWindowConfig';
 import useIslandStore from '../store/slices';
 import windowIcon from '../../../resources/icon/capsule_logo.png';
 
-/**
- * 独立窗口根组件
- * @description 提供待办、倒数日与设置三个页签的窗口化视图
- */
 export function StandaloneWindow(): ReactElement {
   const { t } = useTranslation();
   const state = useIslandStore((s) => s.state);

@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file useSettingsConfigurationEffects.ts
- * @description 音乐、布局、快捷键配置加载与清理
- * @author 鸡哥
+       
  */
 
 import { useEffect } from 'react';
@@ -93,11 +74,6 @@ interface SettingsConfigurationEffectsOptions {
   setAppSettingsPage: ReturnType<typeof useSettingsNavigation>['setAppSettingsPage'];
 }
 
-/**
- * 音乐、布局、快捷键配置加载与清理，保留原有依赖数组与卸载清理。
- * @param options - 初始化与同步所需的状态和操作
- * @returns 无返回值
- */
 export function useSettingsConfigurationEffects(options: SettingsConfigurationEffectsOptions): void {
   const {
     setIslandPositionInput,
@@ -151,7 +127,6 @@ export function useSettingsConfigurationEffects(options: SettingsConfigurationEf
     });
   }, [islandPositionOffset.x, islandPositionOffset.y]);
 
-  /** 加载歌曲设置 */
   useEffect(() => {
     let cancelled = false;
     window.api.musicWhitelistGet().then((list) => {
@@ -267,7 +242,6 @@ export function useSettingsConfigurationEffects(options: SettingsConfigurationEf
     return () => { cancelled = true; };
   }, []);
 
-  /** 加载总览布局配置 */
   useEffect(() => {
     let cancelled = false;
     window.api.storeRead(LAYOUT_STORE_KEY).then((data) => {
@@ -277,7 +251,6 @@ export function useSettingsConfigurationEffects(options: SettingsConfigurationEf
     return () => { cancelled = true; };
   }, []);
 
-  /** 加载全展开导航布局配置 */
   useEffect(() => {
     let cancelled = false;
     window.api.storeRead(MAXEXPAND_NAV_LAYOUT_STORE_KEY).then((data) => {
@@ -287,7 +260,6 @@ export function useSettingsConfigurationEffects(options: SettingsConfigurationEf
     return () => { cancelled = true; };
   }, []);
 
-  /** 加载快捷键配置 */
   useEffect(() => {
     let cancelled = false;
     window.api.hotkeyGet().then((key) => {
@@ -345,14 +317,12 @@ export function useSettingsConfigurationEffects(options: SettingsConfigurationEf
     return () => { cancelled = true; };
   }, []);
 
-  /** 组件卸载时兜底恢复快捷键响应 */
   useEffect(() => {
     return () => {
       window.api.hotkeyResume().catch(() => { });
     };
   }, []);
 
-  /** 获取当前版本号 */
   useEffect(() => {
     window.api.updaterVersion?.().then((v) => {
       if (v) setAboutVersion(v);

@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file feedbackTransport.test.ts
  * @description 反馈上传的真实 FormData、XHR 进度及失败响应、QQ群配置字段清洗测试。
- * @author 鸡哥
+       
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -55,7 +37,7 @@ class XhrFixture {
 
   send = vi.fn();
 
-  /** 记录真实上传模块创建的请求对象。 */
+
   constructor() {
     XhrFixture.instances.push(this);
   }
@@ -90,7 +72,7 @@ afterEach(() => vi.unstubAllGlobals());
 describe('feedback asset runtime transport', () => {
   it.each([{ file: log, path: 'feedback-log', content: 'log-content' }, { file: screenshot, path: 'feedback-screenshot', content: 'image-content' }])('uploads actual file content to $path without progress callback', async ({ file, path, content }) => {
     const { result, xhr } = await begin(file);
-    expect(xhr.open).toHaveBeenCalledExactlyOnceWith('POST', expect.stringContaining(`/v1/upload/${  path}`), true);
+    expect(xhr.open).toHaveBeenCalledExactlyOnceWith('POST', expect.stringContaining(`/v1/upload/${path}`), true);
     expect(xhr.setRequestHeader).toHaveBeenCalledWith('Authorization', 'Bearer token');
     const form = xhr.send.mock.calls[0][0] as FormData;
     expect([...form.keys()]).toEqual(['file']);
@@ -119,7 +101,7 @@ describe('feedback asset runtime transport', () => {
     } else {
       xhr.onabort?.();
     }
-    await expect(result).rejects.toThrow(`上传失败：HTTP ${  status}`);
+    await expect(result).rejects.toThrow(`上传失败：HTTP ${status}`);
   });
   it.each([
     { status: 199, body: '{}', message: 'failed' },

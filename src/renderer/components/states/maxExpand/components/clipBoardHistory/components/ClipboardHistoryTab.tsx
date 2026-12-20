@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file ClipboardHistoryTab.tsx
- * @description 最大展开模式剪贴板历史页主组件：仅负责 hook 调用与组件组合。
- * @author 鸡哥
+       
  */
 
 import type { ReactElement } from 'react';
@@ -35,23 +16,17 @@ import { ClipboardHistoryBulkBar } from './ClipboardHistoryBulkBar';
 import { ClipboardHistoryHeader } from './ClipboardHistoryHeader';
 import { ClipboardHistoryItemRow } from './ClipboardHistoryItemRow';
 
-/**
- * 剪贴板历史页主组件：hook 调用 → 组件组合。
- */
 export function ClipboardHistoryTab(): ReactElement {
   const { t } = useTranslation();
 
-  /* ── Hook: 反馈提示 ── */
   const { copyFeedback, showCopyFeedback } = useClipboardHistoryFeedback();
 
-  /* ── Hook: 条目管理 ── */
   const {
     items, setItems, expandedId, setExpandedId,
     editText, setEditText, editTextareaRef, adjustTextareaHeight,
     handleToggleExpand, handleSaveEdit, handleCopy,
   } = useClipboardHistoryItems(showCopyFeedback);
 
-  /* ── Hook: 选择模式 ── */
   const {
     selectedIds, selectionMode, selectionCollapsing, cleanupRange,
     activeFilter, selectedCount, selectedIdSet, visibleItems, allSelected,
@@ -64,33 +39,29 @@ export function ClipboardHistoryTab(): ReactElement {
   const totalCount = items.length;
   const visibleCount = visibleItems.length;
 
-  /* ── 计数标签 ── */
   const countLabel = useMemo(
     () => activeFilter === 'all'
-      ? t('clipboardHistoryTab.count', { defaultValue: '{{count}} 条', count: totalCount })
+      ? t('clipboardHistoryTab.count', { defaultValue: '{{count}} items', count: totalCount })
       : t('clipboardHistoryTab.filteredCount', {
-        defaultValue: '{{count}} / {{total}} 条',
+        defaultValue: '{{count}} / {{total}} items',
         count: visibleCount,
         total: totalCount,
       }),
     [activeFilter, t, totalCount, visibleCount],
   );
 
-  /* ── 导出范围 ── */
   const exportItems = useMemo(() => {
     if (!selectionMode || selectedIds.length === 0) return visibleItems;
     return visibleItems.filter((item) => selectedIdSet.has(item.id));
   }, [selectedIdSet, selectedIds.length, selectionMode, visibleItems]);
   const exportCount = exportItems.length;
 
-  /* ── 清空全部 ── */
   const handleClear = (): void => {
     setItems([]);
     setExpandedId(null);
     setEditText('');
   };
 
-  /* ── 删除单条 ── */
   const handleRemove = (id: number): void => {
     setItems((prev) => prev.filter((item) => item.id !== id));
     if (expandedId === id) {
@@ -99,7 +70,6 @@ export function ClipboardHistoryTab(): ReactElement {
     }
   };
 
-  /* ── 导出 ── */
   const handleExport = (): void => {
     if (exportItems.length === 0) return;
     try {
@@ -109,11 +79,11 @@ export function ClipboardHistoryTab(): ReactElement {
         buildClipboardHistoryExport(exportItems, now),
       );
       showCopyFeedback('success', t('clipboardHistoryTab.messages.exportSuccess', {
-        defaultValue: '已导出 {{count}} 条剪贴板记录',
+        defaultValue: 'Exported {{count}} clipboard records',
         count: exportItems.length,
       }));
     } catch {
-      showCopyFeedback('error', t('clipboardHistoryTab.messages.exportFailed', { defaultValue: '导出失败，请稍后重试' }));
+      showCopyFeedback('error', t('clipboardHistoryTab.messages.exportFailed', { defaultValue: 'Export failed, please try again' }));
     }
   };
 
@@ -162,11 +132,11 @@ export function ClipboardHistoryTab(): ReactElement {
       >
         {items.length === 0 ? (
           <div className="clipboard-history-empty">
-            {t('clipboardHistoryTab.empty', { defaultValue: '暂时没有记录，复制一些文本后会显示在这里。' })}
+            {t('clipboardHistoryTab.empty', { defaultValue: 'No records yet. Copy some text and it will appear here.' })}
           </div>
         ) : visibleItems.length === 0 ? (
           <div className="clipboard-history-empty">
-            {t('clipboardHistoryTab.emptyFiltered', { defaultValue: '当前类型下没有记录。' })}
+            {t('clipboardHistoryTab.emptyFiltered', { defaultValue: 'No records under the current type.' })}
           </div>
         ) : visibleItems.map((item) => (
           <ClipboardHistoryItemRow

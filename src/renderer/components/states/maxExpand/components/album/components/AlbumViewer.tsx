@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file AlbumViewer.tsx
- * @description 单图/视频查看器：工具栏、画布（缩放平移）、视频控制条、元数据侧栏。
- * @author 鸡哥
+       
  */
 
 import type { ReactElement } from 'react';
@@ -32,16 +13,10 @@ import type { AlbumViewerProps } from '../types/albumTypes';
 import { formatDuration } from '../utils/albumUtils';
 import { AlbumMetaPanel } from './AlbumMetaPanel';
 
-/**
- * 控制按钮内部图标。
- */
 function AlbumControlIcon({ src }: { src: string }): ReactElement {
   return <img className="album-svg-icon-img" src={src} alt="" aria-hidden="true" draggable={false} />;
 }
 
-/**
- * 单图/视频查看器。
- */
 export function AlbumViewer({
   viewer, filteredCount, onBack, onOriginalZoom,
   onOpenInExplorer, onSaveAs, onSetAsIslandBackground,
@@ -61,7 +36,7 @@ export function AlbumViewer({
 
   return (
     <div className="album-viewer">
-      {/* 顶部工具栏 */}
+
       <div className="album-viewer-toolbar">
         <button
           className="album-icon-btn"
@@ -149,7 +124,6 @@ export function AlbumViewer({
         </div>
       </div>
 
-      {/* 主图 + 元数据侧栏 */}
       <div className="album-viewer-body">
         <div
           className={`album-viewer-canvas${!activeIsVideo && zoom > 1 ? ' album-viewer-canvas--pannable' : ''}${!activeIsVideo && isPanning ? ' album-viewer-canvas--panning' : ''}${activeIsVideo ? ' album-viewer-canvas--video' : ''}`}

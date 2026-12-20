@@ -1,7 +1,7 @@
 /*
  * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- * Copyright (C) 2026 JNTMTMTM
+ *     /eIsland
+      
  * Copyright (C) 2026 pyisland.com
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -16,7 +16,7 @@
 /**
  * @file useToolboxNavigation.test.ts
  * @description 导航隐藏、空配置、晚返回、跨窗口合并及原子保存失败回归测试。
- * @author 鸡哥
+       
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';

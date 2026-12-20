@@ -1,28 +1,4 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
 
-/**
- * @file useGuideCardScroll.ts
- * @description 引导页卡片滚轮切换状态 Hook
- * @author 鸡哥
- */
 
 import { useCallback, useEffect, useRef, useState, type MutableRefObject, type WheelEvent } from 'react';
 import type { GuidePage } from '../config/guideContentConfig';
@@ -42,11 +18,6 @@ export interface UseGuideCardScrollResult {
   handleCardWheel: (e: WheelEvent) => void;
 }
 
-/**
- * 管理引导页交互卡片的滚轮切换状态。
- * @param params - 卡片滚轮切换所需参数。
- * @returns 当前卡片索引、动画方向与滚轮处理器。
- */
 export function useGuideCardScroll({
   page,
   guidePages,

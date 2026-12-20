@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file accountPersistence.test.ts
  * @description 用户会话本地读写、真实事件订阅、持久化拒绝与损坏 JWT 边界测试。
- * @author 鸡哥
+       
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -108,7 +90,7 @@ describe('user session leaf failures', () => {
     expect(remove).toHaveBeenCalledWith(USER_ACCOUNT_TOKEN_STORAGE_KEY);
     expect(remove).toHaveBeenCalledWith(USER_ACCOUNT_PROFILE_STORAGE_KEY);
   });
-  it.each(['header..signature', 'header.!invalid.signature', `header.${  Buffer.from('null').toString('base64url')  }.signature`])('rejects malformed JWT %s', (token) => {
+  it.each(['header..signature', 'header.!invalid.signature', `header.${Buffer.from('null').toString('base64url')}.signature`])('rejects malformed JWT %s', (token) => {
     expect(getRoleFromToken(token)).toBeNull();
   });
   it('returns no role for absent credentials or a non-string role field', () => {

@@ -1,40 +1,11 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
 
-/**
- * @file NotificationSettingsPage.tsx
- * @description 设置页面 - 软件设置通知子界面（占位页）
- * @author 鸡哥
- */
 
 import { useEffect, useState, type ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
 import { NOTIFICATION_SOUND_ENABLED_STORE_KEY } from '../../../../../../../../utils/audio/notificationSound';
 
-/** Agent 启动通知开关存储键名 */
 const AGENT_NOTIFICATION_ENABLED_STORE_KEY = 'agent-notification-enabled';
 
-/**
- * 渲染通知设置页面
- * @returns 通知设置页面
- */
 export function NotificationSettingsPage(): ReactElement {
   const { t } = useTranslation();
   const [notificationSoundEnabled, setNotificationSoundEnabled] = useState<boolean>(true);
@@ -45,11 +16,11 @@ export function NotificationSettingsPage(): ReactElement {
     window.api.storeRead(NOTIFICATION_SOUND_ENABLED_STORE_KEY).then((value) => {
       if (cancelled) return;
       if (typeof value === 'boolean') setNotificationSoundEnabled(value);
-    }).catch(() => {});
+    }).catch(() => { });
     window.api.storeRead(AGENT_NOTIFICATION_ENABLED_STORE_KEY).then((value) => {
       if (cancelled) return;
       if (typeof value === 'boolean') setAgentNotificationEnabled(value);
-    }).catch(() => {});
+    }).catch(() => { });
 
     return () => {
       cancelled = true;
@@ -77,8 +48,8 @@ export function NotificationSettingsPage(): ReactElement {
       <div className="settings-cards settings-notification-page-panel">
         <div className="settings-card">
           <div className="settings-card-header">
-            <div className="settings-card-title">{t('settings.notification.sound.title', { defaultValue: '通知音效' })}</div>
-            <div className="settings-card-subtitle">{t('settings.notification.sound.hint', { defaultValue: '通知触发时播放一次提示音。' })}</div>
+            <div className="settings-card-title">{t('settings.notification.sound.title', { defaultValue: 'Notification Sound' })}</div>
+            <div className="settings-card-subtitle">{t('settings.notification.sound.hint', { defaultValue: 'Play a one-shot sound when a notification is triggered.' })}</div>
           </div>
           <div className="settings-card-inline-row">
             <label className="settings-card-check">
@@ -87,14 +58,14 @@ export function NotificationSettingsPage(): ReactElement {
                 checked={notificationSoundEnabled}
                 onChange={(e) => handleChangeNotificationSoundEnabled(e.target.checked)}
               />
-              {t('settings.notification.sound.toggle', { defaultValue: '启用通知音效' })}
+              {t('settings.notification.sound.toggle', { defaultValue: 'Enable Notification Sound' })}
             </label>
           </div>
         </div>
         <div className="settings-card">
           <div className="settings-card-header">
-            <div className="settings-card-title">{t('settings.notification.agentNotification.title', { defaultValue: 'Agent 启动通知' })}</div>
-            <div className="settings-card-subtitle">{t('settings.notification.agentNotification.hint', { defaultValue: '检测到桌面 Agent 启动或关闭时弹出灵动岛通知。' })}</div>
+            <div className="settings-card-title">{t('settings.notification.agentNotification.title', { defaultValue: 'Agent Launch Notification' })}</div>
+            <div className="settings-card-subtitle">{t('settings.notification.agentNotification.hint', { defaultValue: 'Show a Dynamic Island notification when a desktop agent starts or stops.' })}</div>
           </div>
           <div className="settings-card-inline-row">
             <label className="settings-card-check">
@@ -103,7 +74,7 @@ export function NotificationSettingsPage(): ReactElement {
                 checked={agentNotificationEnabled}
                 onChange={(e) => handleChangeAgentNotificationEnabled(e.target.checked)}
               />
-              {t('settings.notification.agentNotification.toggle', { defaultValue: '启用 Agent 启动通知' })}
+              {t('settings.notification.agentNotification.toggle', { defaultValue: 'Enable Agent Launch Notification' })}
             </label>
           </div>
         </div>

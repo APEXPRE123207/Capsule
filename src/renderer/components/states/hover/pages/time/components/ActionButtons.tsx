@@ -1,11 +1,11 @@
 /*
  * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
+  
  *
- * Copyright (C) 2026 JNTMTMTM
+      
  * Copyright (C) 2026 pyisland.com
  *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+   [](https://github.com/  APEX)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,8 +20,7 @@
 
 /**
  * @file ActionButtons.tsx
- * @description 隐藏与退出灵动岛的操作按钮组件
- * @author 鸡哥
+       
  */
 
 import { type ReactElement } from 'react';
@@ -30,10 +29,6 @@ import { SvgIcon } from '../../../../../../utils/SvgIcon';
 import { useActionButtons } from '../hooks/useActionButtons';
 import type { ActionButtonsProps } from '../types/timeTabTypes';
 
-/**
- * 操作按钮组件
- * @description 提供隐藏灵动岛和退出应用两个功能按钮
- */
 export function ActionButtons({
   hideIcon = SvgIcon.HIDE,
   powerOffIcon = SvgIcon.POWER_OFF,
@@ -46,18 +41,18 @@ export function ActionButtons({
       <button
         className="action-btn"
         onClick={handleHide}
-        title={t('hover.actions.hideIsland', { defaultValue: '隐藏灵动岛' })}
-        aria-label={t('hover.actions.hideIsland', { defaultValue: '隐藏灵动岛' })}
+        title={t('hover.actions.hideIsland', { defaultValue: 'Hide Dynamic Island' })}
+        aria-label={t('hover.actions.hideIsland', { defaultValue: 'Hide Dynamic Island' })}
       >
-        <img src={hideIcon} alt={t('hover.actions.hide', { defaultValue: '隐藏' })} className="action-btn-icon" />
+        <img src={hideIcon} alt={t('hover.actions.hide', { defaultValue: 'Hide' })} className="action-btn-icon" />
       </button>
       <button
         className="action-btn"
         onClick={handleQuit}
-        title={t('hover.actions.quitIsland', { defaultValue: '退出灵动岛' })}
-        aria-label={t('hover.actions.quitIsland', { defaultValue: '退出灵动岛' })}
+        title={t('hover.actions.quitIsland', { defaultValue: 'Quit Dynamic Island' })}
+        aria-label={t('hover.actions.quitIsland', { defaultValue: 'Quit Dynamic Island' })}
       >
-        <img src={powerOffIcon} alt={t('hover.actions.quit', { defaultValue: '退出' })} className="action-btn-icon" />
+        <img src={powerOffIcon} alt={t('hover.actions.quit', { defaultValue: 'Quit' })} className="action-btn-icon" />
       </button>
     </div>
   );

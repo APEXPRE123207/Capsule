@@ -1,11 +1,11 @@
 /*
  * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
+  
  *
- * Copyright (C) 2026 JNTMTMTM
+      
  * Copyright (C) 2026 pyisland.com
  *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+   [](https://github.com/  APEX)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -21,7 +21,7 @@
 /**
  * @file check-comment-standards.ts
  * @description 检查仓库中的 TypeScript/TSX 文件是否符合注释规范（文件级 JSDoc + 导出函数 JSDoc）
- * @author 鸡哥
+       
  */
 
 import { readdirSync, readFileSync } from 'node:fs';

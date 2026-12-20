@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file translateToolSection.test.tsx
  * @description 验证翻译输入、按钮状态、结果操作及内部语言菜单交互。
- * @author 鸡哥
+       
  */
 
 import { Children } from 'react';
@@ -51,9 +33,11 @@ function sourceDropdown(tree: ReactNode): ReactElement<DropdownProps> {
 describe('TranslateToolSection', () => {
   let state: UseTranslateToolResult;
   beforeEach(() => {
-    state = { sourceLang: 'auto', targetLang: 'en', sourceText: '', resultText: '', translating: false,
+    state = {
+      sourceLang: 'auto', targetLang: 'en', sourceText: '', resultText: '', translating: false,
       setSourceLang: vi.fn(), setTargetLang: vi.fn(), setSourceText: vi.fn(), handleSwapLanguages: vi.fn(),
-      handleTranslate: vi.fn(), handleCopyResult: vi.fn(), handleClearAll: vi.fn() };
+      handleTranslate: vi.fn(), handleCopyResult: vi.fn(), handleClearAll: vi.fn()
+    };
     hook.mockImplementation(() => state);
   });
   afterEach(() => { vi.unstubAllGlobals(); });

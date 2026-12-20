@@ -1,11 +1,11 @@
 /*
  * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
+  
  *
- * Copyright (C) 2026 JNTMTMTM
+      
  * Copyright (C) 2026 pyisland.com
  *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+   [](https://github.com/  APEX)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,8 +20,7 @@
 
 /**
  * @file useIslandRuntimeRefs.ts
- * @description 灵动岛运行时 Ref 容器 Hook。
- * @author 鸡哥
+       
  */
 
 import { useLayoutEffect, useRef } from 'react';
@@ -48,11 +47,6 @@ interface IslandRuntimeRefsState {
   positionLockedRef: React.MutableRefObject<boolean>;
 }
 
-/**
- * @description 创建并维护灵动岛运行时共享 refs。
- * @param options - 运行时 refs 初始化参数。
- * @returns 运行时共享 refs 集合。
- */
 export function useIslandRuntimeRefs(options: UseIslandRuntimeRefsOptions): IslandRuntimeRefsState {
   const { setNotification } = options;
 

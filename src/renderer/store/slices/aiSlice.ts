@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file aiSlice.ts
- * @description AI 配置相关逻辑，支持 localStorage 持久化
- * @author 鸡哥
+       
  */
 
 import { aiChatStorage, toAiChatIndex } from '../utils/aiChatStorage';
@@ -491,7 +472,7 @@ export const createAiSlice: StateCreator<
         if (session && session.messagesLoaded !== false && !deleting.has(id)) recovery.set(id, { session, revision: revisions.get(id) ?? 0 });
       });
       if (recovery.size) writeRecovery();
-      void get().flushAiChatStorage().catch(() => {});
+      void get().flushAiChatStorage().catch(() => { });
     };
     window.addEventListener('pagehide', flushOnExit);
     window.addEventListener('beforeunload', flushOnExit);
@@ -585,8 +566,10 @@ export const createAiSlice: StateCreator<
     createNewAiChatSession: async () => {
       if (!get().aiChatReady) await get().ensureAiChatReady();
       const session = { ...createAiChatSession(), messagesLoaded: true };
-      set({ aiChatSessions: [session, ...get().aiChatSessions], aiChatStreaming: false,
-        aiWebAccessPrompt: null, aiWebAccessResolveError: '' });
+      set({
+        aiChatSessions: [session, ...get().aiChatSessions], aiChatStreaming: false,
+        aiWebAccessPrompt: null, aiWebAccessResolveError: ''
+      });
       await select(session.id);
       save(session.id);
     },
@@ -602,7 +585,7 @@ export const createAiSlice: StateCreator<
       cancelCheckpoint(id);
       dirty.delete(id);
       try {
-        await saving.get(id)?.catch(() => {});
+        await saving.get(id)?.catch(() => { });
         await aiChatStorage.remove(id);
         if (recovery.delete(id)) writeRecovery();
         revisions.delete(id);

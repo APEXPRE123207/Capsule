@@ -1,11 +1,11 @@
 /*
  * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
+  
  *
- * Copyright (C) 2026 JNTMTMTM
+      
  * Copyright (C) 2026 pyisland.com
  *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+   [](https://github.com/  APEX)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,22 +20,15 @@
 
 /**
  * @file dynamicIslandUpdateSource.ts
- * @description 更新源相关类型与工具函数。
- * @author 鸡哥
+       
  */
 
 export type UpdateSourceKey = 'cloudflare-r2' | 'esa-cdn' | 'tencent-cos' | 'aliyun-oss' | 'github';
 
-/** 默认使用与 COS/OSS 发布链路一致的 ESA 公共分发源。 */
 export const DEFAULT_UPDATE_SOURCE: UpdateSourceKey = 'esa-cdn';
 
 const PRO_UPDATE_SOURCE_SET: ReadonlySet<UpdateSourceKey> = new Set<UpdateSourceKey>(['tencent-cos', 'aliyun-oss']);
 
-/**
- * @description 归一化更新源值。
- * @param value - 待归一化的更新源值。
- * @returns 归一化后的更新源键值。
- */
 export function normalizeUpdateSource(value: unknown): UpdateSourceKey {
   if (value === 'github') return 'github';
   if (value === 'tencent-cos') return 'tencent-cos';
@@ -45,11 +38,6 @@ export function normalizeUpdateSource(value: unknown): UpdateSourceKey {
   return DEFAULT_UPDATE_SOURCE;
 }
 
-/**
- * @description 判断更新源是否为 Pro 专属。
- * @param source - 更新源键值。
- * @returns 是否为 Pro 专属更新源。
- */
 export function isProOnlyUpdateSource(source: UpdateSourceKey): boolean {
   return PRO_UPDATE_SOURCE_SET.has(source);
 }
@@ -81,11 +69,6 @@ const UPDATE_SOURCE_LABELS: Record<UpdateSourceKey, string> = {
   'cloudflare-r2': 'Cloudflare R2',
 };
 
-/**
- * @description 获取更新源显示标签。
- * @param value - 更新源键值。
- * @returns 更新源展示标签文本。
- */
 export function getUpdateSourceLabel(value: unknown): string {
   return UPDATE_SOURCE_LABELS[normalizeUpdateSource(value)];
 }

@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file albumCarouselLifecycle.test.tsx
  * @description 真实相册轮播组件的持久化监听、筛选、媒体解码取消、封面缓存、手动与自动轮播测试。
- * @author 鸡哥
+       
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -57,8 +39,8 @@ function item(id: number, mediaType: 'image' | 'video' = 'image'): OverviewAlbum
   return {
     id,
     mediaType,
-    path: `C:/${  id  }${mediaType === 'image' ? '.jpg' : '.mp4'}`,
-    name: `item-${  id}`,
+    path: `C:/${id}${mediaType === 'image' ? '.jpg' : '.mp4'}`,
+    name: `item-${id}`,
     ext: mediaType === 'image' ? 'jpg' : 'mp4',
     addedAt: id
   };
@@ -95,14 +77,14 @@ function notify(channel: string, value: unknown): void {
  * @returns 最新组件树
  */
 async function config(value: Partial<OverviewAlbumCardConfig>) {
-  notify(`store:${  OVERVIEW_ALBUM_CONFIG_STORE_KEY}`, value);
+  notify(`store:${OVERVIEW_ALBUM_CONFIG_STORE_KEY}`, value);
   return commit();
 }
 /** 触发组件实际导航按钮。
  * @param direction - 导航方向
  */
 function navigate(direction: 'prev' | 'next'): void {
-  invoke(find(view(), (node) => node.props.title === `overview.album.${  direction}`), 'onClick');
+  invoke(find(view(), (node) => node.props.title === `overview.album.${direction}`), 'onClick');
 }
 beforeEach(() => {
   vi.useFakeTimers();
@@ -116,10 +98,10 @@ beforeEach(() => {
   read.mockReset();
   read.mockImplementation((key) => Promise.resolve(cache.get(key) ?? null));
   load.mockReset();
-  load.mockImplementation((path) => Promise.resolve(`data:image/jpeg;base64,${  path}`));
+  load.mockImplementation((path) => Promise.resolve(`data:image/jpeg;base64,${path}`));
   info.mockReset();
   info.mockImplementation((path) => Promise.resolve({
-    url: `capsule-media:${  path}`,
+    url: `capsule-media:${path}`,
     sizeBytes: 100
   }));
   probe.mockReset();
@@ -155,18 +137,18 @@ describe('album carousel stores and navigation', () => {
     notify('unrelated', [item(1)]);
     await commit();
     expect(text(view())).toContain('overview.album.empty');
-    notify(`store:${  PHOTO_ALBUM_STORE_KEY}`, [item(1), item(2), item(3)]);
+    notify(`store:${PHOTO_ALBUM_STORE_KEY}`, [item(1), item(2), item(3)]);
     await commit();
     navigate('prev');
     await commit();
     expect(text(view())).toContain('item-3');
-    notify(`store:${  PHOTO_ALBUM_STORE_KEY}`, [item(1)]);
+    notify(`store:${PHOTO_ALBUM_STORE_KEY}`, [item(1)]);
     await commit();
     expect(text(view())).toContain('item-1');
     navigate('prev');
     navigate('next');
     expect(text(view())).toContain('item-1');
-    notify(`store:${  PHOTO_ALBUM_STORE_KEY}`, []);
+    notify(`store:${PHOTO_ALBUM_STORE_KEY}`, []);
     await commit();
     expect(text(view())).toContain('overview.album.empty');
     invoke(byClass(view(), 'ov-dash-widget-title'), 'onClick');
@@ -190,7 +172,7 @@ describe('album carousel stores and navigation', () => {
   it('catches failed item/config reads and uses real default config', async () => {
     read.mockRejectedValue(new Error('store'));
     await commit();
-    notify(`store:${  PHOTO_ALBUM_STORE_KEY}`, [item(1), item(2)]);
+    notify(`store:${PHOTO_ALBUM_STORE_KEY}`, [item(1), item(2)]);
     await commit();
     expect(vi.getTimerCount()).toBe(2);
     notify('unrelated-config', {
@@ -204,10 +186,10 @@ describe('album carousel stores and navigation', () => {
     view();
     flushHookEffects();
     unmountHook();
-    if (mode === 'resolve') request.resolve([item(1)]);else request.reject(new Error('late'));
+    if (mode === 'resolve') request.resolve([item(1)]); else request.reject(new Error('late'));
     await settleHook();
-    notify(`store:${  PHOTO_ALBUM_STORE_KEY}`, [item(1)]);
-    notify(`store:${  OVERVIEW_ALBUM_CONFIG_STORE_KEY}`, {
+    notify(`store:${PHOTO_ALBUM_STORE_KEY}`, [item(1)]);
+    notify(`store:${OVERVIEW_ALBUM_CONFIG_STORE_KEY}`, {
       autoRotate: true
     });
     expect(text(view())).toContain('overview.album.empty');

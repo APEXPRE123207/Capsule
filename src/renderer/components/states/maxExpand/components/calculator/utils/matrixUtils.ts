@@ -1,29 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file matrixUtils.ts
- * @description 矩阵四则、数乘、转置、行列式、逆、秩与线性方程组求解。
- * @author 鸡哥
+       
  */
-
 
 import { evaluateFormula } from './calculatorUtils';
 export type Matrix = number[][];
@@ -38,10 +18,6 @@ function finiteMatrix(matrix: Matrix): Matrix { validate(matrix); return matrix;
 function square(matrix: Matrix): void { if (matrix.length !== matrix[0].length) throw new Error('Matrix dimensions'); }
 function scaledRows(matrix: Matrix): Matrix { return matrix.map((row) => { const scale = Math.max(...row.map(Math.abs)) || 1; return row.map((value) => value / scale); }); }
 
-/** 读取文本或 JSON 矩阵，元素可使用无空格的实数公式。
- * @param text - 空格或逗号分列，换行或分号分行的矩阵
- * @returns 最大六行六列的实数矩阵
- */
 export function parseMatrix(text: string): Matrix {
   if (text.length > 5000 || !text.trim()) throw new Error('Invalid matrix');
   let matrix: Matrix;
@@ -106,13 +82,6 @@ function rank(matrix: Matrix): number {
   return active;
 }
 
-/** 执行矩阵运算，输入矩阵始终保持不变。
- * @param operation - 矩阵运算类型
- * @param a - 第一矩阵
- * @param b - 二元运算中的第二矩阵或方程右端项
- * @param scalar - 数乘所用标量
- * @returns 实数或矩阵结果
- */
 export function calculateMatrix(operation: MatrixOperation, a: Matrix, b?: Matrix, scalar = 1): Matrix | number {
   validate(a);
   if (operation === 'transpose') return a[0].map((_, column) => a.map((row) => row[column]));

@@ -1,28 +1,6 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
 
-/**
- * @file formulaKatexPosition.test.ts
- * @description KaTeX 锚点与结构化公式光标的几何映射测试。
- * @author 鸡哥
- */
+
+
 
 import { describe, expect, it } from 'vitest';
 import { compileFormulaToKatex, type FormulaKatexAnchor } from '../formulaKatexCompiler';
@@ -48,15 +26,17 @@ function emptyAnchor(segmentIndex: number, id: string): FormulaKatexAnchor {
 
 describe('formulaKatexPosition', () => {
   it('maps real compiled fraction slots independently and rejects stale segment coordinates', () => {
-    const compiled = compileFormulaToKatex({ segments: [{
-      type: 'structure',
-      value: {
-        id: 'fraction', kind: 'fraction', slots: {
-          numerator: { segments: [{ type: 'text', value: 'x' }] },
-          denominator: { segments: [{ type: 'text', value: '2' }] },
+    const compiled = compileFormulaToKatex({
+      segments: [{
+        type: 'structure',
+        value: {
+          id: 'fraction', kind: 'fraction', slots: {
+            numerator: { segments: [{ type: 'text', value: 'x' }] },
+            denominator: { segments: [{ type: 'text', value: '2' }] },
+          },
         },
-      },
-    }] });
+      }]
+    });
     const numerator = compiled.anchors.find((item) => item.start.path.some((step) => step.slot === 'numerator'))!;
     const denominator = compiled.anchors.find((item) => item.start.path.some((step) => step.slot === 'denominator'))!;
     const measured = [

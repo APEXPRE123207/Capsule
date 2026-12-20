@@ -1,11 +1,11 @@
 /*
  * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
+  
  *
- * Copyright (C) 2026 JNTMTMTM
+      
  * Copyright (C) 2026 pyisland.com
  *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+   [](https://github.com/  APEX)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,18 +20,12 @@
 
 /**
  * @file SettingsTab.tsx
- * @description Expanded 设置 Tab
- * @author 鸡哥
+       
  */
 
 import type React from 'react';
 import { useTranslation } from 'react-i18next';
 
-/**
- * 设置 Tab
- * @description 展开状态下的设置面板
- * @returns 设置面板
- */
 export function SettingsTab(): React.ReactElement {
   const { t } = useTranslation();
   return (

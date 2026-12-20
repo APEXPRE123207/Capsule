@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file userAccountApi.feedback.ts
- * @description 用户问题反馈相关接口（提交、列表、日志与截图上传）。
- * @author 鸡哥
+       
  */
 
 import {
@@ -38,12 +19,6 @@ import type {
   UserIssueFeedbackListData,
 } from './userAccountApi.types';
 
-/**
- * 提交问题反馈。
- * @param token - 用户 token。
- * @param payload - 反馈请求体。
- * @returns 提交结果。
- */
 export function submitUserIssueFeedback(
   token: string,
   payload: SubmitUserIssueFeedbackPayload,
@@ -66,12 +41,6 @@ export function submitUserIssueFeedback(
   });
 }
 
-/**
- * 获取当前登录用户的问题反馈列表。
- * @param token - 用户 token。
- * @param params - 可选查询参数。
- * @returns 反馈列表结果。
- */
 export function fetchMyIssueFeedbackList(
   token: string,
   params?: {
@@ -91,13 +60,6 @@ export function fetchMyIssueFeedbackList(
   });
 }
 
-/**
- * 上传反馈日志文件。
- * @param file - 日志文件。
- * @param token - 用户 token。
- * @param options - 上传选项。
- * @returns 上传后的文件 URL。
- */
 export async function uploadUserFeedbackLog(
   file: File,
   token: string,
@@ -112,13 +74,6 @@ export async function uploadUserFeedbackLog(
   return uploadUserFeedbackAsset('/v1/upload/feedback-log', file, token, options);
 }
 
-/**
- * 上传反馈截图文件。
- * @param file - 截图文件。
- * @param token - 用户 token。
- * @param options - 上传选项。
- * @returns 上传后的文件 URL。
- */
 export async function uploadUserFeedbackScreenshot(
   file: File,
   token: string,
@@ -186,10 +141,6 @@ async function uploadUserFeedbackAsset(
   return payload.body.data;
 }
 
-/**
- * 获取问题反馈页 QQ 群配置（公开接口，仅返回启用状态的配置）。
- * @returns QQ 群邀请链接与二维码地址；未配置或已禁用时返回 null。
- */
 export async function fetchFeedbackQqGroupConfig(): Promise<FeedbackQqGroupConfig | null> {
   try {
     const response = await window.api.netFetch(

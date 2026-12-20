@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file useSettingsAppearance.ts
- * @description 外观、背景媒体、布局与窗口位置的配置操作
- * @author 鸡哥
+       
  */
 
 import { useCallback, useMemo, useRef, useState } from 'react';
@@ -66,11 +47,6 @@ interface SettingsAppearanceOptions {
   setNotification: ReturnType<typeof useSettingsStore>['setNotification'];
 }
 
-/**
- * 外观、背景媒体、布局与窗口位置的配置操作。
- * @param options - 当前设置上下文
- * @returns 供设置视图组合使用的状态与操作
- */
 export function useSettingsAppearance(options: SettingsAppearanceOptions) {
   const { t, setNotification } = options;
   const opacitySaveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -139,7 +115,7 @@ export function useSettingsAppearance(options: SettingsAppearanceOptions) {
   const [islandPositionInput, setIslandPositionInput] = useState<{ x: string; y: string; }>({ x: '0', y: '0' });
   const [islandDisplaySelection, setIslandDisplaySelection] = useState<string>('primary');
   const [islandDisplayOptions, setIslandDisplayOptions] = useState<Array<{ id: string; label: string; }>>([
-    { id: 'primary', label: t('settings.app.position.displayPrimaryOption', { defaultValue: '主显示器（推荐）' }) },
+    { id: 'primary', label: t('settings.app.position.displayPrimaryOption', { defaultValue: 'Primary Display (Recommended)' }) },
   ]);
 
   const persistIslandOpacity = (opacity: number): void => {
@@ -291,8 +267,8 @@ export function useSettingsAppearance(options: SettingsAppearanceOptions) {
     });
 
     const restartRequiredNotification = {
-      title: t('settings.app.notifications.configChanged.title', { defaultValue: '配置变更' }),
-      body: t('settings.app.notifications.displayChanged.body', { defaultValue: '目标显示器已变更，是否立即重启生效？' }),
+      title: t('settings.app.notifications.configChanged.title', { defaultValue: 'Configuration Changed' }),
+      body: t('settings.app.notifications.displayChanged.body', { defaultValue: 'Target display has changed. Restart now to apply?' }),
       icon: SvgIcon.SETTING,
       type: 'restart-required',
     } as const;

@@ -1,28 +1,3 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
-
-/**
- * @file equationUtils.ts
- * @description 线性二次解析解与一般单变量数值解。
- * @author 鸡哥
- */
 
 
 import type { CalcAngleUnit } from '../types/calculatorTypes';
@@ -30,13 +5,6 @@ import { compileNumericFormula, getPolynomialCoefficients } from './calculatorUt
 import { findRealRoots } from './numericRoots';
 export interface EquationResult { roots: number[]; status: 'finite' | 'none' | 'infinite'; approximate: boolean }
 
-/** 求解线性、二次方程，其他单变量方程采用指定区间内的数值搜索。
- * @param equation - 使用 x 的等式，省略等号时右侧为零
- * @param lower - 数值搜索下限
- * @param upper - 数值搜索上限
- * @param angleUnit - 三角函数的角度单位
- * @returns 解及搜索方式
- */
 export function solveEquation(equation: string, lower: number, upper: number, angleUnit: CalcAngleUnit): EquationResult {
   const sides = equation.split('=');
   if (sides.length > 2 || !sides[0].trim() || (sides.length === 2 && !sides[1].trim())) throw new Error('Expected value');

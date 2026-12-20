@@ -1,44 +1,19 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
-
-//! 当前默认播放设备的系统音量与静音控制。
+ 
 
 use crate::shared::Result;
 use serde_json::{json, Value};
 
-/// 音量操作类型，每次执行都会重新解析默认播放设备。
 pub(crate) enum Operation {
-    /// 读取主音量百分比
+    
     Get,
-    /// 设置主音量百分比（0~100）
+    
     Set(u8),
-    /// 读取静音状态
+    
     GetMute,
-    /// 切换静音状态
+    
     ToggleMute,
 }
 
-/// 在阻塞线程中执行音量操作
-/// @param operation - 要执行的音量操作
-/// @returns `Get` 为音量百分比或 `null`；`Set` 为是否写入成功；
-/// `GetMute`/`ToggleMute` 为（切换后的）静音状态或 `null`；阻塞任务失败时返回错误
 pub(crate) async fn run(operation: Operation) -> Result<Value> {
     tauri::async_runtime::spawn_blocking(move || execute(operation))
         .await
@@ -99,18 +74,15 @@ mod native {
         }
     }
 
-    /// 读取主音量（0.0~1.0），设备不可用时为 `None`。
     pub(super) fn level() -> Option<f32> {
         output(|device| unsafe { device.GetMasterVolumeLevelScalar() })
     }
 
-    /// 写入主音量（0.0~1.0），返回是否成功。
     pub(super) fn set_level(value: f32) -> bool {
         output(|device| unsafe { device.SetMasterVolumeLevelScalar(value, &GUID::zeroed()) })
             .is_some()
     }
 
-    /// 读取静音状态，`toggle` 为 `true` 时先切换；返回最终状态，失败时为 `None`。
     pub(super) fn mute(toggle: bool) -> Option<bool> {
         output(|device| unsafe {
             let muted = device.GetMute()?.as_bool();

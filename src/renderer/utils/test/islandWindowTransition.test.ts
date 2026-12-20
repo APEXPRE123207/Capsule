@@ -1,26 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 /**
  * @file islandWindowTransition.test.ts
  * @description 原生画布保护令牌的旧完成隔离、状态刷新、同帧反转和形态区分回归。
- * @author 鸡哥
+       
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -85,7 +67,7 @@ describe('island window transition acknowledgements', () => {
   });
 
   it.each(['width', 'clipPath', 'paddingInlineStart', 'paddingInlineEnd'])('waits for late CSS %s animations and a final frame, excluding infinite glow', async (property) => {
-    let finish: () => void = () => {};
+    let finish: () => void = () => { };
     const geometry = {
       playState: 'running',
       effect: { getComputedTiming: () => ({ endTime: 340 }), getKeyframes: () => [{ [property]: 'value' }] },
@@ -94,7 +76,7 @@ describe('island window transition acknowledgements', () => {
     const glow = {
       playState: 'running',
       effect: { getComputedTiming: () => ({ endTime: Infinity }), getKeyframes: () => [{ transform: 'rotate(0)' }] },
-      finished: new Promise<void>(() => {}),
+      finished: new Promise<void>(() => { }),
     };
     vi.stubGlobal('document', { querySelector: () => ({ getAnimations: () => [geometry, glow] }) });
     const frame = vi.fn<(callback: FrameRequestCallback) => number>(() => 1);
@@ -112,7 +94,7 @@ describe('island window transition acknowledgements', () => {
   });
 
   it('ignores a CSS completion belonging to a superseded state', async () => {
-    let finish: () => void = () => {};
+    let finish: () => void = () => { };
     const animation = {
       playState: 'running',
       effect: { getComputedTiming: () => ({ endTime: 340 }), getKeyframes: () => [{ height: '42px' }] },

@@ -1,11 +1,11 @@
 /*
  * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
+  
  *
- * Copyright (C) 2026 JNTMTMTM
+      
  * Copyright (C) 2026 pyisland.com
  *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+   [](https://github.com/  APEX)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,8 +20,7 @@
 
 /**
  * @file TimeTab.tsx
- * @description 时间 Tab 内容组件
- * @author 鸡哥
+       
  */
 
 import type React from 'react';
@@ -32,12 +31,6 @@ import { CountdownEdit } from './CountdownEdit';
 import { MediaButtons } from './MediaButtons';
 import type { TimePanelMode, TimeTabProps } from '../types/timeTabTypes';
 
-/**
- * 时间 Tab 内容
- * @description 显示当前时间、农历日期
- * @param props - 组件入参
- * @returns 时间 Tab 元素
- */
 export function TimeTab({
   fullTimeStr,
   lunarStr
@@ -63,7 +56,7 @@ export function TimeTab({
           {fullTimeStr}
         </span>
         <span className="text-xs text-[var(--color-island-text)] opacity-60">
-          {t('hover.time.lunarPrefix', { defaultValue: '农历' })} {lunarStr}
+          {t('hover.time.lunarPrefix', { defaultValue: 'Lunar' })} {lunarStr}
         </span>
       </div>
     </div>

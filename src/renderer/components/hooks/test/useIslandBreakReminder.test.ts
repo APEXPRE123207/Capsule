@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file useIslandBreakReminder.test.ts
  * @description 休息提醒真实轮询、图标迁移、间隔通知、稍后提醒事件与原生存储失败测试
- * @author 鸡哥
+       
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -52,7 +34,7 @@ function item(extra: Record<string, unknown> = {}): Record<string, unknown> {
   return { id: 'water', name: 'Drink water', enabled: true, intervalMinutes: 1, icon: 'water.svg', ...extra };
 }
 
-/** 提交真实生命周期并等待首次原生读取。 */
+
 async function mount(): Promise<void> {
   renderHook(useIslandBreakReminder, options);
   flushHookEffects();
@@ -82,7 +64,7 @@ beforeEach(() => {
   read.mockReset().mockImplementation(() => Promise.resolve(items));
   write.mockReset().mockResolvedValue(true);
   notification.mockReset();
-  nativeWindow = Object.assign(new EventTarget(), { api: { storeRead: read, storeWrite: write, onSettingsChanged: (listener: typeof settingsChanged) => { settingsChanged = listener; return () => {}; } } });
+  nativeWindow = Object.assign(new EventTarget(), { api: { storeRead: read, storeWrite: write, onSettingsChanged: (listener: typeof settingsChanged) => { settingsChanged = listener; return () => { }; } } });
   vi.stubGlobal('window', nativeWindow);
   options = { language: 'zh-CN', setNotificationRef: { current: notification }, t: (key) => key };
 });

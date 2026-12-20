@@ -1,28 +1,4 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
 
-/**
- * @file GuideInteractivePage.tsx
- * @description 引导页互动卡片子组件
- * @author 鸡哥
- */
 
 import type { ReactElement, WheelEvent } from 'react';
 import { SvgIcon } from '../../../../utils/SvgIcon';
@@ -43,18 +19,6 @@ interface GuideInteractivePageProps {
   renderMini: (safeIndex: number) => ReactElement;
 }
 
-/**
- * 渲染引导页互动卡片内容。
- * @param props - 互动卡片页面参数。
- * @param props.page - 当前引导页索引。
- * @param props.cards - 互动卡片列表，空列表不渲染页面。
- * @param props.cardIndex - 卡片索引，小数向下取整，NaN 使用首张，越界值限制到有效范围。
- * @param props.hint - 卡片上方的互动提示。
- * @param props.animDir - 卡片切换动画的方向。
- * @param props.onWheel - 页面滚轮事件处理函数。
- * @param props.renderMini - 使用规范化索引渲染互动演示。
- * @returns 互动卡片页面，卡片列表为空时返回 null。
- */
 export function GuideInteractivePage({
   page,
   cards,

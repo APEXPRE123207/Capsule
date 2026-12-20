@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file trayNowPlaying.test.ts
  * @description 托盘音乐卡片播放信息转换、加载态、广播订阅、打开时刷新、播放控制，以及进度跳转的乐观显示、失败回退与确认测试。
- * @author 鸡哥
+       
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -55,7 +37,7 @@ const PLAYING: TrayNowPlaying = {
   durationMs: 1000, positionMs: 0, positionTimestampMs: 5000, playbackRate: 1,
 };
 
-/** 当前订阅媒体广播的回调，包括播放信息与跳转确认。 */
+
 const listeners = new Set<(value: NowPlayingInfo | null) => void>();
 const unsubscribe = vi.fn();
 const api = {
@@ -100,7 +82,7 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-/** 等待打开时的异步刷新完成。 */
+
 async function settle(): Promise<void> {
   await new Promise((resolve) => { setTimeout(resolve, 0); });
 }

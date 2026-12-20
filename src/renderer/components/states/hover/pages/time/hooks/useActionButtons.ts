@@ -1,11 +1,11 @@
 /*
  * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
+  
  *
- * Copyright (C) 2026 JNTMTMTM
+      
  * Copyright (C) 2026 pyisland.com
  *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+   [](https://github.com/  APEX)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,17 +20,11 @@
 
 /**
  * @file useActionButtons.ts
- * @description 隐藏与退出灵动岛操作逻辑 Hook
- * @author 鸡哥
+       
  */
 
 import { useCallback } from 'react';
 
-/**
- * 操作按钮逻辑 Hook
- * @description 提供隐藏灵动岛和退出应用的回调
- * @returns 操作回调
- */
 export function useActionButtons(): {
   handleHide: () => void;
   handleQuit: () => void;

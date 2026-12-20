@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file backgroundVideoHarness.ts
- * @description 背景视频 Hook 私有测试工具，通过原生事件叶边界验证循环、参数更新与卸载清理。
- * @author 鸡哥
+       
  */
 
 import { describe, expect, it, vi } from 'vitest';
@@ -38,10 +19,6 @@ export interface VideoOptions {
   bgVideoHwDecode: boolean;
 }
 
-/**
- * 建立只模拟浏览器媒体接口的事件目标，真实 Hook 负责订阅与重播。
- * @returns 视频叶边界及播放调用记录。
- */
 export function createVideo() {
   const play = vi.fn(() => Promise.resolve());
   const target = Object.assign(new EventTarget(), {
@@ -51,11 +28,6 @@ export function createVideo() {
   return { play, target, element: target as unknown as HTMLVideoElement };
 }
 
-/**
- * 创建已绑定视频元素的默认 Hook 参数。
- * @param element - 视频 DOM 叶边界。
- * @returns 可由父组件更新的参数。
- */
 export function videoOptions(element: HTMLVideoElement | null): VideoOptions {
   return {
     bgMedia: { type: 'video', previewUrl: 'file:///background.mp4' },
@@ -64,22 +36,12 @@ export function videoOptions(element: HTMLVideoElement | null): VideoOptions {
   };
 }
 
-/**
- * 提供浏览器媒体事件的必要 currentTarget。
- * @param element - 事件来源视频。
- * @returns 仅在 DOM 叶边界转换的 React 事件。
- */
 export function videoEvent(element: HTMLVideoElement): SyntheticEvent<HTMLVideoElement> {
   return { currentTarget: element } as SyntheticEvent<HTMLVideoElement>;
 }
 
-/**
- * 对两种窗口的真实视频 Hook 运行相同播放行为契约。
- * @param name - 被测 Hook 名称。
- * @param hook - 实际 Hook 函数。
- */
 export function registerVideoLoopTests(name: string, hook: (options: VideoOptions) => unknown): void {
-  describe(`${name  } 实际视频循环与清理`, () => {
+  describe(`${name} 实际视频循环与清理`, () => {
     it('没有元素时安全挂载，后续绑定新 ref 才写入参数和订阅', () => {
       const options = videoOptions(null);
       renderWithHooks(() => hook(options)); runEffects();
@@ -137,7 +99,7 @@ export function registerVideoLoopTests(name: string, hook: (options: VideoOption
     ])('已结束视频在不可见期间更新循环后恢复：hidden=$hidden loop=$loop', ({ hidden, loop }) => {
       const page = Object.assign(new EventTarget(), { hidden });
       vi.stubGlobal('document', page);
-      let opacityChanged = (): void => {};
+      let opacityChanged = (): void => { };
       vi.stubGlobal('MutationObserver', class {
         constructor(callback: () => void) { opacityChanged = callback; }
         observe = vi.fn(); disconnect = vi.fn();

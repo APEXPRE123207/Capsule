@@ -1,38 +1,7 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
-
-/**
- * @file numericRoots.ts
- * @description 有界实数零点搜索与极点排除。
- * @author 鸡哥
- */
 
 
 export interface RootSearchResult { roots: number[]; identicallyZero: boolean }
 
-/** 在有界区间中通过采样、二分和局部牛顿迭代寻找实数根。
- * @param evaluate - 可求值的单变量函数
- * @param lower - 区间左端点
- * @param upper - 区间右端点
- * @returns 数值近似根及区间内恒零的标记
- */
 export function findRealRoots(evaluate: (x: number) => number, lower: number, upper: number): RootSearchResult {
   if (!Number.isFinite(lower) || !Number.isFinite(upper) || lower >= upper || !Number.isFinite(upper - lower)) throw new Error('Invalid range');
   let sampleError: unknown;
@@ -58,7 +27,7 @@ export function findRealRoots(evaluate: (x: number) => number, lower: number, up
       }
       add((a + b) / 2);
     }
-    // 局部极小值迭代可以捕获不改变符号的偶重根，最终残差检查排除极点。
+    
     const before = points[index - 1];
     if (!before || !next || !Number.isFinite(point.y) || Math.abs(point.y) > Math.abs(before.y) || Math.abs(point.y) > Math.abs(next.y)) return;
     let x = point.x;

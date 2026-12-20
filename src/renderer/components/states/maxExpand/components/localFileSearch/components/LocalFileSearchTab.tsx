@@ -1,11 +1,11 @@
 /*
  * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
+  
  *
- * Copyright (C) 2026 JNTMTMTM
+      
  * Copyright (C) 2026 pyisland.com
  *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+   [](https://github.com/  APEX)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,8 +20,7 @@
 
 /**
  * @file LocalFileSearchTab.tsx
- * @description 最大展开模式本地文件查找页 — 仅负责 hook 调用与组件组合。
- * @author 鸡哥
+       
  */
 
 import type { ReactElement } from 'react';
@@ -32,10 +31,6 @@ import { LocalFileSearchQueryRow } from './LocalFileSearchQueryRow';
 import { LocalFileSearchResults } from './LocalFileSearchResults';
 import { LocalFileSearchRootRow } from './LocalFileSearchRootRow';
 
-/**
- * 本地文件搜索页
- * @description 最大展开模式下的本地文件检索页面：hook 调用 → 组件组合
- */
 export function LocalFileSearchTab(): ReactElement {
   const {
     rootDir, setRootDir,

@@ -1,11 +1,11 @@
 /*
  * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
+  
  *
- * Copyright (C) 2026 JNTMTMTM
+      
  * Copyright (C) 2026 pyisland.com
  *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+   [](https://github.com/  APEX)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,8 +20,7 @@
 
 /**
  * @file DynamicIsland.tsx
- * @description 灵动岛主组件，使用状态模式管理 idle/hover/expanded 等状态
- * @author 鸡哥
+       
  */
 
 import type { JSX } from 'react';
@@ -36,15 +35,12 @@ import { ExpandedTransitionLoading } from './states/expand';
 import { usePerformanceMode } from './states/maxExpand/hooks/usePerformanceMode';
 import { useDynamicIslandCoordinator } from './hooks/useDynamicIslandCoordinator';
 import { useAudioReactiveCss, useMusicLightSettings } from './hooks/useMusicLights';
+import { IslandBorderVisualizer } from './components/IslandBorderVisualizer';
 import selectDynamicIslandState from './utils/selectDynamicIslandState';
 
 export type { IslandState } from './hooks/useDynamicIslandShell';
 export { AI_CHAT_CLIPBOARD_URL_EVENT, getStateClassName, STATE_CONFIGS } from './config/dynamicIslandConfig';
 
-/**
- * 灵动岛主组件
- * @description 使用状态模式管理不同状态的 UI 渲染
- */
 function DynamicIsland(): JSX.Element {
   const { t, i18n } = useTranslation();
   const store = useIslandStore(useShallow(selectDynamicIslandState));
@@ -53,8 +49,7 @@ function DynamicIsland(): JSX.Element {
   const reactiveActive = Boolean(
     store.isMusicPlaying
     && store.isPlaying
-    && musicLights.effectMode !== 'off'
-    && musicLights.effectMode !== 'orbit',
+    && musicLights.effectMode !== 'off',
   );
   useAudioReactiveCss(reactiveActive);
   const {
@@ -103,6 +98,12 @@ function DynamicIsland(): JSX.Element {
         bgVideoFit={bgVideoFit}
         onVideoLoadedMetadata={handleVideoLoadedMetadata}
         onVideoCanPlay={handleVideoCanPlay}
+      />
+      <IslandBorderVisualizer
+        active={Boolean(store.isMusicPlaying && musicLights.showBorderBars)}
+        playing={Boolean(store.isPlaying)}
+        colorMode={musicLights.colorMode}
+        dominantColor={store.dominantColor}
       />
       <IslandContentTransition state={state}
         animationSpeed={store.animationSpeed}

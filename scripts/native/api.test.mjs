@@ -1,27 +1,9 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file api.test.mjs
  * @description 在独立 JavaScript 页面环境验证原生桌面 API、事件取消、窗口顺序与文件路径来源。
- * @author 鸡哥
+       
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -40,10 +22,12 @@ const bundle = buildSync({ absWorkingDir: root, entryPoints: ['src/tauri/bootstr
  */
 function page(invoke = async () => null, fetchResource = fetch) {
   const nativeEvents = new Map(); const domEvents = new Map();
-  const window = { devicePixelRatio: 1, __TAURI__: {
-    event: { listen: async (name, callback) => { nativeEvents.set(name, callback); return () => nativeEvents.delete(name); } },
-    core: { invoke },
-  } };
+  const window = {
+    devicePixelRatio: 1, __TAURI__: {
+      event: { listen: async (name, callback) => { nativeEvents.set(name, callback); return () => nativeEvents.delete(name); } },
+      core: { invoke },
+    }
+  };
   const document = { readyState: 'loading', addEventListener: (name, callback) => domEvents.set(name, callback), elementFromPoint: () => null };
   runInNewContext(bundle.outputFiles[0].text, { window, document, console, File, atob, URL, fetch: fetchResource });
   return { window, nativeEvents, domEvents };

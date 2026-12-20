@@ -1,27 +1,8 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+
 
 /**
  * @file BehaviorSettingsPage.tsx
- * @description 设置页面 - 软件设置交互行为子界面
- * @author 鸡哥
+       
  */
 
 import { useEffect, useState } from 'react';
@@ -41,14 +22,6 @@ type BehaviorSettingsPageProps = Pick<
   'expandLeaveIdle' | 'setExpandLeaveIdle' | 'maxExpandLeaveIdle' | 'setMaxExpandLeaveIdle'
 >;
 
-/**
- * 渲染软件交互行为设置页面
- * @param expandLeaveIdle - Expand 态鼠标离开自动收回开关
- * @param setExpandLeaveIdle - 更新 Expand 态自动收回开关
- * @param maxExpandLeaveIdle - MaxExpand 态鼠标离开自动收回开关
- * @param setMaxExpandLeaveIdle - 更新 MaxExpand 态自动收回开关
- * @returns 交互行为设置页面
- */
 export function BehaviorSettingsPage({
   expandLeaveIdle,
   setExpandLeaveIdle,
@@ -74,8 +47,8 @@ export function BehaviorSettingsPage({
       window.api.storeRead('countdown-window-mode').then((legacyData) => {
         if (cancelled) return;
         if (legacyData === 'standalone') setStandaloneWindowMode('standalone');
-      }).catch(() => {});
-    }).catch(() => {});
+      }).catch(() => { });
+    }).catch(() => { });
 
     return () => {
       cancelled = true;
@@ -87,7 +60,7 @@ export function BehaviorSettingsPage({
     window.api.idleClickExpandGet().then((v) => {
       if (cancelled) return;
       setIdleClickExpand(v);
-    }).catch(() => {});
+    }).catch(() => { });
     return () => { cancelled = true; };
   }, []);
 
@@ -96,11 +69,10 @@ export function BehaviorSettingsPage({
     window.api.shapeModeGet().then((v) => {
       if (cancelled) return;
       setShapeMode(v === 'notch' || v === 'pill' ? v : 'notch');
-    }).catch(() => {});
+    }).catch(() => { });
     return () => { cancelled = true; };
   }, []);
 
-  /** 监听形态模式外部变更（guide / 快捷键等） */
   useEffect(() => {
     const unsub = window.api.onSettingsChanged((channel, value) => {
       if (channel === 'island:shape-mode') {
@@ -131,27 +103,27 @@ export function BehaviorSettingsPage({
 
   const handleStandaloneWindowModeChange = (mode: 'integrated' | 'standalone'): void => {
     setStandaloneWindowMode(mode);
-    window.api.storeWrite('standalone-window-mode', mode).catch(() => {});
+    window.api.storeWrite('standalone-window-mode', mode).catch(() => { });
 
     const restartRequiredNotification = {
-      title: t('settings.app.notifications.configChanged.title', { defaultValue: '配置变更' }),
-      body: t('settings.app.notifications.configChanged.body', { defaultValue: '独立窗口模式设置已变更。' }),
+      title: t('settings.app.notifications.configChanged.title', { defaultValue: 'Configuration Changed' }),
+      body: t('settings.app.notifications.configChanged.body', { defaultValue: 'Standalone window mode setting has changed.' }),
       icon: SvgIcon.SETTING,
       type: 'restart-required',
     } as const;
 
     setNotification(restartRequiredNotification);
-    window.api.settingsPreview('notification:show', restartRequiredNotification).catch(() => {});
+    window.api.settingsPreview('notification:show', restartRequiredNotification).catch(() => { });
   };
 
   const handleHoverScreenshotModeChange = (mode: HoverScreenshotMode): void => {
     setHoverScreenshotMode(mode);
-    window.api.storeWrite(HOVER_SCREENSHOT_MODE_STORE_KEY, mode).catch(() => {});
+    window.api.storeWrite(HOVER_SCREENSHOT_MODE_STORE_KEY, mode).catch(() => { });
   };
 
   const handleShapeModeChange = (mode: IslandShapeMode): void => {
     setShapeMode(mode);
-    window.api.shapeModeSet(mode).catch(() => {});
+    window.api.shapeModeSet(mode).catch(() => { });
   };
 
   return (
@@ -159,8 +131,8 @@ export function BehaviorSettingsPage({
       <div className="settings-cards">
         <div className="settings-card">
           <div className="settings-card-header">
-            <div className="settings-card-title">{t('settings.app.behavior.shapeModeTitle', { defaultValue: '岛屿形态' })}</div>
-            <div className="settings-card-subtitle">{t('settings.app.behavior.shapeModeHint', { defaultValue: '切换灵动岛的外观形态，刘海屏贴于屏幕顶部，灵动岛为胶囊形状' })}</div>
+            <div className="settings-card-title">{t('settings.app.behavior.shapeModeTitle', { defaultValue: 'Island Shape' })}</div>
+            <div className="settings-card-subtitle">{t('settings.app.behavior.shapeModeHint', { defaultValue: 'Switch the island\'s appearance: Notch pins to the top of the screen, Pill is an oval floating shape' })}</div>
           </div>
           <div className="settings-card-inline-row">
             <label className="settings-card-check">
@@ -172,7 +144,7 @@ export function BehaviorSettingsPage({
                   handleShapeModeChange('notch');
                 }}
               />
-              {t('settings.app.behavior.shapeModeNotch', { defaultValue: '刘海屏' })}
+              {t('settings.app.behavior.shapeModeNotch', { defaultValue: 'Notch' })}
             </label>
             <label className="settings-card-check">
               <input
@@ -183,15 +155,15 @@ export function BehaviorSettingsPage({
                   handleShapeModeChange('pill');
                 }}
               />
-              {t('settings.app.behavior.shapeModePill', { defaultValue: '灵动岛' })}
+              {t('settings.app.behavior.shapeModePill', { defaultValue: 'Pill' })}
             </label>
           </div>
         </div>
 
         <div className="settings-card">
           <div className="settings-card-header">
-            <div className="settings-card-title">{t('settings.app.behavior.mouseLeaveTitle', { defaultValue: '鼠标移开自动收回' })}</div>
-            <div className="settings-card-subtitle">{t('settings.app.behavior.mouseLeaveHint', { defaultValue: '启用后，鼠标离开灵动岛时将自动回到空闲状态（若正在播放音乐则切到歌词态）' })}</div>
+            <div className="settings-card-title">{t('settings.app.behavior.mouseLeaveTitle', { defaultValue: 'Auto collapse on mouse leave' })}</div>
+            <div className="settings-card-subtitle">{t('settings.app.behavior.mouseLeaveHint', { defaultValue: 'Collapse when cursor leaves island area' })}</div>
           </div>
           <div className="settings-card-inline-row">
             <label className="settings-card-check">
@@ -200,10 +172,10 @@ export function BehaviorSettingsPage({
                 checked={expandLeaveIdle}
                 onChange={(e) => {
                   setExpandLeaveIdle(e.target.checked);
-                  window.api.expandMouseleaveIdleSet(e.target.checked).catch(() => {});
+                  window.api.expandMouseleaveIdleSet(e.target.checked).catch(() => { });
                 }}
               />
-              {t('settings.app.behavior.expandLeaveToggle', { defaultValue: '展开态（Expand）鼠标移开后自动收回' })}
+              {t('settings.app.behavior.expandLeaveToggle', { defaultValue: 'Collapse from Expand state on mouse leave' })}
             </label>
             <label className="settings-card-check">
               <input
@@ -211,18 +183,18 @@ export function BehaviorSettingsPage({
                 checked={maxExpandLeaveIdle}
                 onChange={(e) => {
                   setMaxExpandLeaveIdle(e.target.checked);
-                  window.api.maxexpandMouseleaveIdleSet(e.target.checked).catch(() => {});
+                  window.api.maxexpandMouseleaveIdleSet(e.target.checked).catch(() => { });
                 }}
               />
-              {t('settings.app.behavior.maxExpandLeaveToggle', { defaultValue: '最大展开态（MaxExpand）鼠标移开后自动收回' })}
+              {t('settings.app.behavior.maxExpandLeaveToggle', { defaultValue: 'Collapse from MaxExpand state on mouse leave' })}
             </label>
           </div>
         </div>
 
         <div className="settings-card">
           <div className="settings-card-header">
-            <div className="settings-card-title">{t('settings.app.behavior.idleClickExpandTitle', { defaultValue: '空闲态点击展开' })}</div>
-            <div className="settings-card-subtitle">{t('settings.app.behavior.idleClickExpandHint', { defaultValue: '启用后，鼠标悬停在灵动岛上不会自动展开，需要点击才能展开，后续交互不受影响' })}</div>
+            <div className="settings-card-title">{t('settings.app.behavior.idleClickExpandTitle', { defaultValue: 'Click to expand from idle' })}</div>
+            <div className="settings-card-subtitle">{t('settings.app.behavior.idleClickExpandHint', { defaultValue: 'When enabled, hovering over Dynamic Island will not auto-expand. Click to expand instead; later interactions stay the same.' })}</div>
           </div>
           <div className="settings-card-inline-row">
             <label className="settings-card-check">
@@ -231,18 +203,18 @@ export function BehaviorSettingsPage({
                 checked={idleClickExpand}
                 onChange={(e) => {
                   setIdleClickExpand(e.target.checked);
-                  window.api.idleClickExpandSet(e.target.checked).catch(() => {});
+                  window.api.idleClickExpandSet(e.target.checked).catch(() => { });
                 }}
               />
-              {t('settings.app.behavior.idleClickExpandToggle', { defaultValue: '空闲状态下点击展开（禁用悬停自动展开）' })}
+              {t('settings.app.behavior.idleClickExpandToggle', { defaultValue: 'Click to expand in idle state (disable hover auto-expand)' })}
             </label>
           </div>
         </div>
 
         <div className="settings-card">
           <div className="settings-card-header">
-            <div className="settings-card-title">{t('settings.app.behavior.windowModeTitle', { defaultValue: '独立窗口模式' })}</div>
-            <div className="settings-card-subtitle">{t('settings.app.behavior.windowModeHint', { defaultValue: '启用后，待办事项、倒数日、设置将在独立窗口中打开，而非灵动岛内' })}</div>
+            <div className="settings-card-title">{t('settings.app.behavior.windowModeTitle', { defaultValue: 'Standalone Window Mode' })}</div>
+            <div className="settings-card-subtitle">{t('settings.app.behavior.windowModeHint', { defaultValue: 'When enabled, Todo, Countdown, and Settings open in a standalone window instead of inside the Dynamic Island' })}</div>
           </div>
           <div className="settings-card-inline-row">
             <label className="settings-card-check">
@@ -254,7 +226,7 @@ export function BehaviorSettingsPage({
                   handleStandaloneWindowModeChange('integrated');
                 }}
               />
-              {t('settings.app.behavior.integratedMode', { defaultValue: '集成在灵动岛中' })}
+              {t('settings.app.behavior.integratedMode', { defaultValue: 'Embedded in Dynamic Island' })}
             </label>
             <label className="settings-card-check">
               <input
@@ -265,15 +237,15 @@ export function BehaviorSettingsPage({
                   handleStandaloneWindowModeChange('standalone');
                 }}
               />
-              {t('settings.app.behavior.standaloneMode', { defaultValue: '独立窗口' })}
+              {t('settings.app.behavior.standaloneMode', { defaultValue: 'Standalone window' })}
             </label>
           </div>
         </div>
 
         <div className="settings-card">
           <div className="settings-card-header">
-            <div className="settings-card-title">{t('settings.app.behavior.hoverScreenshotModeTitle', { defaultValue: '悬停界面截图按钮模式' })}</div>
-            <div className="settings-card-subtitle">{t('settings.app.behavior.hoverScreenshotModeHint', { defaultValue: '配置 hover 界面的截图按钮触发选区截图或显示器截图' })}</div>
+            <div className="settings-card-title">{t('settings.app.behavior.hoverScreenshotModeTitle', { defaultValue: 'Hover screenshot button mode' })}</div>
+            <div className="settings-card-subtitle">{t('settings.app.behavior.hoverScreenshotModeHint', { defaultValue: 'Configure hover screenshot button to trigger area screenshot or display screenshot' })}</div>
           </div>
           <div className="settings-card-inline-row">
             <label className="settings-card-check">
@@ -285,7 +257,7 @@ export function BehaviorSettingsPage({
                   handleHoverScreenshotModeChange('region');
                 }}
               />
-              {t('settings.app.behavior.hoverScreenshotModeRegion', { defaultValue: '选区截图' })}
+              {t('settings.app.behavior.hoverScreenshotModeRegion', { defaultValue: 'Area screenshot' })}
             </label>
             <label className="settings-card-check">
               <input
@@ -296,7 +268,7 @@ export function BehaviorSettingsPage({
                   handleHoverScreenshotModeChange('display');
                 }}
               />
-              {t('settings.app.behavior.hoverScreenshotModeDisplay', { defaultValue: '显示器截图' })}
+              {t('settings.app.behavior.hoverScreenshotModeDisplay', { defaultValue: 'Display screenshot' })}
             </label>
           </div>
         </div>

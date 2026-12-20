@@ -1,28 +1,4 @@
-/*
- * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
- * https://github.com/JNTMTMTM/eIsland
- *
- * Copyright (C) 2026 JNTMTMTM
- * Copyright (C) 2026 pyisland.com
- *
- * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
 
-/**
- * @file createGradientColors.ts
- * @description 根据时钟渐变主色推导首尾颜色，保留既有色相与亮度规则
- * @author 鸡哥
- */
 
 interface GradientColors {
   start: string;
@@ -30,11 +6,6 @@ interface GradientColors {
   end: string;
 }
 
-/**
- * 为渐变时钟保留主色并派生首尾颜色。
- * @param value - 六位十六进制颜色，包含 # 前缀
- * @returns 渐变颜色；格式不合法时返回 null
- */
 export function createGradientColors(value: string): GradientColors | null {
   const match = /^#([0-9a-fA-F]{6})$/.exec(value);
   if (!match) {
