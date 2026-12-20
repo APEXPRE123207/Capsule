@@ -39,7 +39,7 @@ export function useIslandNotificationSubscriptions(options: UseIslandNotificatio
     const unsubSwitch = window.api?.onSourceSwitchRequest((data) => {
       setNotificationRef.current({
         title: t('notification.sourceSwitch.title', { defaultValue: 'Other playback source detected' }),
-        body: `${data.title} - ${data.artist}（${data.sourceAppId}）`,
+        body: `${data.title} - ${data.artist} (${data.sourceAppId})`,
         icon: SvgIcon.MUSIC,
         type: 'source-switch',
         sourceAppId: data.sourceAppId,
@@ -97,7 +97,7 @@ export function useIslandNotificationSubscriptions(options: UseIslandNotificatio
   useEffect(() => {
     if (!agentNotificationEnabled) return;
     const unsubAgent = window.api?.onExternalAgentStarted?.((data) => {
-      const joined = data.agentNames.join('、');
+      const joined = data.agentNames.join(', ');
       setNotificationRef.current({
         title: t('notification.externalAgent.title', { defaultValue: 'Desktop Agent Detected', agentName: joined }),
         body: t('notification.externalAgent.body', { defaultValue: '{{agentName}} started working', agentName: joined }),
@@ -114,7 +114,7 @@ export function useIslandNotificationSubscriptions(options: UseIslandNotificatio
   useEffect(() => {
     if (!agentNotificationEnabled) return;
     const unsubAgentStopped = window.api?.onExternalAgentStopped?.((data) => {
-      const joined = data.agentNames.join('、');
+      const joined = data.agentNames.join(', ');
       setNotificationRef.current({
         title: t('notification.externalAgent.stoppedTitle', { defaultValue: 'Desktop Agent Closed', agentName: joined }),
         body: t('notification.externalAgent.stoppedBody', { defaultValue: '{{agentName}} stopped working', agentName: joined }),

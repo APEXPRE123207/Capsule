@@ -76,7 +76,7 @@ export function MiniMusicIsland({ demo }: { demo: MiniMusicDemo }): React.ReactE
           {state === 'hover' && (
             <div className="mini-music-lyrics">
               {demo === 'smtc' && (
-                <span className="mini-music-text mini-music-fade">♪ {tr('guide.mini.music.playing', '正在播放')}</span>
+                <span className="mini-music-text mini-music-fade">♪ {tr('guide.mini.music.playing', 'Now Playing')}</span>
               )}
               {demo === 'lyrics' && (
                 <span className="mini-music-text mini-music-fade" key={lyricIdx}>
@@ -88,7 +88,7 @@ export function MiniMusicIsland({ demo }: { demo: MiniMusicDemo }): React.ReactE
                   className="mini-music-text mini-music-sweep"
                   style={{ '--lrc-prog': `${sweepProg.toFixed(1)}%` } as React.CSSProperties}
                 >
-                  {tr('guide.mini.music.karaokeSample', '这是一句歌词')}
+                  {tr('guide.mini.music.karaokeSample', 'Sample synced lyric line')}
                 </span>
               )}
             </div>

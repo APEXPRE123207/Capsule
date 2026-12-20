@@ -175,9 +175,6 @@ export function cleanArtist(artist: string): string {
 }
 
 /**
- * 从 JSON 数组中提取首个有效的同步歌词
- * @param json - 包含 syncedLyrics 字段的对象数组
- * @returns 解析后的歌词行数组，无匹配时返回 null
  */
 export function extractSyncedFromArray(json: unknown[]): LyricLine[] | null {
   let match: LyricLine[] | null = null;
@@ -195,9 +192,6 @@ export function extractSyncedFromArray(json: unknown[]): LyricLine[] | null {
 }
 
 /**
- * 从 JSON 对象中提取同步歌词
- * @param json - 包含 syncedLyrics 字段的对象
- * @returns 解析后的歌词行数组，无匹配时返回 null
  */
 export function extractSyncedFromObject(json: Record<string, unknown>): LyricLine[] | null {
   const synced = typeof json.syncedLyrics === 'string' ? json.syncedLyrics : null;

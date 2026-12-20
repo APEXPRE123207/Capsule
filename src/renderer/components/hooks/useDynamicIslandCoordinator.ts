@@ -14,7 +14,6 @@ import { useIslandHoverInteraction } from './useIslandHoverInteraction';
 import { useIslandNowPlayingSync } from './useIslandNowPlayingSync';
 import { useIslandNotificationSubscriptions } from './useIslandNotificationSubscriptions';
 import { useIslandSettingsSync } from './useIslandSettingsSync';
-import { useIslandStartupAnnouncements } from './useIslandStartupAnnouncements';
 import { useIslandTimerAndAlarm } from './useIslandTimerAndAlarm';
 import { useIslandBreakReminder } from './useIslandBreakReminder';
 import { useIslandBackgroundVideoSync } from './useIslandBackgroundVideoSync';
@@ -60,7 +59,6 @@ export function useDynamicIslandCoordinator(options: UseDynamicIslandCoordinator
     setLyrics,
     setLyricsTranslation,
     setHoverTab,
-    setAnnouncement,
     setAgentVoiceInput,
     setFileTransfer,
     timerData,
@@ -93,9 +91,6 @@ export function useDynamicIslandCoordinator(options: UseDynamicIslandCoordinator
     expandLeaveIdleRef,
     maxExpandLeaveIdleRef,
     idleClickExpandRef,
-    pendingAnnouncementAfterGuideRef,
-    pendingAnnouncementAppVersionRef,
-    startupAutoCheckHandledRef,
     autoDimEnabledRef,
     autoDimDelayRef,
     positionLockedRef,
@@ -146,7 +141,7 @@ export function useDynamicIslandCoordinator(options: UseDynamicIslandCoordinator
     hasActiveCliSessionRef,
     idleClickExpandRef,
     isHoveringRef,
-    forceClickToHover: shapeMode === 'pill',
+    forceClickToHover: false,
   });
 
   useIslandNowPlayingSync({
@@ -229,17 +224,6 @@ export function useDynamicIslandCoordinator(options: UseDynamicIslandCoordinator
     resolveLeaveTarget: resolveEscapeLeaveTarget,
   });
 
-  useIslandStartupAnnouncements({
-    language,
-    state,
-    setAnnouncement,
-    startupAutoCheckHandledRef,
-    pendingAnnouncementAfterGuideRef,
-    pendingAnnouncementAppVersionRef,
-    setNotificationRef,
-    t,
-  });
-
   useIslandBackgroundVideoSync({
     bgMedia,
     bgVideoElementRef,
@@ -268,7 +252,7 @@ export function useDynamicIslandCoordinator(options: UseDynamicIslandCoordinator
     maxExpandLeaveIdleRef,
     enterTimerRef,
     leaveTimerRef,
-    forceClickToHover: shapeMode === 'pill',
+    forceClickToHover: false,
   });
 
   useFileTransferDrop({ state, setFileTransfer });

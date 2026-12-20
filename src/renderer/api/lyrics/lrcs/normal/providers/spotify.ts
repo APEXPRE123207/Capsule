@@ -40,14 +40,14 @@ async function initTokens(): Promise<SpotifyTokens | null> {
       },
     });
     if (!tokenResp) {
-      logger.warn(`${LOG_TAG} 获取 access_token 失败`);
+      logger.warn(`${LOG_TAG} Failed to get access_token`);
       return null;
     }
 
     const accessToken = tokenResp.accessToken as string;
     const clientId = tokenResp.clientId as string;
     if (!accessToken || !clientId) {
-      logger.warn(`${LOG_TAG} access_token 响应缺少字段`);
+      logger.warn(`${LOG_TAG} access_token response missing field`);
       return null;
     }
 
@@ -82,7 +82,7 @@ async function initTokens(): Promise<SpotifyTokens | null> {
       },
     );
     if (!ctResp) {
-      logger.warn(`${LOG_TAG} 获取 Client-Token 失败`);
+      logger.warn(`${LOG_TAG} Failed to get Client-Token`);
       return null;
     }
 

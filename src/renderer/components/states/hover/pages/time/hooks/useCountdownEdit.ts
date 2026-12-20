@@ -28,6 +28,7 @@ import { useCallback, useEffect, useRef } from 'react';
 import useIslandStore from '../../../../../../store/slices';
 import type { TimerState } from '../types/timeTabTypes';
 import { padZero, getTimeParts } from '../utils/timerUtils';
+import { createWheelStepper, type WheelStepper } from '../../../../../../utils/wheelStep';
 
 export function useCountdownEdit(): {
   timerState: TimerState;
@@ -74,6 +75,14 @@ export function useCountdownEdit(): {
   const setTimerDataRef = useRef(setTimerData);
   setTimerDataRef.current = setTimerData;
   const timerInputsRef = useRef<HTMLDivElement>(null);
+  const wheelStepperRef = useRef<WheelStepper | null>(null);
+  if (!wheelStepperRef.current) {
+    wheelStepperRef.current = createWheelStepper({
+      threshold: 48,
+      cooldownMs: 110,
+      lockPerGesture: false,
+    });
+  }
   const isEditing = timerState === 'idle';
 
   useEffect(() => {
@@ -85,8 +94,10 @@ export function useCountdownEdit(): {
       const maxStr = target.getAttribute('data-max');
       if (!setter || !maxStr) return;
       e.preventDefault();
+      const step = wheelStepperRef.current?.consume(e) ?? 0;
+      if (step === 0) return;
       const max = parseInt(maxStr, 10);
-      const delta = e.deltaY < 0 ? 1 : -1;
+      const delta = step < 0 ? 1 : -1;
       const currentStr = timerDataRef.current?.[setter] ?? '00';
       const current = parseInt(currentStr, 10) || 0;
       let next = current + delta;

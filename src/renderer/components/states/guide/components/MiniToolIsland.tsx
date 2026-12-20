@@ -24,14 +24,14 @@ export function MiniToolIsland({ demo }: { demo: MiniToolDemo }): React.ReactEle
 
       case 'todo': {
         const items: { text: string; priority?: string; pColor?: string; done?: boolean }[] = [
-          { text: tr('guide.mini.tool.todo.items.design', '完成设计稿'), priority: 'P0', pColor: '#ff5252' },
-          { text: tr('guide.mini.tool.todo.items.weeklyReport', '发送周报邮件'), priority: 'P1', pColor: '#ffab40' },
-          { text: tr('guide.mini.tool.todo.items.notes', '整理项目笔记'), priority: 'P2', pColor: '#69c0ff' },
+          { text: tr('guide.mini.tool.todo.items.design', 'Finish UI mockups'), priority: 'P0', pColor: '#ff5252' },
+          { text: tr('guide.mini.tool.todo.items.weeklyReport', 'Send weekly update'), priority: 'P1', pColor: '#ffab40' },
+          { text: tr('guide.mini.tool.todo.items.notes', 'Organize notes'), priority: 'P2', pColor: '#69c0ff' },
         ];
         return (
           <div className="mt-todo">
             <div className="mt-todo-header">
-              <span className="mt-todo-title">{tr('guide.mini.tool.todo.title', '待办事项')}</span>
+              <span className="mt-todo-title">{tr('guide.mini.tool.todo.title', 'Tasks')}</span>
               <span className="mt-todo-stats">
                 <span className="mt-todo-stat done">✓ {tick % 4}</span>
                 <span className="mt-todo-stat undone">○ {3 - (tick % 4)}</span>
@@ -58,9 +58,9 @@ export function MiniToolIsland({ demo }: { demo: MiniToolDemo }): React.ReactEle
       case 'ai':
         return (
           <div className="mt-chat">
-            <div className="mt-chat-header">{tr('guide.mini.tool.ai.title', 'AI 对话')}</div>
+            <div className="mt-chat-header">{tr('guide.mini.tool.ai.title', 'Chat')}</div>
             <div className="mt-chat-messages">
-              <div className="mt-chat-bubble user">{tr('guide.mini.tool.ai.hello', '你好')}</div>
+              <div className="mt-chat-bubble user">{tr('guide.mini.tool.ai.hello', 'Hello')}</div>
               <div className="mt-chat-bubble ai">
                 <span className="mt-chat-dot" />
                 <span className="mt-chat-dot" />
@@ -77,14 +77,14 @@ export function MiniToolIsland({ demo }: { demo: MiniToolDemo }): React.ReactEle
             <div className="mt-cd-card">
               <div className="mt-cd-overlay" />
               <div className="mt-cd-content">
-                <span className="mt-cd-badge">{tr('guide.mini.tool.timer.badge', '倒数日')}</span>
-                <span className="mt-cd-name">{tr('guide.mini.tool.timer.name', '重要截止日')}</span>
+                <span className="mt-cd-badge">{tr('guide.mini.tool.timer.badge', 'Countdown')}</span>
+                <span className="mt-cd-name">{tr('guide.mini.tool.timer.name', 'Launch Day')}</span>
                 <div className="mt-cd-bottom">
                   <span className="mt-cd-date">2026-05-01</span>
                   <span className="mt-cd-days" style={{ color: '#69c0ff' }}>
                     {days > 0
-                      ? tr('guide.mini.tool.timer.days', '{{days}}天', { days })
-                      : tr('guide.mini.tool.timer.expired', '已到期')}
+                      ? tr('guide.mini.tool.timer.days', '{{days}}d', { days })
+                      : tr('guide.mini.tool.timer.expired', 'Expired')}
                   </span>
                 </div>
               </div>
@@ -116,7 +116,7 @@ export function MiniToolIsland({ demo }: { demo: MiniToolDemo }): React.ReactEle
               </svg>
               <div className="mt-pomo-inner">
                 <span className="mt-pomo-time">{mm}:{ss}</span>
-                <span className="mt-pomo-phase" style={{ color: phaseColor }}>{tr('guide.mini.tool.pomodoro.focusing', '专注中')}</span>
+                <span className="mt-pomo-phase" style={{ color: phaseColor }}>{tr('guide.mini.tool.pomodoro.focusing', 'Focus')}</span>
               </div>
             </div>
             <div className="mt-pomo-info">

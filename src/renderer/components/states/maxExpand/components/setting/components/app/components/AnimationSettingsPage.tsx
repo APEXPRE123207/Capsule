@@ -149,7 +149,7 @@ export function AnimationSettingsPage(): ReactElement {
                   }}
                 />
                 {t(`settings.app.animation.animSpeed_${speed}`, {
-                  defaultValue: speed === 'slow' ? '慢' : speed === 'medium' ? '中' : '快',
+                  defaultValue: speed === 'slow' ? 'Slow' : speed === 'medium' ? 'Medium' : 'Fast',
                 })}
               </label>
             ))}

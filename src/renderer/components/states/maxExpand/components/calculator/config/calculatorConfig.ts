@@ -19,14 +19,14 @@ export const INITIAL_STATE: CalcState = {
 };
 
 export const CALC_SIDEBAR_NAV_ITEMS: CalcSidebarNavItem[] = [
-  { mode: 'arithmetic', icon: CalculatorIcon.ARITHMETIC, labelKey: 'calculator.modes.arithmetic', defaultLabel: '四则运算' },
-  { mode: 'scientific', icon: CalculatorIcon.SCIENTIFIC, labelKey: 'calculator.modes.scientific', defaultLabel: '科学计算' },
-  { mode: 'coordinate', icon: CalculatorIcon.COORDINATE, labelKey: 'calculator.modes.coordinate', defaultLabel: '绘图' },
-  { mode: 'unitConversion', icon: CalculatorIcon.PLUS_MINUS, labelKey: 'calculator.modes.unitConversion', defaultLabel: '单位换算' },
-  { mode: 'equation', icon: SvgIcon.EQUATION, labelKey: 'calculator.equation.title', defaultLabel: '方程求解' },
-  { mode: 'complex', icon: CalculatorIcon.ROOT, labelKey: 'calculator.complex.title', defaultLabel: '复数' },
-  { mode: 'matrix', icon: CalculatorIcon.SIGMA, labelKey: 'calculator.matrix.title', defaultLabel: '矩阵' },
-  { mode: 'history', icon: CalculatorIcon.HISTORY, labelKey: 'calculator.history.title', defaultLabel: '历史记录' },
+  { mode: 'arithmetic', icon: CalculatorIcon.ARITHMETIC, labelKey: 'calculator.modes.arithmetic', defaultLabel: 'Basic' },
+  { mode: 'scientific', icon: CalculatorIcon.SCIENTIFIC, labelKey: 'calculator.modes.scientific', defaultLabel: 'Scientific' },
+  { mode: 'coordinate', icon: CalculatorIcon.COORDINATE, labelKey: 'calculator.modes.coordinate', defaultLabel: 'Graph' },
+  { mode: 'unitConversion', icon: CalculatorIcon.PLUS_MINUS, labelKey: 'calculator.modes.unitConversion', defaultLabel: 'Units' },
+  { mode: 'equation', icon: SvgIcon.EQUATION, labelKey: 'calculator.equation.title', defaultLabel: 'Equation Solver' },
+  { mode: 'complex', icon: CalculatorIcon.ROOT, labelKey: 'calculator.complex.title', defaultLabel: 'Complex' },
+  { mode: 'matrix', icon: CalculatorIcon.SIGMA, labelKey: 'calculator.matrix.title', defaultLabel: 'Matrix' },
+  { mode: 'history', icon: CalculatorIcon.HISTORY, labelKey: 'calculator.history.title', defaultLabel: 'History' },
 ];
 
 export const BUTTON_LAYOUT: CalcButtonDef[][] = [

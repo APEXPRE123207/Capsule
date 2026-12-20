@@ -163,29 +163,29 @@ export function useIslandNowPlayingSync(options: UseIslandNowPlayingSyncOptions)
       const capturedTimelineVersion = timelineVersion;
       const capturedSettingsVersion = calibrationSettingsVersion;
       const source = currentSource;
-      logCalibrationStatus('started', '开始校准播放时钟', { source });
+      logCalibrationStatus('started', 'Starting playback clock calibration', { source });
       try {
         const ts = await window.api.smtcGetTimestamp();
         if (disposed) return;
         if (requestVersion !== version || timelineVersion !== capturedTimelineVersion
           || calibrationSettingsVersion !== capturedSettingsVersion || !calibrationEnabled) {
-          logCalibrationStatus('skipped', '曲目、进度或设置已变化，忽略旧校准结果', { source, reason: 'context-changed' });
+          logCalibrationStatus('skipped', 'Track/position/settings changed; ignoring stale calibration', { source, reason: 'context-changed' });
           return;
         }
         if (!ts?.isAvailable || !ts.timeline) {
-          logCalibrationStatus('skipped', '播放器时间戳不可用，保留当前播放时钟', { source, reason: 'timestamp-unavailable' });
+          logCalibrationStatus('skipped', 'Player timestamp unavailable; keeping current clock', { source, reason: 'timestamp-unavailable' });
           return;
         }
         if (!Number.isFinite(ts.timeline.position)) {
-          logCalibrationStatus('skipped', '播放器位置无效，保留当前播放时钟', { source, reason: 'invalid-position' });
+          logCalibrationStatus('skipped', 'Invalid player position; keeping current clock', { source, reason: 'invalid-position' });
           return;
         }
         if (ts.sourceAppUserModelId && ts.sourceAppUserModelId !== currentSource) {
-          logCalibrationStatus('skipped', '时间戳来自其他播放器，忽略校准结果', { source, reason: 'source-changed' });
+          logCalibrationStatus('skipped', 'Timestamp belongs to a different player; ignoring', { source, reason: 'source-changed' });
           return;
         }
         if (ts.playbackStatus && (ts.playbackStatus === 'playing') !== playing) {
-          logCalibrationStatus('skipped', '播放状态已变化，忽略校准结果', { source, reason: 'playback-changed' });
+          logCalibrationStatus('skipped', 'Playback state changed; ignoring calibration', { source, reason: 'playback-changed' });
           return;
         }
         const { sampledAtMs } = ts.timeline;
@@ -207,7 +207,7 @@ export function useIslandNowPlayingSync(options: UseIslandNowPlayingSyncOptions)
         const afterMs = Math.max(0, base.positionMs + (playing ? Math.max(0, now - base.timestamp) * base.playbackRate : 0));
         const before = base.durationMs > 0 ? Math.min(base.durationMs, beforeMs) : beforeMs;
         const after = base.durationMs > 0 ? Math.min(base.durationMs, afterMs) : afterMs;
-        logCalibrationStatus('calibrated', '播放时钟校准完成，正偏差表示进度前移，负偏差表示后移', {
+        logCalibrationStatus('calibrated', 'Playback clock calibrated (positive delta = forward, negative = back)', {
           source,
           beforeMs: Math.round(before),
           afterMs: Math.round(after),
@@ -216,7 +216,7 @@ export function useIslandNowPlayingSync(options: UseIslandNowPlayingSyncOptions)
         });
       } catch (error) {
         if (!disposed) {
-          logCalibrationStatus('failed', '读取播放器时间戳失败，保留当前播放时钟', {
+          logCalibrationStatus('failed', 'Failed to read player timestamp; keeping current clock', {
             source,
             error: error instanceof Error ? error.message : String(error),
           });

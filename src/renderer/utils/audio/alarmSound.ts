@@ -28,19 +28,19 @@ export const SYSTEM_ALARM_RINGTONE_OPTIONS: SystemAlarmRingtoneOption[] = [
     value: SystemAlarmRingtone.ALARM_1,
     src: '../audio/ALARM/ALARM_1.wav',
     labelKey: 'maxExpand.alarm.ringtones.alarm1',
-    defaultLabel: '系统铃声 1',
+    defaultLabel: 'System Chime 1',
   },
   {
     value: SystemAlarmRingtone.ALARM_2,
     src: '../audio/ALARM/ALARM_2.wav',
     labelKey: 'maxExpand.alarm.ringtones.alarm2',
-    defaultLabel: '系统铃声 2',
+    defaultLabel: 'System Chime 2',
   },
   {
     value: SystemAlarmRingtone.ALARM_3,
     src: '../audio/ALARM/ALARM_NAILONG_3.mp3',
     labelKey: 'maxExpand.alarm.ringtones.alarm3',
-    defaultLabel: '奶蛙捧腹大笑',
+    defaultLabel: 'Playful Laugh',
   },
 ];
 

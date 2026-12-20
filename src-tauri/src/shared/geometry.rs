@@ -31,7 +31,7 @@ impl Rect {
 pub fn state_size(mode: &str, pill: bool, scale: f64) -> Option<(f64, f64)> {
     let (width, height, pill_height) = match mode {
         "collapse" => (260., 42., 52.),
-        "expand" => (500., 60., 72.),
+        "expand" => (580., 60., 72.),
         "expand-notification" => (500., 88., 100.),
         "expand-lyrics" => (860., 42., 52.),
         "expand-lyrics-translation" => (860., 60., 72.),

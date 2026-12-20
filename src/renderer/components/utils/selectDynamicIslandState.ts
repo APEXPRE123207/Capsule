@@ -32,7 +32,6 @@ export default function selectDynamicIslandState(store: IIslandStore) {
     setLyrics: store.setLyrics,
     setLyricsTranslation: store.setLyricsTranslation,
     setHoverTab: store.setHoverTab,
-    setAnnouncement: store.setAnnouncement,
     setAgentVoiceInput: store.setAgentVoiceInput,
     setFileTransfer: store.setFileTransfer,
     setTimerData: store.setTimerData,

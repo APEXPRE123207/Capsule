@@ -91,17 +91,17 @@ async function fetchTTML(trackId: number): Promise<string | null> {
 
 async function searchKaraokeAppleMusic(queryTitle: string, queryArtist: string): Promise<KaraokeLine[] | null> {
   const query = `${queryTitle} ${queryArtist}`.trim();
-  logger.info(`${LOG_TAG} 开始获取, query="${query}"`);
+  logger.info(`${LOG_TAG} Fetching, query="${query}"`);
   try {
     const tracks = await searchTracks(query);
     if (tracks.length === 0) {
-      logger.warn(`${LOG_TAG} 搜索无结果, query="${query}"`);
+      logger.warn(`${LOG_TAG} No search results, query="${query}"`);
       return null;
     }
 
     const matched = matchTrack(tracks, queryTitle, queryArtist);
     if (!matched) {
-      logger.warn(`${LOG_TAG} 无匹配歌曲, query="${query}"`);
+      logger.warn(`${LOG_TAG} No matching track, query="${query}"`);
       return null;
     }
 

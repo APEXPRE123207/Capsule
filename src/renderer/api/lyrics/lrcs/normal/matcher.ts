@@ -2,8 +2,6 @@
 
 /**
  * @file matcher.ts
- * @description 歌词搜索匹配器 — 移植自 Lyrix searchers/mod.rs::compare_track()
- *              评分算法 + 多查询策略 + 最佳匹配选择
        
  * @docs https://github.com/cXp1r/lyricify-lyrics-provider-rs
  */
@@ -19,12 +17,6 @@ export const DEFAULT_MIN_SCORE = 5;
 export const DEFAULT_WOW_SCORE = 7;
 
 /**
- * 生成多条搜索关键词（移植自 Lyrix make_search_string）
- * 组合 title / artist / album 的原始和清洗版本，去重后返回
- * @param title - 歌名
- * @param artist - 艺术家
- * @param album - 专辑（可选）
- * @returns 去重后的搜索关键词数组
  */
 export function makeSearchQueries(title: string, artist: string, album?: string): string[] {
   const t = title.trim();
@@ -48,7 +40,6 @@ export function makeSearchQueries(title: string, artist: string, album?: string)
     join(ct, cal),
   ];
 
-  // 去重（保持顺序）
   const seen = new Set<string>();
   return candidates.filter((s) => {
     if (s.length === 0 || seen.has(s)) return false;
@@ -58,15 +49,12 @@ export function makeSearchQueries(title: string, artist: string, album?: string)
 }
 
 /**
- * 清理标题用于评分比较（移植自 Lyrix clean_title）
- * 截断于 ( / [ /  -  ，移除特殊标点
  */
 function cleanForScore(title: string): string {
   const truncated = ['(', '（', '[', '【', ' - '].reduce((acc, pattern) => {
     const idx = acc.indexOf(pattern);
     return idx !== -1 ? acc.substring(0, idx).trim() : acc;
   }, title);
-  // 移除特殊标点
   return truncated.replace(/[《》「」『』！!?。、·•…]/g, '').trim();
 }
 
@@ -81,7 +69,6 @@ function splitArtists(value: string, splitChar: string): string[] {
 }
 
 /**
- * 移除 feat 后缀（移植自 Lyrix remove_feat）
  */
 function removeFeat(title: string): string {
   let s = title;
@@ -93,16 +80,10 @@ function removeFeat(title: string): string {
 }
 
 /**
- * 计算单个候选歌曲的匹配分数（移植自 Lyrix compare_track）
- * @param input - 当前播放歌曲的元数据
- * @param candidate - 搜索候选
- * @param splitChar - 艺术家分隔符（QQ Music 用 '/'，其他默认 ' '）
- * @returns 匹配分数
  */
 export function scoreTrack(input: ScoreInput, candidate: SearchCandidate, splitChar: string = ' '): number {
   let score = 0;
 
-  // ── 标题匹配 ──
   const trackTitle = removeFeat(input.title).toLowerCase();
   const resultTitle = candidate.title.toLowerCase();
 
@@ -122,7 +103,6 @@ export function scoreTrack(input: ScoreInput, candidate: SearchCandidate, splitC
     }
   }
 
-  // ── 艺术家匹配 ──
   const artists = splitArtists(input.artist, splitChar);
   const candidateArtists = candidate.artists.flatMap((artist) => splitArtists(artist, splitChar));
 
@@ -132,7 +112,6 @@ export function scoreTrack(input: ScoreInput, candidate: SearchCandidate, splitC
     ),
   ).length;
 
-  // ── 专辑匹配 ──
   const trackAlbum = (input.album ?? '').toLowerCase();
   const resultAlbum = candidate.album.toLowerCase();
   if (trackAlbum && resultAlbum) {
@@ -143,7 +122,6 @@ export function scoreTrack(input: ScoreInput, candidate: SearchCandidate, splitC
     }
   }
 
-  // ── 时长匹配 ──
   if (input.durationMs !== undefined && candidate.durationMs !== undefined) {
     const diff = Math.abs(input.durationMs - candidate.durationMs);
     if (diff === 0) {
@@ -159,12 +137,6 @@ export function scoreTrack(input: ScoreInput, candidate: SearchCandidate, splitC
 }
 
 /**
- * 从候选列表中选出最佳匹配
- * @param input - 当前播放歌曲元数据
- * @param candidates - 候选列表
- * @param minScore - 最低分数线（默认 5）
- * @param splitChar - 艺术家分隔符
- * @returns 最佳匹配及其分数，无合格候选返回 null
  */
 export function bestMatch(
   input: ScoreInput,
@@ -184,14 +156,6 @@ export function bestMatch(
 }
 
 /**
- * 完整搜索流程：多查询 + 评分匹配
- * 对每个查询词调用搜索函数，对结果评分，返回首个合格匹配
- * @param input - 当前播放歌曲元数据
- * @param searchFn - 搜索函数（接受 query，返回候选列表）
- * @param minScore - 最低分数线
- * @param wowScore - 惊喜分数线（超过直接返回）
- * @param splitChar - 艺术家分隔符
- * @returns 最佳匹配的候选（含 id/mid），无合格返回 null
  */
 export async function searchWithScoring(
   input: ScoreInput,

@@ -25,7 +25,6 @@
 
 import type React from 'react';
 import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
 import { ActionButtons } from './ActionButtons';
 import { CountdownEdit } from './CountdownEdit';
 import { MediaButtons } from './MediaButtons';
@@ -35,7 +34,6 @@ export function TimeTab({
   fullTimeStr,
   lunarStr
 }: TimeTabProps): React.ReactElement {
-  const { t } = useTranslation();
   const [activePanel, setActivePanel] = useState<TimePanelMode>('countdown');
 
   const handlePanelToggle = (panel: Exclude<TimePanelMode, 'countdown'>): void => {
@@ -56,7 +54,7 @@ export function TimeTab({
           {fullTimeStr}
         </span>
         <span className="text-xs text-[var(--color-island-text)] opacity-60">
-          {t('hover.time.lunarPrefix', { defaultValue: 'Lunar' })} {lunarStr}
+          {lunarStr}
         </span>
       </div>
     </div>

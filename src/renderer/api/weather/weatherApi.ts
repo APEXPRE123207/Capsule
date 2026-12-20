@@ -131,7 +131,7 @@ async function resolveWeatherAlertLocation(): Promise<WeatherAlertLocation> {
       saveLocationToStorage(ipLocation);
       return normalizeWeatherAlertLocationCandidate(ipLocation);
     } catch (error) {
-      logger.warn('[WeatherApi] 启动预警定位失败，将尝试回退位置来源', { error });
+      logger.warn('[WeatherApi] Startup alert location failed; falling back', { error });
       return null;
     }
   };
@@ -173,7 +173,7 @@ function mapQWeatherAlerts(data: QWeatherAlertResponse): WeatherAlertSummary[] {
     const textRaw = typeof item.text === 'string' ? item.text.trim() : '';
     return {
       id: typeof item.id === 'string' && item.id.trim().length > 0 ? item.id.trim() : `alert-${index + 1}`,
-      title: titleRaw || typeNameRaw || '天气预警',
+      title: titleRaw || typeNameRaw || 'Weather Alert',
       text: textRaw,
       level: typeof item.level === 'string' ? item.level.trim() : '',
       severity: typeof item.severity === 'string' ? item.severity.trim() : '',

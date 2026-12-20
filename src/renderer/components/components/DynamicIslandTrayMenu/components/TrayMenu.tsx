@@ -10,12 +10,11 @@ import { hasPlaybackTimeline } from '../utils/trayPlayback';
 import { TrayMenuItem } from './TrayMenuItem';
 import { TrayMenuSkeleton } from './TrayMenuSkeleton';
 import { TrayMusicCard } from './TrayMusicCard';
-import { TrayUserCard } from './TrayUserCard';
 import '../styles/tray-menu.css';
 
 export function TrayMenu(): ReactElement {
   const { t } = useTranslation();
-  const { menuState, user, openCount, visible } = useTrayMenuState();
+  const { menuState, openCount, visible } = useTrayMenuState();
   const { nowPlaying, loading, togglePlayback, playPrevious, playNext, seekTo } = useTrayNowPlaying(openCount);
   const rootRef = useRef<HTMLDivElement | null>(null);
   
@@ -49,7 +48,6 @@ export function TrayMenu(): ReactElement {
 
   return (
     <div ref={rootRef} className="tray-menu" role="menu" aria-label={t('tray.menuLabel')}>
-      <TrayUserCard user={user} />
       <TrayMusicCard nowPlaying={nowPlaying} loading={loading} openCount={openCount} menuVisible={visible} onTogglePlayback={togglePlayback} onPrevious={playPrevious} onNext={playNext} onSeek={seekTo} />
       <div className="tray-menu-list">
         {visibleItems.map((item) => {

@@ -5,9 +5,9 @@ import { ISLAND_HEIGHT, ISLAND_WIDTH } from '../../../shared/islandDimensions';
 export const ISLAND_STATE_AREA: Record<string, number> = {
   idle: ISLAND_WIDTH * ISLAND_HEIGHT,
   minimal: ISLAND_WIDTH * ISLAND_HEIGHT,
-  lyrics: 500 * 42,
-  lyricsTranslation: 500 * 60,
-  hover: 500 * 60,
+  lyrics: 860 * 42,
+  lyricsTranslation: 860 * 60,
+  hover: 580 * 60,
   notification: 500 * 88,
   expanded: 860 * 150,
   maxExpand: 860 * 400,

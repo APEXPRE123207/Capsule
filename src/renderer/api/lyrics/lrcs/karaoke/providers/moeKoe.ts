@@ -30,7 +30,7 @@ function fetchLyricsViaWebSocket(): Promise<string | null> {
     const ws = new WebSocket(WS_URL);
 
     ws.onopen = () => {
-      logger.info(`${LOG_TAG} WebSocket 已连接`);
+      logger.info(`${LOG_TAG} WebSocket connected`);
     };
 
     ws.onmessage = (event) => {
@@ -73,11 +73,11 @@ function fetchLyricsViaWebSocket(): Promise<string | null> {
 }
 
 export async function fetchKaraokeFromMoeKoe(_title: string, _artist: string): Promise<KaraokeLine[] | null> {
-  logger.info(`${LOG_TAG} 尝试通过 WebSocket 获取逐字歌词`);
+  logger.info(`${LOG_TAG} Fetching karaoke lyrics via WebSocket`);
   try {
     const krcContent = await fetchLyricsViaWebSocket();
     if (!krcContent) {
-      logger.warn(`${LOG_TAG} 未收到歌词数据（MoeKoe 未运行或无歌词）`);
+      logger.warn(`${LOG_TAG} No lyrics received (MoeKoe not running or unavailable)`);
       return null;
     }
 

@@ -30,7 +30,7 @@ export async function requestJsonWithLog<T>(url: string, options?: {
   try {
     return JSON.parse(resp.body) as T;
   } catch (error) {
-    logger.error('[LrcApi] JSON 解析失败:', {
+    logger.error('[LrcApi] JSON parse failed:', {
       method,
       url,
       error: String(error),

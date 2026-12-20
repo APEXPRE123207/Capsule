@@ -55,7 +55,7 @@ export function useIslandRuntimeRefs(options: UseIslandRuntimeRefsOptions): Isla
   const enterTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const leaveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const setNotificationRef = useRef(setNotification);
-  const expandLeaveIdleRef = useRef(false);
+  const expandLeaveIdleRef = useRef(true);
   const maxExpandLeaveIdleRef = useRef(false);
   const idleClickExpandRef = useRef(false);
   const pendingAnnouncementAfterGuideRef = useRef(false);

@@ -157,7 +157,7 @@ async function searchAppleMusic(queryTitle: string, queryArtist: string): Promis
     const lines = extractLinesFromTTML(ttml);
     return lines.length > 0 ? lines : null;
   } catch (err) {
-    logger.warn(`${LOG_TAG} 获取失败:`, err);
+    logger.warn(`${LOG_TAG} Fetch failed:`, err);
     return null;
   }
 }

@@ -60,7 +60,7 @@ export async function updateUserPassword(token: string, payload: UpdateUserPassw
       return {
         ok: false,
         code: seedResult.code || 500,
-        message: seedResult.message || 'TOTP Seed 获取失败',
+        message: seedResult.message || 'Failed to retrieve TOTP seed',
       };
     }
     const totpCode = await generateTotpFromBase32Seed(
@@ -82,7 +82,7 @@ export async function updateUserPassword(token: string, payload: UpdateUserPassw
     return {
       ok: false,
       code: 500,
-      message: 'TOTP 生成失败',
+      message: 'Failed to generate TOTP',
     };
   }
 }
@@ -112,7 +112,7 @@ export function fetchUpdateSourceUrl(token: string, source: string): Promise<Use
 
 export async function uploadUserAvatar(file: File, token: string, captcha: UserCaptchaPayload): Promise<string> {
   if (!token || token.trim().length === 0) {
-    throw new Error('未登录');
+    throw new Error('Not signed in');
   }
   const formData = new FormData();
   formData.append('file', file);

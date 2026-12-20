@@ -379,19 +379,7 @@ export function OverviewPreview({ layoutConfig }: { layoutConfig: OverviewLayout
       <div className={`ov-dash-time ov-dash-time--${layoutConfig.clockStyle}`} style={gradientClockVars}>
         <span className="ov-dash-date">{t('settings.app.layout.previewMock.date', { defaultValue: '2026-01-01 Thursday' })}</span>
         <span className="ov-dash-clock">{layoutConfig.clockStyle === 'minimal' ? '12:00' : '12:00:00'}</span>
-        <span className="ov-dash-lunar">{t('settings.app.layout.previewMock.lunar', { defaultValue: 'Yisi Year, Twelfth Lunar Month' })}</span>
-        {layoutConfig.clockStyle !== 'minimal' && (
-          <div className="ov-dash-yiji">
-            <div className="ov-dash-yiji-row">
-              <span className="ov-dash-yiji-label yi">{t('overview.time.yi', { defaultValue: 'P' })}</span>
-              <span className="ov-dash-yiji-items">{t('settings.app.layout.previewMock.yiItems', { defaultValue: 'Pray · Travel · Open Market' })}</span>
-            </div>
-            <div className="ov-dash-yiji-row">
-              <span className="ov-dash-yiji-label ji">{t('overview.time.ji', { defaultValue: 'C' })}</span>
-              <span className="ov-dash-yiji-items">{t('settings.app.layout.previewMock.jiItems', { defaultValue: 'Groundbreaking · Burial · Soil Breaking' })}</span>
-            </div>
-          </div>
-        )}
+        <span className="ov-dash-lunar">Sun, Dec 20</span>
       </div>
       <div className="ov-dash-slot ov-dash-slot-right">
         {renderWidget(layoutConfig.right)}

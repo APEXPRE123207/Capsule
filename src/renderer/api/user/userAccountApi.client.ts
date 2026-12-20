@@ -125,7 +125,7 @@ export function parsePayload<T>(body: string): UserAccountResult<T> {
       : (code === 200 ? 'success' : 'failed');
     return { ok: code === 200, code, message, data: payload?.data };
   } catch {
-    return { ok: false, code: -1, message: '响应解析失败' };
+    return { ok: false, code: -1, message: 'Failed to parse response' };
   }
 }
 
@@ -177,7 +177,7 @@ async function rawRequest<T>(base: string, path: string, init: InternalRequestIn
       timeoutMs: init.timeoutMs ?? DEFAULT_TIMEOUT_MS,
     });
     if (!resp) {
-      return { ok: false, code: -1, message: '网络请求失败' };
+      return { ok: false, code: -1, message: 'Network request failed' };
     }
     const parsed = parsePayload<T>(resp.body);
     if (!resp.ok && parsed.code === 0) {
@@ -185,6 +185,6 @@ async function rawRequest<T>(base: string, path: string, init: InternalRequestIn
     }
     return parsed;
   } catch (err) {
-    return { ok: false, code: -1, message: err instanceof Error ? err.message : '网络请求失败' };
+    return { ok: false, code: -1, message: err instanceof Error ? err.message : 'Network request failed' };
   }
 }

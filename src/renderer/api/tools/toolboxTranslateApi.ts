@@ -42,8 +42,8 @@ export async function fetchTranslate(
     if (payload?.code === 200 && payload.data) {
       return { success: true, data: payload.data };
     }
-    return { success: false, message: payload?.message ?? '翻译失败' };
+    return { success: false, message: payload?.message ?? 'Translation failed' };
   } catch (err) {
-    return { success: false, message: '网络请求失败' };
+    return { success: false, message: 'Network request failed' };
   }
 }

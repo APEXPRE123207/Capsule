@@ -227,11 +227,11 @@ export function loadWeatherFromStorage(): WeatherData {
     const raw = localStorage.getItem(WEATHER_STORAGE_KEY);
     if (raw) {
       const data = JSON.parse(raw) as WeatherData;
-      console.log('[Weather] 从本地存储加载天气数据成功:', data);
+      console.log('[Weather] Loaded weather cache:', data);
       return data;
     }
   } catch (error) {
-    console.error('[Weather] 从本地存储加载天气数据失败:', error);
+    console.error('[Weather] Failed to load weather cache:', error);
   }
   return {
     temperature: 0,
@@ -250,7 +250,7 @@ export function loadWeatherFromStorage(): WeatherData {
 export function saveWeatherToStorage(data: WeatherData): void {
   try {
     localStorage.setItem(WEATHER_STORAGE_KEY, JSON.stringify(data));
-    console.log('[Weather] 天气数据已保存到本地存储');
+    console.log('[Weather] Saved weather cache');
   } catch (error) {
     console.error('[Weather] 保存天气数据到本地存储失败:', error);
   }

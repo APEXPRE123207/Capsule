@@ -42,26 +42,17 @@ import {
   getSettingCards,
   getToolCards,
 } from './config/guideContentConfig';
-import {
-  readStandaloneWindowMode,
-  STANDALONE_WINDOW_ACTIVE_TAB_STORE_KEY,
-  STANDALONE_WINDOW_AUTH_INTENT_STORE_KEY,
-} from './utils/guideContentUtils';
 import { useGuideNavigation } from './hooks/useGuideNavigation';
-import { readLocalToken } from '../../../utils/userAccount';
 
 export function GuideContent(): React.ReactElement {
   const { t } = useTranslation();
-  const isLoggedIn = !!readLocalToken();
   const interactionCards = getInteractionCards(t);
   const musicCards = getMusicCards(t);
   const toolCards = getToolCards(t);
   const settingCards = getSettingCards(t);
-  const guidePages = getGuidePages(t, !isLoggedIn);
-  const { setIdle, setLogin, setRegister } = useIslandStore(useShallow((store) => ({
+  const guidePages = getGuidePages(t, false);
+  const { setIdle } = useIslandStore(useShallow((store) => ({
     setIdle: store.setIdle,
-    setLogin: store.setLogin,
-    setRegister: store.setRegister,
   })));
   const {
     page,
@@ -88,21 +79,6 @@ export function GuideContent(): React.ReactElement {
     }).catch(() => { });
     setIdle(true);
   }, [resetGuideState, setIdle]);
-
-  const openAuthFromGuide = useCallback(async (target: 'login' | 'register'): Promise<void> => {
-    const mode = await readStandaloneWindowMode();
-    if (mode === 'standalone') {
-      await window.api.storeWrite(STANDALONE_WINDOW_ACTIVE_TAB_STORE_KEY, 'settings').catch(() => { });
-      await window.api.storeWrite(STANDALONE_WINDOW_AUTH_INTENT_STORE_KEY, target).catch(() => { });
-      await window.api.openStandaloneWindow().catch(() => { });
-      return;
-    }
-    if (target === 'login') {
-      setLogin();
-      return;
-    }
-    setRegister();
-  }, [setLogin, setRegister]);
 
   const current = guidePages[page];
   const isBasic = current.interactive === 'basic';
@@ -140,8 +116,6 @@ export function GuideContent(): React.ReactElement {
           page={page}
           current={current}
           t={t}
-          onAuthLogin={() => void openAuthFromGuide('login')}
-          onAuthRegister={() => void openAuthFromGuide('register')}
         />
       )}
 

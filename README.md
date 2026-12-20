@@ -133,10 +133,5 @@ Capsule builds automatically via **GitHub Actions** (`.github/workflows/build.ym
 
 ---
 
-## 🧹 Things Intentionally Left Behind
-We trimmed out a pile of unrelated clutter (AI/voice agents, mini-games, questionnaires, captcha screens, leftover dead styles, unused barrels) so the app stays focused on being an actually great Dynamic Island instead of a mid-2000s browser toolbar.
-
----
-
 *Built because your desktop deserved better than a taskbar from 1995 — and yes, the pill actually moves to the bass now. You're welcome.*
 

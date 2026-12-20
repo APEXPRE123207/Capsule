@@ -125,7 +125,7 @@ export function ClipboardHistorySettingsSection(): ReactElement {
                 type="button"
                 onClick={() => handleChangeLimit(value)}
               >
-                {t(`settings.clipboardHistory.limit.options.${value}`, { defaultValue: `${value} 条` })}
+                {t(`settings.clipboardHistory.limit.options.${value}`, { defaultValue: `${value} items` })}
               </button>
             ))}
           </div>

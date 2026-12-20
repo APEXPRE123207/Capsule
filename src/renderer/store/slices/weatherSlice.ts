@@ -64,7 +64,7 @@ export const createWeatherSlice: StateCreator<WeatherSlice, [], [], WeatherSlice
               }
               return enriched;
             } catch (error) {
-              logger.warn('[Location] 自定义位置国家信息解析失败:', error);
+              logger.warn('[Location] Failed to resolve country for custom location:', error);
               return customLocation;
             }
           };
@@ -72,7 +72,7 @@ export const createWeatherSlice: StateCreator<WeatherSlice, [], [], WeatherSlice
           try {
             return await fetchLocation();
           } catch (error) {
-            logger.warn('[Location] IP 定位失败:', error);
+            logger.warn('[Location] IP geolocation failed:', error);
           }
           return resolveCustom();
         })();
@@ -100,14 +100,14 @@ export const createWeatherSlice: StateCreator<WeatherSlice, [], [], WeatherSlice
           ? { latitude: config.latitude, longitude: config.longitude }
           : await get().refreshLocation(forceRefresh);
         if (!location) {
-          logger.error('[Weather] 无可用位置信息，跳过天气获取');
+          logger.error('[Weather] No location available, skipping fetch');
           return;
         }
         const weather = await fetchWeather({ latitude: location.latitude, longitude: location.longitude });
         saveWeatherToStorage(weather);
         set({ weather });
       } catch (error) {
-        logger.error('[Weather] 获取天气数据失败:', error);
+        logger.error('[Weather] Failed to fetch weather data:', error);
       }
     },
   };

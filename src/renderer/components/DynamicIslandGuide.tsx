@@ -134,7 +134,7 @@ function GuideApp(): ReactElement {
 
 const root = document.getElementById('root');
 if (!root) {
-  throw new Error('[GuideRenderer] 未找到 #root 挂载节点');
+  throw new Error('[GuideRenderer] #root mount node not found');
 }
 
 createRoot(root).render(

@@ -66,10 +66,10 @@ export async function uploadUserFeedbackLog(
   options: UserFeedbackUploadOptions = {},
 ): Promise<string> {
   if (!token || token.trim().length === 0) {
-    throw new Error('未登录');
+    throw new Error('Not signed in');
   }
   if (!file.name.toLowerCase().endsWith('.log')) {
-    throw new Error('仅支持上传 .log 日志文件');
+    throw new Error('Only .log files are supported');
   }
   return uploadUserFeedbackAsset('/v1/upload/feedback-log', file, token, options);
 }
@@ -80,7 +80,7 @@ export async function uploadUserFeedbackScreenshot(
   options: UserFeedbackUploadOptions = {},
 ): Promise<string> {
   if (!token || token.trim().length === 0) {
-    throw new Error('未登录');
+    throw new Error('Not signed in');
   }
   if (!file.type || !file.type.startsWith('image/')) {
     throw new Error('仅支持上传图片截图');

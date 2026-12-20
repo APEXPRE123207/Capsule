@@ -7,7 +7,7 @@ export function getDefaultCountdown(): CountdownConfig {
   const target = new Date(now.getTime() + 24 * 60 * 60 * 1000);
   return {
     targetDate: target.toISOString(),
-    label: '明天',
+    label: 'Tomorrow',
     enabled: true,
   };
 }

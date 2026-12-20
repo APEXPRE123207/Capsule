@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type MutableRefObject, type WheelEvent } from 'react';
 import type { GuidePage } from '../config/guideContentConfig';
+import { createWheelStepper, type WheelStepper } from '../../../../utils/wheelStep';
 
 interface UseGuideCardScrollParams {
   page: number;
@@ -28,7 +29,10 @@ export function useGuideCardScroll({
 }: UseGuideCardScrollParams): UseGuideCardScrollResult {
   const [cardIndex, setCardIndex] = useState(0);
   const animDirRef = useRef<'up' | 'down'>('down');
-  const wheelCooldownRef = useRef(false);
+  const wheelStepperRef = useRef<WheelStepper | null>(null);
+  if (!wheelStepperRef.current) {
+    wheelStepperRef.current = createWheelStepper({ threshold: 65, cooldownMs: 320, gestureIdleMs: 140 });
+  }
   const cardCountRef = useRef(interactionCardsLength);
 
   useEffect(() => {
@@ -38,22 +42,20 @@ export function useGuideCardScroll({
     else if (p?.interactive === 'tools') cardCountRef.current = toolCardsLength;
     else if (p?.interactive === 'settings') cardCountRef.current = settingCardsLength;
     else cardCountRef.current = 0;
+    wheelStepperRef.current?.reset();
     setCardIndex(0);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [page]);
 
   const handleCardWheel = useCallback((e: WheelEvent) => {
     e.stopPropagation();
-    if (wheelCooldownRef.current) return;
-    wheelCooldownRef.current = true;
-    setTimeout(() => {
-      wheelCooldownRef.current = false;
-    }, 400);
+    const step = wheelStepperRef.current?.consume(e) ?? 0;
+    if (step === 0) return;
 
-    if (e.deltaY > 0) {
+    if (step > 0) {
       animDirRef.current = 'down';
       setCardIndex((prev) => Math.min(prev + 1, cardCountRef.current - 1));
-    } else if (e.deltaY < 0) {
+    } else {
       animDirRef.current = 'up';
       setCardIndex((prev) => Math.max(prev - 1, 0));
     }

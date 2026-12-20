@@ -13,7 +13,7 @@ const LOG_TAG = '[KaraokeSodaMusic]';
 async function searchSodaMusicApi(query: string): Promise<SearchCandidate[]> {
   const result = await window.api.qishuiSearch(query, { limit: 18 });
   const auth = result.loggedIn ? 'login' : result.publicCatalog ? 'public' : 'unknown';
-  logger.info(`${LOG_TAG} 搜索 auth=${auth}, query="${query}", 结果数=${Array.isArray(result.songs) ? result.songs.length : 0}`);
+  logger.info(`${LOG_TAG} Search auth=${auth}, query="${query}", results=${Array.isArray(result.songs) ? result.songs.length : 0}`);
   const songs = Array.isArray(result.songs) ? result.songs as QishuiSong[] : [];
   return songs.map((song) => {
     const mappedArtists = song.artists?.map((artist) => artist.name || '').filter(Boolean) ?? [];
@@ -33,11 +33,11 @@ async function fetchKaraokeByTrackId(trackId: string): Promise<KaraokeLine[] | n
   const content = detailJson && typeof detailJson.lyric === 'string' ? detailJson.lyric : null;
   
   if (!content && detailJson?.instrumental) {
-    logger.info(`${LOG_TAG} 纯音乐, trackId=${trackId}, auth=${auth}`);
+    logger.info(`${LOG_TAG} Instrumental, trackId=${trackId}, auth=${auth}`);
     return [{ time_ms: 0, duration_ms: 0, text: instrumentalLyricText(), syllables: [], instrumental: true }];
   }
   if (!content) {
-    logger.warn(`${LOG_TAG} 歌词内容为空, trackId=${trackId}, auth=${auth}`);
+    logger.warn(`${LOG_TAG} Empty lyrics, trackId=${trackId}, auth=${auth}`);
     return null;
   }
 

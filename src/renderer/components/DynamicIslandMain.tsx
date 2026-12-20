@@ -30,7 +30,6 @@ import useIslandStore from '../store/slices';
 import { hydrateWeatherLocationConfigFromStore } from '../store/utils/storage';
 import { initTheme } from '../utils/theme';
 import { initFonts } from '../utils/font';
-import { bootstrapAuthSession, refreshAuthSession } from '../utils/authSession';
 import i18n from '../i18n';
 import DynamicIsland from './DynamicIsland';
 
@@ -48,7 +47,6 @@ const rootEl = root;
 async function bootstrap(): Promise<void> {
   await initTheme();
   await initFonts();
-  const token = await bootstrapAuthSession();
   await hydrateWeatherLocationConfigFromStore();
 
   window.api?.islandOpacityGet?.().then((val) => {
@@ -64,9 +62,6 @@ async function bootstrap(): Promise<void> {
       <DynamicIsland />
     </StrictMode>
   );
-
-  // eslint-disable-next-line promise/prefer-await-to-then
-  refreshAuthSession(token).catch(console.error);
 }
 
 void bootstrap();

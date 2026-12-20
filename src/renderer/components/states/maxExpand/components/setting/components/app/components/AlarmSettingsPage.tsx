@@ -127,7 +127,7 @@ export function AlarmSettingsPage(): ReactElement {
                 type="button"
                 onClick={() => handleChangeSnoozeDuration(value)}
               >
-                {t(`settings.alarm.snooze.options.${value}`, { defaultValue: `${value} 分钟` })}
+                {t(`settings.alarm.snooze.options.${value}`, { defaultValue: `${value} min` })}
               </button>
             ))}
           </div>
@@ -136,7 +136,7 @@ export function AlarmSettingsPage(): ReactElement {
         <div className="settings-card">
           <div className="settings-card-header">
             <div className="settings-card-title">{t('settings.alarm.autoDismiss.title', { defaultValue: 'Auto Dismiss' })}</div>
-            <div className="settings-card-subtitle">{t('settings.alarm.autoDismiss.hint', { defaultValue: '闹钟响铃后自动关闭的分钟数，设为"不自动关闭"则需手动操作。' })}</div>
+            <div className="settings-card-subtitle">{t('settings.alarm.autoDismiss.hint', { defaultValue: 'Minutes before the alarm auto-dismisses. Select Never for manual dismissal.' })}</div>
           </div>
           <div className="settings-lyrics-source-options">
             {AUTO_DISMISS_OPTIONS.map((value) => (
@@ -148,7 +148,7 @@ export function AlarmSettingsPage(): ReactElement {
               >
                 {value === 0
                   ? t('settings.alarm.autoDismiss.never', { defaultValue: 'Never' })
-                  : t(`settings.alarm.autoDismiss.options.${value}`, { defaultValue: `${value} 分钟` })}
+                  : t(`settings.alarm.autoDismiss.options.${value}`, { defaultValue: `${value} min` })}
               </button>
             ))}
           </div>

@@ -4,8 +4,8 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 0 10px;
-      margin-right: auto;
+      padding: 0 6px 0 0;
+      margin-right: 0;
       height: 100%;
       flex-shrink: 0;
     }

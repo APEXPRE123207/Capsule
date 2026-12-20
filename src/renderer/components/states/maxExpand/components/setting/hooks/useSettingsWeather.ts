@@ -255,11 +255,11 @@ export function useSettingsWeather(options: SettingsWeatherOptions) {
         }));
       }
 
-      const separator = t('settings.weather.messages.detailSeparator', { defaultValue: '；' });
+      const separator = t('settings.weather.messages.detailSeparator', { defaultValue: '; ' });
       setWeatherCustomLocationTestMessage({
         type: hasFailure ? 'error' : 'success',
         text: t('settings.weather.messages.testResult', {
-          defaultValue: '{{city}}（{{lat}}, {{lng}}） - {{details}}',
+          defaultValue: '{{city}} ({{lat}}, {{lng}}) - {{details}}',
           city: custom.city,
           lat: custom.latitude.toFixed(4),
           lng: custom.longitude.toFixed(4),

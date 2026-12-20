@@ -4,12 +4,10 @@ import { useShallow } from 'zustand/react/shallow';
 import useIslandStore from '../../../../../../store/slices';
 
 export function useSettingsStore() {
-  const { aiConfig, setAiConfig, fetchWeatherData, setLogin, setRegister, setNotification } = useIslandStore(useShallow((store) => ({
+  const { aiConfig, setAiConfig, fetchWeatherData, setNotification } = useIslandStore(useShallow((store) => ({
     aiConfig: store.aiConfig,
     setAiConfig: store.setAiConfig,
     fetchWeatherData: store.fetchWeatherData,
-    setLogin: store.setLogin,
-    setRegister: store.setRegister,
     setNotification: store.setNotification,
   })));
 
@@ -29,8 +27,6 @@ export function useSettingsStore() {
     aiConfig,
     setAiConfig,
     fetchWeatherData,
-    setLogin,
-    setRegister,
     setNotification,
     onAddWorkspace,
     onRemoveWorkspace,

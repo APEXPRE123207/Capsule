@@ -33,11 +33,11 @@ export const OVERVIEW_ALBUM_MEDIA_LOAD_DELAY_MS = 680;
 export const POMODORO_STORE_KEY = 'pomodoro-state';
 
 export const CD_TYPE_LABELS: Record<string, string> = {
-  countdown: '倒数日',
-  anniversary: '纪念日',
-  birthday: '生日',
-  holiday: '节日',
-  exam: '考试',
+  countdown: 'Countdown',
+  anniversary: 'Anniversary',
+  birthday: 'Birthday',
+  holiday: 'Holiday',
+  exam: 'Exam',
 };
 
 export const POMODORO_DURATIONS: Record<PomodoroPhase, number> = {

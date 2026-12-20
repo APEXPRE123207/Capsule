@@ -273,7 +273,7 @@ export function ShortcutSettingsSection(props: ShortcutSettingsSectionProps): Re
               <div className="settings-card">
                 <div className="settings-card-header">
                   <div className="settings-card-title">{t('settings.shortcut.window.toggleIsland.title', { defaultValue: 'Show/Hide Island Shortcut' })}</div>
-                  <div className="settings-card-subtitle">{t('settings.shortcut.window.toggleIsland.hint', { defaultValue: '点击"修改"后按下组合键（如 Alt+X、Ctrl+Shift+H）' })}</div>
+                  <div className="settings-card-subtitle">{t('settings.shortcut.window.toggleIsland.hint', { defaultValue: 'Click Edit and press a key combination (e.g., Alt+X, Ctrl+Shift+H)' })}</div>
                 </div>
                 <div className="settings-hotkey-row">
                   <input

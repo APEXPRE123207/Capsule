@@ -384,8 +384,6 @@ export const SettingsTab = memo(function SettingsTab(): ReactElement {
     setWallpaperDetailOpen,
     setPluginMarketPage,
     pluginMarketPageLabels,
-    setLogin,
-    setRegister,
     userInitialProfilePage,
     aboutInitialPage,
   } = useSettingsTabController();

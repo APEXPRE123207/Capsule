@@ -53,9 +53,6 @@ export function escapeHtmlText(value: string): string {
 }
 
 /**
- * 解析 JSON 格式的收藏数据
- * @param content - JSON 字符串
- * @returns 收藏项列表
  */
 export function parseJsonFavorites(content: string): UrlFavoriteItem[] {
   const parsed = JSON.parse(content) as unknown;
@@ -67,9 +64,6 @@ export function parseJsonFavorites(content: string): UrlFavoriteItem[] {
 }
 
 /**
- * 解析 HTML 书签格式的收藏数据
- * @param content - HTML 字符串
- * @returns 收藏项列表
  */
 export function parseHtmlBookmarks(content: string): UrlFavoriteItem[] {
   const doc = new DOMParser().parseFromString(content, 'text/html');
@@ -85,20 +79,12 @@ export function parseHtmlBookmarks(content: string): UrlFavoriteItem[] {
 }
 
 /**
- * 根据格式解析导入的收藏数据
- * @param content - 文件内容
- * @param format - 导入格式
- * @returns 收藏项列表
  */
 export function parseImportedFavorites(content: string, format: UrlFavoritesFormat): UrlFavoriteItem[] {
   return format === 'json' ? parseJsonFavorites(content) : parseHtmlBookmarks(content);
 }
 
 /**
- * 合并已有收藏与导入的收藏，去重后追加到前面
- * @param current - 当前收藏列表
- * @param incoming - 导入的收藏列表
- * @returns 合并后的收藏列表
  */
 export function mergeFavorites(current: UrlFavoriteItem[], incoming: UrlFavoriteItem[]): UrlFavoriteItem[] {
   const existingUrls = new Set(current.map((item) => item.url.toLowerCase()));
@@ -115,9 +101,6 @@ export function mergeFavorites(current: UrlFavoriteItem[], incoming: UrlFavorite
 }
 
 /**
- * 将收藏列表序列化为 JSON 字符串
- * @param items - 收藏列表
- * @returns JSON 字符串
  */
 export function serializeFavoritesToJson(items: UrlFavoriteItem[]): string {
   return JSON.stringify({
@@ -128,10 +111,6 @@ export function serializeFavoritesToJson(items: UrlFavoriteItem[]): string {
 }
 
 /**
- * 将收藏列表序列化为 HTML 书签格式
- * @param items - 收藏列表
- * @param defaultFolderName - 默认文件夹名称
- * @returns HTML 字符串
  */
 export function serializeFavoritesToHtml(items: UrlFavoriteItem[], defaultFolderName: string): string {
   const folders = new Map<string, UrlFavoriteItem[]>();
@@ -168,8 +147,6 @@ export function serializeFavoritesToHtml(items: UrlFavoriteItem[], defaultFolder
 }
 
 /**
- * 持久化收藏列表到 store 和 localStorage
- * @param items - 收藏列表
  */
 export function persistFavorites(items: UrlFavoriteItem[]): void {
   try { localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(items)); } catch { /* noop */ }

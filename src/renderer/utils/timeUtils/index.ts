@@ -1,8 +1,6 @@
 
 
-import { Lunar } from 'lunar-javascript';
-
-export const DAY_NAMES = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'] as const;
+export const DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] as const;
 
 export function formatTime(date: Date): string {
   const hour = date.getHours().toString().padStart(2, '0');
@@ -25,18 +23,17 @@ export function getDayName(date: Date): string {
 }
 
 export function getLunarDate(date: Date): string {
-  const lunar = Lunar.fromDate(date);
-  const month = lunar.getMonthInChinese();
-  const day = lunar.getDayInChinese();
-  return `${month}月${day}`;
+  return date.toLocaleDateString('en-US', {
+    weekday: 'short',
+    month: 'short',
+    day: 'numeric',
+  });
 }
 
-export function getDayYi(date: Date): string[] {
-  const lunar = Lunar.fromDate(date);
-  return lunar.getDayYi() as string[];
+export function getDayYi(_date: Date): string[] {
+  return [];
 }
 
-export function getDayJi(date: Date): string[] {
-  const lunar = Lunar.fromDate(date);
-  return lunar.getDayJi() as string[];
+export function getDayJi(_date: Date): string[] {
+  return [];
 }

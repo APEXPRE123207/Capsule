@@ -123,13 +123,13 @@ async function fetchQrc(id: string): Promise<KaraokeLine[] | null> {
     body: form,
   });
   if (!qrcXml) {
-    logger.warn(`${LOG_TAG} QRC 下载接口返回空, id=${id}`);
+    logger.warn(`${LOG_TAG} QRC download API returned empty, id=${id}`);
     return null;
   }
 
   const m = CDATA_RE.exec(qrcXml);
   if (!m) {
-    logger.warn(`${LOG_TAG} 未在返回 XML 中找到 CDATA 密文, id=${id}`);
+    logger.warn(`${LOG_TAG} CDATA ciphertext not found in XML, id=${id}`);
     return null;
   }
 
@@ -137,7 +137,7 @@ async function fetchQrc(id: string): Promise<KaraokeLine[] | null> {
   try {
     plaintext = await decryptQRC(m[1]);
   } catch (err) {
-    logger.warn(`${LOG_TAG} QRC 解密/inflate 失败, id=${id}: ${(err as Error).message}`);
+    logger.warn(`${LOG_TAG} QRC decrypt/inflate failed, id=${id}: ${(err as Error).message}`);
     return null;
   }
 

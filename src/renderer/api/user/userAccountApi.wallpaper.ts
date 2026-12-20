@@ -134,10 +134,10 @@ export async function uploadUserWallpaper(
     };
 
     xhr.onerror = () => {
-      resolve({ ok: false, code: -1, message: '网络请求失败' });
+      resolve({ ok: false, code: -1, message: 'Network request failed' });
     };
     xhr.onabort = () => {
-      resolve({ ok: false, code: -1, message: '网络请求失败' });
+      resolve({ ok: false, code: -1, message: 'Network request failed' });
     };
     xhr.onload = () => {
       const bodyText = typeof xhr.responseText === 'string' ? xhr.responseText : '';

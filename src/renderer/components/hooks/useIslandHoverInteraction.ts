@@ -11,7 +11,7 @@ import type { IslandState } from './useDynamicIslandShell';
 import { STATE_CONFIGS, isMouseInWindow } from '../config/dynamicIslandConfig';
 import { resolveHoverLeaveTarget } from './hoverLeaveTarget';
 
-const AUTH_STATES = new Set(['login', 'register', 'resetPassword', 'setPassword', 'bindOAuth', 'bindEmail', 'payment', 'questionnaire', 'musicProvidersLogin', 'fileTransfer']);
+const STATIC_INTERACTION_STATES = new Set(['fileTransfer']);
 
 interface UseIslandHoverInteractionOptions {
   state: IslandState;
@@ -74,7 +74,7 @@ export function useIslandHoverInteraction(options: UseIslandHoverInteractionOpti
       }
     };
 
-    if (state === 'maxExpand' || state === 'expanded' || state === 'announcement' || state === 'questionnaire') {
+    if (state === 'maxExpand' || state === 'expanded') {
       isHoveringRef.current = true;
     }
 
@@ -100,20 +100,8 @@ export function useIslandHoverInteraction(options: UseIslandHoverInteractionOpti
       }
 
       const config = STATE_CONFIGS[state];
-      const sliderCaptchaActive = Boolean(document.querySelector('.slider-captcha-overlay'));
 
-      if (sliderCaptchaActive) {
-        if (leaveTimerRef.current !== null) {
-          clearTimeout(leaveTimerRef.current);
-          leaveTimerRef.current = null;
-        }
-        isHoveringRef.current = true;
-        setMousePassthrough(false);
-        scheduleCheck();
-        return;
-      }
-
-      if (state === 'notification' || state === 'agent' || state === 'stt' || state === 'cli' || state === 'agentVoiceInput' || state === 'guide' || state === 'login' || state === 'register' || state === 'resetPassword' || state === 'payment' || state === 'announcement' || state === 'questionnaire' || state === 'musicProvidersLogin' || state === 'fileTransfer') {
+      if (state === 'notification' || state === 'guide' || state === 'fileTransfer') {
         if (inWindow) {
           setMousePassthrough(false);
         }
@@ -129,7 +117,7 @@ export function useIslandHoverInteraction(options: UseIslandHoverInteractionOpti
 
         if (!isHoveringRef.current && enterTimerRef.current === null) {
 
-          const clickToHoverStates = state === 'idle' || state === 'lyrics' || state === 'lyricsTranslation' || (state as string) === 'agentVoiceInput';
+          const clickToHoverStates = state === 'idle' || state === 'lyrics' || state === 'lyricsTranslation';
           if (clickToHoverStates && (forceClickToHover || idleClickExpandRef.current)) {
             if (config.mousePassthrough) {
               setMousePassthrough(false);
@@ -156,12 +144,12 @@ export function useIslandHoverInteraction(options: UseIslandHoverInteractionOpti
           enterTimerRef.current = null;
         }
 
-        if ((state === 'idle' || state === 'lyrics' || state === 'lyricsTranslation' || (state as string) === 'agentVoiceInput') && (forceClickToHover || idleClickExpandRef.current) && !isHoveringRef.current) {
+        if ((state === 'idle' || state === 'lyrics' || state === 'lyricsTranslation') && (forceClickToHover || idleClickExpandRef.current) && !isHoveringRef.current) {
           setMousePassthrough(true);
         }
 
         if (isHoveringRef.current && leaveTimerRef.current === null) {
-          const shouldLeave = AUTH_STATES.has(state)
+          const shouldLeave = STATIC_INTERACTION_STATES.has(state)
             ? false
             : state === 'expanded' ? expandLeaveIdleRef.current
               : state === 'maxExpand' ? maxExpandLeaveIdleRef.current

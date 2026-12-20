@@ -22,7 +22,7 @@ function loadAiConfig(): AiConfig {
     endpoint: 'https://api.openai.com/v1',
     model: 'gpt-4o-mini',
     mcpEndpoint: '',
-    systemPrompt: '你是一个有用的助手。',
+    systemPrompt: 'You are a helpful assistant.',
     deepseekThinking: false,
     deepseekReasoningEffort: 'medium',
     contextLimit: 200_000,
@@ -102,10 +102,10 @@ function deriveAiChatSessionTitle(messages: AiChatMessage[]): string {
     return stripAttachmentBlocks(message.content).trim().length > 0;
   });
   if (!firstUserMessage) {
-    return '新对话';
+    return 'New Chat';
   }
   const singleLine = stripAttachmentBlocks(firstUserMessage.content).replace(/\s+/g, ' ').trim();
-  return singleLine.slice(0, 24) || '新对话';
+  return singleLine.slice(0, 24) || 'New Chat';
 }
 
 function createAiChatSession(messages: AiChatMessage[] = []): AiChatSession {
@@ -408,7 +408,6 @@ export const createAiSlice: StateCreator<
     const current = saving.get(id);
     if (current) return current;
     const task = (async () => {
-      // 只持有正在写的一个快照，写入期间的新变更合并为下一次快照。
       while (dirty.has(id)) {
         const session = get().aiChatSessions.find((item) => item.id === id);
         if (!session || session.messagesLoaded === false) { dirty.delete(id); break; }
@@ -431,9 +430,6 @@ export const createAiSlice: StateCreator<
     checkpoints.set(id, setTimeout(() => { checkpoints.delete(id); save(id, false); }, CHAT_CHECKPOINT_MS));
   };
   /**
-   * 计算切换期间界面沿用的消息。
-   * @param state - 切换前的状态。
-   * @returns 连续切换时保留最初显示的消息；首次加载、当前会话已删除或正文已释放时没有可沿用的内容，返回 null。
    */
   const holdSwitchingView = (state: AiSlice): AiChatSwitchingView | null => {
     if (state.aiChatLoading) return state.aiChatSwitchingView;
@@ -445,7 +441,6 @@ export const createAiSlice: StateCreator<
     const target = get().aiChatSessions.find((session) => session.id === id);
     if (!target) return;
     const version = ++selectionVersion;
-    // 目标正文未读入时消息先置空；与切换同一次提交记下切换前的消息，界面读完前沿用，避免闪出空会话。
     set((state) => ({ activeAiChatSessionId: id, aiChatMessages: target.messages, aiChatLoading: true, aiChatSwitchingView: holdSwitchingView(state) }));
     try {
       const messages = target.messagesLoaded === false ? await aiChatStorage.read(id) : target.messages;
@@ -456,7 +451,7 @@ export const createAiSlice: StateCreator<
         aiChatSessions: state.aiChatSessions.map((session) => session.id === id
           ? { ...session, messages, messagesLoaded: true } : session),
       }));
-      try { localStorage.setItem(AI_ACTIVE_CHAT_SESSION_ID_KEY, id); } catch { /* 选择失败不影响正文事务。 */ }
+      try { localStorage.setItem(AI_ACTIVE_CHAT_SESSION_ID_KEY, id); } catch { /* ignore */ }
       releaseBodies();
     } catch (error) {
       if (version === selectionVersion) set({ aiChatLoading: false, aiChatStorageError: true, aiChatSwitchingView: null });
@@ -465,7 +460,6 @@ export const createAiSlice: StateCreator<
   };
 
   if (typeof window !== 'undefined') {
-    // 退出时 IndexedDB 提交可能被中断，仅为待写会话保留同步恢复日志。
     const flushOnExit = (): void => {
       [...new Set([...dirty, ...saving.keys()])].forEach((id) => {
         const session = get().aiChatSessions.find((item) => item.id === id);
@@ -512,17 +506,15 @@ export const createAiSlice: StateCreator<
           const sessions = loadAiChatSessions();
           return sessions.length ? sessions : [createAiChatSession(loadAiChatMessages())];
         }, () => ({ sessions: localStorage.getItem(AI_CHAT_SESSIONS_KEY), messages: localStorage.getItem(AI_CHAT_MESSAGES_KEY) }));
-        // 只有所有正文与迁移标记提交完成，才删除可重试的旧数据。
         try {
           localStorage.removeItem(AI_CHAT_SESSIONS_KEY);
           localStorage.removeItem(AI_CHAT_MESSAGES_KEY);
-        } catch { /* 旧数据保留不影响已提交的新存储。 */ }
+        } catch { /* ignore */ }
         const pending = localStorage.getItem(AI_CHAT_RECOVERY_KEY);
         if (pending) {
           const parsed: unknown = JSON.parse(pending);
           if (!Array.isArray(parsed)) throw new Error('Invalid chat recovery journal');
           await parsed.reduce(async (previous, item: unknown) => {
-            // 恢复记录依次提交，保持重复会话的覆盖顺序。
             await previous;
             const session = normalizeAiChatSession(item);
             if (!session) throw new Error('Invalid chat recovery session');
@@ -591,7 +583,6 @@ export const createAiSlice: StateCreator<
         revisions.delete(id);
         retained.delete(id);
         const sessions = get().aiChatSessions.filter((session) => session.id !== id);
-        // 切换期间沿用的若是被删会话的消息，一并清除，不让已删除的内容停留到目标正文读完。
         set((state) => ({ aiChatSessions: sessions, ...(state.aiChatSwitchingView?.sessionId === id ? { aiChatSwitchingView: null } : {}) }));
         if (get().activeAiChatSessionId === id) await select(sessions[0].id);
       } catch (error) { set({ aiChatStorageError: true }); throw error; }

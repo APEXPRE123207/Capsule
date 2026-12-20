@@ -171,7 +171,7 @@ export function useIslandStartupAnnouncements(options: UseIslandStartupAnnouncem
                   count: weatherAlertPayload.alerts.length - 1,
                 })
                 : t('notification.weatherAlert.bodySingle', {
-                  defaultValue: '{{city}}：{{title}}',
+                  defaultValue: '{{city}}: {{title}}',
                   city,
                   title: firstAlertTitle,
                 });

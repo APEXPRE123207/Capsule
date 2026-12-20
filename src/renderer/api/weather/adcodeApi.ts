@@ -105,7 +105,7 @@ export async function fetchDistrictByAdcode(params: DistrictQueryParams): Promis
 
   if (!resp.ok) {
     throw new Error(i18n.t('settings.weather.adcode.httpError', {
-      defaultValue: 'Adcode API HTTP {{status}}：{{body}}',
+      defaultValue: 'Adcode API HTTP {{status}}: {{body}}',
       status: resp.status,
       body: resp.body.slice(0, 200),
     }));

@@ -32,7 +32,7 @@ function base64DecodeUtf8(encoded: string): string {
     const bytes = Uint8Array.from(raw, (ch) => ch.charCodeAt(0));
     return new TextDecoder('utf-8').decode(bytes);
   } catch (err) {
-    logger.error(`${LOG_TAG} Base64/UTF-8 解码失败:`, err);
+    logger.error(`${LOG_TAG} Base64/UTF-8 decode failed:`, err);
     return '';
   }
 }
@@ -161,13 +161,13 @@ async function fetchLrc(songMid: string): Promise<LyricsFetchResult | null> {
     },
   );
   if (!rawText) {
-    logger.warn(`${LOG_TAG} LRC 接口返回空, mid=${songMid}`);
+    logger.warn(`${LOG_TAG} LRC API returned empty, mid=${songMid}`);
     return null;
   }
 
   const jsonStr = resolveJsonpResponse(callback, rawText);
   if (!jsonStr) {
-    logger.warn(`${LOG_TAG} JSONP 外壳解析失败, mid=${songMid}, 前 120 字=`, rawText.slice(0, 120));
+    logger.warn(`${LOG_TAG} JSONP wrapper parse failed, mid=${songMid}, first 120 chars=`, rawText.slice(0, 120));
     return null;
   }
 

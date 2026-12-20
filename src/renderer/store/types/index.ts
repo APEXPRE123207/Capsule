@@ -12,7 +12,7 @@ import type { MusicProviderId } from '../../../shared/musicProviderAuth';
 
 export type { WeatherApiConfig };
 
-export type IslandState = 'idle' | 'hover' | 'expanded' | 'notification' | 'maxExpand' | 'lyrics' | 'lyricsTranslation' | 'guide' | 'login' | 'register' | 'resetPassword' | 'setPassword' | 'bindOAuth' | 'bindEmail' | 'payment' | 'announcement' | 'questionnaire' | 'questionnaire' | 'agentVoiceInput' | 'agent' | 'stt' | 'cli' | 'musicProvidersLogin' | 'fileTransfer';
+export type IslandState = 'idle' | 'hover' | 'expanded' | 'notification' | 'maxExpand' | 'lyrics' | 'lyricsTranslation' | 'guide' | 'login' | 'register' | 'resetPassword' | 'setPassword' | 'bindOAuth' | 'bindEmail' | 'payment' | 'announcement' | 'questionnaire' | 'agentVoiceInput' | 'agent' | 'stt' | 'cli' | 'musicProvidersLogin' | 'fileTransfer';
 
 export type AnimationSpeed = 'slow' | 'medium' | 'fast';
 

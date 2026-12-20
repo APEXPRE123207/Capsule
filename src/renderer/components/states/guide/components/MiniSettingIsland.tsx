@@ -67,7 +67,7 @@ export function MiniSettingIsland({ demo }: { demo: MiniSettingDemo }): React.Re
           <div className="ms-theme">
             <div className={`ms-theme-preview ms-theme-${visual}`}>
               <div className="ms-theme-island" />
-              <div className="ms-theme-label">{visual === 'dark' ? tr('guide.mini.setting.theme.dark', '深色') : visual === 'light' ? tr('guide.mini.setting.theme.light', '浅色') : tr('guide.mini.setting.theme.auto', '自动')}</div>
+              <div className="ms-theme-label">{visual === 'dark' ? tr('guide.mini.setting.theme.dark', 'Dark') : visual === 'light' ? tr('guide.mini.setting.theme.light', 'Light') : tr('guide.mini.setting.theme.auto', 'Auto')}</div>
             </div>
           </div>
         );
@@ -95,10 +95,10 @@ export function MiniSettingIsland({ demo }: { demo: MiniSettingDemo }): React.Re
         );
       case 'autostart': {
         const label = autostart === 'enabled'
-          ? tr('guide.mini.setting.autostart.on', '已开启')
+          ? tr('guide.mini.setting.autostart.on', 'On')
           : autostart === 'high-priority'
-            ? tr('guide.mini.setting.autostart.highPriority', '高优先级')
-            : tr('guide.mini.setting.autostart.off', '已关闭');
+            ? tr('guide.mini.setting.autostart.highPriority', 'High')
+            : tr('guide.mini.setting.autostart.off', 'Off');
         const isOn = autostart !== 'disabled';
         return (
           <div className="ms-autostart">
@@ -112,23 +112,23 @@ export function MiniSettingIsland({ demo }: { demo: MiniSettingDemo }): React.Re
           <div className="ms-shortcut">
             <div className="ms-shortcut-list">
               <div className="ms-shortcut-row">
-                <span className="ms-shortcut-label">{tr('guide.mini.setting.shortcut.toggleIsland', '隐藏/显示')}</span>
+                <span className="ms-shortcut-label">{tr('guide.mini.setting.shortcut.toggleIsland', 'Show/Hide')}</span>
                 <span className="ms-shortcut-keys"><kbd>Alt</kbd><span className="ms-shortcut-plus">+</span><kbd>X</kbd></span>
               </div>
               <div className="ms-shortcut-row">
-                <span className="ms-shortcut-label">{tr('guide.mini.setting.shortcut.quitIsland', '关闭灵动岛')}</span>
+                <span className="ms-shortcut-label">{tr('guide.mini.setting.shortcut.quitIsland', 'Quit Capsule')}</span>
                 <span className="ms-shortcut-keys"><kbd>Alt</kbd><span className="ms-shortcut-plus">+</span><kbd>C</kbd></span>
               </div>
               <div className="ms-shortcut-row">
-                <span className="ms-shortcut-label">{tr('guide.mini.setting.shortcut.resetPosition', '还原默认位置快捷键')}</span>
+                <span className="ms-shortcut-label">{tr('guide.mini.setting.shortcut.resetPosition', 'Reset Position')}</span>
                 <span className="ms-shortcut-keys"><kbd>Alt</kbd><span className="ms-shortcut-plus">+</span><kbd>B</kbd></span>
               </div>
               <div className="ms-shortcut-row">
-                <span className="ms-shortcut-label">{tr('guide.mini.setting.shortcut.screenshot', '选区截图')}</span>
+                <span className="ms-shortcut-label">{tr('guide.mini.setting.shortcut.screenshot', 'Area Screenshot')}</span>
                 <span className="ms-shortcut-keys"><kbd>Alt</kbd><span className="ms-shortcut-plus">+</span><kbd>V</kbd></span>
               </div>
               <div className="ms-shortcut-row">
-                <span className="ms-shortcut-label">{tr('guide.mini.setting.shortcut.switchSong', '切换歌曲')}</span>
+                <span className="ms-shortcut-label">{tr('guide.mini.setting.shortcut.switchSong', 'Next Song')}</span>
                 <span className="ms-shortcut-keys"><kbd>Alt</kbd><span className="ms-shortcut-plus">+</span><kbd>S</kbd></span>
               </div>
             </div>
@@ -148,7 +148,7 @@ export function MiniSettingIsland({ demo }: { demo: MiniSettingDemo }): React.Re
                 className={`ms-ctrl-btn${themeMode === m ? ' active' : ''}`}
                 onClick={() => handleTheme(m)}
               >
-                {m === 'dark' ? tr('guide.mini.setting.theme.dark', '深色') : m === 'light' ? tr('guide.mini.setting.theme.light', '浅色') : tr('guide.mini.setting.theme.system', '系统')}
+                {m === 'dark' ? tr('guide.mini.setting.theme.dark', 'Dark') : m === 'light' ? tr('guide.mini.setting.theme.light', 'Light') : tr('guide.mini.setting.theme.system', 'System')}
               </button>
             ))}
           </div>
@@ -182,10 +182,10 @@ export function MiniSettingIsland({ demo }: { demo: MiniSettingDemo }): React.Re
                 onClick={() => handleAutostart(m)}
               >
                 {m === 'disabled'
-                  ? tr('guide.mini.setting.controls.autostart.disabled', '关闭')
+                  ? tr('guide.mini.setting.controls.autostart.disabled', 'Off')
                   : m === 'enabled'
-                    ? tr('guide.mini.setting.controls.autostart.enabled', '开启')
-                    : tr('guide.mini.setting.controls.autostart.highPriority', '高优先级')}
+                    ? tr('guide.mini.setting.controls.autostart.enabled', 'On')
+                    : tr('guide.mini.setting.controls.autostart.highPriority', 'High')}
               </button>
             ))}
           </div>

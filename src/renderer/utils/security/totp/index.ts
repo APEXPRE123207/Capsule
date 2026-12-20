@@ -10,7 +10,7 @@ import {
 function decodeBase32(seed: string): ArrayBuffer {
   const normalized = seed.trim().toUpperCase().replace(/=/g, '');
   if (!normalized) {
-    throw new Error('TOTP Seed 为空');
+    throw new Error('TOTP seed is empty');
   }
 
   let value = 0;
@@ -19,7 +19,7 @@ function decodeBase32(seed: string): ArrayBuffer {
   normalized.split('').forEach((ch) => {
     const idx = BASE32_ALPHABET.indexOf(ch);
     if (idx < 0) {
-      throw new Error('TOTP Seed 格式错误');
+      throw new Error('Invalid TOTP seed format');
     }
     value = (value << 5) | idx;
     bits += 5;
@@ -40,7 +40,7 @@ export async function generateTotpFromBase32Seed(
   digits: number = DEFAULT_TOTP_DIGITS,
 ): Promise<string> {
   if (!globalThis.crypto?.subtle) {
-    throw new Error('WebCrypto 不可用');
+    throw new Error('WebCrypto unavailable');
   }
 
   const counter = Math.floor(timestampSeconds / periodSeconds);

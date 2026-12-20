@@ -193,7 +193,7 @@ export function PerformanceMonitorSettingsPage(): ReactElement {
             {(['cpu', 'gpu', 'disk'] as Array<keyof PerformanceMonitorHardwareSelection>).map((key) => (
               <label className="settings-field settings-performance-monitor-hardware-field" key={key}>
                 <span className="settings-field-label">{t(`settings.app.performanceMonitor.hardware.${key}`, {
-                  defaultValue: key === 'cpu' ? 'CPU' : key === 'gpu' ? 'GPU' : '磁盘',
+                  defaultValue: key === 'cpu' ? 'CPU' : key === 'gpu' ? 'GPU' : 'Disk',
                 })}</span>
                 <HardwareSelectDropdown
                   options={hardwareOptions[key]}
