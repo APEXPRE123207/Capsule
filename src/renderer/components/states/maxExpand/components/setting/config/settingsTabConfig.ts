@@ -102,11 +102,6 @@ export function isDirectBgMediaUrl(source: string): boolean {
     || source.startsWith('assets/');
 }
 
-function toMediaUrl(path: string): string {
-  const normalized = path.replace(/\\/g, '/');
-  return `capsule-media://local/${encodeURIComponent(normalized)}`;
-}
-
 export function normalizeBgMediaConfig(value: unknown): IslandBgMediaConfig | null {
   if (typeof value === 'string') {
     const source = value.trim();
@@ -139,7 +134,8 @@ export async function resolveBgMediaPreviewUrl(media: IslandBgMediaConfig): Prom
     return window.api.loadWallpaperFile?.(media.source) ?? null;
   }
   if (isDirectBgMediaUrl(media.source)) return media.source;
-  return toMediaUrl(media.source);
+  const info = await window.api?.getAlbumMediaInfo?.(media.source).catch(() => null);
+  return info?.url ?? null;
 }
 
 export function applyIslandOpacity(opacity: number): void {

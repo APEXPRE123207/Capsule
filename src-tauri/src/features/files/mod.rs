@@ -444,7 +444,16 @@ fn work(app: &AppHandle, channel: &str, a: &Value, b: &Value, args: &[Value]) ->
             })?))
         }
         "album:load-thumbnail" => {
-            let image = decode_image(Path::new(text(a)?))?.thumbnail(320, 320);
+            let path = Path::new(text(a)?);
+            let ext = path
+                .extension()
+                .and_then(|s| s.to_str())
+                .unwrap_or("")
+                .to_lowercase();
+            if ext == "svg" {
+                return Ok(json!(crate::infrastructure::assets::url(path)?));
+            }
+            let image = decode_image(path)?.thumbnail(320, 320);
             let mut bytes = Vec::new();
             image::codecs::jpeg::JpegEncoder::new_with_quality(&mut bytes, 78)
                 .encode_image(&image.to_rgb8())

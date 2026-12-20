@@ -19,9 +19,9 @@ export const ISLAND_BG_MEDIA_STORE_KEY = 'island-bg-media';
 
 export const ISLAND_BG_IMAGE_STORE_KEY = 'island-bg-image';
 
-export const IMAGE_EXTS = ['jpg', 'jpeg', 'png', 'webp', 'gif', 'bmp'];
+export const IMAGE_EXTS = ['jpg', 'jpeg', 'jfif', 'png', 'webp', 'gif', 'bmp', 'tif', 'tiff', 'svg', 'ico'];
 
-export const VIDEO_EXTS = ['mp4', 'webm', 'mov', 'm4v'];
+export const VIDEO_EXTS = ['mp4', 'webm', 'mov', 'm4v', 'mkv', 'avi'];
 
 export const SUPPORTED_EXTS = [...IMAGE_EXTS, ...VIDEO_EXTS];
 

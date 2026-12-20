@@ -5,7 +5,6 @@
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { fetchTranslate } from '../../../../../../api/tools/toolboxTranslateApi';
-import { readLocalToken } from '../../../../../../utils/userAccount';
 
 export interface UseTranslateToolResult {
   sourceLang: string;
@@ -43,13 +42,8 @@ export function useTranslateTool(): UseTranslateToolResult {
 
   const handleTranslate = useCallback((): void => {
     if (!sourceText.trim() || translating) return;
-    const token = readLocalToken();
-    if (!token) {
-      setResultText(t('maxExpand.toolbox.translate.loginRequired', { defaultValue: 'Please sign in before using translation' }));
-      return;
-    }
     setTranslating(true);
-    fetchTranslate(token, sourceText, sourceLang, targetLang)
+    fetchTranslate('', sourceText, sourceLang, targetLang)
       .then((result) => {
         if (result.success && result.data) {
           setResultText(result.data.targetText);

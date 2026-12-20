@@ -371,9 +371,13 @@ export function useAlbumItems(): UseAlbumItemsReturn {
     const list = Array.from(files);
     if (list.length === 0) return;
     const additions: AlbumItem[] = [];
+    let missingPathCount = 0;
     list.forEach((file) => {
-      const path = window.api?.getPathForFile?.(file) || '';
-      if (!path) return;
+      const path = window.api?.getPathForFile?.(file) || (file as File & { path?: string }).path || '';
+      if (!path) {
+        missingPathCount += 1;
+        return;
+      }
       const dotIdx = path.lastIndexOf('.');
       const ext = (dotIdx >= 0 ? path.slice(dotIdx + 1) : '').toLowerCase();
       if (!ext || !SUPPORTED_EXTS.includes(ext)) return;
@@ -385,7 +389,11 @@ export function useAlbumItems(): UseAlbumItemsReturn {
       additions.push({ id: addedAt, path, name, ext, mediaType, addedAt });
     });
     if (additions.length === 0) {
-      setStatusMessage(t('albumTab.status.unsupportedOnly'));
+      if (missingPathCount === list.length) {
+        setStatusMessage('Could not read file path (try clicking Add Media again)');
+      } else {
+        setStatusMessage(t('albumTab.status.unsupportedOnly'));
+      }
       return;
     }
     setItems((prev) => {
@@ -459,9 +467,16 @@ export function useAlbumItems(): UseAlbumItemsReturn {
   }, [handleAddFiles]);
 
   const handlePickFiles = useCallback((): void => {
-    const select = async (): Promise<void> => { handleAddFiles(await window.api.selectFiles()); };
+    const select = async (): Promise<void> => {
+      const files = await window.api.selectFiles();
+      if (!files || files.length === 0) return;
+      handleAddFiles(files);
+    };
     // eslint-disable-next-line promise/prefer-await-to-then
-    select().catch(console.error);
+    select().catch((error) => {
+      console.error('[Album] selectFiles failed:', error);
+      setStatusMessage(error instanceof Error ? error.message : 'Failed to open file picker');
+    });
   }, [handleAddFiles]);
 
   return {

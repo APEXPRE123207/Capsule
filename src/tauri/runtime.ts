@@ -25,6 +25,9 @@ function filesForPaths(paths: string[]): File[] {
   return paths.map((path) => {
     const file = new File([], path.replaceAll('\\', '/').split('/').at(-1) || path);
     nativeFiles.set(file, path);
+    try {
+      Object.defineProperty(file, 'path', { value: path, enumerable: false, configurable: true });
+    } catch { /* noop */ }
     return file;
   });
 }
