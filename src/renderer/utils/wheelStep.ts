@@ -120,3 +120,13 @@ export function createWheelStepper(options: WheelStepperOptions = {}): WheelStep
 
   return { consume, reset };
 }
+
+/**
+ * Shared stepper for cross-state island navigation (Hover <-> Expand <-> MaxExpand)
+ * so touchpad inertia from a transition swipe cannot skip pages in the newly mounted view.
+ */
+export const navigationWheelStepper = createWheelStepper({
+  threshold: 65,
+  cooldownMs: 260,
+  gestureIdleMs: 140,
+});

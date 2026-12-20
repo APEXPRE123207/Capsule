@@ -25,7 +25,7 @@ import { useContentReady } from './hooks/useContentReady';
 import { shouldIgnoreWheelEvent } from './hooks/useWheelNavigation';
 import { getDefaultNavLabel } from './utils/getNavLabel';
 import { getAdjacentNavDotId } from './utils/tabNavigation';
-import { createWheelStepper, type WheelStepper } from '../../../utils/wheelStep';
+import { navigationWheelStepper } from '../../../utils/wheelStep';
 import MaxExpandLoading from './maxExpandLoading';
 import '../../../styles/settings/settings.css';
 import '../../../styles/settings/modules/settings-maxexpand-app-mode.css';
@@ -55,10 +55,6 @@ export function MaxExpandContentShell({ renderActiveTab, deferContent = true, pe
   const contentRef = useRef<HTMLDivElement>(null);
   const activeTabRef = useRef(activeTab);
   activeTabRef.current = activeTab;
-  const wheelStepperRef = useRef<WheelStepper | null>(null);
-  if (!wheelStepperRef.current) {
-    wheelStepperRef.current = createWheelStepper({ threshold: 65, cooldownMs: 260, gestureIdleMs: 140 });
-  }
 
   const [slideDir, setSlideDir] = useState<'left' | 'right'>('right');
   const [startupMode, setStartupMode] = useState<'integrated' | 'standalone'>(isStartupModeResolved() ? getStartupMode() : 'integrated');
@@ -128,7 +124,7 @@ export function MaxExpandContentShell({ renderActiveTab, deferContent = true, pe
       const target = e.target as HTMLElement;
       if (shouldIgnoreWheelEvent(target)) return;
       e.preventDefault();
-      const step = wheelStepperRef.current?.consume(e) ?? 0;
+      const step = navigationWheelStepper.consume(e);
       if (step === 0) return;
 
       const dots = filteredNavDotsRef.current;

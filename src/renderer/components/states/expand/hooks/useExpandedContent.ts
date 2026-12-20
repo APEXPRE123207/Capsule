@@ -77,21 +77,29 @@ export function useExpandedContent(): UseExpandedContentReturn {
     }
     const targetMaxExpandTab = firstVisibleMaxExpandTab ?? FALLBACK_MAX_EXPAND_TAB;
     if (!targetMaxExpandTab) return;
-    const activeTabVisible = maxExpandTab === 'settings'
-      ? startupMode !== 'standalone'
-      : maxExpandNavLayoutConfig.some((item) => item.id === maxExpandTab && item.visible);
-    if (!activeTabVisible) {
+    if (maxExpandTab !== targetMaxExpandTab) {
       setMaxExpandTab(targetMaxExpandTab);
     }
     preloadEagerWhenPerformanceModeDisabled();
     setMaxExpand();
-  }, [active, appModeEnabled, showMaxExpandLauncher, firstVisibleMaxExpandTab, hasAvailableMaxExpandTab, maxExpandNavLayoutConfig, maxExpandTab, preloadEagerWhenPerformanceModeDisabled, setMaxExpand, setMaxExpandTab, startupMode]);
+  }, [active, appModeEnabled, showMaxExpandLauncher, firstVisibleMaxExpandTab, hasAvailableMaxExpandTab, maxExpandTab, preloadEagerWhenPerformanceModeDisabled, setMaxExpand, setMaxExpandTab]);
 
+  const wasActiveRef = useRef(false);
   useEffect(() => {
+    const justEntered = active && !wasActiveRef.current;
+    wasActiveRef.current = active;
     if (!active) return;
     const visibleExpandTabs = getVisibleExpandTabs(navDots);
+    if (visibleExpandTabs.length === 0) return;
+    if (justEntered) {
+      setSlideDir(null);
+      if (expandTab !== visibleExpandTabs[0]) {
+        setExpandTab(visibleExpandTabs[0]);
+      }
+      return;
+    }
     const isVisible = navDots.includes(expandTab);
-    if (!isVisible && visibleExpandTabs.length > 0) {
+    if (!isVisible) {
       setExpandTab(visibleExpandTabs[0]);
     }
   }, [active, navDots, expandTab, setExpandTab]);
