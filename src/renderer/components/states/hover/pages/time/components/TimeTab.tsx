@@ -28,6 +28,8 @@ import { useState } from 'react';
 import { ActionButtons } from './ActionButtons';
 import { CountdownEdit } from './CountdownEdit';
 import { MediaButtons } from './MediaButtons';
+import { ToolButtons } from './ToolButtons';
+import useIslandStore from '../../../../../../store/slices';
 import type { TimePanelMode, TimeTabProps } from '../types/timeTabTypes';
 
 export function TimeTab({
@@ -35,6 +37,10 @@ export function TimeTab({
   lunarStr
 }: TimeTabProps): React.ReactElement {
   const [activePanel, setActivePanel] = useState<TimePanelMode>('countdown');
+  const temperature = useIslandStore((store) => store.weather?.temperature);
+  const tempLabel = typeof temperature === 'number' && Number.isFinite(temperature)
+    ? `${Math.round(temperature)}°C`
+    : '';
 
   const handlePanelToggle = (panel: Exclude<TimePanelMode, 'countdown'>): void => {
     setActivePanel((current) => current === panel ? 'countdown' : panel);
@@ -42,21 +48,25 @@ export function TimeTab({
 
   return (
     <div className="time-tab-wrapper">
-      <ActionButtons />
-      <MediaButtons
-        activePanel={activePanel}
-        onPanelToggle={handlePanelToggle}
-      />
-      <CountdownEdit activePanel={activePanel} />
+      <div className="time-tab-left">
+        <ActionButtons />
+        <MediaButtons
+          activePanel={activePanel}
+          onPanelToggle={handlePanelToggle}
+        />
+        <ToolButtons />
+      </div>
       <div className="time-tab-divider" />
-      <div className="flex flex-col gap-1 text-right">
+      <div className="time-tab-center">
         <span className="text-sm text-[var(--color-island-text)] font-medium tabular-nums">
           {fullTimeStr}
         </span>
-        <span className="text-xs text-[var(--color-island-text)] opacity-60">
-          {lunarStr}
+        <span className="text-xs text-[var(--color-island-text)] opacity-60 tabular-nums">
+          {tempLabel ? `${lunarStr} · ${tempLabel}` : lunarStr}
         </span>
       </div>
+      <div className="time-tab-divider" />
+      <CountdownEdit activePanel={activePanel} />
     </div>
   );
 }

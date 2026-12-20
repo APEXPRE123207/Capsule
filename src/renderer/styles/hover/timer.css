@@ -9,6 +9,25 @@
       white-space: nowrap;
     }
 
+    .time-tab-left {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .time-tab-center {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      text-align: center;
+    }
+
 
     .time-tab-wrapper .action-buttons {
       gap: 2px;
