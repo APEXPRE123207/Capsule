@@ -447,7 +447,7 @@ export const SEARCHABLE_SETTINGS: SearchableSettingItem[] = [
   { label: 'Display Language', desc: 'Changes apply immediately to localized UI text', labelKey: 'settings.language.title', descKey: 'settings.language.hint', tab: 'app', appPage: 'language' },
 
   {
-    label: 'Island Shape', desc: 'Switch the island\'s appearance: Notch pins to the top of the screen, Pill is an oval floating shape's appearance: Notch pins to the top of the screen, Pill is an oval floating shape', labelKey: 'settings.app.behavior.shapeModeTitle', descKey: 'settings.app.behavior.shapeModeHint', tab: 'app', appPage: 'behavior' },
+    label: 'Island Shape', desc: "Switch the island's appearance: Notch pins to the top of the screen, Pill is an oval floating shape", labelKey: 'settings.app.behavior.shapeModeTitle', descKey: 'settings.app.behavior.shapeModeHint', tab: 'app', appPage: 'behavior' },
   { label: 'Auto collapse on mouse leave', desc: 'Collapse when cursor leaves island area', labelKey: 'settings.app.behavior.mouseLeaveTitle', descKey: 'settings.app.behavior.mouseLeaveHint', tab: 'app', appPage: 'behavior' },
   { label: 'Click to expand from idle', desc: 'When enabled, hovering over Dynamic Island will not auto-expand. Click to expand instead; later interactions stay the same.', labelKey: 'settings.app.behavior.idleClickExpandTitle', descKey: 'settings.app.behavior.idleClickExpandHint', tab: 'app', appPage: 'behavior' },
   { label: 'Show startup animation', desc: 'When enabled, the startup animation is shown every time the app starts. When disabled, it is skipped.', labelKey: 'settings.app.animation.startupAnimationTitle', descKey: 'settings.app.animation.startupAnimationHint', tab: 'app', appPage: 'animation' },
@@ -472,7 +472,7 @@ export const SEARCHABLE_SETTINGS: SearchableSettingItem[] = [
   { label: 'Alarm Sound', desc: 'Play a sound effect when the alarm goes off.', labelKey: 'settings.alarm.sound.title', descKey: 'settings.alarm.sound.hint', tab: 'app', appPage: 'alarm' },
   { label: 'System Notification', desc: 'Send a system notification when the alarm triggers.', labelKey: 'settings.alarm.notification.title', descKey: 'settings.alarm.notification.hint', tab: 'app', appPage: 'alarm' },
   { label: 'Snooze Duration', desc: 'Minutes to wait before re-alerting after snooze.', labelKey: 'settings.alarm.snooze.title', descKey: 'settings.alarm.snooze.hint', tab: 'app', appPage: 'alarm' },
-  { label: 'Auto Dismiss', desc: 'Automatically dismiss the alarm after a set number of minutes. Choose \'Never\' to require manual dismissal.'Never\' to require manual dismissal.', labelKey: 'settings.alarm.autoDismiss.title', descKey: 'settings.alarm.autoDismiss.hint', tab: 'app', appPage: 'alarm' },
+  { label: 'Auto Dismiss', desc: "Automatically dismiss the alarm after a set number of minutes. Choose 'Never' to require manual dismissal.", labelKey: 'settings.alarm.autoDismiss.title', descKey: 'settings.alarm.autoDismiss.hint', tab: 'app', appPage: 'alarm' },
 
   { label: 'Reminders', desc: 'When enabled, a break reminder notification will appear at the set interval.', labelKey: 'settings.breakReminder.listTitle', descKey: 'settings.breakReminder.listHint', tab: 'app', appPage: 'break-reminder' },
 
@@ -502,7 +502,7 @@ export const SEARCHABLE_SETTINGS: SearchableSettingItem[] = [
   { label: 'Update Source', desc: 'Choose the download source for app patches, different sources have varying speeds across regions', labelKey: 'settings.network.updateSource.title', descKey: 'settings.network.updateSource.hint', tab: 'network', networkPage: 'data-center' },
 
   { label: 'Location Priority', desc: 'Prefer IP-based auto location or custom location', labelKey: 'settings.weather.locationPriority.title', descKey: 'settings.weather.locationPriority.hint', tab: 'weather' },
-  { label: 'Custom City', desc: 'Only used when \'Custom Location First\' is active. Test before saving; Chinese / Pinyin / English are supported.'Custom Location First\' is active. Test before saving; Chinese / Pinyin / English are supported.', labelKey: 'settings.weather.customCityTitle', descKey: 'settings.weather.customCityHint', tab: 'weather' },
+  { label: 'Custom City', desc: "Only used when 'Custom Location First' is active. Test before saving; Chinese / Pinyin / English are supported.", labelKey: 'settings.weather.customCityTitle', descKey: 'settings.weather.customCityHint', tab: 'weather' },
   { label: 'Weather Provider Priority', desc: 'Prefer Open-Meteo, UAPI, or QWeather, then auto-fallback', labelKey: 'settings.weather.providerPriority.title', descKey: 'settings.weather.providerPriority.hint', tab: 'weather' },
   { label: 'Startup Weather Alert Prompt', desc: 'Before startup auto update check, request QWeather alerts first. Update check continues after you confirm close.', labelKey: 'settings.weather.alert.title', descKey: 'settings.weather.alert.hint', tab: 'weather' },
 
