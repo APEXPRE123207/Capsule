@@ -51,10 +51,7 @@ export function LanguageSettingsPage({ appLanguage, applyAppLanguage }: Language
           </div>
           <div className="settings-lyrics-source-options">
             {([
-              { value: 'zh-CN', label: t('settings.language.options.zh-CN', { defaultValue: '简体中文' }) },
-              { value: 'en-US', label: t('settings.language.options.en-US', { defaultValue: 'English' }) },
-              { value: 'zh-TW', label: t('settings.language.options.zh-TW', { defaultValue: '繁體中文' }) },
-              { value: 'ja-JP', label: t('settings.language.options.ja-JP', { defaultValue: '日本語' }) },
+              { value: 'en-US', label: 'English' },
             ] as Array<{ value: AppLanguage; label: string }>).map((opt) => {
               const iconSrc = resolveCountryIcon(opt.value);
               return (

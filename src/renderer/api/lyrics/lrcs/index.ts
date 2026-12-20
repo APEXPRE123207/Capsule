@@ -131,6 +131,23 @@ async function readLyricsSourceSetting(): Promise<string> {
   }
 }
 
+async function raceFastLyrics(
+  tasks: Array<Promise<LyricsFetchResult | null>>,
+): Promise<LyricsFetchResult | null> {
+  if (tasks.length === 0) return null;
+  try {
+    return await Promise.any(
+      tasks.map(async (task) => {
+        const result = await task;
+        if (result && result.lyrics.length > 0) return result;
+        throw new Error('no-lyrics');
+      }),
+    );
+  } catch {
+    return null;
+  }
+}
+
 export async function fetchLyricsWithTranslation(
   title: string,
   artist: string,
@@ -144,24 +161,33 @@ export async function fetchLyricsWithTranslation(
 
   const forced = SOURCE_SETTING_TO_PROVIDER[setting];
   if (forced) {
-    const result = await tryProviders([forced], title, artist);
-    if (result) return result;
-    return fetchWithUnsupportedTranslation(fetchLyricsFromLrclib, title, artist);
+    const result = await raceFastLyrics([
+      tryProviders([forced], title, artist),
+      fetchWithUnsupportedTranslation(fetchLyricsFromLrclib, title, artist),
+    ]);
+    return result;
   }
 
   const appId = sourceAppId ?? await resolveSourceAppId();
   const primary = detectProviderFromProcess(appId);
 
+  // Race LRCLIB directly against the active player's native provider (e.g., Spotify/Apple Music)
+  // so lyrics appear immediately instead of waiting sequentially on unreachable regional providers.
+  const fastTasks: Array<Promise<LyricsFetchResult | null>> = [
+    fetchWithUnsupportedTranslation(fetchLyricsFromLrclib, title, artist),
+  ];
   if (primary) {
-    const fallback = ALL_PROVIDERS.filter((p) => p !== primary);
-    const result = await tryProviders([primary, ...fallback], title, artist);
-    if (result) return result;
+    fastTasks.push(tryProviders([primary], title, artist));
   } else {
-    const result = await tryProviders(ALL_PROVIDERS, title, artist);
-    if (result) return result;
+    fastTasks.push(tryProviders(['spotify'], title, artist));
   }
 
-  return fetchWithUnsupportedTranslation(fetchLyricsFromLrclib, title, artist);
+  const fastResult = await raceFastLyrics(fastTasks);
+  if (fastResult) return fastResult;
+
+  // Final quick fallback only for global providers
+  const fallback = (['applemusic', 'spotify'] as Provider[]).filter((p) => p !== primary);
+  return tryProviders(fallback, title, artist);
 }
 
 export async function fetchLyrics(

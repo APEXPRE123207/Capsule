@@ -28,9 +28,10 @@
   display: flex;
   align-items: center;
   width: 100%;
+  min-width: 0;
   height: 100%;
-  padding: 0 16px;
-  gap: 8px;
+  padding: 0 18px 0 16px;
+  gap: 10px;
   font-family: var(--island-lyrics-font);
   animation: lyricsEnter 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -55,14 +56,44 @@
 }
 
 .lyrics-right {
-  flex: 1;
+  flex: 1 1 auto;
   min-width: 0;
+  max-width: 100%;
   display: flex;
   align-items: center;
   justify-content: flex-end;
   text-align: right;
   overflow: hidden;
   z-index: 1;
+}
+
+.lyrics-resize-handle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 10px;
+  height: 100%;
+  cursor: ew-resize;
+  z-index: 5;
+  pointer-events: auto;
+  -webkit-app-region: no-drag;
+}
+
+.lyrics-resize-handle::after {
+  content: '';
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2px;
+  height: 14px;
+  border-radius: 2px;
+  background: rgba(var(--color-text-rgb), 0);
+  transition: background 0.18s ease;
+}
+
+.lyrics-content:hover .lyrics-resize-handle::after {
+  background: rgba(var(--color-text-rgb), 0.28);
 }
 
 .lyrics-lines-wrapper {

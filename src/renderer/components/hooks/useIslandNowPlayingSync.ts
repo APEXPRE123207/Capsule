@@ -49,7 +49,7 @@ function notFetchedTranslationLyrics(): TranslationLyricsResult {
 }
 
 /** 逐字源按顺序逐个尝试，单源卡住会拖住整条链路；超过该时长即改走常规歌词。 */
-const KARAOKE_FETCH_TIMEOUT_MS = 8000;
+const KARAOKE_FETCH_TIMEOUT_MS = 3500;
 
 /**
  * 为逐字歌词请求设置等待上限，超时按“无逐字歌词”处理。

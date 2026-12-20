@@ -469,14 +469,18 @@
 }
 
 .island-shell.lyrics {
-  width: 500px;
+  width: var(--lyrics-custom-width, fit-content);
+  min-width: 320px;
+  max-width: 820px;
   height: 42px;
   background: var(--color-island-bg);
   border-radius: 0 0 22px 22px;
 }
 
 .island-shell.lyricsTranslation {
-  width: 500px;
+  width: var(--lyrics-custom-width, fit-content);
+  min-width: 320px;
+  max-width: 820px;
   height: 60px;
   background: var(--color-island-bg);
   border-radius: 0 0 22px 22px;

@@ -24,18 +24,17 @@
  * @author 鸡哥
  */
 
-/** 引导步骤 */
-export type GuideStep = 'language' | 'whitelist' | 'smtc' | 'theme' | 'shape' | 'lyricMode' | 'welcome';
+/** Setup guide steps */
+export type GuideStep = 'whitelist' | 'smtc' | 'theme' | 'shape' | 'lyricMode' | 'welcome';
 
-/** 引导步骤索引映射 */
+/** Step index map */
 export const GUIDE_STEP_INDEX: Record<GuideStep, number> = {
-  language: 0,
-  whitelist: 1,
-  smtc: 2,
-  theme: 3,
-  shape: 4,
-  lyricMode: 5,
-  welcome: 6,
+  whitelist: 0,
+  smtc: 1,
+  theme: 2,
+  shape: 3,
+  lyricMode: 4,
+  welcome: 5,
 };
 
 /** 引导步骤总数（从索引映射自动推导，避免遗漏） */

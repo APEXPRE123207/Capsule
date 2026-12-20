@@ -24,7 +24,7 @@
  * @author 鸡哥
  */
 
-import type { ReactElement } from 'react';
+import { useEffect, type MouseEvent as ReactMouseEvent, type ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLyricsDisplayStore } from '../../../store/lyricsDisplayStore';
 import useIslandStore from '../../../store/slices';
@@ -42,7 +42,59 @@ import '../../../styles/lyrics/lyrics.css';
  * 歌词状态内容组件
  * @description 鼠标离开 hover 且正在播放音乐时显示，左侧专辑封面+光晕，右侧歌词
  */
+const LYRICS_WIDTH_STORAGE_KEY = 'capsule-lyrics-custom-width';
+const MIN_LYRICS_WIDTH = 320;
+const MAX_LYRICS_WIDTH = 820;
+
+function applyStoredLyricsWidth(): void {
+  try {
+    const raw = localStorage.getItem(LYRICS_WIDTH_STORAGE_KEY);
+    const parsed = raw ? Number(raw) : NaN;
+    if (Number.isFinite(parsed)) {
+      const clamped = Math.max(MIN_LYRICS_WIDTH, Math.min(MAX_LYRICS_WIDTH, Math.round(parsed)));
+      document.documentElement.style.setProperty('--lyrics-custom-width', `${clamped}px`);
+    } else {
+      document.documentElement.style.removeProperty('--lyrics-custom-width');
+    }
+  } catch {
+    // ignore storage errors
+  }
+}
+
 export function LyricsContent(): ReactElement {
+  useEffect(() => {
+    applyStoredLyricsWidth();
+  }, []);
+
+  const handleResizeMouseDown = (event: ReactMouseEvent<HTMLDivElement>): void => {
+    event.preventDefault();
+    event.stopPropagation();
+    const shell = event.currentTarget.closest('.island-shell') as HTMLElement | null;
+    if (!shell) return;
+    const startX = event.clientX;
+    const startWidth = shell.getBoundingClientRect().width;
+    const onMove = (moveEvent: MouseEvent): void => {
+      const delta = (moveEvent.clientX - startX) * 2;
+      const next = Math.max(MIN_LYRICS_WIDTH, Math.min(MAX_LYRICS_WIDTH, Math.round(startWidth + delta)));
+      document.documentElement.style.setProperty('--lyrics-custom-width', `${next}px`);
+    };
+    const onUp = (upEvent: MouseEvent): void => {
+      window.removeEventListener('mousemove', onMove);
+      window.removeEventListener('mouseup', onUp);
+      const delta = (upEvent.clientX - startX) * 2;
+      const next = Math.max(MIN_LYRICS_WIDTH, Math.min(MAX_LYRICS_WIDTH, Math.round(startWidth + delta)));
+      try { localStorage.setItem(LYRICS_WIDTH_STORAGE_KEY, String(next)); } catch { /* ignore */ }
+    };
+    window.addEventListener('mousemove', onMove);
+    window.addEventListener('mouseup', onUp);
+  };
+
+  const handleResizeDoubleClick = (event: ReactMouseEvent<HTMLDivElement>): void => {
+    event.preventDefault();
+    event.stopPropagation();
+    document.documentElement.style.removeProperty('--lyrics-custom-width');
+    try { localStorage.removeItem(LYRICS_WIDTH_STORAGE_KEY); } catch { /* ignore */ }
+  };
   const { t } = useTranslation();
   const isMusicPlaying = useIslandStore((s) => s.isMusicPlaying);
   const isPlaying = useIslandStore((s) => s.isPlaying);
@@ -123,9 +175,16 @@ export function LyricsContent(): ReactElement {
             )}
           </ScrollingText>
         ) : (
-          <span className="lyrics-empty">{t('songTab.lyrics.empty')} {t('songTab.lyrics.enjoyMusic', { defaultValue: '享受音乐' })}</span>
+          <span className="lyrics-empty">{t('songTab.lyrics.empty')} {t('songTab.lyrics.enjoyMusic', { defaultValue: 'Enjoy the music' })}</span>
         )}
       </div>
+
+      <div
+        className="lyrics-resize-handle"
+        title="Drag to resize · Double-click for auto-fit"
+        onMouseDown={handleResizeMouseDown}
+        onDoubleClick={handleResizeDoubleClick}
+      />
     </div>
   );
 }

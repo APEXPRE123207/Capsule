@@ -31,7 +31,6 @@ import { createRoot } from 'react-dom/client';
 import '../styles/guide.css';
 import { GUIDE_STEP_INDEX, GUIDE_STEP_TOTAL } from '../types/DynamicIslandGuideTypes';
 import { WaveEffect } from './components/DynamicIslandSharedWaveEffect';
-import { LanguageStep } from './components/DynamicIslandGuidePages/language';
 import { WhitelistStep } from './components/DynamicIslandGuidePages/smtc-white-list';
 import { SmtcStep } from './components/DynamicIslandGuidePages/smtc-test';
 import { ThemeStep } from './components/DynamicIslandGuidePages/theme';
@@ -45,28 +44,23 @@ import type { GuideStep } from '../types/DynamicIslandGuideTypes';
 
 /** 引导窗口根组件 */
 function GuideApp(): ReactElement {
-  const [step, setStep] = useState<GuideStep>('language');
+  const [step, setStep] = useState<GuideStep>('whitelist');
   const accentColor = useSmtcAccentColor();
 
-  /** 通知主进程引导完成，关闭引导窗口并显示主窗口 */
+  /** Notify main process setup is complete */
   const handleComplete = useCallback((): void => {
     window.desktop.send('guide:complete');
   }, []);
 
-  /** 语言选择完成，进入白名单配置 */
-  const handleLanguageNext = useCallback((): void => {
-    setStep('whitelist');
-  }, []);
-
-  /** 白名单配置完成，进入 SMTC 检查 */
+  /** Whitelist done -> SMTC check */
   const handleWhitelistNext = useCallback((): void => {
     setStep('smtc');
   }, []);
 
-  /** 白名单返回语言选择 */
+  /** Skip setup from first step */
   const handleWhitelistPrev = useCallback((): void => {
-    setStep('language');
-  }, []);
+    handleComplete();
+  }, [handleComplete]);
 
   /** SMTC 检查完成，进入主题设置 */
   const handleSmtcNext = useCallback((): void => {
@@ -120,12 +114,6 @@ function GuideApp(): ReactElement {
         <div className="guide-process-indicator">
           <ProcessIndicator total={GUIDE_STEP_TOTAL} current={GUIDE_STEP_INDEX[step]} />
         </div>
-        {step === 'language' && (
-          <LanguageStep
-            onNext={handleLanguageNext}
-            onSkip={handleComplete}
-          />
-        )}
         {step === 'whitelist' && (
           <WhitelistStep
             onNext={handleWhitelistNext}

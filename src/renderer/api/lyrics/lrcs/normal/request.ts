@@ -27,12 +27,19 @@
 import { loadNetworkConfig } from '../../../../store/utils/storage';
 import { logger } from '../../../../utils/logger';
 
+const MAX_LYRICS_TIMEOUT_MS = 4000;
+
+function getLyricsTimeoutMs(): number {
+  const { timeoutMs } = loadNetworkConfig();
+  return Math.min(timeoutMs > 0 ? timeoutMs : MAX_LYRICS_TIMEOUT_MS, MAX_LYRICS_TIMEOUT_MS);
+}
+
 export async function requestJsonWithLog<T>(url: string, options?: {
   method?: string;
   headers?: Record<string, string>;
   body?: string;
 }): Promise<T | null> {
-  const { timeoutMs } = loadNetworkConfig();
+  const timeoutMs = getLyricsTimeoutMs();
   const method = options?.method || 'GET';
   const headers = options?.headers || {};
   const body = options?.body ?? '';
@@ -60,7 +67,7 @@ export async function requestTextWithLog(url: string, options?: {
   headers?: Record<string, string>;
   body?: string;
 }): Promise<string | null> {
-  const { timeoutMs } = loadNetworkConfig();
+  const timeoutMs = getLyricsTimeoutMs();
   const method = options?.method || 'GET';
   const headers = options?.headers || {};
   const body = options?.body ?? '';

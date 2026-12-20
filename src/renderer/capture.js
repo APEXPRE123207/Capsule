@@ -26,10 +26,7 @@
 /* eslint no-use-before-define: ["error", { "functions": false }] -- 绘图函数声明会提升，事件回调按交互顺序组织。 */
 /* eslint no-param-reassign: ["error", { "props": true, "ignorePropertyModificationsFor": ["el", "cv", "ctx"] }] -- Canvas 绘图和 DOM 布局必须修改传入的原生对象。 */
 import { desktop } from '../tauri/runtime';
-import zhCN from '../../i18n/zh-CN.json';
-import zhTW from '../../i18n/zh-TW.json';
 import enUS from '../../i18n/en-US.json';
-import jaJP from '../../i18n/ja-JP.json';
 
 const bgCanvas = document.getElementById('bg-canvas');
 const drawCanvas = document.getElementById('draw-canvas');
@@ -94,68 +91,24 @@ const HANDLE_SIZE = 5;
 const HANDLE_HIT = 8;
 const MAX_HISTORY = 10;
 const historyStack = [];
-let captureLanguage = 'zh-CN';
+let captureLanguage = 'en-US';
 let captureWindowRects = [];
 let hoverWindowRect = null;
 let pendingWindowClickRect = null;
 let isTranslating = false;
 let isRecognizing = false;
-let ocrEngine = 'server';
+let ocrEngine = 'local';
 let recognizedText = '';
 let translationCache = null;
 let displayedImageVersion = 'original';
 
-let captureSourceLanguage = 'zh-CN';
+let captureSourceLanguage = 'en-US';
 
-/** 截图后端标签取自根目录语言包，与应用其他界面共用同一翻译来源。 */
 const captureSourceLabels = {
-  'zh-CN': zhCN.capture.source,
-  'zh-TW': zhTW.capture.source,
   'en-US': enUS.capture.source,
-  'ja-JP': jaJP.capture.source,
 };
 
 const CAPTURE_I18N = {
-  'zh-CN': {
-    tools: {
-      select: '选区',
-      mosaic: '马赛克',
-      line: '直线',
-      rect: '矩形',
-      pen: '画笔',
-      undo: '撤销',
-      color: '颜色',
-      size: '粗细',
-      save: '保存',
-      ocr: '文字识别',
-      ocrResult: '文字识别结果',
-      recognizing: '识别中',
-      ocrLoginRequired: '请先登录后再使用文字识别',
-      copyText: '复制文本',
-      copied: '已复制',
-      close: '关闭',
-      noTextFound: '未识别到文字',
-      ocrFailed: '文字识别失败',
-      ocrTimeout: '文字识别请求已取消或超时',
-      imageTooLarge: '截图不能超过 10MB',
-      invalidImageDimensions: '截图边长需为 15～8192 像素，且长宽比小于 50',
-      translate: '图片翻译',
-      showOriginal: '显示原文',
-      showTranslation: '显示译文',
-      translating: '翻译中',
-      loginRequired: '请先登录 Pro 账号后再使用图片翻译',
-      translateFailed: '图片翻译失败',
-      invalidData: '无效的截图数据',
-      submitFailed: '图片翻译任务提交失败',
-      queryFailed: '查询图片翻译任务失败',
-      noResultUrl: '服务端未返回翻译图片',
-      timeout: '图片翻译等待超时，请稍后重试',
-      aborted: '图片翻译请求已取消或超时',
-      captureWindowClosed: '截图窗口已关闭',
-      cancel: '取消',
-      done: '完成',
-    },
-  },
   'en-US': {
     tools: {
       select: 'Select',
@@ -198,14 +151,12 @@ const CAPTURE_I18N = {
   },
 };
 
-function normalizeCaptureLanguage(raw) {
-  if (typeof raw !== 'string') return 'zh-CN';
-  if (raw === 'en' || raw === 'en-US' || raw.startsWith('en-')) return 'en-US';
-  return 'zh-CN';
+function normalizeCaptureLanguage(_raw) {
+  return 'en-US';
 }
 
 function tCapture(key) {
-  return CAPTURE_I18N[captureLanguage].tools[key] || CAPTURE_I18N['zh-CN'].tools[key] || key;
+  return CAPTURE_I18N['en-US'].tools[key] || key;
 }
 
 function applyCaptureLanguage(language) {

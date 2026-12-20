@@ -27,9 +27,9 @@
 import { useEffect, useState } from 'react';
 
 /**
- * 维护北京时间文本，仅在分钟切换时更新。
- * @param enabled - 是否启用时钟。
- * @returns 当前北京时间文本（HH:mm 格式）。
+ * Displays local system time (HH:mm), updating on minute boundaries.
+ * @param enabled - Whether the clock is enabled.
+ * @returns Current local time string (HH:mm).
  */
 export function useBeijingClock(enabled: boolean): string {
   const [clockText, setClockText] = useState('');
@@ -40,13 +40,12 @@ export function useBeijingClock(enabled: boolean): string {
     let timer: ReturnType<typeof setTimeout> | null = null;
     const tick = (): void => {
       const now = new Date();
-      const beijing = new Date(now.getTime() + (now.getTimezoneOffset() + 480) * 60000);
-      const hh = String(beijing.getHours()).padStart(2, '0');
-      const mm = String(beijing.getMinutes()).padStart(2, '0');
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
       const nextText = `${hh}:${mm}`;
       setClockText((prev) => (prev === nextText ? prev : nextText));
 
-      const delayToNextMinute = 60000 - (beijing.getSeconds() * 1000 + beijing.getMilliseconds());
+      const delayToNextMinute = 60000 - (now.getSeconds() * 1000 + now.getMilliseconds());
       timer = setTimeout(tick, Math.max(50, delayToNextMinute));
     };
 
