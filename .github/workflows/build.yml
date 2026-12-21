@@ -12,9 +12,12 @@ permissions:
 
 jobs:
   build:
-    name: Build Windows Application
+    name: Build Capsule (Windows x64)
     runs-on: windows-latest
-    timeout-minutes: 60
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: Capsule 2.0
 
     steps:
       - name: Checkout Source Code
@@ -24,61 +27,53 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: 'npm'
 
       - name: Set up Rust Toolchain
         uses: dtolnay/rust-toolchain@stable
 
+      - name: Install cargo-tauri
+        uses: taiki-e/install-action@cargo-tauri
+
       - name: Cache Cargo Dependencies
         uses: Swatinem/rust-cache@v2
         with:
-          workspaces: 'src-tauri -> target'
+          workspaces: 'Capsule 2.0/src-tauri -> target'
 
-      - name: Install NPM Dependencies
-        run: npm ci --ignore-scripts
+      - name: Install Frontend Dependencies
+        run: npm install --no-audit --no-fund
 
-      - name: Prepare Native Resources
-        run: npm run plugins:build
+      - name: Typecheck & Build Frontend
+        run: npm run build
 
-      - name: Build Web Application
-        run: npm run build:web
-
-      - name: Build Capsule with Tauri
-        run: npx @tauri-apps/cli build
+      - name: Build Capsule with Tauri v2
+        run: cargo tauri build
 
       - name: Package Windows Artifacts
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path "./release-dist" | Out-Null
 
-          # Copy standalone executable
-          if (Test-Path "src-tauri/target/release/capsule.exe") {
-            Copy-Item "src-tauri/target/release/capsule.exe" -Destination "./release-dist/" -Force
-            Write-Host "Found standalone executable: capsule.exe"
+          $exe = "src-tauri/target/release/capsule2.exe"
+          if (Test-Path $exe) {
+            Copy-Item $exe -Destination "./release-dist/Capsule.exe" -Force
+            Write-Host "Packaged standalone: Capsule.exe"
           }
 
-          # Copy NSIS installer if generated
           $installers = @(Get-ChildItem -Path "src-tauri/target/release/bundle/nsis" -Filter "*-setup.exe" -ErrorAction SilentlyContinue)
-          if ($installers.Count -gt 0) {
-            foreach ($inst in $installers) {
-              Copy-Item $inst.FullName -Destination "./release-dist/" -Force
-              Write-Host "Found NSIS installer: $($inst.Name)"
-            }
+          foreach ($inst in $installers) {
+            Copy-Item $inst.FullName -Destination "./release-dist/" -Force
+            Write-Host "Packaged installer: $($inst.Name)"
           }
 
-          # Verify at least one binary was packaged
-          $distFiles = Get-ChildItem -Path "./release-dist"
-          if ($distFiles.Count -eq 0) {
-            throw "No build output files found in release directory!"
+          $files = @(Get-ChildItem "./release-dist")
+          if ($files.Count -eq 0) {
+            throw "No build artifacts produced!"
           }
-
-          Write-Host "Packaging build artifacts into capsule-windows-x64.zip..."
-          Compress-Archive -Path "./release-dist/*" -DestinationPath "./capsule-windows-x64.zip" -Force
-          Get-Item "./capsule-windows-x64.zip" | Format-Table Name, Length
+          $files | Format-Table Name, Length
 
       - name: Upload Windows Build Artifact
         uses: actions/upload-artifact@v4
         with:
           name: capsule-windows-x64
-          path: capsule-windows-x64.zip
+          path: Capsule 2.0/release-dist/*
           retention-days: 14

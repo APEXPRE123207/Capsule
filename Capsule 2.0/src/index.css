@@ -1,0 +1,243 @@
+/* Copyright (c) 2026 Soumyadip Chakrabarti (APEXPRE123207) — MIT License */
+@import "tailwindcss";
+
+@property --orbit-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+:root {
+  --accent: #ffffff;
+  --accent-rgb: 255, 255, 255;
+  --viz-color: #ffffff;
+  --viz-rgb: 255, 255, 255;
+  --viz-bass: 0;
+  --island-opacity: 1;
+  --island-radius: 26px;
+
+  /* True OLED pitch-black Capsule surface */
+  --bg-rgb: 0, 0, 0;
+  --fg: #ffffff;
+  --fg-muted: rgba(255, 255, 255, 0.58);
+  --fg-dim: rgba(255, 255, 255, 0.34);
+  --surface: rgba(255, 255, 255, 0.06);
+  --surface-hover: rgba(255, 255, 255, 0.11);
+  --border: rgba(255, 255, 255, 0.09);
+  --shadow: none;
+}
+
+body[data-theme="light"] {
+  --bg-rgb: 245, 245, 247;
+  --fg: #1d1d1f;
+  --fg-muted: rgba(29, 29, 31, 0.62);
+  --fg-dim: rgba(29, 29, 31, 0.4);
+  --surface: rgba(0, 0, 0, 0.05);
+  --surface-hover: rgba(0, 0, 0, 0.09);
+  --border: rgba(0, 0, 0, 0.08);
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(0, 0, 0, 0.06);
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  color: var(--fg);
+  font-family: "Segoe UI Variable", "Segoe UI", -apple-system, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+.island-surface {
+  background: rgba(var(--bg-rgb), var(--island-opacity));
+  border: none;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+}
+
+/* Soft bass-reactive outer halo */
+.island-surface.glow-active {
+  box-shadow:
+    0 0 calc(8px + var(--viz-bass) * 20px) calc(1px + var(--viz-bass) * 2px) rgba(var(--viz-rgb), calc(0.2 + var(--viz-bass) * 0.46)),
+    inset 0 0 calc(5px + var(--viz-bass) * 12px) rgba(var(--viz-rgb), calc(0.08 + var(--viz-bass) * 0.22));
+}
+
+/* Smooth rotating edge highlight (orbit ring) */
+.island-surface.light-orbit::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: calc(1.5px + var(--viz-bass) * 1px);
+  background: conic-gradient(
+    from var(--orbit-angle, 0deg),
+    transparent 0%,
+    rgba(var(--viz-rgb), 0.1) 6%,
+    rgba(var(--viz-rgb), 0.9) 14%,
+    rgba(var(--viz-rgb), 0.1) 22%,
+    transparent 34%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: calc(0.55 + var(--viz-bass) * 0.45);
+  animation: capsule-orbit 2.8s linear infinite;
+  pointer-events: none;
+  z-index: 3;
+}
+
+@keyframes capsule-orbit {
+  to { --orbit-angle: 360deg; }
+}
+
+.wave-layer {
+  background: radial-gradient(
+    ellipse 70% 80% at 14% 50%,
+    rgba(var(--viz-rgb), 0.2),
+    rgba(var(--viz-rgb), 0.04) 48%,
+    transparent 74%
+  );
+  transition: opacity 160ms ease, transform 120ms ease-out;
+}
+
+/* Sleek single unified range slider */
+.capsule-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  outline: none;
+  cursor: pointer;
+}
+.capsule-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 9999px;
+  background: var(--fg);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+  transition: transform 140ms ease;
+}
+.capsule-range::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+/* Clean circular color picker well */
+.color-well {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  border-radius: 9999px;
+  overflow: hidden;
+  cursor: pointer;
+  background: transparent;
+}
+.color-well::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+.color-well::-webkit-color-swatch {
+  border: none;
+  border-radius: 9999px;
+}
+
+/* Clean minimal 5px navigation dots */
+.nav-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.25);
+  transition: background 220ms ease, transform 220ms cubic-bezier(0.25, 1, 0.5, 1), box-shadow 220ms ease;
+}
+body[data-theme="light"] .nav-dot {
+  background: rgba(0, 0, 0, 0.22);
+}
+.nav-dot:hover {
+  background: rgba(255, 255, 255, 0.52);
+  transform: scale(1.28);
+}
+body[data-theme="light"] .nav-dot:hover {
+  background: rgba(0, 0, 0, 0.48);
+}
+.nav-dot.active {
+  background: var(--fg);
+  transform: scale(1.22);
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.52);
+}
+body[data-theme="light"] .nav-dot.active {
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.25);
+}
+
+.capsule-scroll {
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+.capsule-scroll::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+.capsule-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.capsule-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+}
+body[data-theme="light"] .capsule-scroll::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.16);
+}
+
+@layer components {
+  .capsule-input {
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--fg);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 12px;
+    outline: none;
+    user-select: text;
+    transition: border-color 140ms ease, background 140ms ease;
+  }
+  body[data-theme="light"] .capsule-input {
+    background: rgba(0, 0, 0, 0.04);
+    border-color: rgba(0, 0, 0, 0.12);
+  }
+  .capsule-input:focus {
+    border-color: rgba(var(--accent-rgb), 0.45);
+    background: var(--surface-hover);
+  }
+}
+select.capsule-input option {
+  background: #111113;
+  color: #ffffff;
+}
+body[data-theme="light"] select.capsule-input option {
+  background: #f5f5f7;
+  color: #1d1d1f;
+}
+
+@keyframes capsule-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-capsule-spin {
+  animation: capsule-spin 8s linear infinite;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
