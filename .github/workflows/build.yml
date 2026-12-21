@@ -1,5 +1,12 @@
 name: Build Capsule Windows Desktop App
 
+# ==============================================================================
+# HOW TO SWITCH BUILDS:
+# - Capsule 2 (ACTIVE below): builds ./Capsule 2.0 -> Capsule.exe + NSIS setup
+# - Capsule 1 (COMMENTED at bottom): comment out Capsule 2's job and uncomment
+#   the Capsule 1 job block below to build the original Capsule 1 app instead.
+# ==============================================================================
+
 on:
   push:
     branches: [ main, master ]
@@ -11,6 +18,9 @@ permissions:
   contents: read
 
 jobs:
+  # ----------------------------------------------------------------------------
+  # CAPSULE 2 BUILD (ACTIVE)
+  # ----------------------------------------------------------------------------
   build:
     name: Build Capsule (Windows x64)
     runs-on: windows-latest
@@ -31,9 +41,6 @@ jobs:
       - name: Set up Rust Toolchain
         uses: dtolnay/rust-toolchain@stable
 
-      - name: Install cargo-tauri
-        uses: taiki-e/install-action@cargo-tauri
-
       - name: Cache Cargo Dependencies
         uses: Swatinem/rust-cache@v2
         with:
@@ -46,7 +53,7 @@ jobs:
         run: npm run build
 
       - name: Build Capsule with Tauri v2
-        run: cargo tauri build
+        run: npx --yes @tauri-apps/cli@^2 build
 
       - name: Package Windows Artifacts
         shell: pwsh
@@ -71,9 +78,69 @@ jobs:
           }
           $files | Format-Table Name, Length
 
-      - name: Upload Windows Build Artifact
+      - name: Upload Windows Build Artifact (single zip)
         uses: actions/upload-artifact@v4
         with:
           name: capsule-windows-x64
           path: Capsule 2.0/release-dist/*
           retention-days: 14
+
+  # ----------------------------------------------------------------------------
+  # CAPSULE 1 BUILD (COMMENTED OUT — uncomment to build original Capsule 1)
+  # ----------------------------------------------------------------------------
+  # build:
+  #   name: Build Capsule 1 (Windows x64)
+  #   runs-on: windows-latest
+  #   timeout-minutes: 60
+  #
+  #   steps:
+  #     - name: Checkout Source Code
+  #       uses: actions/checkout@v4
+  #
+  #     - name: Set up Node.js
+  #       uses: actions/setup-node@v4
+  #       with:
+  #         node-version: '22'
+  #         cache: 'npm'
+  #
+  #     - name: Set up Rust Toolchain
+  #       uses: dtolnay/rust-toolchain@stable
+  #
+  #     - name: Cache Cargo Dependencies
+  #       uses: Swatinem/rust-cache@v2
+  #       with:
+  #         workspaces: 'src-tauri -> target'
+  #
+  #     - name: Install NPM Dependencies
+  #       run: npm ci --ignore-scripts
+  #
+  #     - name: Prepare Native Resources
+  #       run: npm run plugins:build
+  #
+  #     - name: Build Web Application
+  #       run: npm run build:web
+  #
+  #     - name: Build Capsule 1 with Tauri
+  #       run: npx @tauri-apps/cli build
+  #
+  #     - name: Package Windows Artifacts
+  #       shell: pwsh
+  #       run: |
+  #         New-Item -ItemType Directory -Force -Path "./release-dist" | Out-Null
+  #         if (Test-Path "src-tauri/target/release/capsule.exe") {
+  #           Copy-Item "src-tauri/target/release/capsule.exe" -Destination "./release-dist/" -Force
+  #         }
+  #         $installers = @(Get-ChildItem -Path "src-tauri/target/release/bundle/nsis" -Filter "*-setup.exe" -ErrorAction SilentlyContinue)
+  #         foreach ($inst in $installers) {
+  #           Copy-Item $inst.FullName -Destination "./release-dist/" -Force
+  #         }
+  #         $files = @(Get-ChildItem "./release-dist")
+  #         if ($files.Count -eq 0) { throw "No build output files found!" }
+  #         $files | Format-Table Name, Length
+  #
+  #     - name: Upload Windows Build Artifact (single zip)
+  #       uses: actions/upload-artifact@v4
+  #       with:
+  #         name: capsule-1-windows-x64
+  #         path: release-dist/*
+  #         retention-days: 14
