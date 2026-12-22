@@ -12,9 +12,7 @@ use serde_json::Value;
 #[cfg(windows)]
 mod imp {
     use base64::{engine::general_purpose::STANDARD, Engine};
-    #[cfg(not(windows))]
-use serde_json::json;
-use serde_json::Value;
+    use serde_json::{json, Value};
     use std::sync::Mutex;
     use windows::Media::Control::{
         GlobalSystemMediaTransportControlsSession as Session,
