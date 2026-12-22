@@ -112,12 +112,14 @@ pub async fn translate_google(text: &str, source: &str, target: &str) -> Result<
     if text.trim().is_empty() {
         return Ok(json!({ "text": "", "detectedSource": source }));
     }
-    let sl = match source.trim().to_ascii_lowercase().as_str() {
+    let src_low = source.trim().to_ascii_lowercase();
+    let sl = match src_low.as_str() {
         "" | "auto" => "auto",
         "zh" => "zh-CN",
         other => other,
     };
-    let tl = match target.trim().to_ascii_lowercase().as_str() {
+    let tgt_low = target.trim().to_ascii_lowercase();
+    let tl = match tgt_low.as_str() {
         "" | "auto" => "en",
         "zh" => "zh-CN",
         other => other,

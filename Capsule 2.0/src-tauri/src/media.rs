@@ -5,12 +5,16 @@
 //! Detects Spotify, browsers, Apple Music, VLC, and any SMTC-compatible player
 //! with zero API credentials required.
 
-use serde_json::{json, Value};
+#[cfg(not(windows))]
+use serde_json::json;
+use serde_json::Value;
 
 #[cfg(windows)]
 mod imp {
     use base64::{engine::general_purpose::STANDARD, Engine};
-    use serde_json::{json, Value};
+    #[cfg(not(windows))]
+use serde_json::json;
+use serde_json::Value;
     use std::sync::Mutex;
     use windows::Media::Control::{
         GlobalSystemMediaTransportControlsSession as Session,
@@ -27,13 +31,13 @@ mod imp {
                 return guard.1.clone();
             }
         }
-        let Ok(props) = session.TryGetMediaPropertiesAsync().and_then(|op| op.join()) else {
+        let Ok(props) = session.TryGetMediaPropertiesAsync().and_then(|op| op.get()) else {
             return String::new();
         };
         let Ok(thumb_ref) = props.Thumbnail() else {
             return String::new();
         };
-        let Ok(stream) = thumb_ref.OpenReadAsync().and_then(|op| op.join()) else {
+        let Ok(stream) = thumb_ref.OpenReadAsync().and_then(|op| op.get()) else {
             return String::new();
         };
         let size = stream.Size().unwrap_or(0) as usize;
@@ -43,7 +47,7 @@ mod imp {
         let Ok(reader) = DataReader::CreateDataReader(&stream) else {
             return String::new();
         };
-        if reader.LoadAsync(size as u32).and_then(|op| op.join()).is_err() {
+        if reader.LoadAsync(size as u32).and_then(|op| op.get()).is_err() {
             return String::new();
         }
         let mut buf = vec![0u8; size];
@@ -102,7 +106,7 @@ mod imp {
     }
 
     pub fn get_sessions() -> Vec<Value> {
-        let Ok(manager) = Manager::RequestAsync().and_then(|op| op.join()) else {
+        let Ok(manager) = Manager::RequestAsync().and_then(|op| op.get()) else {
             return Vec::new();
         };
         let Ok(list) = manager.GetSessions() else {
@@ -118,7 +122,7 @@ mod imp {
                 .unwrap_or(false);
             let title = s
                 .TryGetMediaPropertiesAsync()
-                .and_then(|op| op.join())
+                .and_then(|op| op.get())
                 .and_then(|p| p.Title())
                 .map(|h| h.to_string())
                 .unwrap_or_default();
@@ -132,7 +136,7 @@ mod imp {
     }
 
     pub fn current(whitelist: &[String]) -> Value {
-        let Ok(manager) = Manager::RequestAsync().and_then(|op| op.join()) else {
+        let Ok(manager) = Manager::RequestAsync().and_then(|op| op.get()) else {
             return json!({ "active": false });
         };
         let Some(session) = pick_session(&manager, whitelist) else {
@@ -142,7 +146,7 @@ mod imp {
             .SourceAppUserModelId()
             .map(|h| h.to_string())
             .unwrap_or_default();
-        let props = match session.TryGetMediaPropertiesAsync().and_then(|op| op.join()) {
+        let props = match session.TryGetMediaPropertiesAsync().and_then(|op| op.get()) {
             Ok(p) => p,
             Err(_) => return json!({ "active": false }),
         };
@@ -186,22 +190,22 @@ mod imp {
     }
 
     pub fn control(action: &str, value_ms: Option<i64>, whitelist: &[String]) -> Result<bool, String> {
-        let manager = Manager::RequestAsync().and_then(|op| op.join()).map_err(|e| e.to_string())?;
+        let manager = Manager::RequestAsync().and_then(|op| op.get()).map_err(|e| e.to_string())?;
         let Some(session) = pick_session(&manager, whitelist) else {
             return Ok(false);
         };
         let ok = match action {
-            "toggle" => session.TryTogglePlayPauseAsync().and_then(|op| op.join()).unwrap_or(false),
-            "play" => session.TryPlayAsync().and_then(|op| op.join()).unwrap_or(false),
-            "pause" => session.TryPauseAsync().and_then(|op| op.join()).unwrap_or(false),
-            "next" => session.TrySkipNextAsync().and_then(|op| op.join()).unwrap_or(false),
-            "prev" => session.TrySkipPreviousAsync().and_then(|op| op.join()).unwrap_or(false),
+            "toggle" => session.TryTogglePlayPauseAsync().and_then(|op| op.get()).unwrap_or(false),
+            "play" => session.TryPlayAsync().and_then(|op| op.get()).unwrap_or(false),
+            "pause" => session.TryPauseAsync().and_then(|op| op.get()).unwrap_or(false),
+            "next" => session.TrySkipNextAsync().and_then(|op| op.get()).unwrap_or(false),
+            "prev" => session.TrySkipPreviousAsync().and_then(|op| op.get()).unwrap_or(false),
             "seek" => {
                 if let Some(ms) = value_ms {
                     let ticks = ms.max(0) * 10_000;
                     session
                         .TryChangePlaybackPositionAsync(ticks)
-                        .and_then(|op| op.join())
+                        .and_then(|op| op.get())
                         .unwrap_or(false)
                 } else {
                     false

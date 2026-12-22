@@ -29,22 +29,22 @@ mod imp {
     pub fn ocr_file(path: &str, lang: Option<&str>) -> Result<String, String> {
         let engine = create_engine(lang)?;
         let file = StorageFile::GetFileFromPathAsync(&HSTRING::from(path))
-            .and_then(|op| op.join())
+            .and_then(|op| op.get())
             .map_err(|e| e.to_string())?;
         let stream = file
             .OpenAsync(FileAccessMode::Read)
-            .and_then(|op| op.join())
+            .and_then(|op| op.get())
             .map_err(|e| e.to_string())?;
         let decoder = BitmapDecoder::CreateAsync(&stream)
-            .and_then(|op| op.join())
+            .and_then(|op| op.get())
             .map_err(|e| e.to_string())?;
         let bitmap = decoder
             .GetSoftwareBitmapAsync()
-            .and_then(|op| op.join())
+            .and_then(|op| op.get())
             .map_err(|e| e.to_string())?;
         let result = engine
             .RecognizeAsync(&bitmap)
-            .and_then(|op| op.join())
+            .and_then(|op| op.get())
             .map_err(|e| e.to_string())?;
         result.Text().map(|h| h.to_string()).map_err(|e| e.to_string())
     }
@@ -54,20 +54,20 @@ mod imp {
         let stream = InMemoryRandomAccessStream::new().map_err(|e| e.to_string())?;
         let writer = DataWriter::CreateDataWriter(&stream).map_err(|e| e.to_string())?;
         writer.WriteBytes(bytes).map_err(|e| e.to_string())?;
-        writer.StoreAsync().and_then(|op| op.join()).map_err(|e| e.to_string())?;
-        writer.FlushAsync().and_then(|op| op.join()).map_err(|e| e.to_string())?;
+        writer.StoreAsync().and_then(|op| op.get()).map_err(|e| e.to_string())?;
+        writer.FlushAsync().and_then(|op| op.get()).map_err(|e| e.to_string())?;
         writer.DetachStream().map_err(|e| e.to_string())?;
         stream.Seek(0).map_err(|e| e.to_string())?;
         let decoder = BitmapDecoder::CreateAsync(&stream)
-            .and_then(|op| op.join())
+            .and_then(|op| op.get())
             .map_err(|e| e.to_string())?;
         let bitmap = decoder
             .GetSoftwareBitmapAsync()
-            .and_then(|op| op.join())
+            .and_then(|op| op.get())
             .map_err(|e| e.to_string())?;
         let result = engine
             .RecognizeAsync(&bitmap)
-            .and_then(|op| op.join())
+            .and_then(|op| op.get())
             .map_err(|e| e.to_string())?;
         result.Text().map(|h| h.to_string()).map_err(|e| e.to_string())
     }
