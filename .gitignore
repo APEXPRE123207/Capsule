@@ -1,37 +1,16 @@
-# Ignore reference repository
-eIsland/
-eisland/
-eIsland
-eisland
-
-# Node & Electron dependencies and build outputs
-**/node_modules/
-**/dist/
-**/out/
-release-dist/
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-*.log
-/*.zip
-/*.mp4
-/capsule-windows-x64*/
+node_modules/
+/dist/
+/src-tauri/target/
+/release-dist/
+/capsule-windows-x64.zip
+/capsule2-windows-x64.zip
+/capsule-windows-x64_personal/
+/eIsland/
+/Recording*.mp4
+/logo_*.mp4
+/logo_*.webm
 /capsule_logo.png
-/logo_vdo_webm.webm
-/logo_video.mp4
-
-# Operating System & Editor Files
+/introoo.mp4
+*.log
 .DS_Store
 Thumbs.db
-*.swp
-*.bak
-.vscode/
-.idea/
-
-# Flutter / Dart / Rust legacy build artifacts
-**/build/
-**/.dart_tool/
-**/.flutter-plugins
-**/.flutter-plugins-dependencies
-**/.packages
-**/target/

@@ -1,137 +1,294 @@
 <div align="center">
 
-<img src="src/renderer/public/capsule_logo.png" alt="Capsule Logo" width="128" />
+<img src="public/assets/capsule_logo.png" alt="Capsule" width="112" height="112" />
 
 # Capsule
 
-**Because Windows clearly wasn't going to give you a Dynamic Island — and even if it did, it would probably put Bing search and three Copilot buttons inside it.**
+**A Dynamic Island for Windows — because clearly your taskbar needed a dramatic roommate with better taste in lighting.**
 
-A sleek, transparent, audio-reactive floating Dynamic Island for Windows, built with **Tauri + Rust + React + TypeScript + pure caffeine**.
+<p>
+  <a href="https://github.com/APEXPRE123207/Capsule/releases/latest"><img src="https://img.shields.io/badge/Download-Latest%20Release-ffffff?style=for-the-badge&logo=github&logoColor=white&labelColor=111113" alt="Download Latest Release" /></a>
+  <img src="https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Windows" />
+  <img src="https://img.shields.io/badge/Built%20With-Tauri%20v2%20%2B%20React%2019-24C8DB?style=for-the-badge&logo=tauri&logoColor=white" alt="Tauri v2" />
+  <img src="https://img.shields.io/badge/License-MIT-ffffff?style=for-the-badge&labelColor=111113" alt="MIT License" />
+  <img src="https://img.shields.io/badge/Telemetry-Zero-22c55e?style=for-the-badge&labelColor=111113" alt="Zero Telemetry" />
+</p>
 
-![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011-0078D4?style=flat-square&logo=windows)
-![Runtime](https://img.shields.io/badge/Runtime-Tauri%20v2-24C8DB?style=flat-square&logo=tauri)
-![Language](https://img.shields.io/badge/Language-Actual%20English-10B981?style=flat-square)
-![Black%20Box](https://img.shields.io/badge/Ugly%20Black%20Rectangle-Evicted-8B5CF6?style=flat-square)
-![Exit%20Button](https://img.shields.io/badge/Actually%20Closes-Yes%20Really-EC4899?style=flat-square)
+<br />
+
+<img src="docs/screenshots/music.png" alt="Capsule Music & Synced Lyrics" width="90%" />
+
+*Pitch-black OLED glass. Synced lyrics. Bass-reactive orbit glow. Zero accounts. Actually exits when you tell it to.*
 
 </div>
 
 ---
 
-## 🤔 What Is This Thing?
+## 👀 Visual Tour
 
-**Capsule** sits at the top of your Windows desktop like a tiny futuristic spaceship, quietly judging your music taste while keeping your favorite tools one hover away.
+### Sleek Bars (Idle, Lyrics & Hover)
+> Lives quietly at the top of your screen until you poke it — or until Spotify drops a chorus.
 
-It morphs smoothly between states so it only steals screen space when you actually want it to:
+<div align="center">
+  <img src="docs/screenshots/lyrics.png" alt="Lyrics Bar" width="76%" />
+  <br />
+  <sub><b>Lyrics Bar</b> — spinning vinyl cover art, current clock, live synced lyric line, mini equalizer, and quick pause.</sub>
+</div>
 
-```text
-[ Idle Pill ]  ──(hover)──>  [ Hover Peek ]  ──(click)──>  [ Expanded Card ]  ──(full view)──>  [ Max Expand Hub ]
+<br />
+
+<div align="center">
+  <img src="docs/screenshots/hover.png" alt="Hover Bar" width="76%" />
+  <br />
+  <sub><b>Hover Bar</b> — quick icons on the left · time, date &amp; live temp centered · scroll-to-set countdown timer (plus volume/brightness sliders) on the right.</sub>
+</div>
+
+---
+
+### Expanded & Full View
+> Scroll down when you want the whole cockpit instead of a keyhole.
+
+<div align="center">
+  <img src="docs/screenshots/expanded.png" alt="Expanded Overview" width="90%" />
+  <br />
+  <sub><b>Expanded View</b> — live clock &amp; weather, now-playing controls, and instant shortcuts to your favorite panels.</sub>
+</div>
+
+<br />
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/toolbox.png" alt="Toolbox Encode Utilities" width="100%" />
+      <br />
+      <sub><b>Toolbox (6-in-1)</b> — Calc, QR Code, File Hash, Color, Units &amp; Encode utils.</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/settings.png" alt="Settings Quick Navigation" width="100%" />
+      <br />
+      <sub><b>Settings → Quick Nav</b> — 11 sections with live search so you never play hide-and-seek.</sub>
+    </td>
+  </tr>
+</table>
+
+<div align="center">
+  <img src="docs/screenshots/shortcuts.png" alt="Global Shortcuts" width="84%" />
+  <br />
+  <sub><b>Global Shortcuts</b> — click, press any combo, done. No editing cursed config files by hand.</sub>
+</div>
+
+---
+
+## ✨ What It Actually Does
+
+| Category | Features |
+|---|---|
+| 🎵 **Music & Lyrics** | Automatic Windows SMTC detection (Spotify, browsers, Apple Music, VLC — zero API keys), circular spinning artwork, seek bar, live **LRCLIB** synced lyrics, optional auto-translate line, offset calibration, player whitelist with live **Detect**. |
+| 🌈 **Audio-Reactive Lights** | Live Windows Core Audio peak meter driving a rotating orbit edge highlight, outer bass halo glow, optional perimeter contour bars, ambient wave, and mini equalizer bars. 9 color modes (`Album`, `Neon`, `Rainbow`, `White`, `Cyan`, `Purple`, `Sunset`, `Emerald`, `Custom`). |
+| 🌦️ **Weather** | Auto IP geolocation or custom city search (Open-Meteo), 4-day forecast, °C / °F toggle. |
+| 📊 **System Monitor** | CPU, RAM, Network up/down, Storage disks, Battery & OS info — polls only while open so it doesn't stress over itself. |
+| 🧰 **Toolbox (6-in-1)** | **Calc** (scientific expression parser), **QR Code** (offline PNG export), **File Hash** (SHA-256 / SHA-1 / MD5), **Color** (HEX/RGB/HSL), **Units** (length/mass/temp/data), **Encode** (Base64, URL, JSON Pretty/Minify, UUID, Timestamp). |
+| 🔍 **OCR & Translate** | Offline Windows OCR (`Windows.Media.Ocr`) with history & export, plus one-click Google Translate (no login required). |
+| 📸 **Built-in Screenshot** | Native Win32 GDI region crop or full-screen capture that **politely hides Capsule first** so it never photobombs your screenshot. Copy, Save PNG, or pipe straight to OCR. |
+| 📋 **Clipboard & URLs** | Sequence-number gated history, search, pin, credit-card/API-key masking, URL copy alerts, domain blacklist, and a URL Favorites shelf. |
+| 🚀 **Launcher, Files & Album** | Start Menu app launcher with pinning, fast local file search, drag-and-drop file tray, and a local photo/video album with zoom viewer, **Set Island Background**, and **Set Desktop Wallpaper**. |
+
+---
+
+## 🚀 Getting Started (No PhD Required)
+
+1. Grab the latest release straight from **[GitHub Releases](https://github.com/APEXPRE123207/Capsule/releases/latest)** and pick your fighter:
+   - **`Capsule.exe`** — portable standalone app, zero commitment, no unzipping required.
+   - **`Capsule_2.0.0_x64-setup.exe`** — standard installer if you enjoy desktop shortcuts and Start Menu civility.
+   - *(Want bleeding-edge builds between releases? Grab `capsule-windows-x64.zip` from **Actions → Build Capsule Windows Desktop App** — one single zip, no Russian nesting dolls.)*
+2. On first launch, a crisp 5-step setup wizard helps you pick your music players, theme, shape (`Pill` or `Notch`), lights, and expand behavior.
+3. **Controls:**
+   - **Click** the idle pill to open the **Hover Bar** (or flip on hover auto-expand in Settings if you like living dangerously).
+   - **Scroll down** to glide **Idle → Hover → Expanded → Full View (MaxExpand)**.
+   - **Scroll up** or press **`Esc`** to retreat gracefully.
+   - **Drag** anywhere in **Pill** mode (unless you locked it — yes, there's a button for that too).
+   - **Quit** via the Hover Bar power icon, System Tray → **Quit Capsule**, **Settings → About → Quit Capsule**, or plain old `Alt+F4`. Zero undead background zombies.
+
+---
+
+## 🎛️ Complete Settings Reference (`Ctrl+F` Friendly)
+
+Can't remember where a knob lives? Hit `Ctrl+F` below — or type directly into **Settings → Quick Nav** inside Capsule.
+
+<details open>
+<summary><b>1. Quick Nav &nbsp;·&nbsp; 2. Theme &amp; Fonts &nbsp;·&nbsp; 3. Layout &amp; Album</b></summary>
+
+### 1. Quick Nav
+| Setting | What It Does |
+|---|---|
+| **Search all settings…** | Live-filters every option across all sections and jumps directly to the matching page. |
+| **Section Cards** | One-click overview grid into every settings category. |
+
+### 2. Theme & Fonts
+| Setting | What It Does |
+|---|---|
+| **Theme** (`Dark` / `Light` / `System`) | Pitch-black OLED glass, frosted light glass, or follow Windows. |
+| **Accent Color** | 7 preset swatches plus a circular custom color well. |
+| **Opacity** (`40% – 100%`) | Controls how see-through the island body is (100% = solid OLED black). |
+| **Corner Radius** (`12px – 32px`) | Adjusts corner roundness in Pill mode. |
+| **Notch Corner Style** (`Rounded` / `Concave`) | Picks rounded or concave top edges in Notch shape. |
+| **Scale** (`75% – 140%`) | Scales the whole island up or down. |
+| **UI Font** | Interface font (`System Default`, `Segoe UI Variable`, `Inter`, `Consolas`, `Georgia`). |
+| **Lyrics Font** | Typography used in the Lyrics bar and synced lyrics panel. |
+| **Animation Speed** (`Slow` / `Medium` / `Fast`) | Transition speed when morphing between island states. |
+| **Spring Animations** | Enables or disables bouncy spring motion. |
+| **Expanded Tab Slide Animation** | Toggles slide animation in Expanded view. |
+| **MaxExpand Tab Slide Animation** | Toggles slide animation in Full View. |
+| **Splash Background Color** | Backdrop color behind the transparent intro video. |
+| **Custom Island Background** | Loads any local image or video (`.png`, `.jpg`, `.webp`, `.gif`, `.mp4`, `.webm`, `.mov`). |
+| **Background Opacity** (`5% – 100%`) | Blends your custom background subtly or boldly. |
+| **Background Blur** (`0px – 20px`) | Blurs busy wallpapers so foreground text stays readable. |
+| **Video Fit** (`Cover` / `Contain`) | Crops video to fill the island or fits the whole frame. |
+| **Loop Background Video** | Loops video continuously. |
+| **Mute Background Video** | Keeps background video silently vibing. |
+
+### 3. Layout & Album
+| Setting | What It Does |
+|---|---|
+| **Overview Clock Style** (`Classic` / `Minimal` / `Gradient`) | Changes how the big clock renders on the Expanded Overview card. |
+| **Expanded View Pages** | Reorder (`↑`/`↓`) or show/hide pages (`music`, `translate`, `monitor`, `ocr`; `overview` stays visible). |
+| **MaxExpand Tabs** | Reorder (`↑`/`↓`) or show/hide bottom-dot tabs (`settings` stays visible). |
+| **Autoplay Album Carousel** | Automatically cycles media items in the Album overview carousel. |
+| **Carousel Interval** (`3s – 60s`) | Seconds each item stays visible before advancing. |
+| **Default Media Filter** (`All` / `Images` / `Videos`) | Default active tab filter inside Album. |
+
+</details>
+
+<details>
+<summary><b>4. Position &amp; Hide &nbsp;·&nbsp; 5. Behavior &amp; Perf &nbsp;·&nbsp; 6. Music &amp; Lights</b></summary>
+
+### 4. Position & Hide
+| Setting | What It Does |
+|---|---|
+| **Island Shape** (`Floating Pill` / `Top Notch`) | Draggable floating oval bubble, or docked flush at top-center. |
+| **Lock Island Position** | Disables mouse dragging in Pill mode so you stop yeeting it across monitors. |
+| **Quick Nudge (`← ↑ ↓ →`) & Reset** | Nudges the island by exactly `10px` per click or snaps back to top-center. |
+| **Precise Offset (`dx` / `dy` + Apply)** | Moves the island by an exact pixel delta. |
+| **Auto-Hide in Fullscreen Apps** | Automatically hides for fullscreen games and videos. |
+| **Hidden Process Blacklist** | Add process names (e.g. `game.exe`, `vlc.exe`) to auto-hide when those apps are focused. |
+
+### 5. Behavior & Perf
+| Setting | What It Does |
+|---|---|
+| **Click to Expand** | On (default): click to expand from idle so dragging stays effortless. Off: auto-expands on hover. |
+| **Auto-collapse when cursor leaves** | Shrinks Hover/Expanded back to idle/lyrics shortly after your mouse leaves. |
+| **Always on Top** | Keeps Capsule floating above normal windows. |
+| **Show Intro Video on Launch** | Plays the transparent startup intro (click anywhere to skip). |
+| **Hover Screenshot Button** (`Area Crop` / `Full Screen`) | Action triggered by the screenshot icon on the Hover Bar. |
+| **Performance Mode** | Relaxes background polling intervals to sip even less CPU. |
+| **Start with Windows** | **Opt-in** auto-launch on login (off by default). |
+| **Hide from Screenshots** | **Opt-in** OS content-protection flag for third-party capture tools (built-in screenshot always hides it). |
+| **Global Alert Volume** (`0% – 100%`) | Internal alert sound volume. |
+| **Play Sound on Notification** | Plays a cue when notifications appear. |
+| **Notification Duration** (`2s – 10s`) | How long toast alerts stay visible. |
+| **Reset Guide** | Replays the 5-step onboarding wizard. |
+
+### 6. Music & Lights
+| Setting | What It Does |
+|---|---|
+| **Enable Music Lights** | Master toggle for all audio-reactive visuals. |
+| **Color Mode** | `Album` (cover art), `Neon`, `Rainbow`, `White`, `Cyan`, `Purple`, `Sunset`, `Emerald`, or `Custom`. |
+| **Rotating Orbit Edge Light** | Sweeps a glowing conic highlight smoothly around the island edge. |
+| **Outer Bass Halo Glow** | Pulses an outer aura driven by live audio peaks. |
+| **Perimeter Contour Bars** | Optional rounded-corner equalizer bars around the full border. |
+| **Ambient Breathing Wave** | Soft internal color glow pulsing gently behind content. |
+| **Mini Equalizer Next to Art** | Tiny live vertical equalizer bars next to album art while playing. |
+| **Spinning Circular Album Disc** | Rotates album artwork like a vinyl record while music plays. |
+| **Enable Synced Lyrics (LRCLIB)** | Fetches timed lyrics automatically when a track plays. |
+| **Auto-expand Lyrics Bar When Playing** | Widens the idle pill into the Lyrics bar while music plays. |
+| **Auto-Translate Lyrics Line** | Enables translated lyric line display. |
+| **Auto-clean Stale SMTC Sessions** | Ignores inactive sessions from closed players. |
+| **Lyrics Offset** (`-5000ms` to `+5000ms`) | Shifts lyrics earlier or later to match your player. |
+| **Player Whitelist + Detect** | Empty = monitor all players. Click **Detect** to pick active SMTC apps (e.g. `Spotify`). |
+
+</details>
+
+<details>
+<summary><b>7. Weather &amp; Net &nbsp;·&nbsp; 8. Monitor &amp; OCR &nbsp;·&nbsp; 9. Clipboard &amp; URL &nbsp;·&nbsp; 10. Shortcuts &nbsp;·&nbsp; 11. About</b></summary>
+
+### 7. Weather & Net
+| Setting | What It Does |
+|---|---|
+| **Temperature Unit** (`°C` / `°F`) | Toggles Celsius or Fahrenheit everywhere. |
+| **Location Priority** (`IP Auto` / `Custom City`) | Prefers automatic IP detection or your pinned city. |
+| **Search City / Use Automatic Location** | Finds a city via Open-Meteo geocoding, or resets to auto lookup. |
+| **Request Timeout** (`5s – 30s`) | Wait limit for lyrics, weather, and translation requests. |
+
+### 8. Monitor & OCR
+| Setting | What It Does |
+|---|---|
+| **Monitor Refresh Interval** (`1.0s – 5.0s`) | How fast CPU/RAM/Network/Disk numbers update while Monitor is open. |
+| **CPU / Memory / Disk Bar Colors** | Customizes each metric's progress bar color. |
+| **Default OCR Language** | Pre-selects Windows OCR language (`auto` or e.g. `en-US`). |
+| **Translate Source Default** | Default source language in Translate (`auto` or specific code). |
+| **Translate Target Default** | Default target language in Translate. |
+
+### 9. Clipboard & URL
+| Setting | What It Does |
+|---|---|
+| **Track Clipboard History** | Enables/pauses local text clipboard recording. |
+| **Max Saved Records** (`20 – 200`) | Rolling cap on stored clipboard entries. |
+| **Auto-collapse after copying item** | Closes Full View automatically after re-copying an entry. |
+| **Mask Credit Cards & API Keys** | Auto-masks Luhn-valid cards and secret-looking tokens behind a reveal button. |
+| **Clipboard URL Monitor** | Toasts when you copy an HTTP(S) URL. |
+| **Ignored URL Domains** | Add domains (like `localhost`) to skip URL alerts. |
+
+### 10. Shortcuts
+Click any box, press your combo (e.g. `Ctrl+Shift+H`), or hit **`×`** to clear:
+
+| Shortcut | Default | What It Does |
+|---|---|---|
+| **Show / Hide Island** | `Alt+Space` | Toggles Capsule visibility globally. |
+| **Quit Capsule** | Unassigned | Exits Capsule cleanly on the spot. |
+| **Reset Position** | Unassigned | Snaps the island back to top-center. |
+| **Area Screenshot** | Unassigned | Launches built-in screenshot capture (auto-hides Capsule). |
+| **Open Clipboard History** | Unassigned | Opens Capsule directly to Clipboard. |
+| **Toggle Pill / Notch** | Unassigned | Flips between Pill and Top Notch. |
+| **Toggle UI State Lock** | Unassigned | Locks/unlocks auto-collapse on mouse leave. |
+| **Play / Pause Media** | Unassigned | Controls playback on the active SMTC player. |
+| **Next Track** | Unassigned | Skips to the next song. |
+
+### 11. About
+| Button | What It Does |
+|---|---|
+| **Open Data Folder** | Opens `%APPDATA%\com.apexpre.capsule2\` (`settings.json`, `clipboard.json`, `ocr_history.json`). |
+| **Restart Capsule** | Restarts the app cleanly. |
+| **Quit Capsule** | Closes immediately. Zero zombies. |
+
+</details>
+
+---
+
+## 📁 Repository Layout
+
+- **Root (`main`):** Current **Capsule (v2.0.0)** — actively maintained.
+- **[`v1(not maintained)/`](./v1(not%20maintained)):** Archived legacy v1 snapshot kept around purely for nostalgia.
+- **Branch `version-1.0`:** Frozen copy of v1 before v2 took the wheel.
+
+## 🛠️ Building From Source
+
+```powershell
+# UI preview in your browser (no Rust/MSVC needed, built-in sample data)
+npm install
+npm run dev
 ```
 
-- **No ugly opaque black rectangle** behind the rounded corners. You can actually see your wallpaper through it. Revolutionary, we know.
-- **No surprise Beijing timezone.** It displays *your* computer's actual local time. Groundbreaking engineering.
-- **Actually English.** No mystery Mandarin jumpscares halfway through the setup guide or inside random buttons.
-- **Long song titles stay in their lane.** They politely truncate with `...` instead of marching straight across the album art like they own the place.
-- **A crisp round pill logo.** Zero awkwardly sliced-off text underneath it.
-- **Transparent `introoo.mp4` startup intro** blended cleanly over a live animated wave background.
+Open `http://localhost:1420` to explore every screen live.  
+For the native Windows `.exe` and installer, push to `main` or trigger **Actions → Build Capsule Windows Desktop App** (and swap the commented block in [`.github/workflows/build.yml`](./.github/workflows/build.yml) if you ever want to build v1).
 
 ---
 
-## ✨ Features (The Stuff That Actually Works)
+<div align="center">
 
-### 🎧 Music, Lyrics & Over-the-Top Lighting
-Because listening to Spotify without your screen pulsing like a miniature rave is apparently illegal.
+<sub><b>MIT License</b> · Copyright © 2026 Soumyadip Chakrabarti (APEXPRE123207)</sub>
 
-- **Windows SMTC Detection:** Detects Spotify, Apple Music, and other whitelisted players automatically — no shady API keys required.
-- **Full Playback Controls:** Play/Pause, Next, Previous, Seek bar, Album art, and Dominant-color extraction.
-- **Fast Synchronized Lyrics:** Races `lrclib` + active player sources in parallel (`Promise.any`) so you aren't waiting until the chorus ends just to load verse one.
-- **Karaoke Highlighting & Calibration:** Syllable progress, optional translation lyrics, offset calibration, and a **drag-to-resize lyrics bubble** for when you really need to read *every* dramatic syllable.
-- **Real-Time Audio-Reactive Lights** *(powered by Windows Core Audio `IAudioMeterInformation` — zero background polling threads when paused)*:
-  - **Border Bars:** Live 60fps sound bars dancing **all around the entire rounded perimeter** of the island, dynamically hugging its shape and corner radius via `ResizeObserver` (pointing inward so nothing gets chopped off by the window edge).
-  - **Bass Glow:** Outer + inner border rim pulses with every bass hit and beat transient.
-  - **Orbit Ring:** The classic circling light streak — now flares brighter on beats.
-  - **Ambient Wave:** A soft breathing energy glow inside the island body.
-  - **Mini Equalizer:** 5-bar equalizer right next to the album art.
-  - **All Effects** *(for maximum dopamine)* or **Off** *(for when you're pretending to be productive)*.
-- **4 Color Modes:** `Album Color`, `Capsule Neon` *(purple → blue → cyan)*, `Spectrum` *(full rainbow)*, and `Pure White` *(minimalist aesthetic™)*.
-- **Easy to Find:** Lighting controls live in **both** *Theme Settings* **and** *Music Settings*, because nobody enjoys playing scavenger hunt inside a settings menu.
+<br />
 
----
+*May your RAM stay low, your lyrics stay synced, and your screenshots stay blissfully photobomb-free.* ✨
 
-### 🧩 Expanded View (Quick Dashboard)
-Hover for a peek, click for a clean floating dashboard without leaving whatever you're supposed to be doing:
-
-- **Overview Widgets:** Now Playing card, System Performance Monitor (CPU / GPU / RAM / Disk / Network), Album Carousel, App Shortcuts, and URL Favorites.
-- **Music & Lyrics Tab:** Album disc animation, controls, live lyrics, weather, and quick status.
-- **Tools & Translation:** Fast access to everyday utilities without launching a whole browser.
-- **Performance Monitor:** Real-time hardware telemetry with customizable targets and chart colors.
-- **Custom Layout:** Reorder and toggle tabs and bottom navigation dots however you want.
-
----
-
-### 🚀 Max Expand Hub (The Swiss Army Knife)
-An icon-grid app launcher (long-press and drag to rearrange!) containing:
-
-| App | What It Does |
-| --- | --- |
-| **Music & Lyrics** | Full-size artwork, reflections, dual-line scrolling lyrics, and volume control. |
-| **Album** | Local image/video wallpaper & media gallery with carousel controls. |
-| **URL Favorites** | Bookmark organizer for links you swear you'll read later. |
-| **Local File Search** | Finds files on your drive without making you wait for Windows Search to finish meditating. |
-| **Clipboard History** | Remembers what you copied three minutes ago (and lets you export/manage it cleanly). |
-| **Scientific Calculator** | Not just `2 + 2`. Includes complex numbers, matrices, equation solver, coordinate graphing, formula display, unit conversion, and history. |
-| **Toolbox** | Your new favorite tab (see below). |
-| **Settings** | Themes, lights, opacity, blur, wallpapers (image or video), custom fonts, corner styles, pill/notch shape, spring animations, display picker, position lock, auto-hide in fullscreen, shortcuts, weather, music whitelist, and more. |
-
----
-
-### 🛠 Toolbox Utilities
-- **QR Code Generator** *(100% offline)*: Encode **Text / URL**, **Wi-Fi** (`WPA`/`WEP`/Open), or **Email**. Paste straight from clipboard, tweak error correction (`L`/`M`/`Q`/`H`), export size (`160–512px`), foreground/background colors, then **Copy PNG**, **Download PNG**, or **Download SVG**.
-- **Download Tool:** Built-in file download manager with history.
-- **Translate:** Quick text translation.
-- **File Service:** Local file hashing & utilities.
-- **Encoding Service:** JSON formatter/validator and UTF-8 Base64 encode/decode.
-- **Network Service:** Quick network utilities.
-- **File Compression:** Image compression & history.
-- **Format Factory:** Image and video format conversion.
-- **Software Quick Access:** Handy software utilities.
-
----
-
-### 📸 Screenshot, OCR & Translation
-Built-in screen capture overlay (`capture.html`) with:
-- Region select, rectangle, line, pen, mosaic blur, undo, color & stroke size pickers
-- One-click **OCR text extraction** with copy-to-clipboard panel
-- **Image translation** overlay
-- Save or copy directly to clipboard
-
----
-
-### 🌤 Weather, Notifications & Drag-and-Drop
-- **Weather:** IP geolocation (in English, thank you very much) or custom city lookup, multiple providers (`Open-Meteo` / `UAPI`), and live forecast display.
-- **Notifications:** Slick island-native toast notifications with customizable sound behavior.
-- **File Transfer Shelf:** Drag files onto the island without losing track of them.
-- **Customization Galore:** Dark / Light / System themes, island opacity & blur, custom UI & lyrics fonts, pill or notch shape, corner style, animation speed, spring physics, and multi-monitor positioning.
-
----
-
-## 🛑 Actually Exits Like a Normal Program
-Unlike certain mysterious desktop widgets that refuse to die and haunt your PC like a Victorian ghost:
-
-- **Visible Quit controls** in the Hover bar and Tray Menu.
-- **System Tray → Quit** kills everything cleanly and immediately.
-- **`Alt+F4` works.** Imagine that.
-- **No watchdogs, no auto-resurrecting zombie processes, no fighting Task Manager, and no blocking Windows shutdown.**
-
----
-
-## 🔨 Building (In the Cloud, So Your Fan Stays Quiet)
-
-Capsule builds automatically via **GitHub Actions** (`.github/workflows/build.yml`) on `windows-latest`, producing `capsule-windows-x64.zip` containing:
-- `capsule.exe` — standalone Windows executable
-- `Capsule_1.0.0_x64-setup.exe` — NSIS installer (supports installing wherever you like, including your `W:` drive)
-
----
-
-*Built because your desktop deserved better than a taskbar from 1995 — and yes, the pill actually moves to the bass now. You're welcome.*
-
+</div>

@@ -1,0 +1,37 @@
+# Ignore reference repository
+eIsland/
+eisland/
+eIsland
+eisland
+
+# Node & Electron dependencies and build outputs
+**/node_modules/
+**/dist/
+**/out/
+release-dist/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+/*.zip
+/*.mp4
+/capsule-windows-x64*/
+/capsule_logo.png
+/logo_vdo_webm.webm
+/logo_video.mp4
+
+# Operating System & Editor Files
+.DS_Store
+Thumbs.db
+*.swp
+*.bak
+.vscode/
+.idea/
+
+# Flutter / Dart / Rust legacy build artifacts
+**/build/
+**/.dart_tool/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/.packages
+**/target/

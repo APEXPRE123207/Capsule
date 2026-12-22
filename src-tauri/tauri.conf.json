@@ -1,42 +1,28 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "Capsule",
-  "version": "1.0.0",
-  "identifier": "com.apexpre.capsule",
+  "version": "2.0.0",
+  "identifier": "com.apexpre.capsule2",
   "build": {
-    "beforeDevCommand": "npm run dev:web",
-    "beforeBuildCommand": "npm run build:web",
+    "beforeDevCommand": "npm run dev",
+    "beforeBuildCommand": "npm run build",
     "devUrl": "http://localhost:1420",
-    "frontendDist": "../out/renderer"
+    "frontendDist": "../dist"
   },
   "app": {
     "withGlobalTauri": true,
     "windows": [],
     "security": {
-      "csp": null
-    },
-    "macOSPrivateApi": true
+      "csp": "default-src 'self' tauri: http://127.0.0.1:*; img-src 'self' data: blob: http://127.0.0.1:* https:; media-src 'self' data: blob: http://127.0.0.1:*; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' http://127.0.0.1:* https:;"
+    }
   },
   "bundle": {
     "active": true,
-    "targets": [
-      "nsis"
-    ],
+    "targets": ["nsis"],
     "icon": [
-      "../resources/icon/eisland_256x256.ico"
-    ],
-    "resources": {
-      "resources/native/": "native/",
-      "../resources/qishui-auth-v6/": "qishui-auth-v6/"
-    },
-    "createUpdaterArtifacts": false,
-    "windows": {
-      "nsis": {
-        "installMode": "currentUser",
-        "installerIcon": "../resources/icon/eisland_256x256.ico",
-        "uninstallerIcon": "../resources/icon/eisland_256x256.ico"
-      }
-    }
-  },
-  "plugins": {}
+      "icons/icon.ico",
+      "icons/32x32.png",
+      "icons/128x128.png"
+    ]
+  }
 }
